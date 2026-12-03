@@ -15,7 +15,7 @@
     decanting: ["decanting", "倾析", "Carefully pouring the liquid off the top, leaving the solids behind."],
     grounds: ["grounds", "咖啡渣", "The small pieces of ground coffee that are left after brewing."],
     "filter paper": ["filter paper", "滤纸", "Paper with tiny gaps between its fibres; it lets liquid through but traps solids."],
-    property: ["property", "性质", "A feature of a material, e.g. absorbent, strong, has tiny holes."],
+    property: ["property", "性质", "A feature of a material, e.g. size, magnetic, soluble, absorbent, has tiny holes."],
     patent: ["patent", "专利", "An official record saying an invention belongs to the person who made it."],
     equator: ["equator", "赤道", "The imaginary line around the middle of the Earth."],
     tropics: ["tropics", "热带", "The warm band of the Earth between the Tropic of Cancer and the Tropic of Capricorn."],
@@ -55,7 +55,50 @@
     layer: ["layer", "层", "One level of something stacked on another."],
     "carbon filter": ["carbon filter", "活性炭", "A filter made of special carbon that can trap certain molecules, e.g. caffeine."],
     loop: ["loop", "循环", "Something that goes round and round and comes back to the start."],
-    "fair test": ["fair test", "公平测试", "An experiment where you change only ONE thing and keep everything else the same."]
+    "fair test": ["fair test", "公平测试", "An experiment where you change only ONE thing and keep everything else the same."],
+    "physical change": ["physical change","物理变化","A change where no new substance is made, e.g. grinding, drying, dissolving."],
+    density: ["density","密度","How much mass is packed into a space. Density = mass ÷ volume. Denser things sink in water."],
+    pollination: ["pollination","授粉","Moving pollen between flowers so they can make fruit and seeds."],
+    seedling: ["seedling","幼苗","A very young plant that has just grown from a seed."],
+    fairtrade: ["Fairtrade","公平贸易","A system that makes sure farmers are paid a fair minimum price."],
+    "climate change": ["climate change","气候变化","Long-term changes in Earth's weather, such as getting warmer."],
+    distillation: ["distillation","蒸馏","Boiling a solution and cooling the steam back into a liquid, to collect the pure liquid."],
+    "magnetic separation": ["magnetic separation","磁选","Using a magnet to pull magnetic metals (iron, steel) out of a mixture."],
+    chromatography: ["chromatography","色谱法","Separating dissolved colours (dyes) as they travel up paper at different speeds."],
+    sedimentation: ["sedimentation","沉淀","Letting heavy solid bits sink to the bottom of a liquid (settling)."],
+    coagulation: ["coagulation","混凝","Adding a chemical that makes tiny dirt particles stick together into bigger clumps."],
+    disinfection: ["disinfection","消毒","Killing germs, e.g. by adding a little chlorine to drinking water."],
+    criteria: ["criteria","标准","The things a good design must do, used to judge it."],
+    clog: ["clog","堵塞","To block the holes of a filter so liquid can't flow through."],
+    evidence: ["evidence","证据","Facts or information that show whether something is true."],
+    "primary source": ["primary source","原始资料","Something made at the time by people who were there, e.g. a letter, diary or patent."],
+    "secondary source": ["secondary source","二手资料","Something made later by someone studying the past, e.g. a textbook or website."],
+    legend: ["legend","传说","An old story passed on for years with no evidence from the time."],
+    altitude: ["altitude","海拔","How high a place is above sea level, measured in metres (m)."],
+    rainfall: ["rainfall","降雨量","How much rain falls in a place, measured in millimetres (mm)."],
+    frost: ["frost","霜冻","Ice that forms when the temperature drops to about 0 °C. It can kill coffee plants."],
+    temperature: ["temperature","温度","How hot or cold something is, measured in °C."],
+    hazard: ["hazard","危险","Something that could cause harm, e.g. hot water."],
+    risk: ["risk","风险","How likely it is that a hazard will hurt someone, and how badly."],
+    control: ["control (safety)","安全措施","An action that makes a hazard safer, e.g. only the teacher pours hot water."],
+    "independent variable": ["independent variable","自变量","The ONE thing you change in an experiment."],
+    "dependent variable": ["dependent variable","因变量","The thing you measure in an experiment."],
+    "controlled variable": ["controlled variable","控制变量","Things you keep the same so the test is fair."],
+    hypothesis: ["hypothesis","假设","A prediction with a scientific reason: If… then… because…"],
+    reliable: ["reliable","可靠的","Results are reliable when repeating the test gives similar results."],
+    ratio: ["ratio","比例","A way to compare two amounts, e.g. 15 g coffee : 250 mL water."],
+    suspension: ["suspension","悬浊液","A cloudy mixture where solid bits are spread through a liquid; they settle if you wait and a filter can trap them."],
+    colloid: ["colloid","胶体","A cloudy mixture with tiny drops or bits that don't settle and pass through a filter, e.g. milk."],
+    "surface area": ["surface area","表面积","The total area of all the outside faces of an object."],
+    "particle model": ["particle model","粒子模型","A way of explaining matter by imagining it is made of tiny moving particles."],
+    "conservation of mass": ["conservation of mass","质量守恒","Mass is never lost or made: the total mass stays the same during a change."],
+    "water vapour": ["water vapour","水蒸气","Water in its gas state."],
+    melting: ["melting","熔化","When a solid turns into a liquid because it is heated."],
+    observation: ["observation","观察","Something you notice directly with your senses or measure."],
+    inference: ["inference","推断","An explanation or guess you make using your observations and what you already know."],
+    solid: ["solid","固体","A state of matter: particles packed close in a pattern that only vibrate."],
+    liquid: ["liquid","液体","A state of matter: particles close together that can slide past each other."],
+    "pure substance": ["pure substance","纯净物","Made of only one kind of substance, e.g. pure water, salt, sugar."]
   };
   window.ZOFFEE_WORDS = W;
 
@@ -200,6 +243,86 @@
       cb(b.getAttribute("data-v"));
     });
   };
+
+  /* ===================== v2 components ===================== */
+  /* scroll progress bar */
+  var sb = document.createElement("div"); sb.className = "scrollbar no-print"; document.body.appendChild(sb);
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement.scrollHeight - innerHeight; sb.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+  }, { passive: true });
+
+  /* confetti: zConfetti(x, y) in viewport px (defaults to centre) */
+  var COLS = ["#F07A2E", "#33B5AE", "#FFCC33", "#1F5EFF", "#C8246F", "#B6E04C", "#7B4BD6"];
+  window.zConfetti = function (x, y, n) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    x = x == null ? innerWidth / 2 : x; y = y == null ? innerHeight / 2 : y; n = n || 36;
+    for (var i = 0; i < n; i++) (function () {
+      var d = document.createElement("i"); d.className = "confetti-bit";
+      d.style.background = COLS[i % COLS.length]; d.style.left = x + "px"; d.style.top = y + "px";
+      document.body.appendChild(d);
+      var a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 7, vx = Math.cos(a) * v, vy = Math.sin(a) * v - 5, r = 0, t = 0, px = x, py = y;
+      (function f() { t++; vy += 0.35; px += vx; py += vy; r += 12; d.style.transform = "translate(" + (px - x) + "px," + (py - y) + "px) rotate(" + r + "deg)"; d.style.opacity = 1 - t / 70;
+        if (t < 70) requestAnimationFrame(f); else d.remove(); })();
+    })();
+  };
+  /* celebrate whenever any .feedback turns "ok" */
+  var lastC = 0;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var el = m.target; if (!el.classList || !el.classList.contains("feedback")) return;
+      if (el.classList.contains("ok") && Date.now() - lastC > 900) { lastC = Date.now(); var r = el.getBoundingClientRect(); zConfetti(r.left + Math.min(r.width, 300) / 2, r.top, 28); }
+    });
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true });
+
+  /* tabs: .tabs > .tab-btns > button[data-t] + .tab-panel[data-t] */
+  document.querySelectorAll(".tabs").forEach(function (tb) {
+    var btns = tb.querySelectorAll(":scope > .tab-btns button"), pans = tb.querySelectorAll(":scope > .tab-panel");
+    function go(t) { btns.forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); }); pans.forEach(function (p) { p.classList.toggle("on", p.dataset.t === t); }); }
+    btns.forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.t); }); });
+    if (btns[0]) go(btns[0].dataset.t);
+  });
+
+  /* learning goals checkboxes saved */
+  document.querySelectorAll(".goals input[type=checkbox]").forEach(function (cb, i) {
+    var k = "zoffee-" + page + "-goal-" + i; cb.checked = store(k) === "1";
+    cb.addEventListener("change", function () { store(k, cb.checked ? "1" : "0"); if (cb.checked) { var r = cb.getBoundingClientRect(); zConfetti(r.left, r.top, 16); } });
+  });
+
+  /* Check-your-understanding: <div class="cyu"><script type="application/json">[{"q":"..","o":["a","b"],"a":0,"e":"why"}]</script></div> */
+  document.querySelectorAll(".cyu").forEach(function (box) {
+    var js = box.querySelector('script[type="application/json"]'); if (!js) return;
+    var Q; try { Q = JSON.parse(js.textContent); } catch (e) { return; }
+    var title = box.getAttribute("data-title") || "Check your understanding ✅";
+    var h = '<h3 style="margin-top:6px">' + title + '</h3><p class="score" aria-live="polite">Score: <span>0</span> / ' + Q.length + "</p>";
+    Q.forEach(function (q, i) {
+      h += '<div class="q" data-i="' + i + '"><b>' + (i + 1) + ". " + q.q + '</b><div class="opts">' +
+        q.o.map(function (o, k) { return '<button class="opt" type="button" data-k="' + k + '">' + o + "</button>"; }).join("") +
+        '</div><div class="ex"></div></div>';
+    });
+    box.insertAdjacentHTML("beforeend", h);
+    var score = 0, done = 0;
+    box.querySelectorAll(".q").forEach(function (qd) {
+      var q = Q[+qd.dataset.i];
+      qd.querySelectorAll(".opt").forEach(function (o) {
+        o.addEventListener("click", function () {
+          if (qd.classList.contains("done")) return;
+          qd.classList.add("done"); done++;
+          var ok = +o.dataset.k === q.a; o.classList.add(ok ? "right" : "wrong");
+          qd.querySelector('.opt[data-k="' + q.a + '"]').classList.add("right");
+          qd.querySelector(".ex").innerHTML = (ok ? "✅ " : "❌ ") + (q.e || "");
+          if (ok) { score++; var r = o.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top, 18); }
+          box.querySelector(".score span").textContent = score;
+          if (done === Q.length) {
+            var p = document.createElement("p"); p.className = "feedback " + (score === Q.length ? "ok" : "no");
+            p.textContent = score === Q.length ? "🏆 Perfect score! You've mastered this section." : "Good effort! Read the explanations and try the ones you missed again.";
+            var again = document.createElement("button"); again.className = "btn sm light"; again.type = "button"; again.textContent = "↺ Try again";
+            again.onclick = function () { score = 0; done = 0; box.querySelectorAll(".q").forEach(function (x) { x.classList.remove("done"); x.querySelectorAll(".opt").forEach(function (y) { y.classList.remove("right", "wrong"); }); }); box.querySelector(".score span").textContent = 0; p.remove(); again.remove(); };
+            box.appendChild(p); box.appendChild(again);
+          }
+        });
+      });
+    });
+  });
 
   /* hi-dpi canvas helper */
   window.zCanvas = function (cv, h) {

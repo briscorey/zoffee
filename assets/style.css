@@ -200,3 +200,87 @@ body.ch-science .seg button.on{color:#fff}
 .meter{height:18px;background:var(--white);border:2.5px solid var(--brown);border-radius:999px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ch);transition:width .6s}
 @media print{.top,.wb-fab,.next-up,footer.foot,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none}}
+
+/* =====================================================================
+   v2 DESIGN SYSTEM — more colour + learning components
+   (use these classes on every page)
+   ===================================================================== */
+:root{--purple:#7B4BD6;--purple-l:#EDE4FF;--purple-d:#4A2A94;
+  --rainbow:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%)}
+body{background-color:var(--cream);
+  background-image:radial-gradient(circle at 20px 20px,rgba(240,122,46,.10) 3px,transparent 3.5px),radial-gradient(circle at 60px 50px,rgba(51,181,174,.10) 3px,transparent 3.5px),radial-gradient(circle at 40px 80px,rgba(200,36,111,.08) 3px,transparent 3.5px);
+  background-size:90px 100px}
+.top{border-bottom:0;box-shadow:0 3px 0 var(--brown)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;background:var(--rainbow)}
+.scrollbar{position:fixed;top:0;left:0;height:5px;z-index:70;background:var(--ch);width:0;border-right:2px solid var(--brown)}
+section.block:nth-of-type(even){background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,.0)),color-mix(in srgb,var(--ch-l) 45%,transparent)}
+section.block{border-bottom:0;position:relative}
+section.block+section.block:before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;background:repeating-linear-gradient(90deg,var(--ch) 0 22px,transparent 22px 34px);opacity:.55}
+.page-hero{border-bottom:4px solid var(--brown)}
+.page-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--rainbow);opacity:.9}
+.page-hero .blob{background:rgba(255,255,255,.22)}
+.page-hero .confet{position:absolute;border:2.5px solid var(--brown);border-radius:6px;opacity:.9;animation:wobble 5s ease-in-out infinite}
+.card{transition:transform .15s,box-shadow .15s}
+.card.hover:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--brown)}
+.card.top-band{border-top-width:12px;border-top-color:var(--ch)}
+.chip{box-shadow:2px 2px 0 var(--brown)}
+h2 .hl,h3 .hl{background:linear-gradient(transparent 58%,var(--ch) 58%);padding:0 4px;color:inherit}
+body.ch-science h2 .hl,body.ch-types h2 .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--ch) 45%,#fff) 58%)}
+
+/* Learning goals (top of each chapter) */
+.goals{background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow);padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.goals .gicon{width:70px;height:70px;border-radius:50%;background:var(--ch);border:3px solid var(--brown);display:grid;place-items:center;font-size:2rem}
+.goals h3{margin:0 0 8px}
+.goals ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.goals li label{display:block;position:relative;padding-left:34px;font-weight:700;cursor:pointer}
+.goals li input{position:absolute;left:0;top:2px;width:22px;height:22px;accent-color:var(--ch-d);margin:0}
+@media (max-width:560px){.goals{grid-template-columns:1fr}}
+
+/* Key takeaways (end of each chapter) */
+.takeaways{background:var(--brown);color:var(--cream);border-radius:24px;padding:26px;box-shadow:6px 6px 0 var(--ch);border:3px solid var(--brown)}
+.takeaways h2,.takeaways h3{color:var(--cream)}
+.takeaways ol{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways li{counter-increment:t;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 14px 12px 56px;position:relative;font-weight:600}
+.takeaways li:before{content:counter(t);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--ch);color:var(--brown);display:grid;place-items:center;font-family:var(--head);border:2px solid var(--cream)}
+.takeaways li:nth-child(6n+2):before{background:var(--teal)}.takeaways li:nth-child(6n+3):before{background:var(--yellow)}.takeaways li:nth-child(6n+4):before{background:var(--blue);color:#fff}.takeaways li:nth-child(6n+5):before{background:var(--pink);color:#fff}.takeaways li:nth-child(6n+6):before{background:var(--green)}
+
+/* Callouts: think, real, try, careful, scientist, maths, zh */
+.callout{position:relative;border:2.5px solid var(--brown);border-radius:18px;padding:16px 18px 16px 74px;box-shadow:var(--shadow-s);background:var(--white);min-height:72px}
+.callout:before{position:absolute;left:14px;top:14px;width:44px;height:44px;border-radius:12px;border:2.5px solid var(--brown);display:grid;place-items:center;font-size:1.4rem;transform:rotate(-6deg)}
+.callout .ttl{display:block;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:.78rem;margin-bottom:4px}
+.callout p:last-child{margin:0}
+.callout.think{background:var(--purple-l)}.callout.think:before{content:"🤔";background:var(--purple)}
+.callout.real{background:var(--teal-l)}.callout.real:before{content:"🌍";background:var(--teal)}
+.callout.try{background:var(--orange-l)}.callout.try:before{content:"🏠";background:var(--orange)}
+.callout.careful{background:var(--pink-l)}.callout.careful:before{content:"⚠️";background:var(--pink)}
+.callout.scientist{background:var(--green-l)}.callout.scientist:before{content:"🔬";background:var(--green)}
+.callout.maths{background:var(--blue-l)}.callout.maths:before{content:"➗";background:var(--blue)}
+.callout.zh{background:var(--yellow-l)}.callout.zh:before{content:"中";background:var(--yellow);font-weight:800}
+
+/* Levels for differentiation */
+.lvl{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:.75rem;border:2px solid var(--brown);border-radius:999px;padding:1px 10px;background:#fff;vertical-align:middle}
+.lvl.core:before{content:"●";color:#3EA81B}.lvl.challenge:before{content:"●";color:#E6A800}.lvl.extension:before{content:"●";color:#D12F2F}
+
+/* Check your understanding */
+.cyu{background:var(--white);border:3px solid var(--brown);border-radius:24px;box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
+.cyu:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--rainbow)}
+.cyu .q{border-top:2px dashed var(--tan);padding:14px 0}
+.cyu .q:first-of-type{border-top:0}
+.cyu .q>b{display:block;margin-bottom:6px}
+.cyu .ex{display:none;font-size:.95rem;margin-top:8px;background:var(--cream);border-radius:10px;padding:8px 12px;font-weight:600}
+.cyu .q.done .ex{display:block}
+.cyu .score{font-family:var(--head);font-size:1.4rem}
+
+/* Tabs */
+.tabs .tab-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs .tab-btns button{background:var(--white);border:2.5px solid var(--brown);border-radius:12px 12px 4px 4px;padding:8px 16px;font:800 .95rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.tabs .tab-btns button.on{background:var(--ch);transform:translateY(-3px)}
+body.ch-science .tabs .tab-btns button.on,body.ch-types .tabs .tab-btns button.on{color:#fff}
+.tabs .tab-panel{display:none}.tabs .tab-panel.on{display:block;animation:pop .3s ease}
+
+/* Stats + stickers */
+.stat{text-align:center;background:var(--white);border:2.5px solid var(--brown);border-radius:18px;padding:16px;box-shadow:var(--shadow-s)}
+.stat .n{font-family:var(--head);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1;color:var(--brown);text-shadow:3px 3px 0 var(--ch)}
+.sticker{display:inline-block;background:var(--yellow);border:2.5px solid var(--brown);border-radius:12px;padding:4px 12px;font-weight:800;transform:rotate(-4deg);box-shadow:var(--shadow-s)}
+.confetti-bit{position:fixed;width:10px;height:14px;z-index:200;pointer-events:none;border-radius:2px}
+.key{background:var(--yellow);border:2px solid var(--brown);border-radius:8px;padding:0 6px;font-weight:800;white-space:nowrap}
