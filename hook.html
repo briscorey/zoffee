@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · The Hook · Zoffee — The Science of the Cup</title>
+<meta name="description" content="Coffee, chemistry and filtration for Grade 6 science.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><circle cx='50' cy='50' r='48' fill='%23F07A2E' stroke='%233B2314' stroke-width='3'/> <ellipse cx='50' cy='74' rx='30' ry='7' fill='%23fff' stroke='%233B2314' stroke-width='3'/> <path d='M24 38h46v14a23 23 0 0 1-46 0z' fill='%23fff' stroke='%233B2314' stroke-width='3'/> <path d='M70 42a9 9 0 0 1 0 17' fill='none' stroke='%233B2314' stroke-width='4'/> <path d='M26 45h42' stroke='%2333B5AE' stroke-width='4'/><path d='M28 51h38' stroke='%23FFCC33' stroke-width='4'/> <ellipse cx='47' cy='38' rx='23' ry='4' fill='%236B3A1E' stroke='%233B2314' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body class="ch-hook" data-page="hook" data-words="smell,particle,diffusion,water,dissolved,flavour">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/>
+<ellipse cx="50" cy="74" rx="30" ry="7" fill="#fff" stroke="#3B2314" stroke-width="3"/>
+<path d="M24 38h46v14a23 23 0 0 1-46 0z" fill="#fff" stroke="#3B2314" stroke-width="3"/>
+<path d="M70 42a9 9 0 0 1 0 17" fill="none" stroke="#3B2314" stroke-width="4"/>
+<path d="M26 45h42" stroke="#33B5AE" stroke-width="4"/><path d="M28 51h38" stroke="#FFCC33" stroke-width="4"/>
+<ellipse cx="47" cy="38" rx="23" ry="4" fill="#6B3A1E" stroke="#3B2314" stroke-width="2.5"/></svg><span>Zoffee</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="nav" id="nav" aria-label="Chapters"><a href="hook.html" class="on"><i style="background:#F07A2E"></i>1 Hook</a><a href="history.html"><i style="background:#33B5AE"></i>2 History</a><a href="bean.html"><i style="background:#FFCC33"></i>★ Bean</a><a href="science.html"><i style="background:#1F5EFF"></i>3 Science</a><a href="types.html"><i style="background:#C8246F"></i>4 Types</a><a href="why.html"><i style="background:#B6E04C"></i>5 Filtration</a><a href="lab.html"><i style="background:#F07A2E"></i>🧪 Lab</a><a href="quiz.html"><i style="background:#C8246F"></i>Quiz</a><a href="glossary.html"><i style="background:#FFCC33"></i>词汇 Words</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<style>
+.jars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.jar{background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;position:relative;padding:0;font:inherit;color:inherit;text-align:left}
+.jar .lab{position:absolute;top:10px;left:10px;background:var(--orange);border:2px solid var(--brown);border-radius:8px;padding:2px 10px;font-weight:800}
+.jar .rank{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--cream);font-family:var(--head);font-size:1.4rem;display:none;place-items:center;border:2px solid var(--cream)}
+.jar.picked .rank{display:grid}
+.jar img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:2.5px solid var(--brown)}
+.jar .cap{padding:10px 12px;font-weight:800}
+.jar .cap .hid{filter:blur(6px);transition:filter .4s}
+.jars.revealed .cap .hid{filter:none}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:230px;flex-shrink:0}
+.grid100 i{aspect-ratio:1;border-radius:4px;background:#8EC5FF;border:1.5px solid var(--brown);transition:background .3s}
+.grid100 i.c{background:#6B3A1E}
+.counter{font-family:var(--head);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;color:var(--brown);text-shadow:3px 3px 0 var(--orange)}
+.role{text-align:center}
+.role .ic{font-size:2.6rem}
+.goal{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-s);font-weight:700;cursor:pointer}
+.goal input{width:24px;height:24px;accent-color:var(--orange);flex-shrink:0;margin-top:2px}
+</style>
+
+<section class="page-hero">
+  <span class="blob" style="width:420px;height:420px;right:-120px;top:-140px"></span>
+  <div class="wrap">
+    <div>
+      <div class="num">1</div>
+      <div class="kicker">Chapter 1 · The Hook</div>
+      <h1>Can science make the perfect cup?</h1>
+      <p class="lead">Before we brew, let's use our senses. Smell is your first clue that coffee is full of tiny <span data-w="particle">particles</span> on the move.</p>
+    </div>
+    <div class="art"><img src="assets/img/roasted-beans.jpg" alt="Roasted coffee beans" style="border:3px solid var(--brown);border-radius:50%;aspect-ratio:1;object-fit:cover;width:280px;box-shadow:var(--shadow)"></div>
+  </div>
+</section>
+
+<section class="block" id="smell">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="chip">1 · Hook</span><h2>Mystery Smell 👃</h2><p class="intro">Imagine sniffing these three jars. <b>Click them in order from strongest smell → weakest smell.</b></p></div>
+      <div data-wordbank="smell,particle,diffusion"></div>
+    </div>
+    <div class="jars" id="jars">
+      <button class="jar" data-k="green"><span class="lab">Jar 1</span><span class="rank"></span><img src="assets/img/green-beans.jpg" alt="Jar 1"><div class="cap">Contains: <span class="hid">Green (raw) beans</span><div class="credit">M. A. Smith · CC BY-SA 2.0 · Wikimedia Commons</div></div></button>
+      <button class="jar" data-k="roasted"><span class="lab">Jar 2</span><span class="rank"></span><img src="assets/img/roasted-beans.jpg" alt="Jar 2"><div class="cap">Contains: <span class="hid">Roasted beans</span><div class="credit">MarkSweep · Public domain · Wikimedia Commons</div></div></button>
+      <button class="jar" data-k="ground"><span class="lab">Jar 3</span><span class="rank"></span><img src="assets/img/ground-coffee.jpg" alt="Jar 3"><div class="cap">Contains: <span class="hid">Ground coffee</span><div class="credit">Kulmalukko · CC BY-SA 3.0 · Wikimedia Commons</div></div></button>
+    </div>
+    <div class="controls"><button class="btn sm light" id="jarReset">↺ Start again</button></div>
+    <div class="answer" id="jarAns"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">1 · Hook</span><h2>Where did the smell GO?</h2><p class="intro">Open the jar and watch the smell particles. Can they reach the nose?</p></div></div>
+    <div class="grid g21" style="align-items:start">
+      <div>
+        <canvas class="sim" id="diff" aria-label="Animation of smell particles diffusing from a jar towards a nose"></canvas>
+        <div class="controls">
+          <button class="btn" id="openJar">🫙 Open the lid</button>
+          <button class="btn light sm" id="resetJar">↺ Reset</button>
+          <span style="font-weight:700">Room:</span>
+          <div class="seg" id="roomTemp"><button data-v="cold">❄️ Cold</button><button data-v="warm" class="on">🌤 Warm</button><button data-v="hot">🔥 Hot</button></div>
+        </div>
+        <p class="feedback" id="nose"></p>
+      </div>
+      <div class="card tint">
+        <h3>Smell particles spread out = <span data-w="diffusion">DIFFUSION</span> 扩散</h3>
+        <p>Particles move from where there are <b>lots of them</b> (in the jar) to where there are <b>few</b> (the rest of the room). They bump and spread all by themselves. Nobody has to blow them!</p>
+        <p style="margin:0">🔥 Try the <b>hot room</b>. Warmer particles move faster, so the smell arrives sooner.</p>
+        <label class="starter"><span>I think the smell went… because…</span><textarea id="smellwhy"></textarea></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">1 · Hook</span><h2>Over 2 Billion Cups</h2></div><div data-wordbank="water,dissolved,flavour"></div></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="card tint rise">
+        <div class="counter" id="cups">0</div>
+        <p style="font-weight:800;margin-top:6px">cups of coffee drunk around the world <u>since you opened this page</u>*</p>
+        <p style="font-size:.85rem;margin:0">*Estimate: more than 2,000,000,000 cups a day ÷ 86,400 seconds ≈ 23,000 cups every second!</p>
+      </div>
+      <div class="card rise">
+        <h3>What is a cup of coffee made of?</h3>
+        <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+          <div class="grid100" id="g100" aria-label="100 squares: 98 water, 2 coffee"></div>
+          <div><p><span style="display:inline-block;width:16px;height:16px;background:#8EC5FF;border:1.5px solid var(--brown);border-radius:3px"></span> <b>Water ≈ 98–99%</b></p>
+          <p><span style="display:inline-block;width:16px;height:16px;background:#6B3A1E;border:1.5px solid var(--brown);border-radius:3px"></span> <b>Dissolved coffee ≈ 1–2%</b></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fact rise" style="margin-top:26px">
+      <svg class="burst" viewBox="0 0 100 100"><polygon points="50,2 61,30 92,20 74,46 98,62 68,66 72,97 50,76 28,97 32,66 2,62 26,46 8,20 39,30" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">AMAZING</text><text x="50" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">FACT!</text></svg>
+      <p>A cup of coffee is about <b>98–99% water</b>! Only about <b>1–2%</b> is <span data-w="dissolved">dissolved</span> coffee, and that tiny amount gives all the <span data-w="flavour">flavour</span> and colour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">1 · Hook</span><h2>The Challenge</h2><p class="intro">In 2 lessons, <b>YOUR team</b> will brew Mr. Zocchi a cup of filter coffee. Every barista team needs four jobs. Which one suits you?</p></div></div>
+    <div class="grid g4">
+      <div class="flip rise" style="min-height:250px"><div class="inner" style="min-height:250px"><div class="face role" style="justify-content:center;padding:18px"><div class="ic">☕</div><h3>Head Barista</h3><p style="font-size:.9rem;margin:0">Tap to see the job</p></div><div class="face back"><h3>Head Barista</h3><p>Leads the brew. Pours the water slowly and steadily over the grounds, following the recipe.</p></div></div></div>
+      <div class="flip rise" style="min-height:250px"><div class="inner" style="min-height:250px"><div class="face role" style="justify-content:center;padding:18px"><div class="ic">⏱️</div><h3>Timer &amp; Recorder</h3><p style="font-size:.9rem;margin:0">Tap to see the job</p></div><div class="face back"><h3>Timer &amp; Recorder</h3><p>Runs the stopwatch and writes down every measurement in the results table.</p></div></div></div>
+      <div class="flip rise" style="min-height:250px"><div class="inner" style="min-height:250px"><div class="face role" style="justify-content:center;padding:18px"><div class="ic">🎨</div><h3>Quality Controller</h3><p style="font-size:.9rem;margin:0">Tap to see the job</p></div><div class="face back"><h3>Quality Controller</h3><p>Weighs the coffee (15 g), measures the water (250 mL) and scores the colour on the 1–5 card.</p></div></div></div>
+      <div class="flip rise" style="min-height:250px"><div class="inner" style="min-height:250px"><div class="face role" style="justify-content:center;padding:18px"><div class="ic">🦺</div><h3>Safety Officer</h3><p style="font-size:.9rem;margin:0">Tap to see the job</p></div><div class="face back"><h3>Safety Officer</h3><p>Makes sure everyone follows the safety rules: hot water only from the teacher, two hands, cups in the middle.</p></div></div></div>
+    </div>
+    <h3 style="margin-top:40px">Our goals: by the end of today I can…</h3>
+    <div class="grid g3" id="goals">
+      <label class="goal"><input type="checkbox">Explain coffee using separation words</label>
+      <label class="goal"><input type="checkbox">Describe where filtration is used</label>
+      <label class="goal"><input type="checkbox">Explain why filtration is a great way to make coffee</label>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="next-up"><div class="wrap"><div><div style="font-weight:800;letter-spacing:2px;font-size:.8rem">UP NEXT</div><h2>2 · From Goat to Cup</h2></div><a class="btn" href="history.html">Keep going →</a></div></section>
+<footer class="foot">
+  <div class="wrap">
+    <span>☕ Zoffee · <b>The Science of the Cup</b> · Grade 6 Science — Separating Mixtures · Mr. Zocchi</span>
+    <span><a href="credits.html">Photo credits</a> · Photos from Wikimedia Commons (CC licences)</span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+
+<script>
+(function(){
+  /* ranking jars */
+  var order=[], jars=document.querySelectorAll(".jar"), ans=document.getElementById("jarAns");
+  jars.forEach(function(j){ j.addEventListener("click",function(){
+    if(j.classList.contains("picked")) return;
+    order.push(j.dataset.k); j.classList.add("picked"); j.querySelector(".rank").textContent=order.length;
+    if(order.length===3){
+      document.getElementById("jars").classList.add("revealed");
+      var best=order.join()==="ground,roasted,green";
+      ans.innerHTML=(best?"🏆 Spot on! ":"👃 Interesting ranking! ")+"Most people find <b>Jar 3 (ground coffee)</b> strongest, then <b>Jar 2 (roasted beans)</b>, and <b>Jar 1 (green beans)</b> weakest. <br>Why? Roasting creates hundreds of new smell chemicals. Grinding breaks the beans into tiny pieces, which lets lots of smell particles escape at once. Green beans haven't been roasted, so they just smell grassy.";
+      ans.classList.add("show");
+    }
+  });});
+  document.getElementById("jarReset").onclick=function(){order=[];jars.forEach(function(j){j.classList.remove("picked")});document.getElementById("jars").classList.remove("revealed");ans.classList.remove("show");};
+
+  /* diffusion sim */
+  var cv=document.getElementById("diff"),S,ps=[],open=false,speed=1,arrived=false,t0=0,raf;
+  function setup(){S=zCanvas(cv,320);}
+  setup(); window.addEventListener("resize",setup);
+  var JX=70,JY=200;
+  function reset(){ps=[];open=false;arrived=false;document.getElementById("nose").textContent="";
+    for(var i=0;i<140;i++)ps.push({x:JX-30+Math.random()*60,y:JY-40+Math.random()*80,vx:0,vy:0});}
+  reset();
+  zSeg(document.getElementById("roomTemp"),function(v){speed={cold:.45,warm:1,hot:1.9}[v];});
+  document.getElementById("openJar").onclick=function(){if(!open){open=true;t0=performance.now();}};
+  document.getElementById("resetJar").onclick=reset;
+  function draw(){
+    var c=S.c,w=S.w,h=S.h; c.clearRect(0,0,w,h);
+    c.fillStyle="#FFE1CC";c.fillRect(0,h-40,w,40);
+    /* jar */
+    c.fillStyle="rgba(255,255,255,.7)";c.strokeStyle="#3B2314";c.lineWidth=3;
+    c.beginPath();c.roundRect?c.roundRect(JX-45,JY-55,90,110,12):c.rect(JX-45,JY-55,90,110);c.fill();c.stroke();
+    c.fillStyle="#F07A2E";
+    if(!open){c.fillRect(JX-50,JY-70,100,16);c.strokeRect(JX-50,JY-70,100,16);}
+    else{c.save();c.translate(JX-70,JY-90);c.rotate(-.5);c.fillRect(0,0,100,16);c.strokeRect(0,0,100,16);c.restore();}
+    c.fillStyle="#6B3A1E";c.beginPath();c.ellipse(JX,JY+40,35,10,0,0,7);c.fill();
+    /* nose */
+    var NX=w-70,NY=120;
+    c.font="64px serif";c.textAlign="center";c.fillText("👃",NX,NY+20);
+    c.font="bold 14px Figtree, sans-serif";c.fillStyle="#3B2314";c.fillText("Mr. Zocchi's nose",NX,NY+50);
+    /* particles */
+    var near=0;
+    ps.forEach(function(p){
+      if(open){p.vx+= (Math.random()-.5)*.9*speed;p.vy+=(Math.random()-.5)*.9*speed;p.vx*=.9;p.vy*=.9;
+        p.x+=p.vx*speed*2;p.y+=p.vy*speed*2;
+        if(p.x<6)p.x=6;if(p.x>w-6)p.x=w-6;if(p.y<6)p.y=6;if(p.y>h-46)p.y=h-46;}
+      else{p.x+=(Math.random()-.5)*.8;p.y+=(Math.random()-.5)*.8;
+        p.x=Math.max(JX-38,Math.min(JX+38,p.x));p.y=Math.max(JY-45,Math.min(JY+28,p.y));}
+      if(Math.hypot(p.x-NX,p.y-NY)<70)near++;
+      c.beginPath();c.arc(p.x,p.y,4.5,0,7);c.fillStyle="#B3470C";c.fill();
+    });
+    if(open&&near>=3&&!arrived){arrived=true;var s=((performance.now()-t0)/1000).toFixed(1);
+      document.getElementById("nose").innerHTML="👃 <span class='ok'>Sniff! The smell reached the nose after "+s+" seconds.</span> That's diffusion!";}
+    raf=requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* cups counter */
+  var start=performance.now(),el=document.getElementById("cups");
+  setInterval(function(){el.textContent=Math.round((performance.now()-start)/1000*23148).toLocaleString();},100);
+  /* 100 grid */
+  var g=document.getElementById("g100");
+  for(var i=0;i<100;i++){var d=document.createElement("i");g.appendChild(d);}
+  setTimeout(function(){g.children[98].classList.add("c");g.children[99].classList.add("c");},600);
+
+  /* goals saved */
+  document.querySelectorAll("#goals input").forEach(function(cb,i){var k="zoffee-goal-"+i;cb.checked=zStore(k)==="1";cb.onchange=function(){zStore(k,cb.checked?"1":"0");};});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★ Bean to Cup · Zoffee — The Science of the Cup</title>
+<meta name="description" content="Coffee, chemistry and filtration for Grade 6 science.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><circle cx='50' cy='50' r='48' fill='%23F07A2E' stroke='%233B2314' stroke-width='3'/> <ellipse cx='50' cy='74' rx='30' ry='7' fill='%23fff' stroke='%233B2314' stroke-width='3'/> <path d='M24 38h46v14a23 23 0 0 1-46 0z' fill='%23fff' stroke='%233B2314' stroke-width='3'/> <path d='M70 42a9 9 0 0 1 0 17' fill='none' stroke='%233B2314' stroke-width='4'/> <path d='M26 45h42' stroke='%2333B5AE' stroke-width='4'/><path d='M28 51h38' stroke='%23FFCC33' stroke-width='4'/> <ellipse cx='47' cy='38' rx='23' ry='4' fill='%236B3A1E' stroke='%233B2314' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body class="ch-bean" data-page="bean" data-words="seed,skin,pulp,separation,evaporate,chemical change,irreversible,roast,mass,caffeine,bitter,insect">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/>
+<ellipse cx="50" cy="74" rx="30" ry="7" fill="#fff" stroke="#3B2314" stroke-width="3"/>
+<path d="M24 38h46v14a23 23 0 0 1-46 0z" fill="#fff" stroke="#3B2314" stroke-width="3"/>
+<path d="M70 42a9 9 0 0 1 0 17" fill="none" stroke="#3B2314" stroke-width="4"/>
+<path d="M26 45h42" stroke="#33B5AE" stroke-width="4"/><path d="M28 51h38" stroke="#FFCC33" stroke-width="4"/>
+<ellipse cx="47" cy="38" rx="23" ry="4" fill="#6B3A1E" stroke="#3B2314" stroke-width="2.5"/></svg><span>Zoffee</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="nav" id="nav" aria-label="Chapters"><a href="hook.html"><i style="background:#F07A2E"></i>1 Hook</a><a href="history.html"><i style="background:#33B5AE"></i>2 History</a><a href="bean.html" class="on"><i style="background:#FFCC33"></i>★ Bean</a><a href="science.html"><i style="background:#1F5EFF"></i>3 Science</a><a href="types.html"><i style="background:#C8246F"></i>4 Types</a><a href="why.html"><i style="background:#B6E04C"></i>5 Filtration</a><a href="lab.html"><i style="background:#F07A2E"></i>🧪 Lab</a><a href="quiz.html"><i style="background:#C8246F"></i>Quiz</a><a href="glossary.html"><i style="background:#FFCC33"></i>词汇 Words</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<style>
+.cherry svg .layer{cursor:pointer;transition:filter .2s}
+.cherry svg .layer:hover,.cherry svg .layer.on{filter:brightness(1.12) drop-shadow(0 0 4px #FFCC33)}
+.cherry .lbl{font:800 15px Figtree,sans-serif;fill:#3B2314}
+.cherry .lbl-line{stroke:#3B2314;stroke-width:2}
+.info{min-height:110px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--white);border:2.5px solid var(--brown);border-radius:16px;box-shadow:var(--shadow-s);overflow:hidden;display:flex;flex-direction:column}
+.step .pic{height:96px;background:var(--yellow-l);border-bottom:2.5px solid var(--brown);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
+.step .pic img{width:100%;height:100%;object-fit:cover}
+.step .t{padding:8px 10px;font-weight:800;font-size:.95rem;flex:1}
+.step .t .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);border:2px solid var(--brown);font-size:.8rem;margin-right:4px}
+.step .yn{display:flex;border-top:2px solid var(--brown)}
+.step .yn button{flex:1;border:0;background:var(--white);font:800 .85rem var(--body);padding:7px 0;cursor:pointer;color:var(--brown)}
+.step .yn button+button{border-left:2px solid var(--brown)}
+.step .yn button.on{background:var(--yellow)}
+.step.good{background:#E3F7D2}.step.bad{background:#FFE0DA}
+.step .why{display:none;padding:6px 10px 10px;font-size:.8rem;font-weight:600}
+.step.shown .why{display:block}
+.roast-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:center}
+@media (max-width:820px){.roast-wrap{grid-template-columns:1fr}}
+.beanbox{display:grid;place-items:center;height:260px;background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow-s);position:relative;overflow:hidden}
+#bean{transition:transform .3s}
+input[type=range]{width:100%;accent-color:var(--brown);height:30px}
+.roast-scale{display:flex;justify-content:space-between;font-weight:800;font-size:.85rem}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.readout div{background:var(--white);border:2px solid var(--brown);border-radius:12px;padding:8px;text-align:center}
+.readout b{display:block;font-family:var(--head);font-size:1.4rem}
+.shake{animation:shk .5s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.vs .mid{display:grid;place-items:center;font-family:var(--head);font-size:2.4rem}
+@media (max-width:720px){.vs{grid-template-columns:1fr}.vs .mid{font-size:1.6rem}}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
+.bars i{display:block;width:46px;background:var(--brown);border-radius:8px 8px 0 0;transition:height 1s}
+</style>
+
+<section class="page-hero">
+  <span class="blob" style="width:380px;height:380px;right:-100px;bottom:-160px"></span>
+  <div class="wrap">
+    <div>
+      <div class="num">★</div>
+      <div class="kicker">Bonus chapter · Bean to Cup</div>
+      <h1>From seed to sip</h1>
+      <p class="lead">Coffee "beans" grow inside a fruit. Before they reach your cup they are picked, separated, dried, roasted and ground. Spot the <span data-w="separation">separations</span> and the <span data-w="chemical change">chemical change</span>!</p>
+    </div>
+    <div class="art"><img src="assets/img/cherry-cut.jpg" alt="A real coffee cherry cut open showing the seeds" style="border:3px solid var(--brown);border-radius:50%;aspect-ratio:1;object-fit:cover;width:280px;box-shadow:var(--shadow)"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Inside a Coffee Cherry 🍒</h2><p class="intro">Click each layer of the cherry to find out what it is.</p></div><div data-wordbank="seed,skin,pulp"></div></div>
+    <div class="grid g21" style="align-items:start">
+      <div class="card cherry rise">
+        <svg viewBox="0 0 520 360" role="img" aria-label="Cross-section of a coffee cherry">
+          <g transform="translate(180 180)">
+            <ellipse class="layer" data-l="skin" rx="150" ry="160" fill="#D7342B" stroke="#3B2314" stroke-width="5"/>
+            <ellipse class="layer" data-l="pulp" rx="134" ry="144" fill="#F6D28A" stroke="#3B2314" stroke-width="3"/>
+            <ellipse class="layer" data-l="parchment" rx="104" ry="118" fill="#F5EAD8" stroke="#3B2314" stroke-width="3" stroke-dasharray="7 5"/>
+            <ellipse class="layer" data-l="silver" rx="94" ry="108" fill="#E6E3E1" stroke="#9B958F" stroke-width="3"/>
+            <g class="layer" data-l="seeds"><path d="M-6 -100 C-90 -100 -90 100 -6 100 Z" fill="#B7C98A" stroke="#3B2314" stroke-width="4"/><path d="M6 -100 C90 -100 90 100 6 100 Z" fill="#B7C98A" stroke="#3B2314" stroke-width="4"/>
+            <path d="M-30 -60 Q-14 0 -30 60" fill="none" stroke="#6E8A3C" stroke-width="4"/><path d="M30 -60 Q14 0 30 60" fill="none" stroke="#6E8A3C" stroke-width="4"/></g>
+            <path d="M-20 -158 q20 -30 46 -18" fill="none" stroke="#3B6E11" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <g class="lbl"><line class="lbl-line" x1="320" y1="70" x2="390" y2="60"/><text x="396" y="65">Skin</text>
+          <line class="lbl-line" x1="306" y1="130" x2="390" y2="120"/><text x="396" y="125">Fruit pulp</text>
+          <line class="lbl-line" x1="282" y1="180" x2="390" y2="180"/><text x="396" y="185">Parchment</text>
+          <line class="lbl-line" x1="268" y1="235" x2="390" y2="240"/><text x="396" y="245">Silverskin</text>
+          <line class="lbl-line" x1="230" y1="285" x2="390" y2="300"/><text x="396" y="300">2 seeds</text><text x="396" y="320" style="font-weight:600">= the "beans"</text></g>
+        </svg>
+        <div class="card cream info" id="layerInfo" aria-live="polite"><b>👆 Click a layer</b> to learn about it.</div>
+      </div>
+      <div>
+        <div class="photo rise"><img src="assets/img/cherry-cut.jpg" alt="A real coffee cherry, cut open"></div>
+        <div class="credit">Real cherry, cut open · Michael.C.Wright · CC BY-SA 4.0 · Wikimedia Commons</div>
+        <div class="fact rise" style="margin-top:20px"><svg class="burst" viewBox="0 0 100 100"><polygon points="50,2 61,30 92,20 74,46 98,62 68,66 72,97 50,76 28,97 32,66 2,62 26,46 8,20 39,30" fill="#FFCC33" stroke="#3B2314" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">AMAZING</text><text x="50" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">FACT!</text></svg>
+        <p>Sometimes a cherry grows only <b>ONE round seed</b>. It's called a <b>peaberry</b>. 🫛</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Seed-to-Cup Journey</h2><p class="intro">Seven steps take coffee from the farm to your cup. <b>Which steps are SEPARATIONS?</b> Choose ✔ or ✘ for every step, then check.</p></div><div data-wordbank="separation,evaporate"></div></div>
+    <div class="steps" id="steps">
+      <div class="step" data-a="n"><div class="pic"><img src="assets/img/cherries-tree.jpg" alt="Coffee cherries on a branch"></div><div class="t"><span class="n">1</span>Grow</div><div class="why">Not a separation. The plant is just growing its fruit.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="either"><div class="pic"><img src="assets/img/picking.jpg" alt="A hand holding picked coffee cherries"></div><div class="t"><span class="n">2</span>Pick</div><div class="why">Tricky! Pickers choose only the <b>ripe red</b> cherries, so you could call it <b>sorting</b> by hand. Either answer is OK if you explain it.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="y"><div class="pic">🍒➜🫘</div><div class="t"><span class="n">3</span>Remove the fruit</div><div class="why"><b>Separation!</b> The seeds are separated from the skin and pulp.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="y"><div class="pic"><img src="assets/img/drying-beds.jpg" alt="Coffee drying on raised beds"></div><div class="t"><span class="n">4</span>Dry in the sun</div><div class="why"><b>Separation!</b> Water <span data-w="evaporate">evaporates</span> out of the beans. That's <b>evaporation</b>.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="either"><div class="pic"><img src="assets/img/roasted-beans.jpg" alt="Roasted coffee beans"></div><div class="t"><span class="n">5</span>Roast</div><div class="why">Mostly a <b>chemical change</b>: new substances form. But some water evaporates too, so either answer is OK if you explain it.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="n"><div class="pic"><img src="assets/img/ground-coffee.jpg" alt="Ground coffee"></div><div class="t"><span class="n">6</span>Grind</div><div class="why">Not a separation. Grinding just breaks the beans into smaller pieces.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+      <div class="step" data-a="y"><div class="pic"><img src="assets/img/pour-over.jpg" alt="Pour-over coffee being brewed"></div><div class="t"><span class="n">7</span>Brew</div><div class="why"><b>Separation!</b> <span data-w="extraction">Extraction</span> pulls the flavour out, then <span data-w="filtration">filtration</span> removes the grounds.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
+    </div>
+    <div class="controls"><button class="btn" id="stepCheck">✔ Check my answers</button><span class="feedback" id="stepMsg" style="margin:0"></span></div>
+    <label class="starter" style="max-width:680px"><span>Step … is a separation because…</span><textarea id="sepwhy"></textarea></label>
+    <div class="credit">Photos: Daniel Case · CC BY-SA 4.0 · Ludger001 · CC BY-SA 4.0 · USFWS · Public domain · Kim Sanso · CC0 · Wikimedia Commons</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Roasting = a Chemical Change 🔥</h2><p class="intro">Drag the slider to roast a green coffee bean. Watch its colour, mass and size.</p></div><div data-wordbank="chemical change,roast,mass"></div></div>
+    <div class="roast-wrap">
+      <div>
+        <div class="beanbox" id="beanbox">
+          <svg viewBox="0 0 200 200" width="220" height="220" aria-label="A coffee bean that changes colour as it roasts"><g id="bean"><ellipse cx="100" cy="100" rx="58" ry="80" id="beanBody" fill="#9DB46A" stroke="#3B2314" stroke-width="6"/><path d="M100 24 C80 70 120 130 100 176" fill="none" stroke="#3B2314" stroke-width="6" stroke-linecap="round"/></g></svg>
+          <div id="smoke" style="position:absolute;top:12px;right:16px;font-size:1.8rem;opacity:0">💨</div>
+        </div>
+      </div>
+      <div class="card tint">
+        <label for="roast" style="font-weight:800">Roasting time 🔥</label>
+        <input type="range" id="roast" min="0" max="100" value="0">
+        <div class="roast-scale"><span style="color:#5E7A2A">green</span><span style="color:#9C7A1A">yellow</span><span style="color:#8A4A1E">light brown</span><span>dark brown</span></div>
+        <div class="readout">
+          <div>Colour<b id="rCol">Green</b></div>
+          <div>Mass of 100 beans<b id="rMass">100 g</b></div>
+          <div>New smell chemicals<b id="rSmell">0</b></div>
+        </div>
+        <div class="controls"><button class="btn light sm" id="unroast">↩ Un-roast it!</button><button class="btn light sm" id="newbean">🫘 New green bean</button><span id="unMsg" class="feedback" style="margin:0"></span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="fact"><svg class="burst" viewBox="0 0 100 100"><polygon points="50,2 61,30 92,20 74,46 98,62 68,66 72,97 50,76 28,97 32,66 2,62 26,46 8,20 39,30" fill="#FFCC33" stroke="#3B2314" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">AMAZING</text><text x="50" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">FACT!</text></svg>
+        <p>Roasting drives out water, so beans get <b>LIGHTER in mass</b> but <b>BIGGER in size</b>, and <b>hundreds of new smell chemicals</b> form.</p></div>
+      <div class="grid g2" style="gap:12px">
+        <div><div class="photo"><img src="assets/img/unroasted.jpg" alt="Green unroasted coffee"></div><div class="credit">Before: green · Fernando Rebêlo · CC BY-SA 3.0</div></div>
+        <div><div class="photo"><img src="assets/img/roasted-texture.jpg" alt="Dark roasted coffee beans"></div><div class="credit">After: roasted · freestock.ca · CC BY-SA 3.0</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Arabica vs Robusta 🥊</h2><p class="intro">The two main types of coffee plant. Which would you choose?</p></div><div data-wordbank="caffeine,bitter,insect"></div></div>
+    <div class="vs">
+      <div class="card rise"><div class="photo"><img src="assets/img/arabica.jpg" alt="Medium roasted Arabica beans"></div><div class="credit">Ragesoss · CC BY-SA 3.0 · Wikimedia Commons</div>
+        <h3 style="margin-top:10px">Arabica</h3><p>🍯 Sweeter<br>〰️ Smoother<br>🌄 Grows high up in the mountains</p>
+        <b>Caffeine</b><div class="bars"><i style="height:50px"></i><span style="font-weight:800">1×</span></div></div>
+      <div class="mid">VS</div>
+      <div class="card rise"><div class="photo"><img src="assets/img/robusta.jpg" alt="Raw Robusta beans"></div><div class="credit">Meria z Geoian · CC BY-SA 4.0 · Wikimedia Commons</div>
+        <h3 style="margin-top:10px">Robusta</h3><p>💪 Stronger<br>😖 More bitter<br>🌳 A tougher plant that grows lower down</p>
+        <b>Caffeine</b><div class="bars"><i style="height:100px;background:var(--rust)"></i><span style="font-weight:800">about 2×</span></div></div>
+    </div>
+    <div class="fact rise" style="margin-top:26px"><svg class="burst" viewBox="0 0 100 100"><polygon points="50,2 61,30 92,20 74,46 98,62 68,66 72,97 50,76 28,97 32,66 2,62 26,46 8,20 39,30" fill="#FFCC33" stroke="#3B2314" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">AMAZING</text><text x="50" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">FACT!</text></svg>
+      <p><span data-w="caffeine">Caffeine</span> helps protect the coffee plant from <span data-w="insect">insects</span>. It's like a natural bug spray! 🐛🚫 That might be why tough Robusta has more of it.</p></div>
+  </div>
+</section>
+
+</main>
+<section class="next-up"><div class="wrap"><div><div style="font-weight:800;letter-spacing:2px;font-size:.8rem">UP NEXT</div><h2>3 · The Science: What's really in your cup?</h2></div><a class="btn" href="science.html">Keep going →</a></div></section>
+<footer class="foot">
+  <div class="wrap">
+    <span>☕ Zoffee · <b>The Science of the Cup</b> · Grade 6 Science — Separating Mixtures · Mr. Zocchi</span>
+    <span><a href="credits.html">Photo credits</a> · Photos from Wikimedia Commons (CC licences)</span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+
+<script>
+(function(){
+  /* cherry layers */
+  var info={skin:["Skin 果皮","The thin, shiny outer layer. It turns from green to bright red when the cherry is ripe."],
+    pulp:["Fruit pulp 果肉","Sweet, sticky flesh. Farmers remove it, a separation, before drying the seeds."],
+    parchment:["Parchment","A papery shell that protects each seed. It is removed after drying."],
+    silver:["Silverskin","A very thin, shiny skin stuck to the seed. Most of it flakes off during roasting."],
+    seeds:["2 seeds = the \"beans\" 种子","The part we roast and grind! Each cherry usually has two flat seeds facing each other."]};
+  var box=document.getElementById("layerInfo");
+  document.querySelectorAll(".cherry .layer").forEach(function(l){l.addEventListener("click",function(e){e.stopPropagation();
+    document.querySelectorAll(".cherry .layer").forEach(function(x){x.classList.remove("on")});l.classList.add("on");
+    var i=info[l.dataset.l];box.innerHTML="<h3 style='margin:0 0 4px'>"+i[0]+"</h3>"+i[1];});});
+  /* seed to cup */
+  document.querySelectorAll(".step .yn").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});g.parentNode.classList.remove("good","bad","shown");});});
+  document.getElementById("stepCheck").onclick=function(){var right=0,blank=0,s=document.querySelectorAll(".step");
+    s.forEach(function(st){var on=st.querySelector(".yn .on");if(!on){blank++;return;}var a=st.dataset.a,ok=a==="either"||on.dataset.v===a;
+      st.classList.add(ok?"good":"bad","shown");if(ok)right++;});
+    var m=document.getElementById("stepMsg");
+    if(blank){m.className="feedback no";m.textContent="Choose ✔ or ✘ for all 7 steps first ("+blank+" left).";return;}
+    m.className="feedback "+(right===7?"ok":"no");m.textContent=right===7?"🏆 7/7! You found the separations: steps 3, 4 and 7.":right+"/7 correct. Read the notes under each card.";};
+  /* roasting */
+  var r=document.getElementById("roast"),body=document.getElementById("beanBody"),bean=document.getElementById("bean"),maxR=0;
+  var stops=[[0,[157,180,106]],[33,[217,194,122]],[66,[168,105,58]],[100,[58,32,18]]];
+  function col(v){for(var i=1;i<stops.length;i++){if(v<=stops[i][0]){var a=stops[i-1],b=stops[i],t=(v-a[0])/(b[0]-a[0]);return a[1].map(function(x,k){return Math.round(x+(b[1][k]-x)*t)});}}return stops[3][1];}
+  function upd(){var v=+r.value;if(v<maxR-1){r.value=maxR;v=maxR;var m=document.getElementById("unMsg");m.className="feedback no";m.innerHTML="🚫 You can't slide back: roasting is <b>irreversible</b>! Grab a new green bean instead.";}maxR=Math.max(maxR,v);var c=col(v);body.setAttribute("fill","rgb("+c+")");
+    bean.setAttribute("transform","translate(100 100) scale("+(0.82+v/100*0.3)+") translate(-100 -100)");
+    document.getElementById("rCol").textContent=v<20?"Green":v<45?"Yellow":v<75?"Light brown":"Dark brown";
+    document.getElementById("rMass").textContent=Math.round(100-v*0.17)+" g";
+    document.getElementById("rSmell").textContent=v<20?"0":v<45?"a few":v<75?"100+":"800+";
+    document.getElementById("smoke").style.opacity=v>40?Math.min(1,(v-40)/40):0;}
+  r.addEventListener("input",upd);upd();
+  document.getElementById("newbean").onclick=function(){maxR=0;r.value=0;upd();document.getElementById("unMsg").textContent="";};
+  document.getElementById("unroast").onclick=function(){var m=document.getElementById("unMsg"),bx=document.getElementById("beanbox");
+    if(maxR<20){m.className="feedback ok";m.textContent="It isn't roasted yet. Move the slider first!";return;}
+    bx.classList.remove("shake");void bx.offsetWidth;bx.classList.add("shake");
+    m.className="feedback no";m.innerHTML="🚫 Impossible! Roasting made <b>new substances</b>. It's a chemical change, and it's <span data-w='irreversible'>irreversible</span> (can't be undone).";
+    r.value=Math.max(+r.value,maxR);upd();};
+})();
+</script>
+
+</body>
+</html>
