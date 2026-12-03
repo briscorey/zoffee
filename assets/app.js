@@ -324,6 +324,17 @@
     });
   });
 
+  /* a11y names for form controls (also covers ones made by page scripts) */
+  function nameControls() {
+    document.querySelectorAll("select:not([aria-label]),textarea:not([aria-label]),input[type=text]:not([aria-label])").forEach(function (el) {
+      if (el.id && document.querySelector('label[for="' + el.id + '"]')) return;
+      if (el.closest("label")) return;
+      var st = el.closest(".starter"), sp = st && st.querySelector("span");
+      el.setAttribute("aria-label", sp ? sp.textContent.trim() : (el.tagName === "SELECT" ? "Choose an answer" : "Your answer"));
+    });
+  }
+  nameControls(); setTimeout(nameControls, 800);
+
   /* hi-dpi canvas helper */
   window.zCanvas = function (cv, h) {
     var d = window.devicePixelRatio || 1, w = cv.clientWidth || 600;
