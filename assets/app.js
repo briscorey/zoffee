@@ -1,0 +1,211 @@
+/* Zoffee — shared site behaviour (no external libraries) */
+(function () {
+  "use strict";
+
+  /* ---------- Word bank (English · 中文 · meaning) ---------- */
+  var W = {
+    smell: ["smell", "气味", "What your nose detects when particles from something reach it."],
+    particle: ["particle", "粒子", "A tiny piece of matter, far too small to see."],
+    diffusion: ["diffusion", "扩散", "Particles spreading out from where there are many to where there are few."],
+    water: ["water", "水", "The liquid that makes up about 98–99% of a cup of coffee."],
+    dissolved: ["dissolved", "溶解的", "Broken up into particles so small they mix completely into a liquid."],
+    dissolve: ["dissolve", "溶解", "When a solid breaks into tiny particles and mixes completely into a liquid."],
+    flavour: ["flavour", "味道", "The taste of a food or drink."],
+    settling: ["settling", "沉降", "Heavy solid pieces sinking to the bottom of a liquid."],
+    decanting: ["decanting", "倾析", "Carefully pouring the liquid off the top, leaving the solids behind."],
+    grounds: ["grounds", "咖啡渣", "The small pieces of ground coffee that are left after brewing."],
+    "filter paper": ["filter paper", "滤纸", "Paper with tiny gaps between its fibres; it lets liquid through but traps solids."],
+    property: ["property", "性质", "A feature of a material, e.g. absorbent, strong, has tiny holes."],
+    patent: ["patent", "专利", "An official record saying an invention belongs to the person who made it."],
+    equator: ["equator", "赤道", "The imaginary line around the middle of the Earth."],
+    tropics: ["tropics", "热带", "The warm band of the Earth between the Tropic of Cancer and the Tropic of Capricorn."],
+    climate: ["climate", "气候", "The usual weather of a place over many years."],
+    seed: ["seed", "种子", "The part of a plant that can grow into a new plant. Coffee 'beans' are seeds!"],
+    skin: ["skin", "果皮", "The thin outer layer of a fruit."],
+    pulp: ["pulp", "果肉", "The soft, juicy flesh of a fruit."],
+    separation: ["separation", "分离", "Pulling a mixture apart into its different parts."],
+    evaporate: ["evaporate", "蒸发", "When a liquid turns into a gas, e.g. water drying in the sun."],
+    evaporation: ["evaporation", "蒸发", "Heating a solution so the water turns to gas and the dissolved solid is left behind."],
+    "chemical change": ["chemical change", "化学变化", "A change that makes new substances. It usually can't be undone."],
+    irreversible: ["irreversible", "不可逆的", "Cannot be undone or changed back."],
+    roast: ["roast", "烘焙", "To cook with dry heat. Roasting turns green coffee seeds brown."],
+    mass: ["mass", "质量", "How much matter something has, measured in grams (g)."],
+    caffeine: ["caffeine", "咖啡因", "A natural chemical in coffee that makes people feel awake. It dissolves in water."],
+    bitter: ["bitter", "苦", "A sharp, strong taste, like very dark chocolate."],
+    insect: ["insect", "昆虫", "A small animal with six legs, e.g. an ant or a beetle."],
+    mixture: ["mixture", "混合物", "Two or more substances mixed together but not chemically joined."],
+    soluble: ["soluble", "可溶的", "Able to dissolve in a liquid."],
+    insoluble: ["insoluble", "不溶的", "Not able to dissolve in a liquid."],
+    bloom: ["bloom", "闷蒸", "When hot water first hits fresh coffee and carbon dioxide gas bubbles out."],
+    "carbon dioxide": ["carbon dioxide (CO₂)", "二氧化碳", "A gas. Roasted coffee traps it inside."],
+    gas: ["gas", "气体", "A state of matter that spreads out to fill any space."],
+    solvent: ["solvent", "溶剂", "The liquid that does the dissolving. In coffee, the solvent is hot water."],
+    solute: ["solute", "溶质", "The substance that gets dissolved, e.g. flavour and caffeine."],
+    solution: ["solution", "溶液", "A solvent with solutes dissolved in it. Clear (see-through), even if it is coloured."],
+    extraction: ["extraction", "萃取", "Using a solvent to pull soluble substances out of a solid."],
+    filtrate: ["filtrate", "滤液", "The liquid that passes through a filter. In a coffee maker, it's the coffee!"],
+    residue: ["residue", "滤渣", "The solid left behind in the filter, e.g. wet coffee grounds."],
+    filter: ["filter", "过滤 / 过滤器", "Something with tiny holes that lets small particles through and traps big ones."],
+    filtration: ["filtration", "过滤", "Separating an insoluble solid from a liquid by passing it through a filter."],
+    grind: ["grind", "研磨", "To crush into small pieces."],
+    fine: ["fine", "细", "Made of very small pieces, like flour."],
+    coarse: ["coarse", "粗", "Made of bigger pieces, like sea salt."],
+    sieving: ["sieving", "筛分", "Separating solid pieces of different sizes using a mesh."],
+    pressure: ["pressure", "压力", "A pushing force spread over an area."],
+    layer: ["layer", "层", "One level of something stacked on another."],
+    "carbon filter": ["carbon filter", "活性炭", "A filter made of special carbon that can trap certain molecules, e.g. caffeine."],
+    loop: ["loop", "循环", "Something that goes round and round and comes back to the start."],
+    "fair test": ["fair test", "公平测试", "An experiment where you change only ONE thing and keep everything else the same."]
+  };
+  window.ZOFFEE_WORDS = W;
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  window.zStore = store;
+
+  /* ---------- mobile nav ---------- */
+  var mb = document.querySelector(".menu-btn"), nav = document.querySelector(".nav");
+  if (mb && nav) mb.addEventListener("click", function () {
+    var o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o);
+  });
+
+  /* ---------- visited stamps ---------- */
+  var page = document.body.getAttribute("data-page");
+  if (page) store("zoffee-visited-" + page, "1");
+
+  /* ---------- word bank boxes + drawer ---------- */
+  function defHTML(k) {
+    var w = W[k]; if (!w) return "";
+    return '<div class="def"><strong>' + w[0] + '</strong> · <span class="zh">' + w[1] + '</span><br><span>' + w[2] + "</span></div>";
+  }
+  document.querySelectorAll("[data-wordbank]").forEach(function (el) {
+    var keys = el.getAttribute("data-wordbank").split(",").map(function (s) { return s.trim(); });
+    var h = "<b>Word bank · 词汇</b>";
+    keys.forEach(function (k) { if (W[k]) h += '<div><button type="button" data-w="' + k + '">' + W[k][0] + '</button><span class="zh">' + W[k][1] + "</span></div>"; });
+    el.classList.add("wordbank"); el.innerHTML = h;
+  });
+  var pageWords = document.body.getAttribute("data-words");
+  if (pageWords) {
+    var fab = document.createElement("button");
+    fab.className = "wb-fab no-print"; fab.type = "button"; fab.textContent = "📖 Word bank 词汇";
+    var dr = document.createElement("aside");
+    dr.className = "drawer"; dr.setAttribute("aria-label", "Word bank");
+    var dh = '<button class="x" type="button">✕</button><h3>Word bank · 词汇</h3><p style="font-size:.9rem">Tap a word anywhere on the page to see what it means.</p>';
+    pageWords.split(",").forEach(function (k) { dh += defHTML(k.trim()); });
+    dh += '<p><a href="glossary.html">See every word →</a></p>';
+    dr.innerHTML = dh;
+    document.body.appendChild(fab); document.body.appendChild(dr);
+    fab.addEventListener("click", function () { dr.classList.add("open"); });
+    dr.querySelector(".x").addEventListener("click", function () { dr.classList.remove("open"); });
+  }
+  /* tooltips for any [data-w] */
+  var tip = null;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-w]");
+    if (tip) { tip.remove(); tip = null; }
+    if (!t) return;
+    var w = W[t.getAttribute("data-w")]; if (!w) return;
+    tip = document.createElement("div"); tip.className = "tip";
+    tip.innerHTML = "<strong>" + w[0] + '</strong> · <span class="zh" style="opacity:1">' + w[1] + "</span><br>" + w[2];
+    document.body.appendChild(tip);
+    var r = t.getBoundingClientRect();
+    var x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 280);
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = (window.scrollY + r.bottom + 8) + "px";
+    e.stopPropagation();
+  });
+  document.querySelectorAll("span[data-w],b[data-w],strong[data-w]").forEach(function (s) {
+    s.style.cursor = "help"; s.style.borderBottom = "2px dotted currentColor"; s.setAttribute("tabindex", "0");
+  });
+
+  /* ---------- reveal answers ---------- */
+  document.querySelectorAll("[data-reveal]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var a = document.getElementById(b.getAttribute("data-reveal"));
+      if (!a) return;
+      var s = a.classList.toggle("show");
+      if (b.dataset.label === undefined) b.dataset.label = b.textContent;
+      b.textContent = s ? "Hide answer" : b.dataset.label;
+    });
+  });
+
+  /* ---------- flip cards ---------- */
+  document.querySelectorAll(".flip").forEach(function (f) {
+    f.setAttribute("tabindex", "0"); f.setAttribute("role", "button");
+    function go() { f.classList.toggle("on"); }
+    f.addEventListener("click", go);
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
+  /* ---------- sentence starters (saved on this device) ---------- */
+  document.querySelectorAll(".starter textarea").forEach(function (ta, i) {
+    var key = "zoffee-" + page + "-ta-" + (ta.id || i);
+    var v = store(key); if (v) ta.value = v;
+    ta.addEventListener("input", function () { store(key, ta.value); });
+  });
+
+  /* ---------- multiple-choice checks: .mcq[data-answer] > .opt[data-v] ---------- */
+  document.querySelectorAll(".mcq").forEach(function (q) {
+    var ans = q.getAttribute("data-answer"), fb = q.querySelector(".feedback");
+    q.querySelectorAll(".opt").forEach(function (o) {
+      o.addEventListener("click", function () {
+        q.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("right", "wrong"); });
+        var good = o.getAttribute("data-v") === ans;
+        o.classList.add(good ? "right" : "wrong");
+        if (fb) { fb.className = "feedback " + (good ? "ok" : "no"); fb.innerHTML = good ? (q.getAttribute("data-yes") || "✅ Correct!") : (q.getAttribute("data-noo") || "❌ Not quite — try again!"); }
+        if (good) q.dispatchEvent(new CustomEvent("solved"));
+      });
+    });
+  });
+
+  /* ---------- ordering games: ul.order-list[data-order] ---------- */
+  window.zOrder = function (ul, btn, fb) {
+    function draw() {
+      ul.querySelectorAll("li").forEach(function (li, i) {
+        li.classList.remove("good", "bad");
+        li.querySelector(".pos").textContent = i + 1;
+      });
+    }
+    ul.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var li = b.closest("li");
+      if (b.dataset.d === "up" && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (b.dataset.d === "down" && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      draw(); fb.textContent = "";
+    });
+    // shuffle
+    var items = Array.prototype.slice.call(ul.children);
+    for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
+    items.forEach(function (li) { ul.appendChild(li); });
+    draw();
+    btn.addEventListener("click", function () {
+      var right = 0, lis = ul.querySelectorAll("li");
+      lis.forEach(function (li, i) { var ok = +li.dataset.n === i + 1; li.classList.add(ok ? "good" : "bad"); if (ok) right++; });
+      fb.className = "feedback " + (right === lis.length ? "ok" : "no");
+      fb.textContent = right === lis.length ? "🏆 Perfect order! You are a coffee historian." : right + " of " + lis.length + " in the right place. Swap the red ones and check again.";
+    });
+  };
+
+  /* ---------- scroll reveal ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll(".rise").forEach(function (el) { el.classList.add("in"); });
+
+  /* ---------- seg buttons helper ---------- */
+  window.zSeg = function (seg, cb) {
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      cb(b.getAttribute("data-v"));
+    });
+  };
+
+  /* hi-dpi canvas helper */
+  window.zCanvas = function (cv, h) {
+    var d = window.devicePixelRatio || 1, w = cv.clientWidth || 600;
+    cv.width = w * d; cv.height = h * d; cv.style.height = h + "px";
+    var c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0);
+    return { c: c, w: w, h: h };
+  };
+})();
