@@ -26,7 +26,9 @@
 <main id="main">
 
 <style>
-.home-hero{background:var(--peach);border-bottom:3px solid var(--brown);overflow:hidden;position:relative}
+.home-hero{background:var(--peach);border-bottom:4px solid var(--brown);overflow:hidden;position:relative}
+.home-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--rainbow)}
+.home-hero .confet{position:absolute;border:2.5px solid var(--brown);border-radius:6px;animation:wobble 5s ease-in-out infinite}
 .home-hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:64px}
 .home-hero h1{font-size:clamp(3rem,8vw,5.6rem);margin-bottom:.15em}
 .home-hero .sub{font-family:var(--head);color:var(--orange);font-size:clamp(1.3rem,2.6vw,1.9rem);margin-bottom:22px}
@@ -67,6 +69,11 @@
 </style>
 
 <section class="home-hero">
+  <span class="confet" style="width:26px;height:26px;background:#33B5AE;left:3%;top:12%;transform:rotate(18deg)"></span>
+  <span class="confet" style="width:18px;height:30px;background:#FFCC33;left:46%;top:8%;animation-delay:1s"></span>
+  <span class="confet" style="width:22px;height:22px;background:#C8246F;border-radius:50%;left:52%;bottom:10%;animation-delay:2s"></span>
+  <span class="confet" style="width:30px;height:16px;background:#1F5EFF;right:3%;top:14%;animation-delay:.5s"></span>
+  <span class="confet" style="width:20px;height:20px;background:#B6E04C;left:38%;bottom:6%;animation-delay:1.5s"></span>
   <div class="wrap">
     <div>
       <div class="labels"><span>Grade 6 Science</span><span>Separating Mixtures</span><span>中文 word banks</span></div>
@@ -133,6 +140,40 @@
   </div>
 </section>
 
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Fact machine</span><h2>☕ Pour me a <span class="hl">fact!</span></h2><p class="intro">Press the button for a random coffee science fact. How many do you already know?</p></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center" id="fm">
+      <button class="btn" id="factBtn" style="font-size:1.15rem;padding:16px 26px">🫗 Pour a fact</button>
+      <div class="callout scientist" id="factBox" aria-live="polite" style="flex:1;min-width:250px"><span class="ttl">Did you know?</span><p>Coffee "beans" are really the <b>seeds</b> of a cherry-like fruit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">The unit</span><h2>Separating mixtures: the <span class="hl">big picture</span></h2><p class="intro">Coffee is our example, but these six techniques work on all kinds of mixtures. Which ones does a barista use?</p></div></div>
+    <div class="grid g3" id="techs">
+      <div class="card top-band hover" style="border-top-color:#F07A2E"><div style="font-size:2rem">🕸️</div><h3>Sieving 筛分</h3><p style="margin:0">Separates solids of <b>different sizes</b>. Example: flour and lumps.</p></div>
+      <div class="card top-band hover" style="border-top-color:#33B5AE"><div style="font-size:2rem">🧲</div><h3>Magnetic separation</h3><p style="margin:0">Pulls out <b>magnetic</b> solids, like iron filings from sand.</p></div>
+      <div class="card top-band hover" style="border-top-color:#FFCC33"><div style="font-size:2rem">⏳</div><h3>Settling &amp; decanting 沉降 · 倾析</h3><p style="margin:0">Heavy solids <b>sink</b>, then you pour off the liquid. ☕ <b>Turkish coffee!</b></p></div>
+      <div class="card top-band hover" style="border-top-color:#1F5EFF"><div style="font-size:2rem">📄</div><h3>Filtration 过滤</h3><p style="margin:0">Separates an <b>insoluble solid</b> from a liquid. ☕ <b>Filter coffee!</b></p></div>
+      <div class="card top-band hover" style="border-top-color:#C8246F"><div style="font-size:2rem">♨️</div><h3>Evaporation 蒸发</h3><p style="margin:0">Gets a <b>dissolved solid</b> back by removing the water. ☕ <b>Instant coffee!</b></p></div>
+      <div class="card top-band hover" style="border-top-color:#B6E04C"><div style="font-size:2rem">🧪</div><h3>Distillation 蒸馏</h3><p style="margin:0">Boils a liquid and <b>cools the vapour</b> to collect pure liquid, e.g. pure water from salt water.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:22px"><a class="btn ch" href="why.html">Which technique should I use? →</a></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="callout think"><span class="ttl">For students</span><p>Work through the chapters in order. Look for <span class="lvl core">Core</span> <span class="lvl challenge">Challenge</span> <span class="lvl extension">Extension</span> tags, tap any <span style="border-bottom:2px dotted">dotted word</span> to see its meaning in English and 中文, and use the 📖 <b>Word bank</b> button.</p></div>
+      <div class="callout zh"><span class="ttl">中文支持 · Chinese support</span><p>每一章都有中英文词汇表。点击带下划线的单词，可以看到中文意思。在 <a href="glossary.html">词汇</a> 页面，你还可以听发音、做闪卡练习。</p></div>
+    </div>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
     <div class="loyalty rise">
@@ -169,6 +210,9 @@
 
 <script>
 (function(){
+  var F=["Coffee \"beans\" are really the <b>seeds</b> of a cherry-like fruit.","A cup of coffee is about <b>98–99% water</b>.","People drink more than <b>2 billion cups</b> of coffee every day.","The goat legend was first written down in <b>1671</b>, about 800 years after it supposedly happened.","In <b>1908</b>, Melitta Bentz used blotting paper from her son's school book to invent the paper coffee filter.","Roasting makes beans <b>lighter in mass</b> but <b>bigger in size</b>.","Robusta has about <b>twice</b> as much caffeine as Arabica.","Caffeine works like a <b>natural bug spray</b> for the coffee plant.","Fresh coffee <b>blooms</b> because hot water pushes out trapped <b>carbon dioxide</b> gas.","The gaps in filter paper are <b>much thinner than a human hair</b>.","Filtering <b>can't</b> remove the brown colour or caffeine, because they are <b>dissolved</b>.","Instant coffee is made by removing the water, using <b>evaporation</b> or freeze-drying.","London's coffeehouses were called <b>penny universities</b>.","Your <b>kidneys</b> are filters too!","Sometimes a cherry has only one round seed: a <b>peaberry</b>."];
+  var fi=0,fb=document.getElementById("factBox");
+  document.getElementById("factBtn").onclick=function(e){var n;do{n=Math.floor(Math.random()*F.length)}while(n===fi);fi=n;fb.innerHTML='<span class="ttl">Did you know? ('+(n+1)+'/'+F.length+')</span><p>'+F[n]+'</p>';var r=e.target.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,20);};
   var list=[["hook","👃","Hook"],["history","🐐","History"],["bean","🍒","Bean"],["science","🔬","Science"],["types","🕵️","Types"],["why","🏆","Filtration"],["lab","🧪","Lab"],["quiz","🎓","Quiz"]];
   var box=document.getElementById("stamps"),n=0;
   list.forEach(function(s){

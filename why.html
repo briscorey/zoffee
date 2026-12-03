@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/style.css">
 
 </head>
-<body class="ch-why" data-page="why" data-words="fair test,residue,filtrate,dissolved,filter,filtration,sieving">
+<body class="ch-why" data-page="why" data-words="fair test,residue,filtrate,dissolved,filter,filtration,sieving,settling,decanting,evaporation">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -42,24 +42,100 @@
 .chips button:hover{background:var(--green)}
 #bq{min-height:140px}
 .kid{height:150px;background:#FFE1CC;display:grid;place-items:center;border-bottom:2.5px solid var(--brown)}
+
+/* ---- v2 additions ---- */
+.goals>div{min-width:0}
+.goals li label{display:block;position:relative;padding-left:32px}
+.goals li input{position:absolute;left:0;top:1px}
+.page-hero .confet{width:22px;height:22px}
+@media (max-width:820px){.page-hero .confet{display:none}}
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:820px){.limits{grid-template-columns:1fr}}
+.demo svg{width:100%;height:auto;display:block}
+.demo .controls{margin-top:8px}
+.flowbar{height:22px;background:#fff;border:2.5px solid var(--brown);border-radius:999px;overflow:hidden;margin-top:6px}
+.flowbar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.wt-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media (max-width:820px){.wt-steps{grid-template-columns:repeat(2,1fr)}}
+.wt-steps button{background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:10px 8px;font:800 .9rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s);text-align:center}
+.wt-steps button span{display:block;font-size:1.6rem}
+.wt-steps button.on{background:var(--green);transform:translateY(-3px)}
+.wt-steps button.seen{background:var(--green-l)}
+#wtInfo{min-height:120px;margin-top:16px}
+.wt-svg .stage{opacity:.35;transition:opacity .4s}
+.wt-svg .stage.on{opacity:1}
+.wt-svg text{font-family:Figtree,sans-serif;font-weight:800;fill:#3B2314}
+.mixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mix{background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:10px;font:800 .95rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s);text-align:center}
+.mix span{display:block;font-size:1.8rem}
+.mix.on{background:var(--yellow)}
+.mix.solved{background:#D6F5C2}
+.tree{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:18px;align-items:start}
+@media (max-width:820px){.tree{grid-template-columns:1fr}}
+.qnode{background:var(--white);border:3px solid var(--brown);border-radius:18px;padding:16px;box-shadow:var(--shadow-s);margin-bottom:10px;position:relative}
+.qnode.past{opacity:.6;transform:scale(.97);margin-bottom:6px;padding:8px 14px}
+.qnode .ans{display:inline-block;margin-left:6px;font-weight:800}
+.qnode .yn{display:flex;gap:10px;margin-top:10px}
+.result{border:3px solid var(--brown);border-radius:20px;padding:18px;text-align:center;box-shadow:var(--shadow);animation:pop .35s ease}
+.result .big{font-family:var(--head);font-size:1.8rem}
+.techtable{width:100%;border-collapse:separate;border-spacing:0 8px}
+.techtable th{text-align:left;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;padding:0 10px}
+.techtable td{background:var(--white);padding:10px;border-top:2.5px solid var(--brown);border-bottom:2.5px solid var(--brown);vertical-align:top;font-size:.95rem}
+.techtable td:first-child{border-left:2.5px solid var(--brown);border-radius:14px 0 0 14px;font-weight:800;white-space:nowrap}
+.techtable td:last-child{border-right:2.5px solid var(--brown);border-radius:0 14px 14px 0}
+.techtable .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brown);margin-right:6px;vertical-align:-2px}
+.tt-wrap{overflow-x:auto}
+@media (max-width:620px){.techtable,.techtable tbody,.techtable tr,.techtable td{display:block;width:100%}.techtable thead{display:none}.techtable tr{margin-bottom:12px}
+.techtable td{border:2.5px solid var(--brown)!important;border-top:0!important;border-radius:0!important}.techtable td:first-child{border-top:2.5px solid var(--brown)!important;border-radius:14px 14px 0 0!important}.techtable td:last-child{border-radius:0 0 14px 14px!important}
+.techtable td[data-h]:before{content:attr(data-h)": ";font-weight:800;font-size:.75rem;text-transform:uppercase}}
+.mats{display:flex;flex-wrap:wrap;gap:10px}
+.mat{background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:8px 14px;font:800 .95rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.mat.on{background:var(--green)}
+.stars{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;font-weight:800;margin-top:12px}
+.stars .s{letter-spacing:3px;font-size:1.2rem;color:#E6A800}
+.stars .s i{color:var(--tan);font-style:normal}
+.rubric{width:100%;border-collapse:collapse;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;overflow:hidden;font-size:.92rem}
+.rubric th,.rubric td{border:1.5px solid var(--tan);padding:8px;text-align:left;vertical-align:top}
+.rubric th{background:var(--brown);color:var(--cream)}
+.rubric td.pick{cursor:pointer}
+.rubric td.pick.on{background:var(--green-l);outline:3px solid var(--green-d);outline-offset:-3px}
+.saltcup{transition:fill 1s}
 </style>
 
 <section class="page-hero">
-  <span class="blob" style="width:420px;height:420px;right:-140px;bottom:-200px"></span>
+  <span class="blob" style="width:420px;height:420px;right:-140px;bottom:-200px"></span><span class="confet" style="left:46%;top:18%;background:var(--orange)"></span><span class="confet" style="left:52%;top:70%;background:var(--blue);animation-delay:1s"></span><span class="confet" style="left:44%;top:88%;background:var(--pink);animation-delay:2s;border-radius:50%"></span>
   <div class="wrap">
     <div>
       <div class="num">5</div>
       <div class="kicker">Chapter 5 · The Big Question</div>
       <h1>Why is filtration a great way to make coffee?</h1>
-      <p class="lead">Time to use everything you've learned. Weigh up the reasons, think about the limits, then find filtration hiding all around you.</p>
+      <p class="lead">Time to use everything you've learned. Weigh up the reasons, think about the limits, then find filtration hiding all around you.</p><span class="sticker">🏆 The Big Question chapter</span>
     </div>
     <div class="art"><img src="assets/img/pour-over.jpg" alt="Pour-over filter coffee being made" style="border:3px solid var(--brown);border-radius:50%;aspect-ratio:1;object-fit:cover;width:280px;box-shadow:var(--shadow)"></div>
   </div>
 </section>
 
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">5 · Why Filtration Wins</span><h2>Five great reasons</h2><p class="intro">Tap the reason <b>you</b> think is the MOST important. 👑</p></div><div data-wordbank="fair test,residue,dissolved"></div></div>
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h3>Learning goals · 学习目标</h3>
+        <ul>
+          <li><label><input type="checkbox"> I can explain <b>why filtration</b> is a good way to make coffee, using science words.</label></li>
+          <li><label><input type="checkbox"> I can describe the <b>limits</b> of filtration (it can't remove <span data-w="dissolved">dissolved</span> substances).</label></li>
+          <li><label><input type="checkbox"> I can name the <b>residue</b> 滤渣 and <b>filtrate</b> 滤液 in everyday filters.</label></li>
+          <li><label><input type="checkbox"> I can <b>choose the right separation technique</b> for a mixture, and explain which property it uses.</label></li>
+          <li><label><input type="checkbox"> I can <b>design and judge</b> a filter using clear criteria.</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">5 · Why Filtration Wins</span><h2>Five <span class="hl">great reasons</span></h2><p class="intro">Tap the reason <b>you</b> think is the MOST important. 👑</p></div><div data-wordbank="fair test,residue,dissolved"></div></div>
     <div class="grid g2" id="reasons">
       <button class="reason" data-r="0"><span class="crown">👑 My #1</span><span class="tick">✔</span><span><b>Clean cup</b>No gritty grounds in your drink.</span></button>
       <button class="reason" data-r="1"><span class="crown">👑 My #1</span><span class="tick">✔</span><span><b>Cleaner taste</b>Paper traps oils. Paper filters remove most of a coffee oil called <i>cafestol</i>.</span></button>
@@ -72,13 +148,83 @@
   </div>
 </section>
 
+
+<section class="block" id="limits">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">5 · Why Filtration Wins</span><h2>Filtration has <span class="hl">limits</span> ⚠️</h2><p class="intro">Filtration is brilliant, but it is not magic. Try these two demos to find out what it <b>can't</b> do.</p></div><div data-wordbank="dissolved,filtrate,residue"></div></div>
+    <div class="limits">
+      <div class="card demo top-band rise">
+        <span class="lvl core">Core</span>
+        <h3 style="margin-top:8px">Demo 1 · Can a filter remove salt? 🧂</h3>
+        <svg viewBox="0 0 320 230" aria-label="Salt water poured through filter paper">
+          <path d="M70 30h180l-70 90h-40z" fill="#F5EAD8" stroke="#3B2314" stroke-width="4"/>
+          <path d="M84 36h152l-58 76h-36z" fill="none" stroke="#B3470C" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="140" y="120" width="40" height="12" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/>
+          <path id="saltDrip" d="M160 134v34" stroke="#8EC5FF" stroke-width="5" stroke-dasharray="6 8" opacity="0"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur=".6s" repeatCount="indefinite"/></path>
+          <path d="M110 170h100l-10 52h-80z" fill="#fff" stroke="#3B2314" stroke-width="4"/>
+          <rect id="saltLvl" x="114" y="220" width="92" height="0" fill="#BFE0FF"/>
+          <g id="crystals" opacity="0"><rect x="246" y="190" width="58" height="30" rx="8" fill="#fff" stroke="#3B2314" stroke-width="3"/><g fill="#fff" stroke="#3B2314" stroke-width="1.5"><rect x="256" y="198" width="7" height="7"/><rect x="268" y="204" width="8" height="8"/><rect x="282" y="197" width="6" height="6"/><rect x="290" y="206" width="7" height="7"/></g><text x="275" y="186" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" fill="#3B2314">evaporated</text></g>
+          <g id="saltIn" fill="#fff" stroke="#3B2314" stroke-width="1"><rect x="120" y="55" width="5" height="5"/><rect x="150" y="62" width="5" height="5"/><rect x="185" y="52" width="5" height="5"/><rect x="200" y="66" width="5" height="5"/></g>
+        </svg>
+        <div class="controls"><button class="btn sm" id="saltGo">🫗 Pour salty water</button><button class="btn sm light" id="saltEvap" disabled>🔥 Evaporate the filtrate</button><button class="btn sm light" id="saltReset">↺</button></div>
+        <p class="feedback" id="saltMsg">Prediction: will the filtrate (滤液) still be salty?</p>
+      </div>
+      <div class="card demo top-band rise">
+        <span class="lvl challenge">Challenge</span>
+        <h3 style="margin-top:8px">Demo 2 · When does a filter clog? 🚧</h3>
+        <svg viewBox="0 0 320 180" aria-label="Coffee grounds of different sizes sitting on filter paper">
+          <rect x="20" y="20" width="280" height="110" rx="12" fill="#F5EAD8" stroke="#3B2314" stroke-width="3"/>
+          <g id="clogBits"></g>
+          <path d="M20 130h280" stroke="#B3470C" stroke-width="5" stroke-dasharray="10 6"/>
+          <text x="160" y="160" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#3B2314">filter paper (tiny gaps)</text>
+        </svg>
+        <label for="clog" style="font-weight:800">Grind size: <span id="clogLbl">medium</span></label>
+        <input type="range" id="clog" min="1" max="5" value="3" style="width:100%;accent-color:var(--green-d)">
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:800"><span>powder</span><span>very coarse</span></div>
+        <b>Flow speed</b><div class="flowbar"><i id="flowI" style="width:60%"></i></div>
+        <p class="feedback" id="clogMsg"></p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="callout careful"><span class="ttl">Common mistake</span><p>"The filter took the salt out because the water looks clear." ❌ Clear does <b>not</b> mean pure! Dissolved salt is invisible and passes straight through.</p></div>
+      <div class="callout scientist"><span class="ttl">Think like a scientist</span><p>To separate a <b>dissolved</b> solid, use <b>evaporation</b> 蒸发 (keep the solid) or <b>distillation</b> 蒸馏 (keep the water too).</p></div>
+    </div>
+  </div>
+</section>
 <section class="block ev">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">5 · Why Filtration Wins</span><h2>Filtration Is Everywhere 🌍</h2><p class="intro">Every filter separates a <b>residue</b> (stays behind) from a <b>filtrate</b> (passes through). Predict, then <b>tap a card</b> to check.</p></div><div data-wordbank="residue,filtrate"></div></div>
+    <div class="sec-head"><div><span class="chip">5 · Why Filtration Wins</span><h2>Filtration Is <span class="hl">Everywhere</span> 🌍</h2><p class="intro">Every filter separates a <b>residue</b> (stays behind) from a <b>filtrate</b> (passes through). Predict, then <b>tap a card</b> to check.</p></div><div data-wordbank="residue,filtrate"></div></div>
     <div class="grid g4" id="ev"></div>
   </div>
 </section>
 
+
+<section class="block" id="water">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Real world</span><h2>How a city cleans <span class="hl">drinking water</span> 🚰</h2><p class="intro">A water treatment plant uses <b>several separation techniques in a row</b>. Click each stage, or press Next, to follow the water.</p></div><div data-wordbank="settling,filtration,residue"></div></div>
+    <div class="card rise">
+      <svg class="wt-svg" viewBox="0 0 1000 230" role="img" aria-label="Water treatment plant: screening, coagulation, sedimentation, filtration, disinfection">
+        <defs><linearGradient id="wtw" x1="0" x2="1"><stop offset="0" stop-color="#8A6A3E"/><stop offset="1" stop-color="#8EC5FF"/></linearGradient></defs>
+        <rect x="0" y="150" width="1000" height="14" fill="url(#wtw)" stroke="#3B2314" stroke-width="2"/>
+        <g class="stage" data-s="0"><rect x="10" y="60" width="160" height="100" rx="12" fill="#C9A97F" stroke="#3B2314" stroke-width="3"/><g stroke="#3B2314" stroke-width="5"><path d="M60 70v80M85 70v80M110 70v80M135 70v80"/></g><text x="90" y="50" text-anchor="middle">① Screening</text><text x="35" y="110" font-size="22">🍃</text></g>
+        <g class="stage" data-s="1"><rect x="210" y="60" width="160" height="100" rx="12" fill="#B9A98A" stroke="#3B2314" stroke-width="3"/><g fill="#6B3A1E"><circle cx="250" cy="100" r="9"/><circle cx="285" cy="115" r="12"/><circle cx="325" cy="95" r="8"/><circle cx="335" cy="130" r="10"/></g><text x="290" y="50" text-anchor="middle">② Clumping</text></g>
+        <g class="stage" data-s="2"><rect x="410" y="60" width="160" height="100" rx="12" fill="#A9C6D8" stroke="#3B2314" stroke-width="3"/><rect x="414" y="138" width="152" height="18" fill="#6B3A1E"/><text x="490" y="50" text-anchor="middle">③ Settling</text></g>
+        <g class="stage" data-s="3"><rect x="610" y="60" width="160" height="100" rx="12" fill="#BFE0FF" stroke="#3B2314" stroke-width="3"/><rect x="614" y="112" width="152" height="18" fill="#F2D49A"/><rect x="614" y="130" width="152" height="12" fill="#9A9A9A"/><rect x="614" y="142" width="152" height="14" fill="#3B3B3B"/><text x="690" y="50" text-anchor="middle">④ Filtering</text></g>
+        <g class="stage" data-s="4"><rect x="810" y="60" width="160" height="100" rx="12" fill="#DCF0FF" stroke="#3B2314" stroke-width="3"/><text x="890" y="122" text-anchor="middle" font-size="34">🦠🚫</text><text x="890" y="50" text-anchor="middle">⑤ Disinfecting</text></g>
+        <text x="990" y="196" text-anchor="end" font-size="16">clean water → your tap 🚰</text><text x="10" y="196" font-size="16">river water 🌊</text>
+      </svg>
+      <div class="wt-steps" id="wtSteps">
+        <button data-s="0"><span>🧹</span>Screening</button><button data-s="1"><span>🧲</span>Clumping</button><button data-s="2"><span>⏳</span>Settling</button><button data-s="3"><span>⏬</span>Filtering</button><button data-s="4"><span>🧪</span>Disinfecting</button>
+      </div>
+      <div class="card tint" id="wtInfo" aria-live="polite"><b>👆 Pick a stage</b> to see what is removed.</div>
+      <div class="controls"><button class="btn sm" id="wtNext">Next stage ▶</button><span class="feedback" id="wtMsg" style="margin:0"></span></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="callout think"><span class="ttl">Think</span><p>Which stages are <b>separations</b>, and which one is a <b>chemical</b> step? <button class="btn sm light" data-reveal="wtAns">Show answer</button></p><div class="answer" id="wtAns">Screening (a kind of sieving), settling and filtering are <b>separations</b>. Clumping and disinfecting use <b>chemicals</b> to help: clumping makes tiny bits stick together so they can be removed, and disinfecting kills germs.</div></div>
+      <div class="callout real"><span class="ttl">Link to your body</span><p>Your <b>kidneys</b> 肾 work like a filter too! They filter your blood: water, salts and waste (urea) pass through to make urine, while blood cells and big proteins stay in the blood.</p></div>
+    </div>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
     <div class="grid g2" style="align-items:center">
@@ -96,6 +242,63 @@
   </div>
 </section>
 
+
+<section class="block" id="chooser">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Separation toolkit</span><h2>Which technique <span class="hl">should I use?</span> 🧭</h2><p class="intro">Filtration isn't always the answer! Pick a mixture, then answer the questions like a scientist to find the best separation technique.</p></div><div data-wordbank="filtration,sieving,settling,decanting,evaporation"></div></div>
+    <div class="mixes" id="mixes"></div>
+    <div class="tree">
+      <div id="treeBox"><div class="card cream"><b>👆 Choose a mixture to start.</b></div></div>
+      <div id="treeResult"></div>
+    </div>
+    <p style="font-weight:800;margin-top:14px">Mixtures solved: <span id="mixScore">0</span> / 7</p>
+
+    <h3 style="margin-top:34px">The separation toolkit at a glance</h3>
+    <div class="tt-wrap"><table class="techtable rise">
+      <thead><tr><th>Technique</th><th>What it separates</th><th>Property used</th><th>Everyday example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#FFCC33"></span>Sieving 筛分</td><td data-h="Separates">solids of different sizes</td><td data-h="Property">particle size</td><td data-h="Example">flour sieve, beach sand from pebbles</td></tr>
+        <tr><td><span class="dot" style="background:#B6E04C"></span>Filtration 过滤</td><td data-h="Separates">an insoluble solid from a liquid</td><td data-h="Property">solubility + particle size</td><td data-h="Example">filter coffee ☕, tea bag</td></tr>
+        <tr><td><span class="dot" style="background:#33B5AE"></span>Settling &amp; decanting 沉降 · 倾析</td><td data-h="Separates">a heavy insoluble solid from a liquid</td><td data-h="Property">density (heavy bits sink)</td><td data-h="Example">Turkish coffee, muddy water left to stand</td></tr>
+        <tr><td><span class="dot" style="background:#F07A2E"></span>Evaporation 蒸发</td><td data-h="Separates">a dissolved solid from a liquid (keeps the solid)</td><td data-h="Property">boiling point (water turns to gas)</td><td data-h="Example">sea salt, instant coffee</td></tr>
+        <tr><td><span class="dot" style="background:#1F5EFF"></span>Distillation 蒸馏</td><td data-h="Separates">a liquid from a solution (keeps the liquid)</td><td data-h="Property">boiling point</td><td data-h="Example">drinking water from sea water</td></tr>
+        <tr><td><span class="dot" style="background:#9A9A9A"></span>Magnetic separation 磁选</td><td data-h="Separates">magnetic metals (iron, steel) from other things</td><td data-h="Property">magnetism</td><td data-h="Example">recycling centres sorting cans</td></tr>
+        <tr><td><span class="dot" style="background:#C8246F"></span>Chromatography 色谱法</td><td data-h="Separates">different dissolved dyes or colours</td><td data-h="Property">how well each dye dissolves and sticks to paper</td><td data-h="Example">finding which pen wrote a note 🖊️</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout maths" style="margin-top:18px"><span class="lvl extension">Extension</span><span class="ttl" style="margin-top:6px">Many steps</span><p>Real mixtures often need <b>more than one</b> technique. Sand + salt + water: filter out the sand first, then evaporate the filtrate to get the salt. Remember the iron, sand and salt from our lab task!</p></div>
+  </div>
+</section>
+
+<section class="block" id="design">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Engineering challenge</span><h2>Design a <span class="hl">better coffee filter</span> 🛠️</h2><p class="intro">Engineers compare materials against <b>criteria</b> (what a good design must do). Test each material, then design your own filter.</p></div></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="card top-band">
+        <h3>1 · Test the materials</h3>
+        <div class="mats" id="mats"></div>
+        <div class="stars" id="stars"><span>Pick a material ☝️</span><span></span></div>
+        <p id="matNote" style="margin:12px 0 0;font-weight:600"></p>
+        <p style="font-size:.8rem;margin:10px 0 0;opacity:.75">⭐ Star ratings are simple classroom estimates to compare materials. Test them for real in the lab!</p>
+      </div>
+      <div class="card tint">
+        <h3>2 · My design</h3>
+        <span class="lvl core">Core</span> <span class="lvl challenge">Challenge: combine 2 materials</span>
+        <label class="starter"><span>My filter is made of… because…</span><textarea id="design1"></textarea></label>
+        <label class="starter"><span>To make it a fair test I will keep ___ the same and change only ___</span><textarea id="design2"></textarea></label>
+      </div>
+    </div>
+    <h3 style="margin-top:26px">3 · Score a design with the rubric <span style="font-size:1rem;font-family:var(--body)">(click one box in each row)</span></h3>
+    <div class="tt-wrap"><table class="rubric" id="rubric">
+      <tr><th>Criterion</th><th>1 · Needs work</th><th>2 · Good</th><th>3 · Excellent</th></tr>
+      <tr data-c="clean"><td><b>🧼 Clean</b></td><td class="pick" data-v="1">Lots of grounds get through</td><td class="pick" data-v="2">A few tiny bits get through</td><td class="pick" data-v="3">No grounds in the cup</td></tr>
+      <tr data-c="fast"><td><b>⚡ Fast</b></td><td class="pick" data-v="1">Clogs or drips very slowly</td><td class="pick" data-v="2">Drips at a steady speed</td><td class="pick" data-v="3">Quick, without being watery</td></tr>
+      <tr data-c="cheap"><td><b>💰 Cheap</b></td><td class="pick" data-v="1">Expensive materials</td><td class="pick" data-v="2">Some cheap parts</td><td class="pick" data-v="3">Cheap, easy-to-find materials</td></tr>
+      <tr data-c="reuse"><td><b>♻️ Reusable</b></td><td class="pick" data-v="1">Thrown away after one use</td><td class="pick" data-v="2">Can be used a few times</td><td class="pick" data-v="3">Washable and lasts a long time</td></tr>
+    </table></div>
+    <p class="feedback" id="rubScore">Total: 0 / 12</p>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
     <div class="card" style="background:var(--green-l)">
@@ -106,6 +309,30 @@
       <div class="starter" style="margin:0"><span>Filtration is a great way to make coffee because…</span><textarea id="bq"></textarea></div>
       <div class="controls"><button class="btn sm" data-reveal="modelAns">See a model answer</button><button class="btn sm light" onclick="window.print()">🖨 Print my answer</button></div>
       <div class="answer" id="modelAns">"First, hot water (the <b>solvent</b>) <b>dissolves</b> the flavour and caffeine (the <b>solutes</b>) out of the ground coffee. This is <b>extraction</b>. Then the <b>filter paper</b> separates the mixture. The <b>insoluble</b> grounds are too big to fit through the gaps, so they stay behind as the <b>residue</b>. The coffee passes through as the <b>filtrate</b>. Filtration is great because it gives a clean cup with no grounds, it's simple and cheap, and it is easy to repeat as a <b>fair test</b>. However, it cannot remove <b>dissolved</b> substances."</div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cyu rise" data-title="Check your understanding ✅ · Chapter 5"><script type="application/json">[
+{"q":"Salty water is poured through filter paper. What is in the filtrate?","o":["Pure water, with no salt","Salty water: dissolved salt passes through","Only salt crystals"],"a":1,"e":"Dissolved particles are far smaller than the gaps in the paper, so the salt goes through with the water."},
+{"q":"Which technique would you use to get salt back from salt water?","o":["Filtration","Sieving","Evaporation","A magnet"],"a":2,"e":"Evaporation turns the water into gas and leaves the solid salt behind."},
+{"q":"Which property does sieving use?","o":["Particle size","Colour","Magnetism","Boiling point"],"a":0,"e":"A sieve lets small pieces fall through and keeps the big pieces."},
+{"q":"Why can very fine (powder) coffee be a problem in a paper filter?","o":["It dissolves completely","It can clog the filter, so the water drips very slowly","It makes the paper magnetic"],"a":1,"e":"Tiny bits block the gaps in the paper, so water can't flow through easily."},
+{"q":"In a water treatment plant, which step is filtration?","o":["Passing water through layers of sand and gravel","Adding chemicals to kill germs","Letting heavy bits sink"],"a":0,"e":"The sand and gravel layers trap small particles. Letting bits sink is settling, and killing germs is disinfecting."},
+{"q":"Which pair is a fair test of two filter materials?","o":["Different coffee mass AND different material","Same coffee, same water, same grind, only the material changes","Hot water for one, cold for the other"],"a":1,"e":"Change only ONE thing (the material) and keep everything else the same."}
+]</script></div>
+    <div class="takeaways rise" style="margin-top:30px">
+      <h2>🌟 Key takeaways · 要点</h2>
+      <ol>
+        <li>Filtration separates an <b>insoluble</b> solid (the residue 滤渣) from a liquid (the filtrate 滤液).</li>
+        <li>It's great for coffee: a <b>clean cup</b>, cleaner taste, cheap, easy to repeat and easy to clean up.</li>
+        <li>It <b>can't</b> remove dissolved substances. Use <b>evaporation</b> or <b>distillation</b> for those.</li>
+        <li>Fine powder can <b>clog</b> a filter: the size of the particles matters.</li>
+        <li>Pick the technique by the <b>property</b>: size → sieving, magnetism → magnet, boiling point → evaporation/distillation.</li>
+        <li>Filtration is everywhere: tea bags, kidneys, fish tanks, masks and <b>clean drinking water</b>.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -134,7 +361,7 @@
     ["vacuum-bag","Vacuum cleaner bag","Frank C. Müller · CC BY-SA 4.0","dust and crumbs","air blown back out"],["colander","Pasta in a colander","ParentingPatch · CC BY-SA 3.0","pasta","the cooking water"]];
   var ev=document.getElementById("ev");
   E.forEach(function(e){var d=document.createElement("div");d.className="flip rise";
-    var pic=e[0]==="KIDNEY"?'<div class="kid"><svg viewBox="0 0 120 110" width="130"><path d="M40 10c-30 0-38 40-30 62 8 24 34 34 48 22 8-7 4-18 10-24s18-4 18-20C86 26 66 10 40 10z" fill="#C8246F" stroke="#3B2314" stroke-width="4"/><path d="M70 50h40" stroke="#C8246F" stroke-width="7"/><path d="M60 70l20 34" stroke="#FFCC33" stroke-width="6"/><text x="86" y="44" font-size="11" font-weight="800" fill="#3B2314">blood in/out</text><text x="80" y="104" font-size="11" font-weight="800" fill="#3B2314">urine ↓</text></svg></div>':'<img src="assets/img/'+e[0]+'.jpg" alt="'+e[1]+'">';
+    var pic=e[0]==="KIDNEY"?'<div class="kid"><svg viewBox="0 0 150 110" width="160"><path d="M40 10c-30 0-38 40-30 62 8 24 34 34 48 22 8-7 4-18 10-24s18-4 18-20C86 26 66 10 40 10z" fill="#C8246F" stroke="#3B2314" stroke-width="4"/><path d="M70 50h40" stroke="#C8246F" stroke-width="7"/><path d="M60 70l20 34" stroke="#FFCC33" stroke-width="6"/><text x="86" y="44" font-size="11" font-weight="800" fill="#3B2314">blood in/out</text><text x="80" y="104" font-size="11" font-weight="800" fill="#3B2314">urine ↓</text></svg></div>':'<img src="assets/img/'+e[0]+'.jpg" alt="'+e[1]+'">';
     d.innerHTML='<div class="inner"><div class="face"><span class="badge">Flip ↻</span>'+pic+'<div class="txt"><h3>'+e[1]+'</h3><p style="font-size:.9rem;margin:0">The residue is… ? The filtrate is… ?</p><div class="credit">'+e[2]+'</div></div></div>'+
       '<div class="face back"><h3>'+e[1]+'</h3><p class="r">RESIDUE 滤渣:<br>'+e[3]+'</p><p class="f">FILTRATE 滤液:<br>'+e[4]+'</p></div></div>';
     d.addEventListener("click",function(){d.classList.toggle("on")});ev.appendChild(d);d.classList.add("in");});
@@ -144,6 +371,77 @@
   document.getElementById("chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;var s=ta.selectionStart||ta.value.length;
     var ins=(ta.value&&!/\s$/.test(ta.value.slice(0,s))?" ":"")+b.textContent+" ";ta.value=ta.value.slice(0,s)+ins+ta.value.slice(s);ta.focus();ta.dispatchEvent(new Event("input"));};
   ta.addEventListener("input",count);setTimeout(count,50);
+
+  /* ===== v2: salt demo ===== */
+  var sl=document.getElementById("saltLvl"),sd=document.getElementById("saltDrip"),sm=document.getElementById("saltMsg"),se=document.getElementById("saltEvap"),cr=document.getElementById("crystals");
+  document.getElementById("saltGo").onclick=function(){sd.setAttribute("opacity",1);var t=0,iv=setInterval(function(){t++;sl.setAttribute("y",220-t*1.4);sl.setAttribute("height",t*1.4);
+    if(t>=30){clearInterval(iv);sd.setAttribute("opacity",0);se.disabled=false;sm.className="feedback";sm.innerHTML="The filtrate looks clear… but is it pure? 🤔 Evaporate it to check!";}},50);};
+  se.onclick=function(){cr.setAttribute("opacity",1);se.disabled=true;sm.className="feedback ok";sm.innerHTML="🧂 Salt crystals are left behind! The salt was <b>dissolved</b>, so it went straight through the filter paper.";};
+  document.getElementById("saltReset").onclick=function(){sl.setAttribute("height",0);sl.setAttribute("y",220);cr.setAttribute("opacity",0);se.disabled=true;sm.className="feedback";sm.textContent="Prediction: will the filtrate (滤液) still be salty?";};
+  /* ===== v2: clog demo ===== */
+  var cg=document.getElementById("clog"),bits=document.getElementById("clogBits");
+  var CL={1:["powder",8,"🚫 Clogged! Powder blocks the gaps in the paper. Water hardly gets through, and the coffee can taste bitter."],2:["fine",30,"🐢 Slow. Tiny bits partly block the paper."],3:["medium",60,"👍 Just right for filter coffee: a steady drip."],4:["coarse",82,"⚡ Fast! But water rushes past big pieces, so less flavour is extracted."],5:["very coarse",96,"💨 Super fast and watery. Very little flavour dissolves."]};
+  function clog(){var v=+cg.value,c=CL[v];document.getElementById("clogLbl").textContent=c[0];document.getElementById("flowI").style.width=c[1]+"%";
+    var m=document.getElementById("clogMsg");m.className="feedback "+(clogTouched&&v===3?"ok":v===3?"":"no");m.textContent=c[2];
+    var size=[0,3,5,9,14,20][v],n=Math.round(1800/(size*size+40)),h="";
+    for(var i=0;i<n;i++){var x=24+Math.random()*(272-size),y=128-size-Math.random()*Math.min(60,size*3+10);h+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+size+'" height="'+size+'" rx="'+(size/4)+'" fill="#6B3A1E"/>';}
+    bits.innerHTML=h;}
+  var clogTouched=false;cg.addEventListener("input",function(){clogTouched=true;clog();});clog();
+  /* ===== v2: water treatment ===== */
+  var WT=[["Screening · 格栅","Big things like <b>leaves, sticks and rubbish</b> are caught by metal screens. It's like a giant <b>sieve</b> (size)."],
+    ["Clumping (coagulation) · 混凝","A chemical is added that makes tiny dirt particles <b>stick together</b> into bigger clumps called <i>floc</i>. Bigger clumps are easier to remove."],
+    ["Settling (sedimentation) · 沉淀","The water rests in a big tank. The heavy clumps <b>sink</b> to the bottom, just like <b>settling</b> in Turkish coffee!"],
+    ["Filtering · 过滤","The clearer water flows through layers of <b>sand, gravel and charcoal</b>. They trap the small particles that are left: <b>filtration</b>, like our coffee filter!"],
+    ["Disinfecting · 消毒","A small amount of a disinfectant such as <b>chlorine</b> is added to kill germs. Now the water is safe to drink."]];
+  var wtCur=-1,seen={};
+  function wt(i){wtCur=i;seen[i]=1;document.querySelectorAll(".wt-svg .stage").forEach(function(g){g.classList.toggle("on",+g.dataset.s<=i)});
+    document.querySelectorAll("#wtSteps button").forEach(function(b){b.classList.toggle("on",+b.dataset.s===i);b.classList.toggle("seen",!!seen[b.dataset.s]&&+b.dataset.s!==i)});
+    document.getElementById("wtInfo").innerHTML="<h3 style='margin:0 0 6px'>"+(i+1)+". "+WT[i][0]+"</h3>"+WT[i][1];
+    var m=document.getElementById("wtMsg");if(Object.keys(seen).length===5){m.className="feedback ok";m.textContent="🚰 You followed the water all the way to the tap!";}
+    document.getElementById("wtNext").textContent=i<4?"Next stage ▶":"↺ Start again";}
+  document.querySelectorAll("#wtSteps button").forEach(function(b){b.onclick=function(){wt(+b.dataset.s)}});
+  document.getElementById("wtNext").onclick=function(){wt(wtCur>=4?0:wtCur+1)};
+  /* ===== v2: decision tree ===== */
+  var MIX=[["sandw","🏖️","Sand + water","filter",["settle"],"Sand doesn't dissolve, so filter it out (letting it settle and decanting works too, but it's less clean)."],
+    ["saltw","🧂","Salt water: get the salt","evap",[],"Salt is dissolved, so a filter won't work. Evaporate the water and the salt is left behind."],
+    ["sea","🌊","Sea water: get drinking water","distil",[],"You want to KEEP the water, so use distillation: boil it, then cool the steam back into pure water."],
+    ["iron","🧲","Iron filings + sand","magnet",[],"Iron is magnetic and sand is not. A magnet pulls out the iron."],
+    ["rice","🍚","Dried peas + rice","sieve",[],"Both are solids of different sizes, so a sieve with the right-sized holes separates them."],
+    ["mud","🟤","Muddy water","filter",["settle"],"Let the mud settle first, then filter: just like a water treatment plant!"],
+    ["ink","🖊️","Colours in black ink","chrom",[],"The colours are all dissolved together. Chromatography separates them on paper. (Extension!)"]];
+  var TECH={sieve:["Sieving 筛分","#FFCC33"],filter:["Filtration 过滤","#B6E04C"],settle:["Settling + decanting 沉降 · 倾析","#33B5AE"],evap:["Evaporation 蒸发","#F07A2E"],distil:["Distillation 蒸馏","#7FA3FF"],magnet:["Magnetic separation 磁选","#C9C9C9"],chrom:["Chromatography 色谱法","#F4A0C6"]};
+  var NODES={start:["Is one part <b>magnetic</b> (iron or steel)? 🧲","magnet","solid"],
+    solid:["Is a solid <b>NOT dissolved</b> (you can see bits) in a <b>liquid</b>?","heavy","sizes"],
+    heavy:["Do you just need a <b>rough</b> separation, letting heavy bits sink?","settle","filter"],
+    sizes:["Are there <b>solids of different sizes</b> mixed together?","sieve","diss"],
+    diss:["Is something <b>dissolved</b> in a liquid?","colours","sieve"],
+    colours:["Are there <b>several coloured dyes</b> dissolved together?","chrom","keep"],
+    keep:["Do you want to <b>keep the liquid</b> (e.g. pure water)?","distil","evap"]};
+  var mixBox=document.getElementById("mixes"),tb=document.getElementById("treeBox"),tr=document.getElementById("treeResult"),cur=null,solved={},path=[];
+  MIX.forEach(function(m){var b=document.createElement("button");b.className="mix";b.dataset.k=m[0];b.innerHTML="<span>"+m[1]+"</span>"+m[2];b.onclick=function(){cur=m;path=[];mixBox.querySelectorAll(".mix").forEach(function(x){x.classList.toggle("on",x===b)});tr.innerHTML="";draw("start");};mixBox.appendChild(b);});
+  function draw(n){var h="";path.forEach(function(p){h+='<div class="qnode past">'+NODES[p[0]][0]+'<span class="ans">→ '+(p[1]?"Yes":"No")+"</span></div>";});
+    if(NODES[n]){h+='<div class="qnode"><b>'+cur[1]+" "+cur[2]+"</b><p style='margin:6px 0 0'>"+NODES[n][0]+'</p><div class="yn"><button class="opt" data-y="1">✅ Yes</button><button class="opt" data-y="0">❌ No</button></div></div>';
+      tb.innerHTML=h;tb.querySelectorAll(".yn .opt").forEach(function(o){o.onclick=function(){var y=o.dataset.y==="1";path.push([n,y]);draw(y?NODES[n][1]:NODES[n][2]);};});}
+    else{tb.innerHTML=h+'<button class="btn sm light" id="treeAgain">↺ Try this mixture again</button>';document.getElementById("treeAgain").onclick=function(){path=[];tr.innerHTML="";draw("start")};finish(n);}}
+  function finish(t){var ok=t===cur[3]||cur[4].indexOf(t)>-1,T=TECH[t];
+    tr.innerHTML='<div class="result" style="background:'+T[1]+'"><div style="font-weight:800">Your technique:</div><div class="big">'+T[0]+'</div><p style="margin:8px 0 0;font-weight:700">'+(ok?"✅ Great choice! ":"🤔 Hmm, not the best tool for this one. ")+cur[5]+"</p></div>";
+    if(ok){solved[cur[0]]=1;mixBox.querySelector('[data-k="'+cur[0]+'"]').classList.add("solved");document.getElementById("mixScore").textContent=Object.keys(solved).length;
+      var r=tr.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top+20,30);}}
+  /* ===== v2: materials ===== */
+  var MAT=[["Paper filter","📄",[3,2,3,1],"Very clean, and it traps oils. But you throw it away after one use."],
+    ["Cloth","🧵",[2,2,3,3],"Washable and reusable! Lets through a few tiny bits and some oils."],
+    ["Metal mesh","🕸️",[1,3,2,3],"Lasts for years and is fast, but bigger holes let fine grounds through (French press)."],
+    ["Cotton wool","☁️",[3,1,3,1],"Traps lots, but it's slow and can clog."],
+    ["Sand layer","🏖️",[2,2,3,2],"Great for cleaning water (like a treatment plant), but messy for coffee!"]];
+  var mats=document.getElementById("mats");
+  MAT.forEach(function(m){var b=document.createElement("button");b.className="mat";b.textContent=m[1]+" "+m[0];b.onclick=function(){mats.querySelectorAll(".mat").forEach(function(x){x.classList.toggle("on",x===b)});
+    var lab=["🧼 Clean","⚡ Fast","💰 Cheap","♻️ Reusable"],h="";lab.forEach(function(l,i){h+="<span>"+l+'</span><span class="s">'+"★".repeat(m[2][i])+"<i>"+"★".repeat(3-m[2][i])+"</i></span>";});
+    document.getElementById("stars").innerHTML=h;document.getElementById("matNote").textContent=m[3];};mats.appendChild(b);});
+  /* ===== v2: rubric ===== */
+  var rub=document.getElementById("rubric");
+  rub.addEventListener("click",function(e){var td=e.target.closest(".pick");if(!td)return;td.parentNode.querySelectorAll(".pick").forEach(function(x){x.classList.toggle("on",x===td)});
+    var tot=0,n=0;rub.querySelectorAll(".pick.on").forEach(function(x){tot+=+x.dataset.v;n++;});var m=document.getElementById("rubScore");
+    m.className="feedback"+(n===4&&tot>=10?" ok":"");m.textContent="Total: "+tot+" / 12"+(n===4?(tot>=10?" 🏆 Excellent design!":tot>=7?" 👍 Good. Which criterion could you improve?":" 🔧 Keep improving your design!"):"");});
 })();
 </script>
 

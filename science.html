@@ -82,9 +82,34 @@
   </div>
 </section>
 
+<section class="block" style="padding:40px 0">
+  <div class="wrap">
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h3>Learning goals · 学习目标</h3>
+        <ul>
+          <li><label><input type="checkbox"><span>I can explain that coffee is a <b>mixture</b> of <b>soluble</b> and <b>insoluble</b> parts.</span></label></li>
+          <li><label><input type="checkbox"><span>I can describe <b>dissolving</b> using the particle model.</span></label></li>
+          <li><label><input type="checkbox"><span>I can use the words <b>solvent, solute, solution, filtrate</b> and <b>residue</b> correctly.</span></label></li>
+          <li><label><input type="checkbox"><span>I can explain why <b>hot water</b> and a <b>fine grind</b> extract more flavour.</span></label></li>
+          <li><label><input type="checkbox"><span>I can explain why filtering <b>can't</b> remove dissolved substances, and how evaporation can.</span></label></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="stat rise"><div class="n">2</div><b>steps</b> to make filter coffee: extraction + filtration</div>
+      <div class="stat rise"><div class="n">~1–2%</div>of your coffee is <b>dissolved</b> solids</div>
+      <div class="stat rise"><div class="n">92 °C</div>a typical <b>brewing</b> water temperature</div>
+      <div class="stat rise"><div class="n">0</div>grounds should get through the <b>filter paper</b></div>
+    </div>
+  </div>
+</section>
+
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>Coffee Is a Mixture</h2><p class="intro">One tiny piece of ground coffee contains two kinds of stuff. Some of it <b>dissolves</b> in water and some of it <b>doesn't</b>.</p></div><div data-wordbank="mixture,soluble,insoluble"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2><span class="hl">Coffee</span> Is a Mixture</h2><p class="intro">One tiny piece of ground coffee contains two kinds of stuff. Some of it <b>dissolves</b> in water and some of it <b>doesn't</b>.</p></div><div data-wordbank="mixture,soluble,insoluble"></div></div>
     <div class="card">
       <b>Sort it!</b> Tap a card, then tap the right box.
       <div class="tray" id="tray">
@@ -100,9 +125,40 @@
   </div>
 </section>
 
+<section class="block" id="dissolve">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">3 · The Science</span> <span class="lvl core">Core</span><h2><span class="hl">Zoom in:</span> what is dissolving? 🔬</h2><p class="intro">Dissolving happens with particles far too small to see. Step through the <b>particle model</b> to watch a sugar cube dissolve in water. Coffee flavour dissolves in exactly the same way!</p></div><div data-wordbank="dissolve,particle,solute,solvent,solution"></div></div>
+    <div class="grid g21" style="align-items:start">
+      <div class="card" style="padding:14px">
+        <svg id="dzSvg" viewBox="0 0 520 330" role="img" aria-label="Particle model of a sugar cube dissolving in water" style="width:100%;display:block">
+          <defs><clipPath id="dzClip"><rect x="40" y="40" width="440" height="250" rx="10"/></clipPath></defs>
+          <rect x="30" y="30" width="460" height="270" rx="16" fill="#EAF2FF" stroke="#3B2314" stroke-width="5"/>
+          <g id="dzLayer" clip-path="url(#dzClip)"></g>
+          <rect x="30" y="30" width="460" height="270" rx="16" fill="none" stroke="#3B2314" stroke-width="5"/>
+        </svg>
+        <div class="controls">
+          <button class="btn light sm" id="dzPrev">← Back</button>
+          <span class="sticker" id="dzStep">Step 1 of 4</span>
+          <button class="btn" id="dzNext">Next step →</button>
+        </div>
+      </div>
+      <div>
+        <div class="card tint" id="dzText" aria-live="polite" style="min-height:190px"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:800;margin:14px 0">
+          <span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#8EC5FF" stroke="#3B2314"/></svg> water particle (solvent)</span>
+          <span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#F07A2E" stroke="#3B2314"/></svg> sugar particle (solute)</span>
+        </div>
+        <div class="callout careful"><span class="ttl">Careful! Dissolving ≠ melting</span><p><b>Melting</b> needs heat to turn a solid into a liquid (ice → water). <b>Dissolving</b> needs a <b>solvent</b>: the sugar particles spread out between the water particles. The sugar is still there. You can still taste it!</p></div>
+        <div class="callout zh" style="margin-top:14px"><span class="ttl">中文小贴士</span><p><b>溶解</b> = 溶 (dissolve) + 解 (break apart). The solid "breaks apart" into tiny particles in the water. <b>溶剂</b> solvent · <b>溶质</b> solute · <b>溶液</b> solution</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>The Bloom 🫧</h2><p class="intro">Pour a little hot water on fresh coffee and it <b>puffs up and bubbles</b>. Try it, then compare fresh and old coffee.</p></div><div data-wordbank="bloom,carbon dioxide,gas"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>The <span class="hl">Bloom</span> 🫧</h2><p class="intro">Pour a little hot water on fresh coffee and it <b>puffs up and bubbles</b>. Try it, then compare fresh and old coffee.</p></div><div data-wordbank="bloom,carbon dioxide,gas"></div></div>
     <div class="bloomwrap">
       <div>
         <div class="dripper" id="dripper">
@@ -134,7 +190,7 @@
 
 <section class="block" id="extraction">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>Step 1: Extraction (Dissolving)</h2><p class="intro">Hot water is the <span data-w="solvent">solvent</span>. It pulls the soluble <span data-w="solute">solutes</span> (flavour and caffeine) out of the grounds. Press <b>Start</b> and compare <b>hot</b> and <b>cold</b> water.</p></div><div data-wordbank="solvent,solute,solution"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2><span class="hl">Step 1:</span> Extraction (Dissolving)</h2><p class="intro">Hot water is the <span data-w="solvent">solvent</span>. It pulls the soluble <span data-w="solute">solutes</span> (flavour and caffeine) out of the grounds. Press <b>Start</b> and compare <b>hot</b> and <b>cold</b> water.</p></div><div data-wordbank="solvent,solute,solution"></div></div>
     <div class="grid g21" style="align-items:start">
       <div>
         <canvas class="sim" id="ext" aria-label="Simulation: water particles and solute particles escaping from coffee grounds"></canvas>
@@ -158,9 +214,58 @@
   </div>
 </section>
 
+<section class="block" id="graph">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">3 · The Science</span> <span class="lvl challenge">Challenge</span><h2><span class="hl">Read the graph:</span> hot vs cold 📈</h2><p class="intro">Scientists show results on a <b>line graph</b>. Drag the slider to move through time and read how much coffee has dissolved in hot and cold water.</p></div><div data-wordbank="extraction,solute"></div></div>
+    <div class="grid g21" style="align-items:start">
+      <div class="card">
+        <span class="sticker" style="background:var(--pink-l)">📐 A model, not real measurements</span>
+        <svg id="grSvg" viewBox="0 0 560 340" role="img" aria-label="Line graph of amount of coffee dissolved over 4 minutes in hot and cold water" style="width:100%;display:block;margin-top:10px">
+          <g font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#3B2314">
+            <g stroke="#DDD1BF" stroke-width="1.5" id="grGrid"></g>
+            <line x1="70" y1="290" x2="530" y2="290" stroke="#3B2314" stroke-width="4"/>
+            <line x1="70" y1="290" x2="70" y2="30" stroke="#3B2314" stroke-width="4"/>
+            <text x="300" y="330" text-anchor="middle">Time (minutes)</text>
+            <text x="22" y="160" text-anchor="middle" transform="rotate(-90 22 160)">Amount dissolved</text>
+            <g id="grTicks"></g>
+            <path id="grHot" fill="none" stroke="#F07A2E" stroke-width="6" stroke-linecap="round"/>
+            <path id="grCold" fill="none" stroke="#1F5EFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 8"/>
+            <line id="grMark" x1="70" y1="290" x2="70" y2="30" stroke="#C8246F" stroke-width="3" stroke-dasharray="6 5"/>
+            <circle id="grHotDot" r="9" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/>
+            <circle id="grColdDot" r="9" fill="#1F5EFF" stroke="#3B2314" stroke-width="3"/>
+            <g transform="translate(360 60)"><rect width="160" height="64" rx="10" fill="#fff" stroke="#3B2314" stroke-width="2.5"/>
+              <line x1="12" y1="22" x2="44" y2="22" stroke="#F07A2E" stroke-width="6"/><text x="52" y="27">🔥 Hot water</text>
+              <line x1="12" y1="46" x2="44" y2="46" stroke="#1F5EFF" stroke-width="6" stroke-dasharray="8 5"/><text x="52" y="51">❄️ Cold water</text></g>
+          </g>
+        </svg>
+        <label for="grT" style="font-weight:800">Time: <span id="grTOut">0.0</span> min</label>
+        <input type="range" id="grT" min="0" max="4" step="0.1" value="0" style="width:100%;accent-color:var(--pink)">
+        <div class="grid g2" style="gap:10px;margin-top:6px">
+          <div class="stat" style="padding:10px"><div class="n" id="grHotV" style="font-size:1.8rem">0%</div>🔥 hot: dissolved so far</div>
+          <div class="stat" style="padding:10px"><div class="n" id="grColdV" style="font-size:1.8rem">0%</div>❄️ cold: dissolved so far</div>
+        </div>
+      </div>
+      <div>
+        <div class="mcq card tint" data-answer="hot" data-yes="✅ Yes! The hot line is higher at 2 minutes." data-noo="❌ Look again: which line is HIGHER at 2 minutes?">
+          <b>Q1. After 2 minutes, which water has dissolved more coffee?</b>
+          <div class="opts"><button class="opt" data-v="hot">🔥 Hot</button><button class="opt" data-v="cold">❄️ Cold</button><button class="opt" data-v="same">🤝 The same</button></div>
+          <p class="feedback"></p>
+        </div>
+        <div class="mcq card tint" style="margin-top:16px" data-answer="most" data-yes="✅ Correct! Most of the soluble stuff has already dissolved, so there's very little left to extract." data-noo="❌ Not quite. Think: is there anything left in the grounds to dissolve?">
+          <b>Q2. Why does the hot line go almost flat near the end?</b>
+          <div class="opts"><button class="opt" data-v="cold">The water got cold</button><button class="opt" data-v="most">Most of the soluble stuff has already dissolved</button><button class="opt" data-v="filter">The filter stopped it</button></div>
+          <p class="feedback"></p>
+        </div>
+        <div class="callout think" style="margin-top:16px"><span class="ttl">Think like a scientist</span><p>Cold brew coffee steeps for <b>12–24 hours</b>. Use the graph to explain why it needs so long!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="block" id="filtration">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>Step 2: Filtration</h2><p class="intro">Now pour the mixture through the <span data-w="filter paper">filter paper</span>. Small particles fit through the gaps between the paper's fibres. Big pieces get stuck. Try it with and without the paper!</p></div><div data-wordbank="filter paper,filtrate,residue"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2><span class="hl">Step 2:</span> Filtration</h2><p class="intro">Now pour the mixture through the <span data-w="filter paper">filter paper</span>. Small particles fit through the gaps between the paper's fibres. Big pieces get stuck. Try it with and without the paper!</p></div><div data-wordbank="filter paper,filtrate,residue"></div></div>
     <div class="grid g21" style="align-items:start">
       <div>
         <canvas class="sim" id="fil" aria-label="Simulation: big grounds stuck in filter paper, small particles passing through into the cup"></canvas>
@@ -193,9 +298,29 @@
   </div>
 </section>
 
+<section class="block" id="classify">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">3 · The Science</span> <span class="lvl challenge">Challenge</span><h2><span class="hl">Mixture Detective Lab</span> 🧪</h2><p class="intro">Not all mixtures are the same! Run three tests on each sample: <b>👀 Can you see through it? ⏳ Does it settle? 📄 Does a filter separate it?</b> Then decide what kind of mixture it is.</p></div><div data-wordbank="solution,mixture,settling,filtration"></div></div>
+    <div class="grid g3" style="margin-bottom:20px">
+      <div class="card top-band hover" style="--ch:var(--blue)"><h3>💧 Solution 溶液</h3><p style="margin:0">See-through (it can be coloured!). Never settles. A filter <b>can't</b> separate it, because the solute is dissolved.</p></div>
+      <div class="card top-band hover" style="--ch:var(--orange)"><h3>🟤 Suspension 悬浊液</h3><p style="margin:0">Cloudy. Solid bits <b>settle</b> to the bottom if you wait. A filter <b>can</b> trap the bits.</p></div>
+      <div class="card top-band hover" style="--ch:var(--purple)"><h3>🥛 Colloid 胶体 <span class="lvl extension">Extension</span></h3><p style="margin:0">Cloudy, but the tiny drops <b>don't settle</b> and <b>pass through</b> a filter. Milk is a colloid!</p></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="mx" id="mxTable">
+        <thead><tr><th>Sample</th><th>👀 See-through?</th><th>⏳ Settles?</th><th>📄 Filter separates?</th><th>My answer</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="controls"><button class="btn" id="mxCheck">🔎 Check my answers</button><button class="btn light sm" id="mxAll">🧪 Run all tests</button><span class="feedback" id="mxMsg" style="margin:0"></span></div>
+    <div class="callout real" style="margin-top:18px"><span class="ttl">Real world link</span><p>Filter coffee is a <b>solution</b>. Turkish coffee straight from the cezve is a <b>suspension</b>: wait and the grounds settle! A latte is coffee solution + milk, which is a colloid.</p></div>
+  </div>
+</section>
+
+
 <section class="block process">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>The Whole Process ✏️</h2><p class="intro">Build the diagram one step at a time, then <b>copy it into your book!</b></p></div><div data-wordbank="solvent,filtrate,residue"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>The <span class="hl">Whole Process</span> ✏️</h2><p class="intro">Build the diagram one step at a time, then <b>copy it into your book!</b></p></div><div data-wordbank="solvent,filtrate,residue"></div></div>
     <div class="card">
       <svg viewBox="0 0 980 300" role="img" aria-label="Diagram: ground coffee plus hot water, extraction, solution, filter paper, residue and filtrate">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#3B2314"/></marker></defs>
@@ -214,7 +339,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>Predict: Grind Size 🔮</h2><p class="intro">Scientists make a <b>prediction</b> before they test. What do you think will happen?</p></div><div data-wordbank="grind,fine,coarse"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2><span class="hl">Predict:</span> Grind Size 🔮</h2><p class="intro">Scientists make a <b>prediction</b> before they test. What do you think will happen?</p></div><div data-wordbank="grind,fine,coarse"></div></div>
     <div class="grid g2">
       <div class="grindcards">
         <div class="card"><h3>FINE grind</h3><div class="dots" id="dFine"></div><p style="margin:0;font-size:.9rem">tiny pieces, like flour</p></div>
@@ -233,9 +358,38 @@
   </div>
 </section>
 
+<section class="block" id="surface">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">3 · The Science</span> <span class="lvl challenge">Challenge</span><h2><span class="hl">Why grind?</span> Surface area ✂️🧊</h2><p class="intro">Water can only dissolve coffee where it <b>touches</b> it, on the surface. Cut a 1 cm cube into smaller cubes and watch the total surface area grow!</p></div><div data-wordbank="grind,fine,coarse"></div></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="card" style="text-align:center">
+        <svg id="saSvg" viewBox="0 0 360 300" role="img" aria-label="A cube cut into smaller cubes" style="width:100%;max-width:420px"></svg>
+        <div class="controls" style="justify-content:center"><div class="seg" id="saCuts"><button data-v="1" class="on">1 cube</button><button data-v="2">Cut → 8</button><button data-v="4">Cut → 64</button></div></div>
+      </div>
+      <div>
+        <div class="grid g3" style="gap:10px">
+          <div class="stat"><div class="n" id="saN">1</div>cubes</div>
+          <div class="stat"><div class="n" id="saS">1 cm</div>side length</div>
+          <div class="stat"><div class="n" id="saA">6 cm²</div>total surface area</div>
+        </div>
+        <div class="meter" style="margin-top:14px;height:24px"><i id="saBar" style="width:25%;background:linear-gradient(90deg,#33B5AE,#1F5EFF)"></i></div>
+        <div class="callout maths" style="margin-top:16px"><span class="ttl">Maths link</span>
+          <p>One cube has <b>6 faces</b>. Surface area = number of cubes × 6 × side × side.</p>
+          <table class="satab"><tr><th>Cubes</th><th>Side</th><th>Working</th><th>Area</th></tr>
+            <tr><td>1</td><td>1 cm</td><td>1 × 6 × 1 × 1</td><td><b>6 cm²</b></td></tr>
+            <tr><td>8</td><td>0.5 cm</td><td>8 × 6 × 0.5 × 0.5</td><td><b>12 cm²</b></td></tr>
+            <tr><td>64</td><td>0.25 cm</td><td>64 × 6 × 0.25 × 0.25</td><td><b>24 cm²</b></td></tr></table>
+          <p>Same amount of coffee, but <b>4×</b> the surface for water to touch! Each cut <b>doubles</b> the area.</p></div>
+        <div class="callout scientist" style="margin-top:14px"><span class="ttl">So…</span><p><b>Fine grind</b> = lots of surface area → <b>faster, stronger</b> extraction (darker coffee). <b>Coarse grind</b> = less surface → weaker coffee, and the water flows through faster.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2>Misconception Buster ❌✅</h2></div><div data-wordbank="dissolved,evaporation,filter"></div></div>
+    <div class="sec-head"><div><span class="chip">3 · The Science</span><h2><span class="hl">Misconception</span> Buster ❌✅</h2></div><div data-wordbank="dissolved,evaporation,filter"></div></div>
     <div class="tf rise">TRUE or FALSE?<br>"Filtering removes the brown colour and the caffeine."</div>
     <div class="mcq" data-answer="f" style="text-align:center;margin-top:16px" data-yes="✅ Correct, it's FALSE!" data-noo="❌ Careful! Think: what colour is the coffee that drips through the filter?">
       <div class="opts" style="justify-content:center"><button class="opt" data-v="t">👍 TRUE</button><button class="opt" data-v="f">👎 FALSE</button></div>
@@ -244,6 +398,71 @@
     <label class="starter" style="max-width:700px;margin:0 auto"><span>I agree / disagree because…</span><textarea id="mis"></textarea></label>
     <p style="text-align:center"><button class="btn" data-reveal="misAns">Reveal the truth ✅</button></p>
     <div class="answer" id="misAns" style="max-width:760px;margin:0 auto">❌ <b>"Filtering removes the colour and caffeine"</b> is <b>FALSE</b>.<br>✅ The colour and caffeine are <b>DISSOLVED</b>. They are broken into particles so tiny that they <b>pass straight through</b> the gaps in the paper. That's why filter coffee is still brown and still has caffeine!<br>💡 A filter only traps <b>insoluble</b> bits. To get dissolved stuff back out you need <span data-w="evaporation">evaporation</span> 蒸发: heat the solution until the water turns to gas. That's how <b>instant coffee</b> powder is made!</div>
+  </div>
+</section>
+
+<section class="block" id="evaporate">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">3 · The Science</span> <span class="lvl core">Core</span><h2><span class="hl">Where did the coffee go?</span> Evaporate it! ♨️</h2><p class="intro">The dissolved coffee went <b>through</b> the filter, but it isn't gone. Heat the filtrate and watch the water <span data-w="evaporate">evaporate</span>. The coffee solids are left behind, and <b>no mass is lost</b> from the coffee!</p></div><div data-wordbank="evaporation,dissolved,mass"></div></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="card" style="padding:14px">
+        <svg id="evSvg" viewBox="0 0 420 300" role="img" aria-label="An evaporating dish of coffee being heated" style="width:100%;display:block">
+          <g id="evSteam" fill="none" stroke="#9CC9F0" stroke-width="6" stroke-linecap="round" opacity="0"><path d="M150 70c-14-16 14-26 0-44"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></path><path d="M210 66c-14-16 14-26 0-44"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".6s" repeatCount="indefinite"/></path><path d="M270 70c-14-16 14-26 0-44"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></path></g>
+          <path d="M90 100 Q210 210 330 100" fill="#fff" stroke="#3B2314" stroke-width="6"/>
+          <clipPath id="evClip"><path d="M90 100 Q210 210 330 100Z"/></clipPath>
+          <rect id="evLiquid" x="80" y="100" width="260" height="60" fill="#8A4A1E" opacity=".75" clip-path="url(#evClip)"/>
+          <g id="evSolids" opacity="0" fill="#3B2314"><circle cx="190" cy="150" r="5"/><circle cx="205" cy="153" r="6"/><circle cx="222" cy="150" r="5"/><circle cx="214" cy="145" r="4"/><circle cx="198" cy="146" r="4"/><circle cx="230" cy="146" r="4"/><circle cx="184" cy="146" r="3"/></g>
+          <rect x="150" y="170" width="120" height="12" fill="#B3470C" stroke="#3B2314" stroke-width="3"/>
+          <path d="M160 182v60M260 182v60" stroke="#3B2314" stroke-width="6"/>
+          <g id="evFlame" opacity="0"><path d="M195 250 q15 -40 15 -55 q10 20 15 55z" fill="#F07A2E" stroke="#3B2314" stroke-width="3"/><path d="M203 250 q7 -22 7 -30 q5 12 8 30z" fill="#FFCC33"/></g>
+          <rect x="140" y="250" width="140" height="18" rx="6" fill="#DDD1BF" stroke="#3B2314" stroke-width="3"/>
+        </svg>
+        <label for="evT" style="font-weight:800">🔥 Heat for: <span id="evTOut">0</span> minutes</label>
+        <input type="range" id="evT" min="0" max="30" value="0" style="width:100%;accent-color:var(--orange)">
+      </div>
+      <div>
+        <div class="grid g3" style="gap:10px">
+          <div class="stat"><div class="n" id="evW">220 g</div>💧 water left</div>
+          <div class="stat"><div class="n" id="evS">3 g</div>☕ coffee solids</div>
+          <div class="stat"><div class="n" id="evA">0 g</div>♨️ water vapour gone into the air</div>
+        </div>
+        <p class="feedback" id="evMsg" style="min-height:3em">Move the slider to heat the filtrate.</p>
+        <div class="callout scientist"><span class="ttl">Conservation of mass</span><p>The water didn't disappear: it turned into <b>water vapour</b> (a gas) and mixed into the air. Water + coffee solids at the start = water vapour + coffee solids at the end. Mass is <b>conserved</b>.</p></div>
+        <div class="callout real" style="margin-top:14px"><span class="ttl">Real world link</span><p>Factories make <b>instant coffee</b> this way, and <b>sea salt</b> is made by letting the sun evaporate sea water in shallow pans.</p></div>
+        <p style="font-size:.85rem;margin-top:10px">Numbers are a rough model of one 250 mL brew: some water stays in the wet grounds, so about 220 g of filtrate holds about 3 g of dissolved coffee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="cyu rise" data-title="Check your understanding ✅ · 检查理解">
+<script type="application/json">[
+{"q":"In filter coffee, what is the <span class=\"key\">solvent</span>?","o":["Hot water","Ground coffee","Caffeine","Filter paper"],"a":0,"e":"The solvent is the liquid that does the dissolving: hot water."},
+{"q":"Which of these is <span class=\"key\">insoluble</span> in water?","o":["Caffeine","The brown colour","The woody grounds","Flavour chemicals"],"a":2,"e":"The woody plant material doesn't dissolve, so it stays behind as the residue."},
+{"q":"Why does a <span class=\"key\">fine</span> grind make stronger coffee?","o":["It is heavier","It has more surface area for water to touch","It is hotter","It has less caffeine"],"a":1,"e":"Smaller pieces have much more surface area, so more solutes dissolve."},
+{"q":"Filter coffee is see-through, never settles and can't be separated by a filter. It is a…","o":["suspension","solution","colloid","pure substance"],"a":1,"e":"That's a solution: the coffee is dissolved in the water."},
+{"q":"What happens to the bubbles in the <span class=\"key\">bloom</span>?","o":["They are carbon dioxide gas escaping","They are boiling water","They are air from the filter","They are melted coffee"],"a":0,"e":"Roasted coffee traps CO₂ gas, and hot water pushes it out."},
+{"q":"How could you get the dissolved coffee back out of the filtrate?","o":["Filter it again","Wait for it to settle","Evaporate the water","Add more water"],"a":2,"e":"Evaporation turns the water into a gas and leaves the dissolved solids behind."}
+]</script>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="takeaways rise">
+      <h2>Key takeaways ☕ 要点</h2>
+      <ol>
+        <li>Ground coffee is a <b>mixture</b>: some parts are <b>soluble</b> (flavour, colour, caffeine) and some are <b>insoluble</b> (woody grounds).</li>
+        <li><b>Dissolving</b>: solvent particles pull solute particles apart until they spread evenly, making a <b>solution</b>.</li>
+        <li><b>Step 1 · Extraction</b>: hot water dissolves the solutes. Hotter water and a finer grind extract more, faster.</li>
+        <li><b>Step 2 · Filtration</b>: the paper's tiny gaps trap the <b>residue</b> (grounds) and let the <b>filtrate</b> (coffee) through.</li>
+        <li>A filter <b>can't</b> remove dissolved substances. That's why filter coffee is still brown and still has caffeine.</li>
+        <li><b>Evaporation</b> gets dissolved solids back, and no mass is lost: it is <b>conserved</b>.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -364,6 +583,135 @@
     el.classList.add("show");};
 })();
 </script>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+  /* ---------- particle model of dissolving ---------- */
+  var L=document.getElementById("dzLayer");
+  if(L){
+    var W=[],S=[],step=0,seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+    /* water particles on a jittered grid */
+    for(var gx=0;gx<14;gx++)for(var gy=0;gy<8;gy++){var x=58+gx*29+(gy%2)*12,y=56+gy*30;W.push({hx:x,hy:y,el:el("circle",{r:10,fill:"#8EC5FF",stroke:"#3B2314","stroke-width":2},L)});}
+    /* sugar cube 5x4 particles */
+    for(var i=0;i<5;i++)for(var j=0;j<4;j++){var s={cx:205+i*22,cy:150+j*22,el:el("rect",{width:18,height:18,rx:4,fill:"#F07A2E",stroke:"#3B2314","stroke-width":2},L)};
+      s.fx=60+rnd()*400;s.fy=55+rnd()*225;s.ex=s.cx+(s.cx-249)*1.6+(rnd()-.5)*30;s.ey=s.cy+(s.cy-183)*1.8+(rnd()-.5)*30;S.push(s);}
+    var TXT=[["1 · Drop the sugar in","A sugar cube is a <b>solid</b>. Its particles are packed tightly together. The water particles (the <b>solvent</b> 溶剂) are all around it."],
+      ["2 · Water particles attack!","Water particles are always moving. They crash into the particles on the <b>outside</b> of the cube, the <b>surface</b>."],
+      ["3 · Particles break away","One by one, sugar particles (the <b>solute</b> 溶质) are pulled off the surface and move into the gaps between the water particles."],
+      ["4 · A solution forms","The sugar particles spread out <b>evenly</b>. You can't see them any more, but they are still there: taste it, and it's sweet! This is a <b>solution</b> 溶液. Coffee flavour dissolves in exactly the same way. ☕"]];
+    function place(){
+      W.forEach(function(w,k){var d=(Math.abs(w.hx-249)<75&&Math.abs(w.hy-183)<58);var hide=(step<3&&d);
+        var x=w.hx,y=w.hy;if(step===1&&!d&&Math.hypot(w.hx-249,w.hy-183)<120){x+=(249-w.hx)*.12;y+=(183-w.hy)*.12;}
+        w.el.style.transition="transform .9s ease, opacity .6s";w.el.style.transform="translate("+x+"px,"+y+"px)";w.el.style.opacity=hide?0:1;});
+      S.forEach(function(s,k){var x=s.cx,y=s.cy,outer=(k%4===0||k%4===3||k<4||k>=16);
+        if(step===2&&outer){x=s.ex;y=s.ey;} if(step===3){x=s.fx;y=s.fy;}
+        s.el.style.transition="transform 1.2s cubic-bezier(.3,1.4,.5,1)";s.el.style.transform="translate("+(x-9)+"px,"+(y-9)+"px)";});
+      document.getElementById("dzText").innerHTML="<h3 style='margin:0 0 6px'>"+TXT[step][0]+"</h3><p style='margin:0'>"+TXT[step][1]+"</p>";
+      document.getElementById("dzStep").textContent="Step "+(step+1)+" of 4";
+      document.getElementById("dzNext").textContent=step<3?"Next step →":"↺ Start again";
+      document.getElementById("dzPrev").disabled=step===0;
+      if(step===3){var r=document.getElementById("dzSvg").getBoundingClientRect();zConfetti(r.left+r.width/2,r.top+40,24);}
+    }
+    W.forEach(function(w){w.el.setAttribute("cx",0);w.el.setAttribute("cy",0);});
+    place();
+    document.getElementById("dzNext").onclick=function(){step=step<3?step+1:0;place();};
+    document.getElementById("dzPrev").onclick=function(){if(step>0){step--;place();}};
+  }
+
+  /* ---------- extraction graph ---------- */
+  var gx0=70,gx1=530,gy0=290,gy1=40;
+  function X(t){return gx0+t/4*(gx1-gx0);} function Y(v){return gy0-v/100*(gy0-gy1);}
+  function hot(t){return 100*(1-Math.exp(-t*1.25));} function cold(t){return 100*(1-Math.exp(-t*0.12));}
+  var grid=document.getElementById("grGrid"),ticks=document.getElementById("grTicks");
+  if(grid){
+    for(var t=0;t<=4;t++){el("line",{x1:X(t),y1:gy0,x2:X(t),y2:gy1},grid);var tx=el("text",{x:X(t),y:gy0+22,"text-anchor":"middle"},ticks);tx.textContent=t;}
+    [25,50,75,100].forEach(function(v){el("line",{x1:gx0,y1:Y(v),x2:gx1,y2:Y(v)},grid);});
+    var ty=el("text",{x:gx0-8,y:Y(100)+5,"text-anchor":"end","font-size":"12"},ticks);ty.textContent="lots";
+    var tz=el("text",{x:gx0-8,y:gy0+5,"text-anchor":"end","font-size":"12"},ticks);tz.textContent="none";
+    function path(f){var d="";for(var t=0;t<=4.001;t+=0.05)d+=(d?"L":"M")+X(t).toFixed(1)+","+Y(f(t)).toFixed(1);return d;}
+    document.getElementById("grHot").setAttribute("d",path(hot));document.getElementById("grCold").setAttribute("d",path(cold));
+    var sl=document.getElementById("grT");
+    function upd(){var t=+sl.value;document.getElementById("grTOut").textContent=t.toFixed(1);
+      ["grMark"].forEach(function(id){var m=document.getElementById(id);m.setAttribute("x1",X(t));m.setAttribute("x2",X(t));});
+      var hd=document.getElementById("grHotDot"),cd=document.getElementById("grColdDot");hd.setAttribute("cx",X(t));hd.setAttribute("cy",Y(hot(t)));cd.setAttribute("cx",X(t));cd.setAttribute("cy",Y(cold(t)));
+      document.getElementById("grHotV").textContent=Math.round(hot(t))+"%";document.getElementById("grColdV").textContent=Math.round(cold(t))+"%";}
+    sl.addEventListener("input",upd);upd();
+  }
+
+  /* ---------- mixture detective table ---------- */
+  var MX=[["☕","Filter coffee (filtrate)","yes (brown but clear)","no","no","solution"],
+    ["🧂","Salt water","yes","no","no","solution"],
+    ["🟫","Muddy water","no","yes","yes","suspension"],
+    ["🍊","Orange juice with bits","no","yes (bits sink)","yes (bits)","suspension"],
+    ["🏖️","Sand + water","no","yes, fast","yes","suspension"],
+    ["🥛","Milk","no (cloudy)","no","no","colloid"]];
+  var tb=document.querySelector("#mxTable tbody");
+  if(tb){
+    MX.forEach(function(m,i){var tr=document.createElement("tr");
+      tr.innerHTML="<td><span style='font-size:1.5rem'>"+m[0]+"</span> <b>"+m[1]+"</b></td>"+[2,3,4].map(function(k){return "<td><button class='mxbtn' data-k='"+k+"'>🔍 Test</button></td>";}).join("")+
+        "<td><select aria-label='Type of mixture for "+m[1]+"'><option value=''>choose…</option><option value='solution'>💧 Solution</option><option value='suspension'>🟤 Suspension</option><option value='colloid'>🥛 Colloid</option></select></td>";
+      tr.querySelectorAll(".mxbtn").forEach(function(b){b.onclick=function(){var v=m[+b.dataset.k];b.outerHTML="<span class='mxres "+(v.indexOf("yes")===0?"y":"n")+"'>"+(v.indexOf("yes")===0?"✔ ":"✘ ")+v+"</span>";};});
+      tr.querySelector("select").onchange=function(){tr.classList.remove("good","bad");};
+      tb.appendChild(tr);});
+    document.getElementById("mxAll").onclick=function(){tb.querySelectorAll(".mxbtn").forEach(function(b){b.click();});};
+    document.getElementById("mxCheck").onclick=function(){var r=0,blank=0;tb.querySelectorAll("tr").forEach(function(tr,i){var v=tr.querySelector("select").value;if(!v){blank++;return;}var ok=v===MX[i][5];tr.classList.remove("good","bad");tr.classList.add(ok?"good":"bad");if(ok)r++;});
+      var m=document.getElementById("mxMsg");if(blank){m.className="feedback no";m.textContent="Choose an answer for every sample first ("+blank+" left).";return;}
+      m.className="feedback "+(r===MX.length?"ok":"no");m.textContent=r===MX.length?"🕵️ 6/6! Master mixture detective!":r+"/6 correct. Use the test results and the three cards above.";};
+  }
+
+  /* ---------- surface area cubes ---------- */
+  var sa=document.getElementById("saSvg");
+  function drawCubes(n){while(sa.firstChild)sa.removeChild(sa.firstChild);
+    var size=150,s=size/n,gap=n===1?0:(n===2?14:9),u=s,cos=0.866;
+    var ox=180,oy=70;
+    var cols=["#8A4A1E","#B7743E","#6B3A1E"];
+    var list=[];for(var x=0;x<n;x++)for(var y=0;y<n;y++)for(var z=0;z<n;z++)list.push([x,y,z]);
+    list.sort(function(a,b){return (a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])||a[2]-b[2];});
+    function P(x,y,z){return [ox+(x-y)*cos*1, oy+(x+y)*0.5+(-z)*1+size];}
+    list.forEach(function(c){var px=c[0]*(u+gap),py=c[1]*(u+gap),pz=c[2]*(u+gap);
+      function pt(a,b,d){var p=P(px+a,py+b,pz+d);return p[0].toFixed(1)+","+p[1].toFixed(1);}
+      var top=[pt(0,0,u),pt(u,0,u),pt(u,u,u),pt(0,u,u)].join(" "),left=[pt(0,u,0),pt(u,u,0),pt(u,u,u),pt(0,u,u)].join(" "),right=[pt(u,0,0),pt(u,u,0),pt(u,u,u),pt(u,0,u)].join(" ");
+      el("polygon",{points:left,fill:cols[1],stroke:"#3B2314","stroke-width":2},sa);el("polygon",{points:right,fill:cols[2],stroke:"#3B2314","stroke-width":2},sa);el("polygon",{points:top,fill:"#E2B98A",stroke:"#3B2314","stroke-width":2},sa);});
+  }
+  if(sa){var SA={1:[1,"1 cm","6 cm²",25],2:[8,"0.5 cm","12 cm²",50],4:[64,"0.25 cm","24 cm²",100]};
+    function setSA(n){drawCubes(+n);var d=SA[n];document.getElementById("saN").textContent=d[0];document.getElementById("saS").textContent=d[1];document.getElementById("saA").textContent=d[2];document.getElementById("saBar").style.width=d[3]+"%";}
+    zSeg(document.getElementById("saCuts"),setSA);setSA(1);}
+
+  /* ---------- evaporation ---------- */
+  var ev=document.getElementById("evT");
+  if(ev){var liq=document.getElementById("evLiquid"),done=false;
+    function upd2(){var t=+ev.value,f=1-t/30,water=Math.round(220*f);
+      liq.setAttribute("y",100+(1-f)*58);liq.setAttribute("height",60*f+0.01);
+      liq.setAttribute("opacity",(.75+(1-f)*.25).toFixed(2));
+      document.getElementById("evSteam").setAttribute("opacity",t>0&&f>0?1:0);
+      document.getElementById("evFlame").setAttribute("opacity",t>0&&f>0?1:0);
+      document.getElementById("evSolids").setAttribute("opacity",f<.25?(1-f*4).toFixed(2):0);
+      document.getElementById("evTOut").textContent=t;document.getElementById("evW").textContent=water+" g";document.getElementById("evA").textContent=(220-water)+" g";
+      var m=document.getElementById("evMsg");
+      if(t===0){m.className="feedback";m.textContent="Move the slider to heat the filtrate.";}
+      else if(f>0){m.className="feedback";m.innerHTML="♨️ The water is <b>evaporating</b>. The coffee gets darker and more concentrated…";done=false;}
+      else{m.className="feedback ok";m.innerHTML="✅ All the water evaporated! <b>3 g of coffee solids</b> are left. 220 g water + 3 g coffee = 223 g at the start; 220 g vapour + 3 g solids = 223 g at the end. Mass conserved!";}
+    }
+    ev.addEventListener("input",upd2);upd2();}
+})();
+</script>
+<style>
+.mx{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:2.5px solid var(--brown);border-radius:16px;overflow:hidden;min-width:640px}
+.mx th{background:var(--blue);color:#fff;padding:10px;text-align:left;font-size:.95rem}
+.mx td{padding:8px 10px;border-top:2px solid var(--tan);vertical-align:middle}
+.mx tr.good td{background:#E3F7D2}.mx tr.bad td{background:#FFE0DA}
+.mx select{font:700 .95rem var(--body);color:var(--brown);border:2px solid var(--brown);border-radius:10px;padding:5px;background:var(--cream)}
+.mxbtn{background:var(--yellow-l);border:2px dashed var(--brown);border-radius:10px;padding:4px 10px;font:800 .85rem var(--body);color:var(--brown);cursor:pointer}
+.mxres{font-weight:800;font-size:.9rem;border-radius:8px;padding:3px 8px;display:inline-block;animation:pop .3s}
+.mxres.y{background:#D6F5C2}.mxres.n{background:#FFE3D6}
+.satab{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem;background:#fff;border-radius:10px;overflow:hidden}
+.satab th{background:var(--brown);color:var(--cream);padding:5px 8px;text-align:left}
+.satab td{padding:5px 8px;border-top:1px solid var(--tan)}
+#dzSvg circle,#dzSvg rect{transform-box:view-box}
+</style>
 
 </body>
 </html>

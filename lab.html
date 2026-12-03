@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/style.css">
 
 </head>
-<body class="ch-lab" data-page="lab" data-words="fair test,grind,fine,coarse,mass,solvent,extraction,filtrate,residue">
+<body class="ch-lab" data-page="lab" data-words="fair test,grind,fine,coarse,mass,solvent,extraction,filtrate,residue,filter paper,bloom">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -29,41 +29,88 @@
 .kit{text-align:center}
 .kit .ic{height:90px;display:grid;place-items:center}
 .kit .ic svg{height:84px}
-.kit h3{font-size:1.1rem;margin:8px 0 0}
+.kit h3{font-size:1.05rem;margin:8px 0 0}
+.kit p{font-size:.82rem;margin:4px 0 0;font-weight:600}
+#kit{grid-template-columns:repeat(6,1fr);gap:16px}
+@media (max-width:900px){#kit{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){#kit{grid-template-columns:repeat(2,1fr)}}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:900px){.method{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.method{gap:12px}.mstep .pic{height:96px}.mstep .pic svg{height:82px}.mstep .t{font-size:.84rem;padding:8px}}
+.mstep{background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow-s);overflow:hidden;display:flex;flex-direction:column}
+.mstep .pic{height:130px;display:grid;place-items:center;border-bottom:2.5px solid var(--brown);position:relative}
+.mstep .pic svg{height:112px;width:100%}
+.mstep .n{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center;font-family:var(--head);font-size:1.1rem;border:2px solid var(--cream)}
+.mstep .t{padding:10px 12px 12px;font-size:.92rem}
+.mstep .t > b:first-child{display:block;font-size:1.02rem;margin-bottom:2px}
+.mstep .t .zh{font-size:.85rem}
 .rule{display:flex;gap:14px;align-items:center;background:var(--white);border:2.5px solid var(--brown);border-radius:16px;padding:14px;box-shadow:var(--shadow-s);font-weight:800;font-size:1.05rem}
-.rule .e{font-size:2.2rem;flex-shrink:0;width:60px;text-align:center}
+.rule .e{font-size:2.2rem;flex-shrink:0;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--brown)}
 .scen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:700}
 .scen .opts{margin:0;flex-shrink:0}
 .scen.good{background:#E3F7D2}.scen.bad{background:#FFE0DA}
+table.risk{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:2.5px solid var(--brown);border-radius:16px;overflow:hidden;font-size:.95rem}
+table.risk th{background:var(--brown);color:var(--cream);padding:10px;text-align:left}
+table.risk td{padding:9px 10px;border-top:1.5px solid var(--tan);vertical-align:middle}
+table.risk td:first-child{font-weight:800;white-space:nowrap}
+table.risk select{font:700 .9rem var(--body);color:var(--brown);border:2px solid var(--brown);border-radius:10px;padding:6px;background:var(--cream);width:100%;max-width:330px}
+table.risk tr.good td{background:#E3F7D2}table.risk tr.bad td{background:#FFE0DA}
+.riskwrap{overflow-x:auto}
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media (max-width:760px){.vars{grid-template-columns:1fr}}
+.vbox{border:3px dashed var(--brown);border-radius:18px;padding:12px;min-height:150px;cursor:pointer;transition:transform .15s}
+.vbox:hover{transform:translateY(-2px)}
+.vbox h4{font-family:var(--head);font-size:1.15rem;margin:0}
+.vbox p{font-size:.85rem;margin:2px 0 6px;font-weight:600}
+.vbox[data-b=iv]{background:var(--orange-l)}.vbox[data-b=dv]{background:var(--blue-l)}.vbox[data-b=cv]{background:var(--green-l)}
+.vtray{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.vcard{background:var(--white);border:2.5px solid var(--brown);border-radius:12px;padding:7px 12px;font:800 .92rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.vcard.sel{background:var(--yellow);transform:translateY(-3px)}
+.vcard.good{background:#D6F5C2}.vcard.bad{background:#FFD3CC}
+.hyp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:800;font-size:1.08rem;line-height:2}
+.hyp select{font:800 1rem var(--body);color:var(--brown);border:2.5px dashed var(--brown);border-radius:10px;padding:5px 8px;background:var(--yellow-l);max-width:100%}
+.hypout{margin-top:14px;background:var(--white);border:3px solid var(--brown);border-radius:16px;padding:14px 16px;font-family:var(--head);font-size:1.2rem;box-shadow:var(--shadow-s)}
 .sim-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
 @media (max-width:900px){.sim-wrap{grid-template-columns:1fr}}
-.stage{background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow);position:relative;height:420px;overflow:hidden}
+.stage{background:linear-gradient(180deg,#FFF4E6 0 70%,#E9D3B4 70% 100%);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow);position:relative;height:420px;overflow:hidden}
 .stage svg{width:100%;height:100%}
-.clock{position:absolute;top:12px;left:12px;background:var(--brown);color:var(--cream);border-radius:12px;padding:6px 12px;font:800 1.3rem var(--body);font-variant-numeric:tabular-nums}
+.stage .lamp{position:absolute;top:-10px;right:40px;width:70px;height:46px;background:var(--yellow);border:3px solid var(--brown);border-radius:0 0 40px 40px}
+.stage .shelf{position:absolute;top:70px;left:20px;display:flex;gap:6px}
+.stage .shelf i{display:block;width:22px;height:30px;border:2.5px solid var(--brown);border-radius:4px 4px 8px 8px}
+.clock{position:absolute;top:12px;left:12px;background:var(--brown);color:var(--cream);border-radius:12px;padding:6px 12px;font:800 1.3rem var(--body);font-variant-numeric:tabular-nums;z-index:2}
 .ctl{margin-bottom:16px}
 .ctl label{font-weight:800;display:block;margin-bottom:6px}
 .colcard{display:flex;gap:6px;margin-top:8px}
-.colcard div{flex:1;height:44px;border:2.5px solid var(--brown);border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;position:relative}
+.colcard div{flex:1;height:44px;border:2.5px solid var(--brown);border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;position:relative;transition:transform .2s}
 .colcard div.on{outline:4px solid var(--orange);outline-offset:2px;transform:translateY(-4px)}
 .verdict{display:flex;gap:14px;align-items:center;margin-top:16px;background:var(--orange-l);border:2.5px solid var(--brown);border-radius:16px;padding:14px;min-height:92px}
 .verdict .face{font-size:3rem}
-@media (max-width:900px){#kit{grid-template-columns:repeat(3,1fr)!important}}
-@media (max-width:520px){#kit{grid-template-columns:repeat(2,1fr)!important}}
 table.log{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;overflow:hidden;font-size:.95rem}
 table.log th{background:var(--brown);color:var(--cream);padding:8px;text-align:left}
 table.log td{padding:7px 8px;border-top:1.5px solid var(--tan)}
 table.log tr.unfair td{background:#FFF1D6}
 .swatch{display:inline-block;width:22px;height:22px;border-radius:6px;border:2px solid var(--brown);vertical-align:-5px;margin-right:6px}
+.chartbox{background:var(--white);border:3px solid var(--brown);border-radius:20px;box-shadow:var(--shadow);padding:14px}
+.chartbox svg{width:100%;height:auto;display:block}
+.crit{display:inline-flex;align-items:center;gap:6px;background:var(--purple);color:#fff;border:2px solid var(--brown);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.78rem;letter-spacing:.5px;box-shadow:2px 2px 0 var(--brown)}
+.checklist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.checklist li{font-weight:700;font-size:.95rem}
+.checklist li.hit{color:#2E7D10}
+.checklist li:before{content:"⬜ "}.checklist li.hit:before{content:"✅ "}
 </style>
 
 <section class="page-hero">
   <span class="blob" style="width:420px;height:420px;left:-140px;bottom:-220px"></span>
+  <span class="confet" style="width:22px;height:22px;background:#FFCC33;top:40px;left:46%"></span>
+  <span class="confet" style="width:16px;height:26px;background:#33B5AE;top:200px;left:52%;animation-delay:1s"></span>
+  <span class="confet" style="width:24px;height:14px;background:#1F5EFF;bottom:60px;left:40%;animation-delay:2s"></span>
   <div class="wrap">
     <div>
       <div class="num">🧪</div>
       <div class="kicker">Wrap-up · Next lesson</div>
       <h1>Barista Lab</h1>
-      <p class="lead">Your team will brew Mr. Zocchi a real cup of filter coffee. First, check your kit and the safety rules. Then practise with the <b>virtual brew bar</b> until you can make the perfect cup!</p>
+      <p class="lead">Your team will brew Mr. Zocchi a real cup of filter coffee. Learn the method, stay safe, <b>plan a fair test</b>, practise on the virtual brew bar, then graph your results like a real scientist!</p>
+      <span class="sticker">15 g coffee : 250 mL water ☕</span>
     </div>
     <div class="art"><img src="assets/img/pour-over.jpg" alt="Pour-over coffee" style="border:3px solid var(--brown);border-radius:20px;box-shadow:var(--shadow);transform:rotate(2deg)"></div>
   </div>
@@ -71,53 +118,141 @@ table.log tr.unfair td{background:#FFF1D6}
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Your kit 🧰</h2></div></div>
-    <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:16px" id="kit">
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M10 10h80L60 70H40z" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/><rect x="38" y="70" width="24" height="10" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/></svg></div><h3>Pour-over cone</h3></div>
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M14 12h72L58 78H42z" fill="#fff" stroke="#3B2314" stroke-width="4" stroke-dasharray="6 4"/></svg></div><h3>Filter paper</h3></div>
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><rect x="10" y="50" width="80" height="30" rx="6" fill="#DDD1BF" stroke="#3B2314" stroke-width="4"/><rect x="28" y="58" width="44" height="14" rx="3" fill="#B6E04C" stroke="#3B2314" stroke-width="2"/><text x="50" y="70" font-size="11" text-anchor="middle" font-weight="800">15 g</text><path d="M25 50c0-30 50-30 50 0z" fill="#6B3A1E" stroke="#3B2314" stroke-width="4"/></svg></div><h3>15 g coffee on a scale</h3></div>
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M22 10h52v70H22z" fill="#DCE6FF" stroke="#3B2314" stroke-width="4"/><path d="M74 25h12v30H74" fill="none" stroke="#3B2314" stroke-width="4"/><g stroke="#3B2314" stroke-width="2"><path d="M22 30h12M22 45h18M22 60h12"/></g><text x="48" y="50" font-size="13" font-weight="800">250</text><text x="52" y="64" font-size="11" font-weight="800">mL</text></svg></div><h3>250 mL jug</h3></div>
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><circle cx="50" cy="50" r="34" fill="#fff" stroke="#3B2314" stroke-width="5"/><rect x="44" y="4" width="12" height="10" fill="#3B2314"/><path d="M50 50V28M50 50l14 10" stroke="#F07A2E" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Stopwatch</h3></div>
-      <div class="card kit rise"><div class="ic"><svg viewBox="0 0 100 90"><g stroke="#3B2314" stroke-width="2.5"><rect x="5" y="25" width="18" height="40" fill="#E2B98A"/><rect x="23" y="25" width="18" height="40" fill="#B7743E"/><rect x="41" y="25" width="18" height="40" fill="#8A4A1E"/><rect x="59" y="25" width="18" height="40" fill="#5E2F12"/><rect x="77" y="25" width="18" height="40" fill="#2A160A"/></g></svg></div><h3>Colour card 1–5</h3></div>
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h3>Learning goals: by the end of the lab I can…</h3>
+        <ul>
+          <li><label><input type="checkbox"> <span>follow a method <b>safely</b> to make filter coffee</span></label></li>
+          <li><label><input type="checkbox"> <span>name the <b>independent</b>, <b>dependent</b> and <b>controlled</b> variables in a fair test</span></label></li>
+          <li><label><input type="checkbox"> <span>write a <b>hypothesis</b> using "If… then… because…"</span></label></li>
+          <li><label><input type="checkbox"> <span>record results, draw a <b>graph</b> and describe the pattern</span></label></li>
+          <li><label><input type="checkbox"> <span>write a <b>conclusion</b> and suggest how to improve my test</span></label></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Safety rules 🦺</h2></div></div>
+    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Your <span class="hl">kit</span> 🧰</h2><p class="intro">Every piece of equipment has a job. Check you have them all before you start.</p></div></div>
+    <div class="grid" id="kit">
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M10 10h80L60 70H40z" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/><rect x="38" y="70" width="24" height="10" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/></svg></div><h3>Pour-over cone</h3><p>holds the filter</p></div>
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M14 12h72L58 78H42z" fill="#fff" stroke="#3B2314" stroke-width="4" stroke-dasharray="6 4"/></svg></div><h3>Filter paper</h3><p>滤纸 · traps the grounds</p></div>
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><rect x="10" y="50" width="80" height="30" rx="6" fill="#DDD1BF" stroke="#3B2314" stroke-width="4"/><rect x="28" y="58" width="44" height="14" rx="3" fill="#B6E04C" stroke="#3B2314" stroke-width="2"/><text x="50" y="70" font-size="11" text-anchor="middle" font-weight="800">15 g</text><path d="M25 50c0-30 50-30 50 0z" fill="#6B3A1E" stroke="#3B2314" stroke-width="4"/></svg></div><h3>15 g coffee + scale</h3><p>measures mass 质量</p></div>
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><path d="M22 10h52v70H22z" fill="#DCE6FF" stroke="#3B2314" stroke-width="4"/><path d="M74 25h12v30H74" fill="none" stroke="#3B2314" stroke-width="4"/><g stroke="#3B2314" stroke-width="2"><path d="M22 30h12M22 45h18M22 60h12"/></g><text x="48" y="50" font-size="13" font-weight="800">250</text><text x="52" y="64" font-size="11" font-weight="800">mL</text></svg></div><h3>250 mL jug</h3><p>measures volume</p></div>
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><circle cx="50" cy="50" r="34" fill="#fff" stroke="#3B2314" stroke-width="5"/><rect x="44" y="4" width="12" height="10" fill="#3B2314"/><path d="M50 50V28M50 50l14 10" stroke="#F07A2E" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Stopwatch</h3><p>measures time</p></div>
+      <div class="card kit hover top-band rise"><div class="ic"><svg viewBox="0 0 100 90"><g stroke="#3B2314" stroke-width="2.5"><rect x="5" y="25" width="18" height="40" fill="#E2B98A"/><rect x="23" y="25" width="18" height="40" fill="#B7743E"/><rect x="41" y="25" width="18" height="40" fill="#8A4A1E"/><rect x="59" y="25" width="18" height="40" fill="#5E2F12"/><rect x="77" y="25" width="18" height="40" fill="#2A160A"/></g></svg></div><h3>Colour card 1–5</h3><p>scores darkness</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>The <span class="hl">method</span> step by step 📝</h2><p class="intro">Follow these 8 steps in the real lab. A good method is so clear that <b>another team could copy it</b> and get the same result.</p></div></div>
+    <div class="method">
+      <div class="mstep rise"><div class="pic" style="background:var(--orange-l)"><span class="n">1</span><svg viewBox="0 0 160 110"><path d="M40 20h80l-30 76H70z" fill="#fff" stroke="#3B2314" stroke-width="4" stroke-dasharray="6 4"/><path d="M118 22l18-14" stroke="#F07A2E" stroke-width="6" stroke-linecap="round"/><path d="M80 20v76" stroke="#3B2314" stroke-width="2" stroke-dasharray="3 4"/></svg></div><div class="t"><b>Fold the filter paper</b>Fold along the seam and open it into a cone. <span class="zh">折滤纸</span></div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--teal-l)"><span class="n">2</span><svg viewBox="0 0 160 110"><path d="M40 30h80l-28 50H68z" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/><path d="M46 36h68l-24 40H70z" fill="#fff" stroke="#3B2314" stroke-width="2" stroke-dasharray="4 3"/><path d="M80 6v20" stroke="#8EC5FF" stroke-width="6" stroke-dasharray="6 5"/><rect x="58" y="86" width="44" height="18" rx="4" fill="#DCE6FF" stroke="#3B2314" stroke-width="3"/></svg></div><div class="t"><b>Place it in the cone</b>Put the cone on the cup. The <b>teacher</b> rinses the paper with hot water.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--yellow-l)"><span class="n">3</span><svg viewBox="0 0 160 110"><rect x="30" y="70" width="100" height="28" rx="6" fill="#DDD1BF" stroke="#3B2314" stroke-width="4"/><rect x="56" y="78" width="48" height="14" rx="3" fill="#B6E04C" stroke="#3B2314" stroke-width="2"/><text x="80" y="90" font-size="12" text-anchor="middle" font-weight="800">15.0 g</text><path d="M50 70c0-36 60-36 60 0z" fill="#6B3A1E" stroke="#3B2314" stroke-width="4"/></svg></div><div class="t"><b>Weigh 15 g of coffee</b>Use the scale. Tip the grounds into the paper and shake them flat.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--blue-l)"><span class="n">4</span><svg viewBox="0 0 160 110"><path d="M40 20h80l-28 60H68z" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/><path d="M52 40h56l-16 30H68z" fill="#6B3A1E"/><g fill="#fff" stroke="#3B2314" stroke-width="2"><circle cx="70" cy="44" r="5"/><circle cx="88" cy="40" r="4"/><circle cx="80" cy="50" r="6"/></g><text x="124" y="40" font-size="13" font-weight="800" fill="#3B2314">CO₂!</text></svg></div><div class="t"><b>Bloom (30 seconds)</b>A little hot water first. Watch the <span data-w="bloom">bloom</span> 闷蒸 bubble.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--pink-l)"><span class="n">5</span><svg viewBox="0 0 160 110"><path d="M100 10h40v30h-40z" fill="#B3470C" stroke="#3B2314" stroke-width="4"/><path d="M100 26l-30 22" stroke="#3B2314" stroke-width="7" stroke-linecap="round"/><path d="M68 52c-4 10 4 14 0 24" stroke="#8EC5FF" stroke-width="5" fill="none"/><path d="M30 60h70l-24 40H54z" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/></svg></div><div class="t"><b>Pour slowly in circles</b>Add the rest of the 250 mL slowly, in small circles.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--green-l)"><span class="n">6</span><svg viewBox="0 0 160 110"><circle cx="80" cy="58" r="40" fill="#fff" stroke="#3B2314" stroke-width="5"/><rect x="73" y="6" width="14" height="12" fill="#3B2314"/><path d="M80 58V30M80 58l18 12" stroke="#F07A2E" stroke-width="5" stroke-linecap="round"/></svg></div><div class="t"><b>Time the drip</b>Start the stopwatch when you start pouring. Stop it when the dripping stops.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--purple-l)"><span class="n">7</span><svg viewBox="0 0 160 110"><g stroke="#3B2314" stroke-width="2.5"><rect x="10" y="30" width="28" height="44" fill="#E2B98A"/><rect x="38" y="30" width="28" height="44" fill="#B7743E"/><rect x="66" y="30" width="28" height="44" fill="#8A4A1E"/><rect x="94" y="30" width="28" height="44" fill="#5E2F12"/><rect x="122" y="30" width="28" height="44" fill="#2A160A"/></g><path d="M80 90l-8 14h16z" fill="#F07A2E" stroke="#3B2314" stroke-width="2"/></svg></div><div class="t"><b>Score the colour</b>Hold the cup next to the colour card. Pick 1–5 and record it.</div></div>
+      <div class="mstep rise"><div class="pic" style="background:var(--yellow-l)"><span class="n">8</span><svg viewBox="0 0 160 110"><path d="M50 40h60v36a30 26 0 0 1-60 0z" fill="#fff" stroke="#3B2314" stroke-width="4"/><path d="M110 46c18 0 18 24 0 24" fill="none" stroke="#3B2314" stroke-width="4"/><ellipse cx="80" cy="40" rx="30" ry="6" fill="#8A4A1E" stroke="#3B2314" stroke-width="3"/><text x="80" y="22" font-size="22" text-anchor="middle">🧑‍🏫</text></svg></div><div class="t"><b>Serve Mr. Zocchi</b>Carry with two hands. Only <b>Mr. Zocchi</b> tastes it! Residue 滤渣 goes in the compost.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Safety <span class="hl">rules</span> 🦺</h2></div></div>
     <div class="grid g2">
-      <div class="rule rise"><span class="e">🔥</span>Hot water ONLY from the teacher station</div>
-      <div class="rule rise"><span class="e">✋✋</span>Two hands, walk slowly</div>
-      <div class="rule rise"><span class="e">🥤</span>Cups in the middle of the table</div>
-      <div class="rule rise"><span class="e">🚫☕</span>Students DON'T drink. Only Mr. Zocchi tastes!</div>
+      <div class="rule rise"><span class="e" style="background:var(--orange)">🔥</span>Hot water ONLY from the teacher station</div>
+      <div class="rule rise"><span class="e" style="background:var(--teal)">✋</span>Two hands, walk slowly</div>
+      <div class="rule rise"><span class="e" style="background:var(--yellow)">🥤</span>Cups in the middle of the table</div>
+      <div class="rule rise"><span class="e" style="background:var(--pink)">🚫</span>Students DON'T drink. Only Mr. Zocchi tastes!</div>
     </div>
     <div class="card tint" style="margin-top:26px">
-      <h3>Safety Officer check ✅ Safe or ❌ unsafe?</h3>
+      <h3>Safety Officer check: ✅ safe or ❌ unsafe?</h3>
       <div id="scens"></div>
       <p class="feedback" id="scMsg"></p>
+    </div>
+
+    <h3 style="margin-top:34px">⚠️ Risk assessment <span class="lvl challenge">Challenge</span></h3>
+    <p>Scientists plan for danger <b>before</b> they start. For each <b>hazard</b> (危险), choose the best <b>control</b> (how we stay safe).</p>
+    <div class="riskwrap"><table class="risk" id="risk"><thead><tr><th>Hazard 危险</th><th>What could happen? (risk)</th><th>Control: how do we stay safe?</th></tr></thead><tbody></tbody></table></div>
+    <div class="controls"><button class="btn" id="riskCheck">✔ Check my risk assessment</button><span class="feedback" id="riskMsg" style="margin:0"></span></div>
+  </div>
+</section>
+
+<section class="block" id="plan">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Barista Lab</span> <span class="crit">MYP Criterion B · Planning</span><h2>Plan a <span class="hl">fair test</span> 🧪</h2><p class="intro">Our question: <b>"Does the grind size change how dark the coffee is?"</b> Before you test it, plan it like a scientist.</p></div><div data-wordbank="fair test,grind,mass"></div></div>
+    <div class="tabs">
+      <div class="tab-btns"><button data-t="v">1 · Variables builder</button><button data-t="h">2 · Hypothesis builder</button></div>
+      <div class="tab-panel" data-t="v">
+        <div class="card">
+          <p style="margin:0"><b>Sort the variables.</b> Tap a card, then tap the right box. <span class="lvl core">Core</span></p>
+          <div class="vtray" id="vtray" style="margin-top:12px">
+            <button class="vcard" data-a="iv">grind size</button>
+            <button class="vcard" data-a="dv">colour score (1–5)</button>
+            <button class="vcard" data-a="cv">mass of coffee (15 g)</button>
+            <button class="vcard" data-a="cv">volume of water (250 mL)</button>
+            <button class="vcard" data-a="cv">water temperature</button>
+            <button class="vcard" data-a="cv">type of coffee bean</button>
+            <button class="vcard" data-a="cv">the same filter paper</button>
+          </div>
+          <div class="vars">
+            <div class="vbox" data-b="iv"><h4>Independent 自变量</h4><p>The ONE thing I <b>change</b>.</p><div class="vtray"></div></div>
+            <div class="vbox" data-b="dv"><h4>Dependent 因变量</h4><p>The thing I <b>measure</b>.</p><div class="vtray"></div></div>
+            <div class="vbox" data-b="cv"><h4>Controlled 控制变量</h4><p>Things I keep <b>the same</b>.</p><div class="vtray"></div></div>
+          </div>
+          <p class="feedback" id="vMsg"></p>
+        </div>
+        <div class="callout think" style="margin-top:18px"><span class="ttl">Think like a scientist</span><p>Why must we keep everything else the same? If we changed the grind <b>and</b> the temperature, we wouldn't know which one made the coffee darker!</p></div>
+      </div>
+      <div class="tab-panel" data-t="h">
+        <div class="card">
+          <p><b>Build your hypothesis.</b> A hypothesis is a prediction with a <b>reason</b>. <span class="lvl core">Core</span></p>
+          <div class="hyp">If the grind is made
+            <select id="h1"><option value="">…choose…</option><option value="finer">finer (smaller pieces)</option><option value="coarser">coarser (bigger pieces)</option></select>
+            then the coffee will be
+            <select id="h2"><option value="">…choose…</option><option value="darker">darker</option><option value="lighter">lighter</option><option value="same">the same colour</option></select>
+            because
+            <select id="h3"><option value="">…choose…</option><option value="sa">smaller pieces have more surface area, so more solutes dissolve</option><option value="slow">water flows through more slowly, so it has longer to extract</option><option value="paper">the filter paper changes colour</option><option value="magic">coffee likes being small</option></select>
+          </div>
+          <div class="hypout" id="hOut">If… then… because…</div>
+          <p class="feedback" id="hMsg"></p>
+          <label class="starter"><span>Now write it in your own words <span class="lvl challenge">Challenge</span></span><textarea id="hypOwn"></textarea></label>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="block" id="brew">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Virtual Brew Bar ☕</h2><p class="intro">Change the settings and press <b>Brew</b>. Mr. Zocchi's perfect cup is a <b>3 on the colour card</b>. Can you find the recipe? Remember: for a <span data-w="fair test">fair test</span>, change only <b>ONE</b> thing at a time!</p></div><div data-wordbank="fair test,grind,mass"></div></div>
+    <div class="sec-head"><div><span class="chip">Barista Lab</span><h2>Virtual <span class="hl">Brew Bar</span> ☕</h2><p class="intro">Change the settings and press <b>Brew</b>. Mr. Zocchi's perfect cup is a <b>3 on the colour card</b>. Remember: for a <span data-w="fair test">fair test</span>, change only <b>ONE</b> thing at a time!</p></div><div data-wordbank="fair test,grind,mass"></div></div>
     <div class="sim-wrap">
       <div class="stage">
+        <div class="lamp"></div>
+        <div class="shelf"><i style="background:#F07A2E"></i><i style="background:#33B5AE"></i><i style="background:#FFCC33"></i><i style="background:#C8246F"></i></div>
         <div class="clock" id="clock">0:00</div>
         <svg viewBox="0 0 400 420" aria-label="A pour-over brewer dripping coffee into a cup">
           <defs><clipPath id="cupclip"><path d="M110 300h180l-16 100H126z"/></clipPath><clipPath id="coneclip"><path d="M100 110h200l-70 120h-60z"/></clipPath></defs>
           <g id="kettle2" style="transition:opacity .4s;opacity:0"><path d="M270 20h80v50h-80z" fill="#B3470C" stroke="#3B2314" stroke-width="4"/><path d="M270 44l-60 36" stroke="#3B2314" stroke-width="9" stroke-linecap="round"/><path d="M210 82v60" stroke="#8EC5FF" stroke-width="6" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur=".5s" repeatCount="indefinite"/></path></g>
-          <g clip-path="url(#coneclip)"><rect id="slurry" x="90" y="230" width="220" height="0" fill="#8EC5FF" opacity=".85"/><path id="grBed" d="M140 196h120l-30 34h-60z" fill="#6B3A1E"/></g>
+          <g clip-path="url(#coneclip)"><rect x="90" y="100" width="220" height="140" fill="#fff"/><rect id="slurry" x="90" y="230" width="220" height="0" fill="#8EC5FF" opacity=".85"/><path id="grBed" d="M140 196h120l-30 34h-60z" fill="#6B3A1E"/></g>
           <path d="M96 106h208l-74 128h-60z" fill="none" stroke="#3B2314" stroke-width="6"/>
           <path d="M112 116h176l-62 108h-52z" fill="none" stroke="#B3470C" stroke-width="2.5" stroke-dasharray="6 5"/>
           <rect x="170" y="234" width="60" height="16" fill="#F07A2E" stroke="#3B2314" stroke-width="4"/>
           <path id="drip" d="M200 252v44" stroke="#7A3E18" stroke-width="5" stroke-dasharray="6 10" opacity="0"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur=".6s" repeatCount="indefinite"/></path>
-          <g clip-path="url(#cupclip)"><rect id="cupFill" x="100" y="400" width="200" height="0" fill="#8A4A1E"/></g>
+          <g clip-path="url(#cupclip)"><rect x="100" y="290" width="200" height="120" fill="#fff"/><rect id="cupFill" x="100" y="400" width="200" height="0" fill="#8A4A1E"/></g>
           <path d="M110 300h180l-16 100H126z" fill="none" stroke="#3B2314" stroke-width="6"/>
+          <path d="M125 330h150" stroke="#33B5AE" stroke-width="5" opacity=".5"/>
           <path d="M290 320c36 0 36 50 -6 52" fill="none" stroke="#3B2314" stroke-width="6"/>
           <ellipse cx="200" cy="408" rx="120" ry="10" fill="#DDD1BF" stroke="#3B2314" stroke-width="4"/>
+          <g font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#3B2314"><text x="306" y="170">← residue 滤渣</text><text x="250" y="280">filtrate 滤液 ↓</text></g>
         </svg>
       </div>
       <div>
@@ -125,7 +260,7 @@ table.log tr.unfair td{background:#FFF1D6}
           <div class="ctl"><label>1. Grind size</label><div class="seg" id="sGrind"><button data-v="fine">Fine</button><button data-v="medium" class="on">Medium</button><button data-v="coarse">Coarse</button></div></div>
           <div class="ctl"><label>2. Water temperature</label><div class="seg" id="sTemp"><button data-v="cold">❄️ 20 °C</button><button data-v="warm">🌤 60 °C</button><button data-v="hot" class="on">🔥 92 °C</button></div></div>
           <div class="ctl"><label for="mass">3. Mass of coffee: <span id="mOut">15</span> g <span style="font-weight:600">(water: 250 mL)</span></label><input type="range" id="mass" min="5" max="30" step="1" value="15" style="width:100%;accent-color:var(--orange)"></div>
-          <div class="controls" style="margin-top:0"><button class="btn" id="brewGo">☕ Brew!</button><button class="btn light sm" id="clearLog">🗑 Clear results</button></div>
+          <div class="controls" style="margin-top:0"><button class="btn" id="brewGo">☕ Brew!</button><button class="btn ch sm" id="autoTest">⚡ Run a fair grind test (3 brews)</button><button class="btn light sm" id="clearLog">🗑 Clear</button></div>
           <b style="display:block;margin-top:14px">Colour card</b>
           <div class="colcard" id="cc"><div style="background:#E2B98A;color:var(--brown)">1</div><div style="background:#B7743E">2</div><div style="background:#8A4A1E">3</div><div style="background:#5E2F12">4</div><div style="background:#2A160A">5</div></div>
           <div class="verdict" id="verdict"><span class="face">🧑‍🏫</span><span>Mr. Zocchi is waiting for his coffee…</span></div>
@@ -135,6 +270,87 @@ table.log tr.unfair td{background:#FFF1D6}
     <h3 style="margin-top:30px">📋 Results table (Timer &amp; Recorder)</h3>
     <div style="overflow-x:auto"><table class="log"><thead><tr><th>Trial</th><th>Grind</th><th>Water</th><th>Coffee (g)</th><th>Drip time</th><th>Colour</th><th>Fair test?</th></tr></thead><tbody id="log"><tr><td colspan="7" style="opacity:.6">No brews yet. Press Brew!</td></tr></tbody></table></div>
     <p style="font-size:.85rem;margin-top:8px">⚠ This is a simplified <b>simulation</b>. Real coffee can behave a little differently, so test it in the real lab!</p>
+  </div>
+</section>
+
+<section class="block" id="graph">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Barista Lab</span> <span class="crit">MYP Criterion C · Processing data</span><h2>Graph your <span class="hl">results</span> 📊</h2><p class="intro">Every brew you make appears here as a bar. The <b>height</b> (and colour) shows the colour score. Each bar label shows what you changed.</p></div></div>
+    <div class="g21 grid" style="align-items:start">
+      <div class="chartbox"><svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Bar chart of colour score for each trial"></svg></div>
+      <div class="card tint">
+        <h3>Describe the pattern 🔍</h3>
+        <p style="font-size:.95rem">Use the ⚡ button to run a fair grind test, then look at the bars.</p>
+        <p id="pattern" class="feedback" style="font-weight:700">No data yet.</p>
+        <label class="starter"><span>As the grind gets finer, the colour score…</span><textarea id="patt1"></textarea></label>
+        <label class="starter"><span>The darkest coffee was trial … because…</span><textarea id="patt2"></textarea></label>
+      </div>
+    </div>
+    <div class="callout maths" style="margin-top:20px"><span class="ttl">Maths link</span><p>Coffee recipes are <b>ratios</b>! 15 g : 250 mL is the same as <b>3 g : 50 mL</b> or <b>about 1 : 17</b>. How much coffee would you need for 500 mL? <button class="btn sm light" data-reveal="ratioAns">Check</button></p><div class="answer" id="ratioAns">Double the water, double the coffee: <b>30 g</b> for 500 mL (still 1 : 17).</div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">Barista Lab</span> <span class="crit">MYP Criterion C · Conclude &amp; evaluate</span><h2>Write your <span class="hl">conclusion</span> ✍️</h2></div></div>
+    <div class="tabs">
+      <div class="tab-btns"><button data-t="c">Conclusion</button><button data-t="e">Evaluation</button><button data-t="m">Model answer</button></div>
+      <div class="tab-panel" data-t="c">
+        <div class="grid g21" style="align-items:start">
+          <div class="card">
+            <label class="starter" style="margin-top:0"><span>1. My results show that… (describe the pattern) <span class="lvl core">Core</span></span><textarea id="c1"></textarea></label>
+            <label class="starter"><span>2. This happened because… (use science words) <span class="lvl challenge">Challenge</span></span><textarea id="c2"></textarea></label>
+            <label class="starter"><span>3. My hypothesis was correct / partly correct / wrong because…</span><textarea id="c3"></textarea></label>
+          </div>
+          <div class="card cream"><b>A great conclusion has…</b>
+            <ul class="checklist" id="cCheck"><li data-k="finer|coarser|grind">mentions the grind size</li><li data-k="darker|lighter|colour|color">mentions the colour result</li><li data-k="trial|score|[0-9]">uses data (numbers)</li><li data-k="surface area|dissolve|solute|extract">explains with science</li><li data-k="hypothesis">links back to the hypothesis</li></ul></div>
+        </div>
+      </div>
+      <div class="tab-panel" data-t="e">
+        <div class="grid g2">
+          <div class="card"><label class="starter" style="margin-top:0"><span>Was my test fair? One thing I kept the same was…</span><textarea id="e1"></textarea></label>
+            <label class="starter"><span>A source of error was… (e.g. pouring speed, judging colour by eye)</span><textarea id="e2"></textarea></label></div>
+          <div class="card"><label class="starter" style="margin-top:0"><span>To make my results more reliable, I would repeat each brew … times because…</span><textarea id="e3"></textarea></label>
+            <label class="starter"><span>Next time I would improve the method by… <span class="lvl extension">Extension</span></span><textarea id="e4"></textarea></label></div>
+        </div>
+        <div class="callout scientist" style="margin-top:18px"><span class="ttl">Scientist tip: reliability</span><p>One brew could be a fluke! Real scientists <b>repeat</b> each test (usually 3 times) and work out the <b>average</b>. If the repeats are close together, the results are <b>reliable</b> (可靠的).</p></div>
+      </div>
+      <div class="tab-panel" data-t="m">
+        <div class="card" style="background:var(--green-l)"><p><b>Model conclusion:</b> "My results show that as the grind gets <b>finer</b>, the coffee gets <b>darker</b>. The coarse grind scored 2, medium scored 3 and fine scored 4. This happened because smaller pieces have more <b>surface area</b> touching the hot water (the <b>solvent</b>), and the water drips through more slowly, so more <b>solutes</b> dissolve during <b>extraction</b>. This supports my hypothesis."</p>
+        <p style="margin:0"><b>Model evaluation:</b> "My test was fair because I kept the mass (15 g), water (250 mL) and temperature the same. A source of error was judging the colour by eye. I would repeat each brew 3 times and use the average to make it more reliable."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cyu" data-title="Check your understanding: fair tests ✅">
+      <script type="application/json">[
+        {"q":"In our grind-size test, what is the INDEPENDENT variable (the thing we change)?","o":["The colour score","The grind size","The mass of coffee","The cup"],"a":1,"e":"We change the grind size on purpose. 自变量 = the thing you change."},
+        {"q":"What is the DEPENDENT variable (the thing we measure)?","o":["The colour score","The water temperature","The filter paper","The stopwatch"],"a":0,"e":"We measure how dark the coffee is with the colour card."},
+        {"q":"Which of these should be a CONTROLLED variable?","o":["Grind size","Colour score","Mass of coffee (15 g)","Our hypothesis"],"a":2,"e":"Keep it the same every time so the test is fair."},
+        {"q":"Trial 1: fine, 92 °C. Trial 2: coarse, 20 °C. Why is this NOT a fair test?","o":["The cups were different colours","Two variables were changed at once","There were only two trials","Coffee is too hot"],"a":1,"e":"We changed grind AND temperature, so we can't tell which one caused the difference."},
+        {"q":"Why do scientists repeat each test three times?","o":["To use up the coffee","To make the results more reliable","Because the teacher is bored","To change the hypothesis"],"a":1,"e":"Repeats show if a result was a fluke. Then we can take an average."},
+        {"q":"Which is a good hypothesis?","o":["Coffee is nice.","If the grind is finer, then the coffee will be darker, because more surface area means more solutes dissolve.","Fine coffee.","I like the colour 3."],"a":1,"e":"A hypothesis has If… then… because… with a scientific reason."}
+      ]</script>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="takeaways rise">
+      <h2>☕ Key takeaways</h2>
+      <ol>
+        <li>A <b>method</b> must be clear enough for another team to copy.</li>
+        <li>Safety first: hot water <b>only</b> from the teacher, two hands, and only Mr. Zocchi tastes.</li>
+        <li>In a <b>fair test</b> you change <b>one</b> variable and keep the others the same.</li>
+        <li>Independent = what you <b>change</b>. Dependent = what you <b>measure</b>. Controlled = what you keep <b>the same</b>.</li>
+        <li>A finer grind gives <b>darker</b> coffee: more surface area means more extraction.</li>
+        <li><b>Repeat</b> tests and use averages to make results reliable.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -157,14 +373,52 @@ table.log tr.unfair td{background:#FFF1D6}
     d.querySelectorAll(".opt").forEach(function(o){o.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;var ok=o.dataset.v===s[1];d.classList.add(ok?"good":"bad");o.classList.add(ok?"right":"wrong");
       if(ok)ans++;var m=document.getElementById("scMsg"),n=box.querySelectorAll("[data-done]").length;if(n===SC.length){m.className="feedback "+(ans===SC.length?"ok":"no");m.textContent=ans===SC.length?"🦺 5/5! You're ready to be Safety Officer.":ans+"/5. Read the rules again!";}};});
     box.appendChild(d);});
+
+  /* risk assessment */
+  var RK=[["🔥 Hot water","Burns or scalds to skin","Only the teacher pours hot water from the teacher station"],
+    ["☕ Ceramic cups and jugs","Breaking → cuts","Keep cups in the middle of the table; carry with two hands"],
+    ["💧 Spilled water","Slipping on a wet floor","Wipe spills straight away and tell the teacher"],
+    ["🔌 Kettle cable","Electric shock or tripping","Keep the kettle and cable at the teacher station, away from water"],
+    ["😋 Tasting in the lab","Germs, allergies or too much caffeine","Students never drink; only Mr. Zocchi tastes"]];
+  var ctrls=RK.map(function(r){return r[2]}),tb=document.querySelector("#risk tbody");
+  RK.forEach(function(r,i){var tr=document.createElement("tr");var opts=ctrls.slice().sort(function(){return Math.random()-.5}).map(function(c){return "<option>"+c+"</option>"}).join("");
+    tr.innerHTML="<td>"+r[0]+"</td><td>"+r[1]+"</td><td><select data-i='"+i+"'><option value=''>choose a control…</option>"+opts+"</select></td>";tb.appendChild(tr);
+    tr.querySelector("select").onchange=function(){tr.classList.remove("good","bad")};});
+  document.getElementById("riskCheck").onclick=function(){var r=0;tb.querySelectorAll("tr").forEach(function(tr,i){var ok=tr.querySelector("select").value===RK[i][2];tr.classList.remove("good","bad");tr.classList.add(ok?"good":"bad");if(ok)r++;});
+    var m=document.getElementById("riskMsg");m.className="feedback "+(r===RK.length?"ok":"no");m.textContent=r===RK.length?"🦺 Perfect risk assessment! 5/5":r+"/5 correct. Fix the red rows.";};
+
+  /* variables builder */
+  var vsel=null,vt=document.getElementById("vtray"),vm=document.getElementById("vMsg");
+  vt.addEventListener("click",function(e){var b=e.target.closest(".vcard");if(!b)return;document.querySelectorAll(".vcard").forEach(function(x){x.classList.remove("sel")});vsel=b;b.classList.add("sel");});
+  document.querySelectorAll(".vbox").forEach(function(bx){bx.addEventListener("click",function(e){
+    var c=e.target.closest(".vcard");if(c&&c.parentNode!==vt){document.querySelectorAll(".vcard").forEach(function(x){x.classList.remove("sel")});vsel=c;c.classList.add("sel");return;}
+    if(!vsel)return;var ok=vsel.dataset.a===bx.dataset.b;vsel.classList.remove("sel","good","bad");vsel.classList.add(ok?"good":"bad");bx.querySelector(".vtray").appendChild(vsel);vsel=null;
+    var left=vt.querySelectorAll(".vcard").length,bad=document.querySelectorAll(".vars .vcard.bad").length;
+    if(left===0){vm.className="feedback "+(bad?"no":"ok");vm.textContent=bad?"Almost! Tap a red card and move it to the right box.":"🏆 Perfect! Change ONE thing (grind), measure ONE thing (colour), keep everything else the same.";}else{vm.className="feedback";vm.textContent=left+" card"+(left>1?"s":"")+" left to sort.";}
+  });});
+
+  /* hypothesis builder */
+  var H=["h1","h2","h3"].map(function(id){return document.getElementById(id)});
+  function hyp(){var a=H[0].value,b=H[1].value,c=H[2].value,out=document.getElementById("hOut"),m=document.getElementById("hMsg");
+    out.textContent="If the grind is made "+(a?H[0].selectedOptions[0].text:"…")+", then the coffee will be "+(b?H[1].selectedOptions[0].text:"…")+", because "+(c?H[2].selectedOptions[0].text:"…")+".";
+    if(!a||!b||!c){m.className="feedback";m.textContent="";return;}
+    var match=(a==="finer"&&b==="darker")||(a==="coarser"&&b==="lighter"),sci=c==="sa"||c==="slow";
+    if(match&&sci){m.className="feedback ok";m.textContent="🌟 Excellent scientific hypothesis! It makes a prediction AND gives a science reason.";}
+    else if(!sci){m.className="feedback no";m.textContent="Check your reason: does it use real science (surface area, dissolving, extraction)?";}
+    else{m.className="feedback no";m.textContent="Your reason doesn't match your prediction. More surface area should make it darker!";}}
+  H.forEach(function(s){s.onchange=hyp});
+
   /* brew sim */
-  var g="medium",t="hot",prev=null,trial=0;
-  zSeg(document.getElementById("sGrind"),function(v){g=v});zSeg(document.getElementById("sTemp"),function(v){t=v});
+  var g="medium",t="hot",prev=null,trial=0,trials=[];
+  var segG=document.getElementById("sGrind"),segT=document.getElementById("sTemp");
+  zSeg(segG,function(v){g=v});zSeg(segT,function(v){t=v});
   var ms=document.getElementById("mass");ms.oninput=function(){document.getElementById("mOut").textContent=ms.value;};
   var COL=["#E2B98A","#B7743E","#8A4A1E","#5E2F12","#2A160A"],busy=false;
   var V={1:["😐","Watery! It tastes like hot water. Not enough has been extracted."],2:["🤔","A bit weak and sour. Close, but it needs more flavour."],3:["😍","PERFECT! Just right. Mr. Zocchi gives it 10/10!"],4:["😬","Strong and a bit bitter. Too much has been extracted."],5:["🤢","Way too bitter! Over-extracted. Mr. Zocchi needs a glass of water."]};
+  var TL={cold:"20 °C",warm:"60 °C",hot:"92 °C"};
   function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
-  document.getElementById("brewGo").onclick=function(){if(busy)return;busy=true;var m=+ms.value;
+  function setSeg(seg,v){seg.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});}
+  function brew(dur,cb){if(busy)return;busy=true;var m=+ms.value;
     var tf={cold:.35,warm:.7,hot:1}[t],gf={fine:1.25,medium:1,coarse:.75}[g];
     var s=(m/15)*tf*gf,level=Math.max(1,Math.min(5,Math.round(s*3)));
     var time={fine:270,medium:180,coarse:120}[g]*(0.7+0.3*m/15);var clog=g==="fine"&&m>=22;if(clog)time*=1.5;
@@ -172,20 +426,52 @@ table.log tr.unfair td{background:#FFF1D6}
     document.querySelectorAll("#cc div").forEach(function(d){d.classList.remove("on")});
     document.getElementById("verdict").innerHTML="<span class='face'>⏳</span><span>Brewing… watch the <b>filtrate</b> drip through while the <b>residue</b> stays in the paper.</span>";
     kt.style.opacity=1;dr.setAttribute("opacity",1);cf.setAttribute("fill",COL[level-1]);
-    var dur=4000,st=performance.now();
-    (function an(now){var p=Math.min(1,(now-st)/dur);
+    var st=performance.now();
+    (function an(now){var p=Math.max(0,Math.min(1,(now-st)/dur));
       var water=p<.35?p/.35:1-(p-.35)/.65;sl.setAttribute("y",230-water*110);sl.setAttribute("height",water*110);
       if(p>.35)kt.style.opacity=0;var fill=Math.max(0,(p-.08)/.92)*82;cf.setAttribute("y",400-fill);cf.setAttribute("height",fill);
       ck.textContent=fmt(time*p);
-      if(p<1)requestAnimationFrame(an);else{dr.setAttribute("opacity",0);busy=false;finish();}})(st);
+      if(p<1)requestAnimationFrame(an);else{dr.setAttribute("opacity",0);busy=false;finish();if(cb)cb();}})(st);
     function finish(){document.querySelectorAll("#cc div")[level-1].classList.add("on");
       var v=V[level];document.getElementById("verdict").innerHTML="<span class='face'>"+v[0]+"</span><span><b>Colour "+level+".</b> "+v[1]+(clog?" <br>⚠ The fine grind <b>clogged</b> the filter, so it dripped very slowly!":"")+"</span>";
+      if(level===3){var r=document.getElementById("verdict").getBoundingClientRect();zConfetti(r.left+60,r.top,24);}
       var cur={g:g,t:t,m:m},changed=prev?["g","t","m"].filter(function(k){return prev[k]!==cur[k]}).length:0,fair=!prev?"first trial":changed===0?"repeat ✔":changed===1?"✔ fair (1 change)":"⚠ changed "+changed+" things";
-      trial++;var tb=document.getElementById("log");if(trial===1)tb.innerHTML="";
+      trial++;var tbd=document.getElementById("log");if(trial===1)tbd.innerHTML="";
       var tr=document.createElement("tr");if(changed>1)tr.className="unfair";
-      tr.innerHTML="<td>"+trial+"</td><td>"+g+"</td><td>"+{cold:"20 °C",warm:"60 °C",hot:"92 °C"}[t]+"</td><td>"+m+"</td><td>"+fmt(time)+"</td><td><span class='swatch' style='background:"+COL[level-1]+"'></span>"+level+"</td><td>"+fair+"</td>";tb.appendChild(tr);prev=cur;}
-  };
-  document.getElementById("clearLog").onclick=function(){trial=0;prev=null;document.getElementById("log").innerHTML='<tr><td colspan="7" style="opacity:.6">No brews yet. Press Brew!</td></tr>';};
+      tr.innerHTML="<td>"+trial+"</td><td>"+g+"</td><td>"+TL[t]+"</td><td>"+m+"</td><td>"+fmt(time)+"</td><td><span class='swatch' style='background:"+COL[level-1]+"'></span>"+level+"</td><td>"+fair+"</td>";tbd.appendChild(tr);prev=cur;
+      trials.push({n:trial,g:g,t:t,m:m,level:level,time:time});drawChart();}
+  }
+  document.getElementById("brewGo").onclick=function(){brew(4000)};
+  document.getElementById("autoTest").onclick=function(){if(busy)return;var seq=["coarse","medium","fine"],i=0;
+    t="hot";setSeg(segT,"hot");ms.value=15;document.getElementById("mOut").textContent="15";
+    (function next(){if(i>=seq.length){document.getElementById("graph").scrollIntoView({behavior:"smooth"});return;}g=seq[i++];setSeg(segG,g);brew(1600,next);})();};
+  document.getElementById("clearLog").onclick=function(){if(busy)return;trial=0;prev=null;trials=[];document.getElementById("log").innerHTML='<tr><td colspan="7" style="opacity:.6">No brews yet. Press Brew!</td></tr>';drawChart();};
+
+  /* chart */
+  function drawChart(){var svg=document.getElementById("chart"),W=640,H=340,L=56,R=16,T=20,B=70,cw=W-L-R,ch=H-T-B;
+    var h='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#fff"/>';
+    for(var y=0;y<=5;y++){var yy=T+ch-ch*y/5;h+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#DDD1BF" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+(L-10)+'" y="'+(yy+5)+'" text-anchor="end" font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#3B2314">'+y+'</text>';}
+    h+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ch)+'" stroke="#3B2314" stroke-width="3"/><line x1="'+L+'" y1="'+(T+ch)+'" x2="'+(W-R)+'" y2="'+(T+ch)+'" stroke="#3B2314" stroke-width="3"/>';
+    h+='<text transform="translate(16 '+(T+ch/2)+') rotate(-90)" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#3B2314">Colour score (1–5)</text>';
+    h+='<text x="'+(L+cw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#3B2314">Trial (grind · temperature · mass)</text>';
+    var show=trials.slice(-10);
+    if(!show.length)h+='<text x="'+(L+cw/2)+'" y="'+(T+ch/2)+'" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="18" fill="#B3470C">Brew some coffee to see your graph!</text>';
+    var slot=cw/Math.max(show.length,1),bw=Math.min(70,slot*.62);
+    show.forEach(function(d,i){var x=L+slot*i+(slot-bw)/2,bh=ch*d.level/5,y=T+ch-bh;
+      h+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="6" fill="'+COL[d.level-1]+'" stroke="#3B2314" stroke-width="2.5"><animate attributeName="height" from="0" to="'+bh+'" dur=".5s"/><animate attributeName="y" from="'+(T+ch)+'" to="'+y+'" dur=".5s"/></rect>';
+      h+='<text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-family="Caprasimo,serif" font-size="16" fill="#3B2314">'+d.level+'</text>';
+      var cx=x+bw/2;h+='<text x="'+cx+'" y="'+(T+ch+18)+'" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="12" fill="#3B2314">#'+d.n+' '+d.g+'</text><text x="'+cx+'" y="'+(T+ch+33)+'" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" fill="#6B3A1E">'+TL[d.t]+' · '+d.m+' g</text>';});
+    svg.innerHTML=h;pattern();}
+  function pattern(){var p=document.getElementById("pattern");if(!trials.length){p.className="feedback";p.textContent="No data yet.";return;}
+    var by={};trials.forEach(function(d){if(d.t==="hot"&&d.m===15)by[d.g]=d.level;});
+    if(by.fine!=null&&by.medium!=null&&by.coarse!=null){p.className="feedback ok";p.innerHTML="📈 Fair grind test found! Coarse = "+by.coarse+", medium = "+by.medium+", fine = "+by.fine+". As the grind gets <b>finer</b>, the colour score goes <b>up</b> (darker). Can you explain why?";}
+    else{p.className="feedback";p.textContent="You have "+trials.length+" trial"+(trials.length>1?"s":"")+". To see the grind pattern, brew coarse, medium and fine at 92 °C with 15 g (or press ⚡).";}}
+  drawChart();
+
+  /* conclusion checklist */
+  var cta=["c1","c2","c3"].map(function(id){return document.getElementById(id)});
+  function chk(){var v=cta.map(function(x){return x.value}).join(" ").toLowerCase();document.querySelectorAll("#cCheck li").forEach(function(li){li.classList.toggle("hit",new RegExp(li.dataset.k).test(v));});}
+  cta.forEach(function(x){x.addEventListener("input",chk)});setTimeout(chk,60);
 })();
 </script>
 

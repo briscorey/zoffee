@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/style.css">
 
 </head>
-<body class="ch-quiz" data-page="quiz" data-words="solvent,filtrate,residue,filter paper,dissolved,extraction">
+<body class="ch-quiz" data-page="quiz" data-words="solvent,solute,filtrate,residue,filter paper,dissolved,extraction,mixture,insoluble,diffusion,evaporation,settling">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -26,55 +26,147 @@
 <main id="main">
 
 <style>
+/* ---- exit ticket ---- */
 .ticket{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;font-size:1.05rem}
 .ticket .bx{border:2.5px solid var(--brown);border-radius:14px;padding:10px 12px;background:var(--white);box-shadow:var(--shadow-s);text-align:center}
-.ticket select{font:800 1rem var(--body);color:var(--brown);border:2.5px dashed var(--brown);border-radius:10px;padding:6px;background:var(--yellow-l)}
-.ticket select.good{background:#D6F5C2;border-style:solid}.ticket select.bad{background:#FFD3CC}
-.qbox{max-width:780px;margin:0 auto}
+.ticket select,.cloze select{font:800 1rem var(--body);color:var(--brown);border:2.5px dashed var(--brown);border-radius:10px;padding:5px;background:var(--yellow-l);max-width:100%}
+.ticket select.good,.cloze select.good{background:#D6F5C2;border-style:solid}.ticket select.bad,.cloze select.bad{background:#FFD3CC}
+/* ---- round headers ---- */
+.round{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:var(--cream);border-radius:999px;padding:4px 14px 4px 4px;font-weight:800;font-size:.85rem;letter-spacing:1px}
+.round i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--brown);font-family:var(--head);font-size:1rem}
+.scorechip{font-family:var(--head);font-size:1.3rem;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:6px 14px;box-shadow:var(--shadow-s);display:inline-block}
+/* ---- cloze ---- */
+.cloze p{font-size:1.15rem;line-height:2.3;margin:0}
+.bankrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bankrow span{background:var(--pink-l);border:2px solid var(--brown);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.9rem}
+/* ---- match ---- */
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mbtn{background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:10px 12px;font:700 .98rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s);text-align:left;min-height:52px}
+.mbtn small{display:block;font-weight:800;color:var(--rust)}
+.mbtn.sel{background:var(--yellow);transform:translateY(-2px)}
+.mbtn.done{cursor:default;box-shadow:none;opacity:.95}
+.mbtn.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (max-width:620px){.match{grid-template-columns:1fr 1fr}.mbtn{font-size:.88rem;padding:8px}}
+/* ---- spot the separation ---- */
+.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.spot{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.spot{grid-template-columns:1fr}}
+.spotc{background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.spotc img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:2.5px solid var(--brown)}
+.spotc .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.spotc .b h3{font-size:1.15rem;margin:0}
+.spotc .ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.spotc .ch button{background:var(--cream);border:2px solid var(--brown);border-radius:10px;padding:6px 4px;font:800 .8rem var(--body);color:var(--brown);cursor:pointer}
+.spotc .ch button.right{background:#C9F0A6}.spotc .ch button.wrong{background:#FFC9C2}
+.spotc .why{font-size:.85rem;font-weight:600;display:none}
+.spotc.done .why{display:block}
+/* ---- big quiz (quiz show) ---- */
+.qshow{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;max-width:980px;margin:0 auto}
+@media (max-width:760px){.qshow{grid-template-columns:1fr}.side{flex-direction:row!important;justify-content:space-around;align-items:center}}
+.side{display:flex;flex-direction:column;gap:14px;align-items:center;background:var(--white);border:2.5px solid var(--brown);border-radius:20px;box-shadow:var(--shadow-s);padding:14px}
+.side .lbl{font-weight:800;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;text-align:center}
+.streak{font-family:var(--head);font-size:1.8rem;text-align:center}
+.levels{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+.levels button{background:var(--white);border:3px solid var(--brown);border-radius:16px;padding:10px 16px;font:800 1rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s);text-align:left}
+.levels button small{display:block;font-weight:600;font-size:.8rem}
+.levels button.on{transform:translateY(-3px);box-shadow:5px 5px 0 var(--brown)}
+.levels button[data-l=core].on{background:#D6F5C2}.levels button[data-l=challenge].on{background:#FFF0BF}.levels button[data-l=extension].on{background:#FFD3CC}
 .qprog{display:flex;gap:5px;margin-bottom:16px}
-.qprog i{flex:1;height:10px;border-radius:999px;background:var(--tan);border:1.5px solid var(--brown)}
+.qprog i{flex:1;height:12px;border-radius:999px;background:var(--tan);border:1.5px solid var(--brown)}
 .qprog i.ok{background:#7BC94A}.qprog i.no{background:#F07A6A}.qprog i.cur{background:var(--pink)}
-.qcard{background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow);padding:26px}
-.qcard h3{font-size:1.5rem}
-.qcard .opts{flex-direction:column}
-.qcard .opt{text-align:left;width:100%}
+.qcard{background:var(--white);border:3px solid var(--brown);border-radius:24px;box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
+.qcard:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--rainbow)}
+.qcard h3{font-size:1.45rem;margin-top:8px}
+.abcd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:620px){.abcd{grid-template-columns:1fr}}
+.abcd button{display:flex;align-items:center;gap:12px;text-align:left;border:3px solid var(--brown);border-radius:16px;padding:12px;font:700 1rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s);transition:transform .1s}
+.abcd button:hover{transform:translate(-2px,-2px)}
+.abcd button b{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--white);border:2.5px solid var(--brown);display:grid;place-items:center;font-family:var(--head);font-size:1.2rem}
+.abcd button:nth-child(1){background:#FFD9BF}.abcd button:nth-child(2){background:#C9EEEA}.abcd button:nth-child(3){background:#FFEDB0}.abcd button:nth-child(4){background:#D4E0FF}
+.abcd button.right{background:#9EE07A!important;outline:4px solid #2E7D10}
+.abcd button.wrong{background:#FF9C8F!important;opacity:.85}
+.abcd button.dim{opacity:.45}
 .explain{display:none;margin-top:14px;background:var(--cream);border:2px dashed var(--brown);border-radius:12px;padding:10px 14px;font-weight:600}
-.explain.show{display:block}
-.cert{background:#fff;border:10px double var(--brown);border-radius:24px;padding:34px;text-align:center;position:relative;max-width:820px;margin:0 auto}
-.cert h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--orange)}
-.cert .nm{font-family:var(--head);font-size:clamp(2rem,5vw,3.2rem);border-bottom:3px solid var(--brown);display:inline-block;min-width:60%;margin:10px 0}
-.cert .seal{position:absolute;right:24px;bottom:20px;width:110px;height:110px;border-radius:50%;background:var(--yellow);border:4px solid var(--brown);display:grid;place-items:center;font-family:var(--head);transform:rotate(-12deg);line-height:1.1;font-size:1rem}
-@media print{.cert{border-width:10px;margin-top:40px}.page-hero,section.block:not(#certSec){display:none}}
+.explain.show{display:block;animation:pop .3s}
+/* ---- results ---- */
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.results .stat small{display:block;font-weight:800;margin-top:6px}
+.results .stat .bar{height:10px;border-radius:999px;background:var(--tan);border:1.5px solid var(--brown);margin-top:8px;overflow:hidden}
+.results .stat .bar i{display:block;height:100%;background:var(--pink)}
+/* ---- certificate ---- */
+.cert{background:#fff;border:6px solid var(--brown);border-radius:28px;padding:40px 34px 34px;text-align:center;position:relative;max-width:860px;margin:0 auto;box-shadow:0 0 0 10px #FFCC33,0 0 0 16px var(--brown),0 0 0 22px #33B5AE,0 0 0 28px var(--brown);overflow:hidden}
+.cert:before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background:var(--rainbow)}
+.cert:after{content:"";position:absolute;inset:auto 0 0 0;height:16px;background:var(--rainbow)}
+.cert h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--orange);-webkit-text-stroke:1px var(--brown)}
+.cert .nm{font-family:var(--head);font-size:clamp(2rem,5vw,3.2rem);border-bottom:3px dashed var(--brown);display:inline-block;min-width:60%;margin:10px 0}
+.cert .seal{position:absolute;right:26px;bottom:30px;width:118px;height:118px;transform:rotate(-12deg)}
+.cert .cupart{position:absolute;left:24px;bottom:28px;width:110px}
+.cert .lvlbadge{display:inline-block;border:2.5px solid var(--brown);border-radius:999px;padding:3px 14px;font-weight:800;margin-top:4px}
+@media (max-width:620px){.cert .seal,.cert .cupart{position:static;display:inline-block;width:90px;margin:8px}.cert{padding:30px 16px}}
+@media print{
+  body{background:#fff!important}
+  .page-hero,section.block:not(#certSec),.scrollbar,.wb-fab{display:none!important}
+  .cert{margin-top:50px;box-shadow:0 0 0 10px #FFCC33,0 0 0 16px #3B2314,0 0 0 22px #33B5AE,0 0 0 28px #3B2314;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 
 <section class="page-hero">
   <span class="blob" style="width:420px;height:420px;right:-140px;top:-160px"></span>
+  <span class="confet" style="width:22px;height:22px;background:#FFCC33;left:46%;top:16%"></span>
+  <span class="confet" style="width:16px;height:26px;background:#33B5AE;left:56%;top:70%;animation-delay:1s"></span>
+  <span class="confet" style="width:26px;height:14px;background:#B6E04C;right:8%;bottom:12%;animation-delay:2s"></span>
   <div class="wrap">
     <div>
       <div class="num">✓</div>
-      <div class="kicker">Wrap-up</div>
-      <h1>Exit Ticket &amp; Quiz</h1>
-      <p class="lead">Show what you know! Finish the exit ticket, then take the quiz to earn your <b>Junior Barista Scientist</b> certificate.</p>
+      <div class="kicker">Wrap-up · Show what you know</div>
+      <h1>Exit Ticket &amp; Quiz Show</h1>
+      <p class="lead">Five fun rounds, one big quiz and a certificate to print! Answer in English, and use the 中文 word bank 词汇 if you need help.</p>
     </div>
-    <div class="art"><svg viewBox="0 0 200 200" width="230" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="#FFCC33" stroke="#3B2314" stroke-width="6"/><text x="100" y="92" text-anchor="middle" font-family="Caprasimo,serif" font-size="30" fill="#3B2314">JUNIOR</text><text x="100" y="124" text-anchor="middle" font-family="Caprasimo,serif" font-size="24" fill="#3B2314">BARISTA</text><text x="100" y="150" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="16" fill="#3B2314">SCIENTIST ☕</text></svg></div>
+    <div class="art"><svg viewBox="0 0 220 220" width="250" aria-hidden="true">
+      <g class="wobble"><circle cx="110" cy="110" r="96" fill="#FFCC33" stroke="#3B2314" stroke-width="6"/>
+      <circle cx="110" cy="110" r="78" fill="none" stroke="#3B2314" stroke-width="3" stroke-dasharray="6 6"/>
+      <text x="110" y="98" text-anchor="middle" font-family="Caprasimo,serif" font-size="30" fill="#3B2314">JUNIOR</text>
+      <text x="110" y="128" text-anchor="middle" font-family="Caprasimo,serif" font-size="24" fill="#C8246F">BARISTA</text>
+      <text x="110" y="154" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="16" fill="#3B2314">SCIENTIST ☕</text></g>
+      <g fill="#3B2314"><polygon points="20,40 26,52 40,52 29,60 33,74 20,66 7,74 11,60 0,52 14,52"/><polygon points="196,170 201,180 212,180 203,186 206,197 196,190 186,197 189,186 180,180 191,180"/></g>
+    </svg></div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Exit Ticket</span><h2>Q1 · Label the diagram</h2><p class="intro">Choose from: <b>solvent · filtrate · residue · filter paper</b></p></div><div data-wordbank="solvent,filtrate,residue,filter paper"></div></div>
-    <div class="card">
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h3>How to use this page · 怎么用</h3>
+        <ul>
+          <li><label><input type="checkbox"> <span><b>Round 1:</b> finish the <b>Exit Ticket</b> (label the diagram + 2 short answers).</span></label></li>
+          <li><label><input type="checkbox"> <span><b>Rounds 2–4:</b> Fill the gaps, Match the pairs, Spot the separation.</span></label></li>
+          <li><label><input type="checkbox"> <span><b>Round 5:</b> pick a level 🟢 🟡 🔴 and play the <b>Big Coffee Quiz</b>. Score 75% or more to unlock your <b>certificate</b>!</span></label></li>
+          <li><label><input type="checkbox"> <span>Check <b>My results</b> and the <b>Revision checklist</b> at the bottom.</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="round"><i>1</i>EXIT TICKET</span><h2 style="margin-top:10px">Q1 · Label the <span class="hl">diagram</span></h2><p class="intro">Choose from: <b>solvent · filtrate · residue · filter paper</b></p></div><div data-wordbank="solvent,filtrate,residue,filter paper"></div></div>
+    <div class="card top-band">
       <div class="ticket" id="ticket">
         <div class="bx" style="background:var(--orange)">Ground coffee</div>+
-        <div class="bx">hot water<br>① <select data-a="solvent"></select></div>→
+        <div class="bx">hot water<br>① <select data-a="solvent" aria-label="Label 1"></select></div>→
         <div class="bx" style="background:var(--teal);color:#fff">Extraction</div>→
-        <div class="bx">② <select data-a="filter paper"></select></div>→
+        <div class="bx">② <select data-a="filter paper" aria-label="Label 2"></select></div>→
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="bx">③ <select data-a="residue"></select><br><small>too big</small></div>
-          <div class="bx">④ <select data-a="filtrate"></select><br><small>small enough</small></div>
+          <div class="bx" style="background:var(--yellow-l)">③ <select data-a="residue" aria-label="Label 3"></select><br><small>too big</small></div>
+          <div class="bx" style="background:var(--blue-l)">④ <select data-a="filtrate" aria-label="Label 4"></select><br><small>small enough</small></div>
         </div>
       </div>
-      <div class="controls"><button class="btn" id="tkCheck">✔ Check my labels</button><span class="feedback" id="tkMsg" style="margin:0"></span></div>
+      <div class="controls"><button class="btn" id="tkCheck">✔ Check my labels</button><span class="scorechip" id="tkScore">0 / 4</span><span class="feedback" id="tkMsg" style="margin:0"></span></div>
     </div>
     <div class="grid g2" style="margin-top:26px">
       <div class="card tint"><h3>Q2 · Why does coffee stay brown after filtering?</h3>
@@ -91,29 +183,114 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Quiz</span><h2>The Big Coffee Quiz 🏆</h2><p class="intro">12 questions. Score <b>9 or more</b> to unlock your certificate!</p></div></div>
-    <div class="qbox">
-      <div class="qprog" id="qprog"></div>
-      <div class="qcard" id="qcard"></div>
+    <div class="sec-head"><div><span class="round"><i>2</i>FILL THE GAPS</span><h2 style="margin-top:10px">How filter coffee <span class="hl">works</span></h2><p class="intro">Choose the right science word for each gap. Each word is used <b>once</b>.</p></div><div data-wordbank="mixture,solvent,solute,extraction,insoluble"></div></div>
+    <div class="card cloze top-band">
+      <div class="bankrow" id="clozeBank"></div>
+      <p id="clozeText">
+        Ground coffee is a <select data-a="mixture"></select>.
+        Hot water is the <select data-a="solvent"></select>.
+        The flavour and caffeine are <select data-a="solutes"></select> that <select data-a="dissolve"></select> in the hot water. This step is called <select data-a="extraction"></select>.
+        Next, the <select data-a="filter paper"></select> lets small particles through its tiny gaps.
+        The grounds are <select data-a="insoluble"></select>, so they stay behind as the <select data-a="residue"></select>.
+        The coffee that drips into the cup is the <select data-a="filtrate"></select>. ☕
+      </p>
+      <div class="controls"><button class="btn" id="clozeCheck">✔ Check</button><button class="btn light sm" id="clozeReset">↺ Reset</button><span class="scorechip" id="clozeScore">0 / 9</span><span class="feedback" id="clozeMsg" style="margin:0"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="round"><i>3</i>MATCH THE PAIRS</span><h2 style="margin-top:10px">Match the <span class="hl">pairs</span> 🧩</h2><p class="intro">Tap a word on the left, then tap its partner on the right. A first-try match scores a point.</p></div></div>
+    <div class="controls" style="margin:0 0 14px"><div class="seg" id="matchMode"><button data-v="mean" class="on">Word ↔ Meaning</button><button data-v="zh">English ↔ 中文</button></div><button class="btn light sm" id="matchReset">↺ Shuffle &amp; restart</button><span class="scorechip" id="matchScore">0 / 6</span></div>
+    <div class="match" id="match"><div class="col" id="mL"></div><div class="col" id="mR"></div></div>
+    <p class="feedback" id="matchMsg"></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="round"><i>4</i>PICTURE ROUND</span><h2 style="margin-top:10px">Spot the <span class="hl">separation</span> 🔎</h2><p class="intro">Look at each photo. Which separation technique is happening?</p></div><span class="scorechip" id="spotScore">0 / 6</span></div>
+    <div class="spot" id="spot"></div>
+    <p class="feedback" id="spotMsg"></p>
+  </div>
+</section>
+
+<section class="block" id="quizSec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="round"><i>5</i>THE BIG COFFEE QUIZ</span><h2 style="margin-top:10px">Quiz <span class="hl">Show</span> 🏆</h2><p class="intro">Choose your level. Score <b>75% or more</b> to unlock your certificate!</p></div></div>
+    <div class="levels" id="levels">
+      <button data-l="core" class="on">🟢 Core<small>12 questions · the key ideas</small></button>
+      <button data-l="challenge">🟡 Challenge<small>8 questions · use your ideas</small></button>
+      <button data-l="extension">🔴 Extension<small>8 questions · think like a scientist</small></button>
+    </div>
+    <div class="qshow">
+      <div class="side">
+        <div>
+          <div class="lbl">Your cup</div>
+          <svg viewBox="0 0 120 120" width="120" aria-label="Coffee cup filling up with your score">
+            <defs><clipPath id="cupIn"><path d="M20 30h72l-8 66a10 10 0 0 1-10 9H38a10 10 0 0 1-10-9z"/></clipPath></defs>
+            <g clip-path="url(#cupIn)"><rect x="10" y="30" width="90" height="80" fill="#FFF8EC"/><rect id="cupLvl" x="10" y="110" width="90" height="0" fill="#7A3E18" style="transition:y .6s,height .6s"/></g>
+            <path d="M20 30h72l-8 66a10 10 0 0 1-10 9H38a10 10 0 0 1-10-9z" fill="none" stroke="#3B2314" stroke-width="5"/>
+            <path d="M90 44c22 0 22 34-4 34" fill="none" stroke="#3B2314" stroke-width="5"/>
+            <g class="steam" fill="none" stroke="#C8246F" stroke-width="4" stroke-linecap="round" id="cupSteam" style="opacity:0"><path d="M45 22c-6-6 6-10 0-18"/><path d="M60 22c-6-6 6-10 0-18"/><path d="M75 22c-6-6 6-10 0-18"/></g>
+          </svg>
+        </div>
+        <div><div class="lbl">Score</div><div class="streak" id="sideScore">0</div></div>
+        <div><div class="lbl">Streak</div><div class="streak" id="streak">🔥 0</div></div>
+      </div>
+      <div>
+        <div class="qprog" id="qprog"></div>
+        <div class="qcard" id="qcard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">📊 My results</span><h2 style="margin-top:8px">My <span class="hl">results</span></h2><p class="intro">Your best scores are saved on this device only.</p></div><button class="btn light sm" id="clearRes">🗑 Clear my results</button></div>
+    <div class="results" id="results"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="takeaways">
+      <h2>✅ Revision checklist · 复习清单</h2>
+      <p style="margin-top:-4px">Can you explain each of these to a partner? If not, go back to that chapter.</p>
+      <ol>
+        <li>A <b>mixture</b> has parts that can be separated. Ground coffee has <b>soluble</b> and <b>insoluble</b> parts. <a href="science.html" style="color:var(--yellow)">Ch. 3</a></li>
+        <li><b>Solvent</b> (hot water) + <b>solutes</b> (flavour, caffeine) = a <b>solution</b>. This step is <b>extraction</b>.</li>
+        <li><b>Filtration</b>: the <b>residue</b> stays in the paper and the <b>filtrate</b> passes through.</li>
+        <li>Filters <b>can't</b> remove <b>dissolved</b> substances. <b>Evaporation</b> can.</li>
+        <li><b>Diffusion</b>: smell particles spread from many to few. Hotter = faster. <a href="hook.html" style="color:var(--yellow)">Ch. 1</a></li>
+        <li><b>Settling</b> + <b>decanting</b> (Turkish coffee) work with no filter. <a href="history.html" style="color:var(--yellow)">Ch. 2</a></li>
+        <li><b>Roasting</b> is a <b>chemical change</b>: new substances form, and it can't be undone. <a href="bean.html" style="color:var(--yellow)">Bonus</a></li>
+        <li>Every coffee hides a separation: paper, mesh, pressure, settling or evaporation. <a href="types.html" style="color:var(--yellow)">Ch. 4</a></li>
+        <li>A <b>fair test</b> changes only <b>one</b> thing. <a href="lab.html" style="color:var(--yellow)">Lab</a></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section class="block" id="certSec" style="display:none">
   <div class="wrap">
-    <div class="no-print" style="text-align:center;margin-bottom:20px">
-      <label style="font-weight:800">Type your name for the certificate: <input id="nameIn" style="font:700 1.1rem var(--body);border:2.5px solid var(--brown);border-radius:10px;padding:8px 12px;margin-left:6px"></label>
-      <button class="btn" onclick="window.print()" style="margin-left:8px">🖨 Print certificate</button>
+    <div class="no-print" style="text-align:center;margin-bottom:34px">
+      <label style="font-weight:800">Type your name for the certificate: <input id="nameIn" style="font:700 1.1rem var(--body);border:2.5px solid var(--brown);border-radius:10px;padding:8px 12px;margin-left:6px;max-width:100%"></label>
+      <button class="btn" onclick="window.print()" style="margin-left:8px;margin-top:8px">🖨 Print certificate</button>
     </div>
     <div class="cert">
-      <div style="font-weight:800;letter-spacing:3px">☕ ZOFFEE · THE SCIENCE OF THE CUP ☕</div>
+      <div style="font-weight:800;letter-spacing:3px;margin-top:6px">☕ ZOFFEE · THE SCIENCE OF THE CUP ☕</div>
       <h2>Certificate of Awesome Science</h2>
-      <p style="font-size:1.2rem;margin:0">This certifies that</p>
+      <p style="font-size:1.2rem;margin:0">This certifies that · 兹证明</p>
       <div class="nm" id="nameOut">Your Name</div>
-      <p style="font-size:1.15rem">is a <b>Junior Barista Scientist</b> who can explain how <b>extraction</b> and <b>filtration</b> separate a mixture to make the perfect cup of coffee.</p>
-      <p style="font-weight:800">Quiz score: <span id="certScore"></span> · <span id="certDate"></span></p>
+      <p style="font-size:1.15rem;max-width:600px;margin:6px auto 10px">is a <b>Junior Barista Scientist</b> who can explain how <b>extraction</b> and <b>filtration</b> separate a mixture to make the perfect cup of coffee.</p>
+      <div class="lvlbadge" id="certLevel">🟢 Core level</div>
+      <p style="font-weight:800;margin-top:10px">Quiz score: <span id="certScore"></span> · <span id="certDate"></span></p>
       <p style="font-family:var(--head);font-size:1.3rem;margin:16px 0 0">Mr. Zocchi</p><p style="margin:0;font-size:.9rem">Grade 6 Science</p>
-      <div class="seal">TOP<br>BARISTA<br>★★★</div>
+      <svg class="cupart" viewBox="0 0 120 110" aria-hidden="true"><g class="steam" fill="none" stroke="#F07A2E" stroke-width="4" stroke-linecap="round"><path d="M40 26c-6-6 6-10 0-18"/><path d="M58 26c-6-6 6-10 0-18"/><path d="M76 26c-6-6 6-10 0-18"/></g><ellipse cx="58" cy="100" rx="50" ry="8" fill="#fff" stroke="#3B2314" stroke-width="4"/><path d="M20 34h76v26a38 34 0 0 1-76 0z" fill="#fff" stroke="#3B2314" stroke-width="4"/><path d="M22 50h72" stroke="#33B5AE" stroke-width="6"/><path d="M25 62h66" stroke="#FFCC33" stroke-width="6"/><ellipse cx="58" cy="34" rx="38" ry="6" fill="#6B3A1E" stroke="#3B2314" stroke-width="3"/><path d="M96 40c18 0 18 26-2 26" fill="none" stroke="#3B2314" stroke-width="4"/></svg>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 70,16 87,10 90,27 107,30 101,47 116,57 104,70 112,86 95,90 93,107 76,103 66,118 55,105 39,114 34,97 17,95 22,79 8,68 21,57 13,41 30,37 31,20 48,24" fill="#FFCC33" stroke="#3B2314" stroke-width="4"/><circle cx="60" cy="60" r="34" fill="#C8246F" stroke="#3B2314" stroke-width="3"/><text x="60" y="56" text-anchor="middle" font-family="Caprasimo,serif" font-size="15" fill="#fff">TOP</text><text x="60" y="73" text-anchor="middle" font-family="Caprasimo,serif" font-size="13" fill="#fff">BARISTA</text><text x="60" y="88" text-anchor="middle" font-size="11" fill="#FFCC33">★★★</text></svg>
     </div>
   </div>
 </section>
@@ -130,13 +307,74 @@
 
 <script>
 (function(){
-  /* exit ticket */
+  /* ---------- results store ---------- */
+  var RK="zoffee-quiz-results";
+  function getR(){try{return JSON.parse(zStore(RK)||"{}")||{}}catch(e){return {}}}
+  function saveR(k,s,t){var r=getR(),old=r[k];if(!old||s/t>=old[0]/old[1])r[k]=[s,t];try{zStore(RK,JSON.stringify(r))}catch(e){}drawR();}
+  var RL=[["ticket","📝 Exit ticket"],["cloze","✏️ Fill the gaps"],["match","🧩 Match the pairs"],["spot","🔎 Spot the separation"],["core","🟢 Quiz: Core"],["challenge","🟡 Quiz: Challenge"],["extension","🔴 Quiz: Extension"]];
+  function drawR(){var r=getR(),b=document.getElementById("results");b.innerHTML="";RL.forEach(function(x){var v=r[x[0]],pct=v?Math.round(v[0]/v[1]*100):0;
+    var d=document.createElement("div");d.className="stat";d.innerHTML='<div class="n">'+(v?v[0]+"/"+v[1]:"–")+'</div><small>'+x[1]+'</small><div class="bar"><i style="width:'+pct+'%"></i></div>';b.appendChild(d);});}
+  drawR();
+  document.getElementById("clearRes").onclick=function(){try{zStore(RK,"{}")}catch(e){}drawR();};
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- 1. exit ticket ---------- */
   var W=["solvent","filtrate","residue","filter paper"];
   document.querySelectorAll("#ticket select").forEach(function(s){s.innerHTML='<option value="">______</option>'+W.map(function(w){return '<option>'+w+'</option>'}).join("");s.onchange=function(){s.classList.remove("good","bad")};});
   document.getElementById("tkCheck").onclick=function(){var r=0;document.querySelectorAll("#ticket select").forEach(function(s){var ok=s.value===s.dataset.a;s.classList.add(ok?"good":"bad");if(ok)r++;});
+    document.getElementById("tkScore").textContent=r+" / 4";saveR("ticket",r,4);
     var m=document.getElementById("tkMsg");m.className="feedback "+(r===4?"ok":"no");m.textContent=r===4?"🎉 4/4, perfect labels!":r+"/4. Fix the red labels.";};
-  /* quiz */
-  var Q=[["About how much of a cup of coffee is water?",["About 50%","About 75%","About 98–99%","About 10%"],2,"Only 1–2% is dissolved coffee, but it gives all the flavour and colour!"],
+
+  /* ---------- 2. cloze ---------- */
+  var CW=["mixture","solvent","solutes","dissolve","extraction","filter paper","insoluble","residue","filtrate"];
+  document.getElementById("clozeBank").innerHTML=shuffle(CW).map(function(w){return "<span>"+w+"</span>"}).join("");
+  var opts='<option value="">______</option>'+CW.slice().sort().map(function(w){return '<option>'+w+'</option>'}).join("");
+  var cs=document.querySelectorAll("#clozeText select");cs.forEach(function(s,i){s.innerHTML=opts;s.setAttribute("aria-label","Gap "+(i+1));s.onchange=function(){s.classList.remove("good","bad")};});
+  document.getElementById("clozeCheck").onclick=function(){var r=0,blank=0;cs.forEach(function(s){if(!s.value){blank++;return;}var ok=s.value===s.dataset.a;s.classList.add(ok?"good":"bad");if(ok)r++;});
+    var m=document.getElementById("clozeMsg");
+    if(blank){m.className="feedback no";m.textContent="Fill all 9 gaps first ("+blank+" left).";return;}
+    document.getElementById("clozeScore").textContent=r+" / 9";saveR("cloze",r,9);
+    m.className="feedback "+(r===9?"ok":"no");m.textContent=r===9?"🌟 9/9! You can explain filter coffee like a scientist.":r+"/9. Change the red words and check again.";};
+  document.getElementById("clozeReset").onclick=function(){cs.forEach(function(s){s.value="";s.classList.remove("good","bad")});document.getElementById("clozeMsg").textContent="";document.getElementById("clozeScore").textContent="0 / 9";};
+
+  /* ---------- 3. match ---------- */
+  var MP={mean:[["solvent","溶剂","the liquid that does the dissolving (hot water)"],["residue","滤渣","the solid left behind in the filter"],["filtrate","滤液","the liquid that passes through the filter"],["diffusion","扩散","particles spreading out from many to few"],["evaporation","蒸发","water turns to gas, leaving the dissolved solid"],["settling","沉降","heavy pieces sink to the bottom"]],
+    zh:[["mixture","","混合物"],["solution","","溶液"],["soluble","","可溶的"],["insoluble","","不溶的"],["filtration","","过滤"],["chemical change","","化学变化"]]};
+  var mode="mean",mSel=null,mScore=0,mDone=0,mTries={},PCOL=["#FFD9BF","#C9EEEA","#FFEDB0","#D4E0FF","#FBDDEA","#E6F5C4"];
+  function buildMatch(){var P=MP[mode];mSel=null;mScore=0;mDone=0;mTries={};document.getElementById("matchScore").textContent="0 / 6";document.getElementById("matchMsg").textContent="";
+    var L=document.getElementById("mL"),R=document.getElementById("mR");L.innerHTML="";R.innerHTML="";
+    shuffle(P.map(function(p,i){return i})).forEach(function(i){var b=document.createElement("button");b.className="mbtn";b.type="button";b.dataset.i=i;b.innerHTML=P[i][0]+(P[i][1]?"<small>"+P[i][1]+"</small>":"");L.appendChild(b);});
+    shuffle(P.map(function(p,i){return i})).forEach(function(i){var b=document.createElement("button");b.className="mbtn";b.type="button";b.dataset.i=i;b.textContent=P[i][2];if(mode==="zh")b.style.fontSize="1.25rem";R.appendChild(b);});
+    L.querySelectorAll(".mbtn").forEach(function(b){b.onclick=function(){if(b.classList.contains("done"))return;L.querySelectorAll(".mbtn").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");mSel=b;};});
+    R.querySelectorAll(".mbtn").forEach(function(b){b.onclick=function(){if(b.classList.contains("done"))return;var m=document.getElementById("matchMsg");
+      if(!mSel){m.className="feedback no";m.textContent="👈 First tap a word on the left.";return;}
+      if(b.dataset.i===mSel.dataset.i){var c=PCOL[mDone%6];[b,mSel].forEach(function(x){x.classList.remove("sel");x.classList.add("done");x.style.background=c;});
+        if(!mTries[b.dataset.i])mScore++;mDone++;mSel=null;document.getElementById("matchScore").textContent=mScore+" / 6";
+        if(mDone===6){saveR("match",mScore,6);m.className="feedback "+(mScore===6?"ok":"no");m.textContent=mScore===6?"🧩 All 6 matched on the first try!":"All matched! "+mScore+"/6 on the first try. Shuffle and try for 6/6!";}
+        else{m.className="feedback";m.textContent="✅ Match!";}}
+      else{mTries[mSel.dataset.i]=1;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");m.className="feedback no";m.textContent="❌ Not a pair. Try again!";}};});}
+  zSeg(document.getElementById("matchMode"),function(v){mode=v;buildMatch();});
+  document.getElementById("matchReset").onclick=buildMatch;buildMatch();
+
+  /* ---------- 4. spot the separation ---------- */
+  var T=["Filtration","Settling & decanting","Evaporation","Extraction + filtration"];
+  var SP=[["tea-bag","Making tea with a tea bag",0,"The bag is a filter: tea leaves are the residue, tea is the filtrate. (Hot water also extracts the flavour!)"],
+    ["turkish","Turkish coffee",1,"No filter! The grounds settle to the bottom and you sip (decant) the liquid off the top."],
+    ["instant","Instant coffee powder",2,"The factory removes the water by evaporation (or freeze-drying), leaving the dissolved coffee as a powder."],
+    ["drying-beds","Coffee beans drying in the sun",2,"The sun makes the water in the beans evaporate."],
+    ["colander","Draining pasta in a colander",0,"The pasta is the residue; the water is the filtrate. Big holes, but still filtration!"],
+    ["cold-brew","Cold brew coffee",3,"Grounds soak in cold water for 12–24 hours (slow extraction), then the drink is filtered."]];
+  var spScore=0,spDone=0,sp=document.getElementById("spot");
+  SP.forEach(function(s){var d=document.createElement("div");d.className="spotc";
+    d.innerHTML='<img src="assets/img/'+s[0]+'.jpg" alt="'+s[1]+'"><div class="b"><h3>'+s[1]+'</h3><div class="ch">'+T.map(function(t,k){return '<button type="button" data-k="'+k+'">'+t+'</button>'}).join("")+'</div><div class="why"></div></div>';
+    d.querySelectorAll("button").forEach(function(b){b.onclick=function(){if(d.classList.contains("done"))return;d.classList.add("done");spDone++;var ok=+b.dataset.k===s[2];
+      b.classList.add(ok?"right":"wrong");d.querySelector('button[data-k="'+s[2]+'"]').classList.add("right");d.querySelector(".why").innerHTML=(ok?"✅ ":"❌ ")+s[3];if(ok)spScore++;
+      document.getElementById("spotScore").textContent=spScore+" / 6";
+      if(spDone===6){saveR("spot",spScore,6);var m=document.getElementById("spotMsg");m.className="feedback "+(spScore>=5?"ok":"no");m.textContent=spScore===6?"🕵️ 6/6! Super separation detective!":spScore+"/6. Read the explanations under each photo.";}};});
+    sp.appendChild(d);});
+
+  /* ---------- 5. big quiz ---------- */
+  var QS={core:[["About how much of a cup of coffee is water?",["About 50%","About 75%","About 98–99%","About 10%"],2,"Only 1–2% is dissolved coffee, but it gives all the flavour and colour!"],
     ["Smell spreading out through a room is called…",["evaporation","diffusion","filtration","settling"],1,"Diffusion: particles spread from where there are many to where there are few."],
     ["Coffee \"beans\" are really…",["beans","seeds","nuts","leaves"],1,"They're the seeds of a cherry-like fruit."],
     ["Roasting coffee is a…",["physical change that can be undone","chemical change","separation","kind of dissolving"],1,"New substances form and it can't be undone. It's irreversible."],
@@ -147,23 +385,46 @@
     ["Which coffee is made by settling and then decanting, with no filter?",["Pour-over","Espresso","Turkish","Instant"],2,"The grounds sink and you sip the liquid off the top."],
     ["Instant coffee powder is made by removing the water using…",["filtration","evaporation","sieving","a magnet"],1,"Evaporation leaves the dissolved coffee behind as a solid."],
     ["Who invented the paper coffee filter in 1908?",["Melitta Bentz","Isaac Newton","A goat herder in Ethiopia","Marie Curie"],0,"She used blotting paper from her son's school book!"],
-    ["Which of these is NOT a limit of filtration?",["It can't remove dissolved substances","A very fine grind can clog it","It removes the gritty grounds"],2,"Removing the grounds is the whole point. It's a benefit, not a limit!"]];
-  var i=0,score=0,res=[],card=document.getElementById("qcard"),prog=document.getElementById("qprog");
-  Q.forEach(function(){prog.appendChild(document.createElement("i"));});
+    ["Which of these is NOT a limit of filtration?",["It can't remove dissolved substances","A very fine grind can clog it","It removes the gritty grounds"],2,"Removing the grounds is the whole point. It's a benefit, not a limit!"]],
+  challenge:[["You have a mixture of sand, salt and water. What is the best order to get the salt back?",["Evaporate first, then filter","Filter to remove the sand, then evaporate the filtrate","Only filter it","Only let it settle"],1,"Filtration removes the insoluble sand. The salt is dissolved, so it passes into the filtrate. Evaporating the water then leaves the salt behind."],
+    ["Cold brew takes 12–24 hours. Why so long?",["Cold water particles move slowly, so extraction is slow","Cold water can't dissolve anything","The filter is slower","The beans are bigger"],0,"Cold particles have less energy, so solutes dissolve much more slowly than in hot water."],
+    ["What could happen if you used coffee ground as fine as flour in a paper filter?",["The coffee would be colourless","The filter could clog and drip very slowly","The paper would dissolve","Nothing at all"],1,"Very fine powder packs tightly and blocks the gaps, so water drips through very slowly."],
+    ["Filter coffee is see-through and brown. It is best described as a…",["solution","pure substance","residue","suspension of grounds"],0,"The flavour, colour and caffeine are dissolved in water, so filter coffee is (mostly) a solution."],
+    ["In a fair test comparing FINE and COARSE grind, what must stay the same?",["The grind size","The mass of coffee, and the volume and temperature of water","Nothing needs to stay the same","Only the cup"],1,"Change only ONE thing (the grind) and keep everything else the same."],
+    ["Roasted beans weigh less than green beans. Why?",["Roasting adds air","Water is driven out of the beans","The beans shrink","Caffeine turns into gas only"],1,"Roasting drives out water, so the beans lose mass (but get bigger!)."],
+    ["Why does French press coffee have more \"sludge\" than pour-over?",["Its metal mesh has bigger holes than paper","It uses cold water","It has no grounds","It uses evaporation"],0,"Tiny bits of grounds can fit through the mesh holes, but not through the much smaller gaps in paper."],
+    ["In salt water, which part is the solute?",["the water","the salt","the beaker","the solution"],1,"The salt is dissolved (the solute). The water is the solvent. Together they make a solution."]],
+  extension:[["A student filters muddy water, but the filtrate is still a little brown. The best explanation is…",["The filter paper had a hole in it, for sure","Some substances are dissolved or are smaller than the gaps, so they pass through","Filtration always fails","Water is brown"],1,"Filtration only traps particles bigger than the gaps. Dissolved substances and very tiny particles pass through."],
+    ["In the kidneys, which part stays in the blood (like the residue)?",["water","salts","blood cells and big proteins","urea"],2,"Blood cells and big proteins are too big to pass through the kidney filter. Water, salts and waste make up the filtrate."],
+    ["If you evaporate ALL the water from a cup of filter coffee, what is left?",["Nothing","Coffee grounds","A brown solid of dissolved coffee","Pure water"],2,"The dissolved coffee solids are left behind. That is how instant coffee is made!"],
+    ["Diffusion happens faster in a hot room because the particles…",["get bigger","have more energy and move faster","stop moving","turn into liquid"],1,"Higher temperature means particles move faster, so they spread out more quickly."],
+    ["Espresso uses high pressure in order to…",["remove the caffeine","push hot water through fine, tightly packed coffee quickly","cool the coffee down","make the coffee settle"],1,"Fine, packed coffee would block the water. Pressure forces the water through in about 25–30 seconds."],
+    ["Why is roasting irreversible, but drying beans in the sun is not a chemical change?",["Roasting makes new substances; drying only removes water","Drying makes new substances","Both make new substances","Neither changes anything"],0,"Roasting is a chemical change (new smell and colour chemicals form). Drying is evaporation, a physical change."],
+    ["Paper filters trap most of a coffee oil called cafestol. Why can paper trap it?",["The oil is dissolved in the water","The oil doesn't dissolve in water, so its droplets get caught in the paper","The oil is a gas","Paper attracts all chemicals"],1,"Oil is insoluble in water. Its droplets stick to and get trapped by the paper fibres."],
+    ["In decaf making, the carbon filter traps caffeine but lets flavour through. This shows that a filter can…",["only trap things by colour","be designed to trap certain particles and let others pass","remove everything from water","only work on solids"],1,"Special filters, like activated carbon, can be chosen to trap particular substances."]]};
+  var lvl="core",Q,i,score,streak,res,card=document.getElementById("qcard"),prog=document.getElementById("qprog"),LET=["A","B","C","D"];
+  var LNAME={core:"🟢 Core level",challenge:"🟡 Challenge level",extension:"🔴 Extension level"};
+  function setCup(){var p=Q.length?score/Q.length:0,h=78*p;var r=document.getElementById("cupLvl");r.setAttribute("y",110-h);r.setAttribute("height",h);document.getElementById("cupSteam").style.opacity=p>=.75?1:0;
+    document.getElementById("sideScore").textContent=score+" / "+Q.length;document.getElementById("streak").textContent="🔥 "+streak;}
+  function start(){Q=QS[lvl];i=0;score=0;streak=0;res=[];prog.innerHTML="";Q.forEach(function(){prog.appendChild(document.createElement("i"))});setCup();show();}
   function show(){prog.querySelectorAll("i").forEach(function(p,k){p.className=k<i?(res[k]?"ok":"no"):k===i?"cur":"";});
     if(i>=Q.length)return end();
-    var q=Q[i],ord=q[1].map(function(_,k){return k}).sort(function(){return Math.random()-.5});
-    card.innerHTML='<div style="font-weight:800;opacity:.7">Question '+(i+1)+' of '+Q.length+' · Score '+score+'</div><h3>'+q[0]+'</h3><div class="opts">'+ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+q[1][k]+'</button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">Next →</button></div>';
-    card.querySelectorAll(".opt").forEach(function(o){o.onclick=function(){if(card.dataset.ans)return;card.dataset.ans=1;var ok=+o.dataset.k===q[2];res[i]=ok;if(ok)score++;
-      o.classList.add(ok?"right":"wrong");card.querySelector('[data-k="'+q[2]+'"]').classList.add("right");
-      var ex=card.querySelector(".explain");ex.innerHTML=(ok?"✅ Correct! ":"❌ Not quite. ")+q[3];ex.classList.add("show");var nb=document.getElementById("qn");nb.style.display="";nb.textContent=i===Q.length-1?"See my score 🏁":"Next →";nb.focus();
+    var q=Q[i],ord=shuffle(q[1].map(function(_,k){return k}));
+    card.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800"><span>'+LNAME[lvl]+'</span><span>Question '+(i+1)+' of '+Q.length+'</span></div><h3>'+q[0]+'</h3><div class="abcd">'+ord.map(function(k,n){return '<button class="opt" type="button" data-k="'+k+'"><b>'+LET[n]+'</b><span>'+q[1][k]+'</span></button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">Next →</button></div>';
+    card.querySelectorAll(".abcd button").forEach(function(o){o.onclick=function(){if(card.dataset.ans)return;card.dataset.ans=1;var ok=+o.dataset.k===q[2];res[i]=ok;
+      if(ok){score++;streak++;var r=o.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,streak>=3?40:20);}else streak=0;setCup();
+      card.querySelectorAll(".abcd button").forEach(function(x){if(+x.dataset.k===q[2])x.classList.add("right");else if(x!==o)x.classList.add("dim");});if(!ok)o.classList.add("wrong");
+      var ex=card.querySelector(".explain");ex.innerHTML=(ok?(streak>=3?"🔥 "+streak+" in a row! ":"✅ Correct! "):"❌ Not quite. ")+q[3];ex.classList.add("show");
+      var nb=document.getElementById("qn");nb.style.display="";nb.textContent=i===Q.length-1?"See my score 🏁":"Next →";nb.focus({preventScroll:true});
       nb.onclick=function(){i++;delete card.dataset.ans;show();};};});}
-  function end(){var pass=score>=9;
-    card.innerHTML='<div style="text-align:center"><div style="font-size:4rem">'+(score===12?"🏆":pass?"🎉":"💪")+'</div><h3>You scored '+score+' / '+Q.length+'</h3><p>'+(pass?"Brilliant! Your certificate is unlocked below. 👇":"So close! Review the chapters and try again. You need 9 to unlock the certificate.")+'</p><button class="btn" id="again">↺ Try again</button></div>';
-    document.getElementById("again").onclick=function(){i=0;score=0;res=[];show();};
-    zStore("zoffee-best",Math.max(score,+(zStore("zoffee-best")||0)));
-    if(pass){var cs=document.getElementById("certSec");cs.style.display="";document.getElementById("certScore").textContent=score+"/12";document.getElementById("certDate").textContent=new Date().toLocaleDateString();setTimeout(function(){cs.scrollIntoView({behavior:"smooth"})},600);}}
-  show();
+  function end(){var need=Math.ceil(Q.length*0.75),pass=score>=need;saveR(lvl,score,Q.length);
+    card.innerHTML='<div style="text-align:center"><div style="font-size:4rem">'+(score===Q.length?"🏆":pass?"🎉":"💪")+'</div><h3>You scored '+score+' / '+Q.length+'</h3><p>'+(pass?"Brilliant! Your certificate is unlocked below. 👇":"So close! You need "+need+" to unlock the certificate. Review the chapters and try again.")+'</p><button class="btn" id="again">↺ Play again</button></div>';
+    if(score===Q.length)zConfetti(null,null,80);
+    document.getElementById("again").onclick=start;
+    if(pass){var cs=document.getElementById("certSec");cs.style.display="";document.getElementById("certScore").textContent=score+"/"+Q.length;document.getElementById("certLevel").textContent=LNAME[lvl];
+      document.getElementById("certDate").textContent=new Date().toLocaleDateString();setTimeout(function(){cs.scrollIntoView({behavior:"smooth"})},700);}}
+  document.querySelectorAll("#levels button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#levels button").forEach(function(x){x.classList.toggle("on",x===b)});lvl=b.dataset.l;delete card.dataset.ans;start();};});
+  start();
   var ni=document.getElementById("nameIn"),no=document.getElementById("nameOut");ni.value=zStore("zoffee-name")||"";if(ni.value)no.textContent=ni.value;
   ni.oninput=function(){no.textContent=ni.value||"Your Name";zStore("zoffee-name",ni.value);};
 })();

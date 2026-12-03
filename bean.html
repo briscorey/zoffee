@@ -62,10 +62,52 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
 @media (max-width:720px){.vs{grid-template-columns:1fr}.vs .mid{font-size:1.6rem}}
 .bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
 .bars i{display:block;width:46px;background:var(--brown);border-radius:8px 8px 0 0;transition:height 1s}
+
+/* ===== v2 additions ===== */
+.lc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+@media (max-width:900px){.lc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.lc{grid-template-columns:1fr}}
+.lcs{background:var(--white);border:2.5px solid var(--brown);border-radius:18px;box-shadow:var(--shadow-s);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.lcs .art{height:120px;display:grid;place-items:center;border-bottom:2.5px solid var(--brown)}
+.lcs .art svg{height:104px}
+.lcs .tx{padding:10px 12px;font-size:.92rem}
+.lcs .tx>b:first-child{display:block;font-size:1.02rem}
+.lcs .when{display:inline-block;margin-top:6px;font-weight:800;font-size:.78rem;background:var(--yellow-l);border:2px solid var(--brown);border-radius:999px;padding:1px 9px}
+.lcs.lit{transform:translateY(-8px) scale(1.03);box-shadow:6px 8px 0 var(--brown);background:var(--yellow-l)}
+.loopnote{text-align:center;font-weight:800;margin-top:14px}
+.tank-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.tank-wrap{grid-template-columns:1fr}}
+.tank{position:relative;height:330px;border:4px solid var(--brown);border-top:0;border-radius:0 0 26px 26px;background:linear-gradient(#BFE7E3 0 16%,#8FD3F0 16% 100%);overflow:hidden;box-shadow:var(--shadow)}
+.tank .surf{position:absolute;left:0;right:0;top:16%;height:4px;background:#fff;opacity:.8}
+.tank .lbl{position:absolute;right:10px;font-weight:800;font-size:.8rem;background:rgba(255,255,255,.85);border:2px solid var(--brown);border-radius:8px;padding:1px 8px}
+.cherry-b{position:absolute;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--brown);transition:top 1.6s cubic-bezier(.3,.7,.4,1),left .6s;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.cherry-b:after{content:"";position:absolute;top:-7px;left:14px;width:4px;height:8px;background:#3B6E11;border-radius:2px}
+.cand{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.cand .cc{display:flex;align-items:center;gap:8px;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;padding:6px 10px;box-shadow:var(--shadow-s);font-weight:700;font-size:.92rem}
+.cand .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--brown);flex-shrink:0}
+.cand select{font:700 .9rem var(--body);border:2px solid var(--brown);border-radius:8px;background:var(--cream);color:var(--brown);padding:3px}
+.cand .cc.good{background:#E3F7D2}.cand .cc.bad{background:#FFE0DA}
+.pflow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.pflow .pb{flex:1 1 130px;border:2.5px solid var(--brown);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow-s);background:var(--white);position:relative}
+.pflow .pb b{display:block}
+.pflow .pb .sep{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 8px;border:2px solid var(--brown);background:var(--yellow)}
+.pflow .ar{align-self:center;font-weight:800;font-size:1.4rem}
+.pc-sorter{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media (max-width:600px){.pc-sorter{grid-template-columns:1fr}}
+.pc-bin{min-height:150px;border:3px dashed var(--brown);border-radius:18px;padding:12px;cursor:pointer}
+.pc-bin h3{margin-bottom:4px}
+.pc-tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:44px}
+.pc-card{background:var(--white);border:2.5px solid var(--brown);border-radius:12px;padding:7px 11px;font:800 .92rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.pc-card.sel{background:var(--yellow);transform:translateY(-3px)}
+.pc-card.good{background:#D6F5C2}.pc-card.bad{background:#FFD3CC}
+.farm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.farm-stats{grid-template-columns:1fr}}
+.goals>div{min-width:0}
+.deco-bean{position:absolute;opacity:.18;pointer-events:none}
 </style>
 
 <section class="page-hero">
-  <span class="blob" style="width:380px;height:380px;right:-100px;bottom:-160px"></span>
+  <span class="blob" style="width:380px;height:380px;right:-100px;bottom:-160px"></span><span class="confet" style="width:22px;height:22px;background:#D7342B;border-radius:50%;left:46%;top:18%"></span><span class="confet" style="width:16px;height:26px;background:#33B5AE;left:6%;bottom:14%;animation-delay:1s"></span><span class="confet" style="width:20px;height:14px;background:#C8246F;left:52%;bottom:20%;animation-delay:2s"></span><span class="confet" style="width:18px;height:18px;background:#1F5EFF;border-radius:50%;left:38%;top:70%;animation-delay:1.5s"></span>
   <div class="wrap">
     <div>
       <div class="num">★</div>
@@ -77,9 +119,28 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
   </div>
 </section>
 
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Inside a Coffee Cherry 🍒</h2><p class="intro">Click each layer of the cherry to find out what it is.</p></div><div data-wordbank="seed,skin,pulp"></div></div>
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h3>Learning goals: by the end of this chapter I can…</h3>
+        <ul>
+          <li><label><input type="checkbox"><span>Name the parts of a coffee cherry and explain that coffee "beans" are <b>seeds</b> 种子</span></label></li>
+          <li><label><input type="checkbox"><span>Describe the life cycle of a coffee plant, from seed to flower to fruit</span></label></li>
+          <li><label><input type="checkbox"><span>Spot the <b>separations</b> 分离 on a coffee farm, including <b>flotation</b> (sorting by density)</span></label></li>
+          <li><label><input type="checkbox"><span>Explain why roasting is a <b>chemical change</b> 化学变化 but grinding is a <b>physical change</b> 物理变化</span></label></li>
+          <li><label><input type="checkbox"><span>Give one way climate change affects coffee farmers</span></label></li>
+        </ul>
+        <p style="margin:10px 0 0;font-size:.9rem"><span class="lvl core">Core</span> <span class="lvl challenge">Challenge</span> <span class="lvl extension">Extension</span> labels show how tricky each activity is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl core">Core</span><h2>Inside a <span class="hl">Coffee Cherry</span> 🍒</h2><p class="intro">Click each layer of the cherry to find out what it is.</p></div><div data-wordbank="seed,skin,pulp"></div></div>
     <div class="grid g21" style="align-items:start">
       <div class="card cherry rise">
         <svg viewBox="0 0 520 360" role="img" aria-label="Cross-section of a coffee cherry">
@@ -110,9 +171,28 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
   </div>
 </section>
 
+
+<section class="block" id="lifecycle">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl core">Core</span><h2>The <span class="hl">Coffee Plant</span> Life Cycle 🌱</h2><p class="intro">A coffee "bean" is a seed, and every seed can grow into a new plant. Press <b>Play</b> to watch one full cycle.</p></div><div data-wordbank="seed,climate"></div></div>
+    <div class="lc" id="lc">
+      <div class="lcs rise"><div class="art" style="background:#EFE0C6"><svg viewBox="0 0 120 110"><ellipse cx="60" cy="96" rx="50" ry="10" fill="#8A5A34"/><ellipse cx="60" cy="70" rx="18" ry="24" fill="#B7C98A" stroke="#3B2314" stroke-width="4"/><path d="M60 48C54 62 66 78 60 94" fill="none" stroke="#3B2314" stroke-width="4"/></svg></div><div class="tx"><b>1 · Seed 种子</b>A coffee seed is planted in soil. Often it's a seed from a coffee cherry, still in its parchment!<br><span class="when">Start</span></div></div>
+      <div class="lcs rise"><div class="art" style="background:#EAF6D8"><svg viewBox="0 0 120 110"><rect x="0" y="86" width="120" height="24" fill="#8A5A34"/><path d="M60 88V40" stroke="#3B6E11" stroke-width="6"/><ellipse cx="44" cy="40" rx="16" ry="9" fill="#6FB43F" stroke="#3B2314" stroke-width="3" transform="rotate(-20 44 40)"/><ellipse cx="76" cy="40" rx="16" ry="9" fill="#6FB43F" stroke="#3B2314" stroke-width="3" transform="rotate(20 76 40)"/></svg></div><div class="tx"><b>2 · Seedling 幼苗</b>The seed sprouts. Its first two round leaves look like a little butterfly.<br><span class="when">a few months</span></div></div>
+      <div class="lcs rise"><div class="art" style="background:#D6F1EE"><svg viewBox="0 0 120 110"><rect x="0" y="94" width="120" height="16" fill="#8A5A34"/><path d="M60 96V20" stroke="#6B3A1E" stroke-width="7"/><g fill="#3E8A1F" stroke="#3B2314" stroke-width="2.5"><ellipse cx="38" cy="34" rx="20" ry="8"/><ellipse cx="82" cy="34" rx="20" ry="8"/><ellipse cx="34" cy="58" rx="24" ry="9"/><ellipse cx="86" cy="58" rx="24" ry="9"/><ellipse cx="32" cy="80" rx="26" ry="9"/><ellipse cx="88" cy="80" rx="26" ry="9"/></g></svg></div><div class="tx"><b>3 · Young tree 小树</b>The plant grows into a bush with shiny dark-green leaves.<br><span class="when">about 3–4 years</span></div></div>
+      <div class="lcs rise"><div class="art" style="background:#FFF6FB"><svg viewBox="0 0 120 110"><path d="M10 70Q60 50 110 70" stroke="#6B3A1E" stroke-width="6" fill="none"/><g fill="#fff" stroke="#3B2314" stroke-width="2.5"><g transform="translate(36 52)"><circle r="6" cy="-10"/><circle r="6" cx="9" cy="-3"/><circle r="6" cx="6" cy="8"/><circle r="6" cx="-6" cy="8"/><circle r="6" cx="-9" cy="-3"/><circle r="4" fill="#FFCC33"/></g><g transform="translate(84 52)"><circle r="6" cy="-10"/><circle r="6" cx="9" cy="-3"/><circle r="6" cx="6" cy="8"/><circle r="6" cx="-6" cy="8"/><circle r="6" cx="-9" cy="-3"/><circle r="4" fill="#FFCC33"/></g></g><text x="104" y="30" font-size="20">🐝</text></svg></div><div class="tx"><b>4 · Flowers 开花</b>White flowers smell like jasmine. Pollen moves between flowers (<b>pollination</b> 授粉) so fruit can grow.<br><span class="when">a few days</span></div></div>
+      <div class="lcs rise"><div class="art" style="background:#FFE1CC"><svg viewBox="0 0 120 110"><path d="M10 40Q60 26 110 40" stroke="#6B3A1E" stroke-width="6" fill="none"/><g stroke="#3B2314" stroke-width="2.5"><circle cx="34" cy="58" r="12" fill="#D7342B"/><circle cx="56" cy="62" r="12" fill="#E8762B"/><circle cx="78" cy="58" r="12" fill="#D7342B"/><circle cx="46" cy="80" r="12" fill="#7DB33F"/><circle cx="70" cy="82" r="12" fill="#D7342B"/></g></svg></div><div class="tx"><b>5 · Cherries 果实</b>Each flower becomes a green cherry, which turns red when it's ripe. Inside are the <b>seeds</b>… and the cycle starts again!<br><span class="when">about 7–9 months</span></div></div>
+    </div>
+    <p class="loopnote">🔁 seed → seedling → young tree → flowers → cherries → seeds</p>
+    <div class="controls" style="justify-content:center"><button class="btn" id="lcPlay">▶ Play the life cycle</button></div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="callout scientist"><span class="ttl">Link to biology</span><p>This is <b>plant reproduction</b>: flower → pollination → fruit → seed. Apples, oranges and tomatoes follow the same pattern. The fruit protects the seeds and helps spread them.</p></div>
+      <div class="callout think"><span class="ttl">Think!</span><p>A farmer plants new coffee bushes today. Why will they wait about <b>3–4 years</b> before they can sell any coffee? What problems could that cause for the farmer?</p></div>
+    </div>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Seed-to-Cup Journey</h2><p class="intro">Seven steps take coffee from the farm to your cup. <b>Which steps are SEPARATIONS?</b> Choose ✔ or ✘ for every step, then check.</p></div><div data-wordbank="separation,evaporate"></div></div>
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl core">Core</span><h2><span class="hl">Seed-to-Cup</span> Journey 🚜</h2><p class="intro">Seven steps take coffee from the farm to your cup. <b>Which steps are SEPARATIONS?</b> Choose ✔ or ✘ for every step, then check.</p></div><div data-wordbank="separation,evaporate"></div></div>
     <div class="steps" id="steps">
       <div class="step" data-a="n"><div class="pic"><img src="assets/img/cherries-tree.jpg" alt="Coffee cherries on a branch"></div><div class="t"><span class="n">1</span>Grow</div><div class="why">Not a separation. The plant is just growing its fruit.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
       <div class="step" data-a="either"><div class="pic"><img src="assets/img/picking.jpg" alt="A hand holding picked coffee cherries"></div><div class="t"><span class="n">2</span>Pick</div><div class="why">Tricky! Pickers choose only the <b>ripe red</b> cherries, so you could call it <b>sorting</b> by hand. Either answer is OK if you explain it.</div><div class="yn"><button data-v="y">✔ Sep.</button><button data-v="n">✘ No</button></div></div>
@@ -128,9 +208,68 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
   </div>
 </section>
 
+
+<section class="block" id="float">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl challenge">Challenge</span><h2>Sink or Float? <span class="hl">The Flotation Sort</span> 🌊</h2><p class="intro">Farmers tip freshly picked cherries into a tank of water. Good, ripe cherries are <b>dense</b> 密度大 and <b>sink</b>. Unripe, overripe, dried-out or insect-damaged cherries are often less dense, so they <b>float</b> and get skimmed off. It's a <b>separation by density</b>!</p></div><div data-wordbank="separation,mass"></div></div>
+    <div class="tank-wrap">
+      <div>
+        <div class="tank" id="tank"><div class="surf"></div><span class="lbl" style="top:4%">🥄 floaters skimmed off</span><span class="lbl" style="bottom:6px">⬇ good cherries sink</span></div>
+        <div class="controls"><button class="btn" id="dropBtn">🍒 Tip the cherries in</button><button class="btn light sm" id="tankReset">↺ Reset</button></div>
+        <p class="feedback" id="tankMsg"></p>
+      </div>
+      <div class="card tint">
+        <h3>1. Predict first!</h3>
+        <p style="margin-bottom:4px;font-size:.95rem">Will each cherry <b>sink</b> or <b>float</b>?</p>
+        <div class="cand" id="cand"></div>
+        <button class="btn sm" id="predCheck">✔ Check my predictions</button>
+        <p class="feedback" id="predMsg"></p>
+        <div class="callout maths" style="margin-top:12px"><span class="ttl">Density 密度</span><p><b>Density = mass ÷ volume</b>. If something is <b>more dense than water</b> it sinks; <b>less dense</b> and it floats. A cherry with an air gap or a dried-up seed has less mass in the same space, so it floats.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="process">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl challenge">Challenge</span><h2>Two Ways to <span class="hl">Process</span> Coffee 🏭</h2><p class="intro">After picking, the fruit must be separated from the seeds. Farmers use two main methods. Each step is a separation technique you already know!</p></div><div data-wordbank="separation,evaporate,pulp"></div></div>
+    <div class="tabs">
+      <div class="tab-btns"><button data-t="w">💧 Washed (wet) method</button><button data-t="n">☀️ Natural (dry) method</button><button data-t="c">⚖️ Compare</button></div>
+      <div class="tab-panel" data-t="w">
+        <div class="pflow">
+          <div class="pb" style="background:#E6F6FF"><b>1. Float</b>Cherries go in water. Floaters are removed.<br><span class="sep">density</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#FFE1CC"><b>2. Pulp</b>A machine squeezes the seeds out of the skin and pulp.<br><span class="sep">separating</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#FFF0BF"><b>3. Ferment &amp; wash</b>The sticky layer loosens in water tanks, then gets washed away.<br><span class="sep">washing</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#EEF8D4"><b>4. Dry</b>Seeds dry in the sun for about 1–2 weeks.<br><span class="sep">evaporation</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#EDE4FF"><b>5. Hull</b>A machine removes the papery parchment.<br><span class="sep">separating</span></div>
+        </div>
+        <p style="margin-top:12px">☕ Taste: usually <b>clean and bright</b>. Uses <b>lots of water</b>.</p>
+      </div>
+      <div class="tab-panel" data-t="n">
+        <div class="pflow">
+          <div class="pb" style="background:#E6F6FF"><b>1. Sort</b>Bad cherries are picked out by hand or by floating.<br><span class="sep">sorting</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#FFE1CC"><b>2. Dry whole</b>Whole cherries dry in the sun on raised beds for weeks, turned often.<br><span class="sep">evaporation</span></div><span class="ar">→</span>
+          <div class="pb" style="background:#EDE4FF"><b>3. Hull</b>A machine knocks off the dried skin, pulp and parchment all at once.<br><span class="sep">separating</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:14px;align-items:center"><div><div class="photo"><img src="assets/img/drying-beds.jpg" alt="Coffee drying on raised beds in the sun"></div><div class="credit">Ludger001 · CC BY-SA 4.0 · Wikimedia Commons</div></div>
+        <p>☕ Taste: often <b>sweet and fruity</b>, because the seeds dry inside the fruit. Uses <b>much less water</b>. It's the oldest method, used in places like Ethiopia and Yemen.</p></div>
+      </div>
+      <div class="tab-panel" data-t="c">
+        <div style="overflow-x:auto"><table class="log" style="width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2.5px solid var(--brown);border-radius:14px;overflow:hidden">
+          <thead><tr style="background:var(--brown);color:var(--cream)"><th style="padding:8px;text-align:left"></th><th style="padding:8px;text-align:left">💧 Washed</th><th style="padding:8px;text-align:left">☀️ Natural</th></tr></thead>
+          <tbody><tr><td style="padding:8px;font-weight:800">Water used</td><td style="padding:8px">Lots</td><td style="padding:8px">Very little</td></tr>
+          <tr><td style="padding:8px;font-weight:800">Fruit removed…</td><td style="padding:8px">before drying</td><td style="padding:8px">after drying</td></tr>
+          <tr><td style="padding:8px;font-weight:800">Taste</td><td style="padding:8px">clean, bright</td><td style="padding:8px">sweet, fruity</td></tr>
+          <tr><td style="padding:8px;font-weight:800">Best where…</td><td style="padding:8px">there's plenty of water</td><td style="padding:8px">it's dry and sunny</td></tr></tbody></table></div>
+        <div class="callout think" style="margin-top:14px"><span class="ttl">Think like a farmer</span><p>You live in a hot, dry place with very little water. Which method would you choose, and why?</p></div>
+        <label class="starter"><span>I would choose… because…</span><textarea id="procWhy"></textarea></label>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Roasting = a Chemical Change 🔥</h2><p class="intro">Drag the slider to roast a green coffee bean. Watch its colour, mass and size.</p></div><div data-wordbank="chemical change,roast,mass"></div></div>
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl challenge">Challenge</span><h2>Roasting = a <span class="hl">Chemical Change</span> 🔥</h2><p class="intro">Drag the slider to roast a green coffee bean. Watch its colour, mass and size.</p></div><div data-wordbank="chemical change,roast,mass"></div></div>
     <div class="roast-wrap">
       <div>
         <div class="beanbox" id="beanbox">
@@ -161,9 +300,26 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
   </div>
 </section>
 
+
+<section class="block" id="pc">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl core">Core</span><h2><span class="hl">Physical</span> or <span class="hl">Chemical</span> Change? 🧪</h2><p class="intro">Tap a card, then tap the right box. Ask yourself: <b>is a NEW substance made?</b> Can it be <b>undone</b>?</p></div><div data-wordbank="chemical change,irreversible,dissolve"></div></div>
+    <div class="card">
+      <div class="pc-tray" id="pcTray">
+        <button class="pc-card" data-a="p">⚙️ Grinding beans</button><button class="pc-card" data-a="c">🔥 Roasting beans</button><button class="pc-card" data-a="p">☀️ Drying beans in the sun</button><button class="pc-card" data-a="p">🥄 Dissolving coffee in water</button><button class="pc-card" data-a="c">🍞 Burning toast</button><button class="pc-card" data-a="p">🧊 Freezing cold brew into ice cubes</button><button class="pc-card" data-a="c">🍒 Cherries rotting</button><button class="pc-card" data-a="p">📄 Filtering coffee</button>
+      </div>
+      <div class="pc-sorter">
+        <div class="pc-bin" data-b="p" style="background:var(--teal-l)"><h3>Physical change 物理变化</h3><p style="margin:0;font-size:.92rem">No new substance. Often can be undone or separated again.</p><div class="pc-tray"></div></div>
+        <div class="pc-bin" data-b="c" style="background:var(--orange-l)"><h3>Chemical change 化学变化</h3><p style="margin:0;font-size:.92rem">New substances form. Usually <b>irreversible</b> 不可逆的.</p><div class="pc-tray"></div></div>
+      </div>
+      <p class="feedback" id="pcMsg"></p>
+      <div class="callout careful" style="margin-top:10px"><span class="ttl">Careful!</span><p>Dissolving looks like the coffee "disappears", but it's a <b>physical</b> change. The coffee is still there, and you can get it back by <b>evaporation</b>. That's how instant coffee is made!</p></div>
+    </div>
+  </div>
+</section>
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span><h2>Arabica vs Robusta 🥊</h2><p class="intro">The two main types of coffee plant. Which would you choose?</p></div><div data-wordbank="caffeine,bitter,insect"></div></div>
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl core">Core</span><h2><span class="hl">Arabica</span> vs <span class="hl">Robusta</span> 🥊</h2><p class="intro">The two main types of coffee plant. Which would you choose?</p></div><div data-wordbank="caffeine,bitter,insect"></div></div>
     <div class="vs">
       <div class="card rise"><div class="photo"><img src="assets/img/arabica.jpg" alt="Medium roasted Arabica beans"></div><div class="credit">Ragesoss · CC BY-SA 3.0 · Wikimedia Commons</div>
         <h3 style="margin-top:10px">Arabica</h3><p>🍯 Sweeter<br>〰️ Smoother<br>🌄 Grows high up in the mountains</p>
@@ -175,6 +331,56 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
     </div>
     <div class="fact rise" style="margin-top:26px"><svg class="burst" viewBox="0 0 100 100"><polygon points="50,2 61,30 92,20 74,46 98,62 68,66 72,97 50,76 28,97 32,66 2,62 26,46 8,20 39,30" fill="#FFCC33" stroke="#3B2314" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">AMAZING</text><text x="50" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#3B2314">FACT!</text></svg>
       <p><span data-w="caffeine">Caffeine</span> helps protect the coffee plant from <span data-w="insect">insects</span>. It's like a natural bug spray! 🐛🚫 That might be why tough Robusta has more of it.</p></div>
+  </div>
+</section>
+
+<section class="block" id="farmers">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip bonus">★ Bean to Cup</span> <span class="lvl extension">Extension</span><h2>Real World: <span class="hl">Farmers &amp; Climate</span> 🌍</h2><p class="intro">Coffee is a science story <i>and</i> a people story. Millions of families grow coffee, often on small farms.</p></div><div data-wordbank="climate,tropics"></div></div>
+    <div class="farm-stats">
+      <div class="stat rise"><div class="n">3–4 yrs</div><b>before a new coffee bush gives its first harvest</b></div>
+      <div class="stat rise"><div class="n">~50%</div><b>of the best coffee land could become unsuitable by 2050 if the climate keeps warming (2022 study)</b></div>
+      <div class="stat rise"><div class="n">7–9 mo</div><b>from a white flower to a ripe red cherry</b></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="callout real"><span class="ttl">Climate change 气候变化</span><p>Arabica coffee likes it cool and steady. Hotter weather, droughts and new plant diseases make it harder to grow. Some farmers are moving their farms <b>higher up mountains</b>, where it's cooler, or planting <b>shade trees</b>.</p></div>
+      <div class="callout scientist"><span class="ttl">Fair pay</span><p>Many coffee farmers earn very little, even though coffee is sold all over the world. <b>Fairtrade</b> 公平贸易 sets a minimum price, so farmers get paid fairly even when prices drop.</p></div>
+    </div>
+    <div class="card tint" style="margin-top:20px">
+      <h3>Discuss with a partner 💬</h3>
+      <label class="starter"><span>One way we could help coffee farmers is… because…</span><textarea id="farmHelp"></textarea></label>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cyu rise" data-title="Check your understanding ✅">
+      <script type="application/json">[
+        {"q":"What is a coffee \"bean\" really?","o":["A bean, like a kidney bean","The seed of a coffee cherry","A nut","A dried leaf"],"a":1,"e":"Coffee beans are seeds. Usually two grow inside each cherry."},
+        {"q":"About how long until a new coffee bush gives its first cherries?","o":["2 weeks","1 year","3–4 years","50 years"],"a":2,"e":"Coffee plants usually take about 3–4 years to start fruiting."},
+        {"q":"In the flotation sort, why do good ripe cherries sink?","o":["They are more dense than water","They are lighter than water","They are red","The water is hot"],"a":0,"e":"More dense than water → sinks. Damaged or dried cherries are often less dense and float."},
+        {"q":"Drying coffee in the sun separates water from the beans by…","o":["filtration","evaporation","magnetism","sieving"],"a":1,"e":"The Sun's heat makes the water evaporate."},
+        {"q":"Which one is a CHEMICAL change?","o":["Grinding beans","Dissolving coffee","Roasting beans","Freezing coffee"],"a":2,"e":"Roasting makes hundreds of new substances and can't be undone."},
+        {"q":"Which method uses much less water?","o":["Washed (wet)","Natural (dry)","Both use the same"],"a":1,"e":"In the natural method, whole cherries dry in the sun, so little water is needed."}
+      ]</script>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="takeaways rise">
+      <h2>⭐ Key takeaways</h2>
+      <ol>
+        <li>Coffee "beans" are the <b>seeds</b> 种子 of a cherry, usually two per fruit.</li>
+        <li>A coffee plant's life cycle is <b>seed → seedling → tree → flower → cherry → seed</b>.</li>
+        <li>Farms use separations: <b>flotation</b> (density), removing pulp, and <b>drying</b> (evaporation).</li>
+        <li><b>Roasting</b> is a <b>chemical change</b>: new substances form, and it's irreversible.</li>
+        <li><b>Grinding</b>, <b>drying</b> and <b>dissolving</b> are <b>physical changes</b>.</li>
+        <li>Climate change and fair pay are real challenges for coffee farmers.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -226,6 +432,39 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
     bx.classList.remove("shake");void bx.offsetWidth;bx.classList.add("shake");
     m.className="feedback no";m.innerHTML="🚫 Impossible! Roasting made <b>new substances</b>. It's a chemical change, and it's <span data-w='irreversible'>irreversible</span> (can't be undone).";
     r.value=Math.max(+r.value,maxR);upd();};
+})();
+</script>
+
+<script>
+(function(){
+  /* life cycle player */
+  var st=document.querySelectorAll("#lc .lcs"),pb=document.getElementById("lcPlay"),run=false;
+  pb.onclick=function(){if(run)return;run=true;var i=0;
+    (function nx(){st.forEach(function(x){x.classList.remove("lit")});if(i<st.length){st[i].classList.add("lit");i++;setTimeout(nx,1300);}else{run=false;var r=pb.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,24);}})();};
+  /* flotation */
+  var C=[["Ripe red","#D7342B","s"],["Unripe green","#7DB33F","f"],["Ripe red","#D7342B","s"],["Dried-out, overripe","#5A2A1A","f"],["Insect-damaged","#C98A5A","f"],["Ripe red","#D7342B","s"],["Ripe red","#D7342B","s"],["Hollow (no seed)","#E8A0A0","f"]];
+  var tank=document.getElementById("tank"),cand=document.getElementById("cand"),balls=[];
+  C.forEach(function(c,i){if(i>4)return;var d=document.createElement("div");d.className="cc";d.innerHTML='<span class="dot" style="background:'+c[1]+'"></span>'+c[0]+' <select><option value="">?</option><option value="s">sink</option><option value="f">float</option></select>';d.dataset.a=c[2];cand.appendChild(d);
+    d.querySelector("select").onchange=function(){d.classList.remove("good","bad")};});
+  document.getElementById("predCheck").onclick=function(){var r=0,n=0,m=document.getElementById("predMsg");cand.querySelectorAll(".cc").forEach(function(d){var v=d.querySelector("select").value;if(!v)return;n++;var ok=v===d.dataset.a;d.classList.add(ok?"good":"bad");if(ok)r++;});
+    if(n<5){m.className="feedback no";m.textContent="Make a prediction for all 5 cherries first!";return;}
+    m.className="feedback "+(r===5?"ok":"no");m.textContent=r===5?"🎯 5/5! Now tip them in to test your predictions.":r+"/5. Tip them into the tank to find out!";};
+  function resetTank(){balls.forEach(function(b){b.remove()});balls=[];document.getElementById("tankMsg").textContent="";}
+  document.getElementById("tankReset").onclick=resetTank;
+  document.getElementById("dropBtn").onclick=function(){resetTank();var W=tank.clientWidth,H=tank.clientHeight,ns=0,nf=0;
+    C.forEach(function(c,i){var b=document.createElement("div");b.className="cherry-b";b.style.background=c[1];b.title=c[0];
+      var x=16+i*((W-190)/(C.length-1));b.style.left=x+"px";b.style.top="-50px";tank.appendChild(b);balls.push(b);
+      setTimeout(function(){b.style.top=(c[2]==="s"?H-44-Math.random()*8:H*0.16-22+Math.random()*4)+"px";},80+i*160);
+      if(c[2]==="s")ns++;else nf++;});
+    setTimeout(function(){var m=document.getElementById("tankMsg");m.className="feedback ok";m.innerHTML="🌊 "+ns+" good cherries <b>sank</b> (dense). "+nf+" <b>floated</b> and get skimmed off. Separation by density!";},80+C.length*160+1700);};
+  /* physical/chemical sort */
+  var sel=null,tray=document.getElementById("pcTray"),pm=document.getElementById("pcMsg");
+  tray.addEventListener("click",function(e){var b=e.target.closest(".pc-card");if(!b)return;document.querySelectorAll(".pc-card").forEach(function(x){x.classList.remove("sel")});sel=b;b.classList.add("sel");});
+  document.querySelectorAll(".pc-bin").forEach(function(bin){bin.addEventListener("click",function(e){var it=e.target.closest(".pc-card");
+    if(it&&it.parentNode!==tray){document.querySelectorAll(".pc-card").forEach(function(x){x.classList.remove("sel")});sel=it;it.classList.add("sel");return;}
+    if(!sel)return;var ok=sel.dataset.a===bin.dataset.b;sel.classList.remove("sel","good","bad");sel.classList.add(ok?"good":"bad");bin.querySelector(".pc-tray").appendChild(sel);sel=null;
+    var left=tray.querySelectorAll(".pc-card").length,bad=document.querySelectorAll(".pc-bin .pc-card.bad").length;
+    if(left===0){pm.className="feedback "+(bad?"no":"ok");pm.textContent=bad?"Almost! Tap a red card and move it to the other box.":"🏆 All sorted! Roasting, burning and rotting make NEW substances, so they are chemical changes.";}});});
 })();
 </script>
 
