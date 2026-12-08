@@ -45,7 +45,7 @@
 <path d="M26 45h42" stroke="#33B5AE" stroke-width="4"/><path d="M28 51h38" stroke="#FFCC33" stroke-width="4"/>
 <ellipse cx="47" cy="38" rx="23" ry="4" fill="#6B3A1E" stroke="#3B2314" stroke-width="2.5"/></svg><span>Zoffee</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
-    <nav class="nav" id="nav" aria-label="Chapters"><a href="hook.html"><i style="background:#F07A2E"></i>1 Hook</a><a href="history.html"><i style="background:#33B5AE"></i>2 History</a><a href="bean.html"><i style="background:#FFCC33"></i>★ Bean</a><a href="science.html"><i style="background:#1F5EFF"></i>3 Science</a><a href="types.html"><i style="background:#C8246F"></i>4 Types</a><a href="why.html"><i style="background:#B6E04C"></i>5 Filtration</a><a href="lab.html"><i style="background:#F07A2E"></i>🧪 Lab</a><a href="quiz.html"><i style="background:#C8246F"></i>Quiz</a><a href="glossary.html"><i style="background:#FFCC33"></i>词汇 Words</a></nav>
+    <nav class="nav" id="nav" aria-label="Chapters"><div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddp">📚 Chapters <span aria-hidden="true">▾</span></button><div class="dd-panel" id="ddp"><div class="dd-head">Your learning path · 学习路线 <span class="dd-count"></span></div><div class="dd-grid"><a href="hook.html" data-p="hook"><span class="dn" style="background:#F07A2E">1</span><span class="dt">👃 The Hook</span><span class="tick" aria-hidden="true">✓</span></a><a href="history.html" data-p="history"><span class="dn" style="background:#33B5AE">2</span><span class="dt">🐐 From Goat to Cup</span><span class="tick" aria-hidden="true">✓</span></a><a href="bean.html" data-p="bean"><span class="dn" style="background:#FFCC33">★</span><span class="dt">🍒 Bean to Cup</span><span class="tick" aria-hidden="true">✓</span></a><a href="science.html" data-p="science"><span class="dn" style="background:#1F5EFF">3</span><span class="dt">🔬 The Science</span><span class="tick" aria-hidden="true">✓</span></a><a href="types.html" data-p="types"><span class="dn" style="background:#C8246F">4</span><span class="dt">🕵️ Separation Detectives</span><span class="tick" aria-hidden="true">✓</span></a><a href="why.html" data-p="why"><span class="dn" style="background:#B6E04C">5</span><span class="dt">🏆 Why Filtration Wins</span><span class="tick" aria-hidden="true">✓</span></a><a href="filter.html" data-p="filter"><span class="dn" style="background:#33B5AE">6</span><span class="dt">🫖 Filter Lab</span><span class="tick" aria-hidden="true">✓</span></a><a href="lab.html" data-p="lab"><span class="dn" style="background:#F07A2E">7</span><span class="dt">🧪 Barista Lab</span><span class="tick" aria-hidden="true">✓</span></a><a href="quiz.html" data-p="quiz"><span class="dn" style="background:#C8246F">✓</span><span class="dt">🎓 Quiz &amp; Exit Ticket</span><span class="tick" aria-hidden="true">✓</span></a></div><a class="dd-home" href="index.html">🏠 Home page</a></div></div><a class="tl" href="filter.html">🫖 Filter Lab</a><a class="tl" href="lab.html">🧪 Barista Lab</a><a class="tl" href="games.html">🎮 Games</a><a class="tl" href="quiz.html">✅ Quiz</a><a class="tl" href="glossary.html">词汇 Words</a></nav>
   </div>
 </header>
 <main id="main">
@@ -82,7 +82,17 @@
 .chap.visited .done{display:inline-block}
 .loyalty{background:var(--brown);color:var(--cream);border-radius:22px;border:3px solid var(--brown);box-shadow:6px 6px 0 var(--orange);padding:26px;display:grid;grid-template-columns:1fr 2fr;gap:22px;align-items:center}
 .loyalty h3{color:var(--cream)}
-.stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.stamps{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.doors-sec{padding-bottom:0}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.door{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--brown);background:var(--white);border:3px solid var(--brown);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--d);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.door:before{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--d);opacity:.22}
+.door:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--d)}
+.door .di{width:62px;height:62px;border-radius:18px;background:var(--d);border:3px solid var(--brown);display:grid;place-items:center;font-size:2rem}
+.door .dk{font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;margin-top:6px}
+.door b{font-family:var(--head);font-weight:400;font-size:1.6rem;line-height:1.1}
+.door .dgo{margin-top:auto;padding-top:8px;font-weight:800}
+@media (max-width:860px){.doors{grid-template-columns:1fr}}
 .stamp{aspect-ratio:1;border-radius:50%;border:3px dashed var(--tan);display:grid;place-items:center;font-size:1.5rem;text-decoration:none;color:var(--cream);position:relative}
 .stamp small{position:absolute;bottom:-20px;font-size:.62rem;font-weight:800;white-space:nowrap;color:var(--tan)}
 .stamp.got{border-style:solid;border-color:var(--cream);background:var(--orange);transform:rotate(-8deg)}
@@ -108,7 +118,8 @@
       <div class="bigq"><small>BIG QUESTION</small>Why is filtration a great way to make coffee?</div>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn" href="hook.html">☕ Start the journey</a>
-        <a class="btn light" href="lab.html">🧪 Jump to the Barista Lab</a>
+        <a class="btn light" href="filter.html">🫖 Try the Filter Lab</a>
+        <a class="btn light" href="games.html">🎮 Play the games</a>
       </div>
     </div>
     <div class="hero-cup">
@@ -135,6 +146,17 @@
     </div>
   </div>
 </section>
+<section class="block doors-sec">
+  <div class="wrap">
+    <div class="continue" id="cont"><span>👋 Welcome back! You were on <b id="contT"></b></span><a class="btn" id="contA" href="#">Carry on →</a></div>
+    <div class="doors">
+      <a class="door rise" href="hook.html" style="--d:var(--orange)"><span class="di">📚</span><span class="dk">Learn</span><b>9-step learning path</b><span>From the coffee legend to the science of filtering. Follow it in order.</span><span class="dgo">Start step 1 →</span></a>
+      <a class="door rise" href="filter.html" style="--d:var(--teal)"><span class="di">🫖</span><span class="dk">Explore</span><b>Filter Lab simulator</b><span>Pour coffee, sand, mud and salt water through different filters. What gets through?</span><span class="dgo">Open the lab →</span></a>
+      <a class="door rise" href="games.html" style="--d:var(--blue)"><span class="di">🎮</span><span class="dk">Play</span><b>Coffee science games</b><span>Barista Rush and NIS Café Tycoon. Run a café with real science!</span><span class="dgo">Pick a game →</span></a>
+    </div>
+  </div>
+</section>
+
 
 <section class="block">
   <div class="wrap">
@@ -149,7 +171,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Your journey</span><h2>Choose a chapter</h2></div>
+    <div class="sec-head"><div><span class="chip">Your journey</span><h2>All chapters</h2></div>
       <p class="intro" style="max-width:420px;margin:0">Work through them in order, or jump around. Every chapter has activities, <b>Amazing Facts</b> and a <b>word bank 词汇</b>.</p></div>
     <div class="grid g3" id="chapters">
       <a class="chap rise" href="hook.html" data-p="hook"><div class="hd" style="background:var(--orange)"><span class="n">1</span><h3>The Hook</h3><span class="done">✓ visited</span></div><div class="bd"><p>Sniff the mystery jars, watch smell particles spread, and meet your barista team challenge.</p><span class="go">Diffusion · 2 billion cups →</span></div></a>
@@ -158,9 +180,11 @@
       <a class="chap rise" href="science.html" data-p="science"><div class="hd" style="background:var(--blue);color:#fff"><span class="n" style="color:var(--brown)">3</span><h3>The Science</h3><span class="done">✓ visited</span></div><div class="bd"><p>What's really in your cup? Mixtures, the bloom, extraction and filtration, with live particle simulations.</p><span class="go">Solvent · Filtrate · Residue →</span></div></a>
       <a class="chap rise" href="types.html" data-p="types"><div class="hd" style="background:var(--pink);color:#fff"><span class="n" style="color:var(--brown)">4</span><h3>Separation Detectives</h3><span class="done">✓ visited</span></div><div class="bd"><p>Every coffee is a separation technique in disguise. Crack the case on six brewing methods.</p><span class="go">Flip cards · Café menu →</span></div></a>
       <a class="chap rise" href="why.html" data-p="why"><div class="hd" style="background:var(--green)"><span class="n">5</span><h3>Why Filtration Wins</h3><span class="done">✓ visited</span></div><div class="bd"><p>Answer the Big Question, then find filtration hiding in kidneys, cars and fish tanks.</p><span class="go">Filtration everywhere →</span></div></a>
-      <a class="chap rise" href="lab.html" data-p="lab"><div class="hd" style="background:var(--orange)"><span class="n">🧪</span><h3>Barista Lab</h3><span class="done">✓ visited</span></div><div class="bd"><p>Brew a virtual cup for Mr. Zocchi. Change the grind, the water temperature and the dose to find the perfect cup.</p><span class="go">Simulator · Safety →</span></div></a>
+      <a class="chap rise" href="filter.html" data-p="filter"><div class="hd" style="background:var(--teal)"><span class="n">6</span><h3>Filter Lab</h3><span class="done">✓ visited</span></div><div class="bd"><p>Pour four mixtures through four filters, climb the Size Ladder and label the apparatus.</p><span class="go">Simulator · Residue · Filtrate →</span></div></a>
+      <a class="chap rise" href="lab.html" data-p="lab"><div class="hd" style="background:var(--orange)"><span class="n">7</span><h3>Barista Lab</h3><span class="done">✓ visited</span></div><div class="bd"><p>Brew a virtual cup for Mr. Zocchi. Change the grind, the water temperature and the dose to find the perfect cup.</p><span class="go">Simulator · Safety →</span></div></a>
       <a class="chap rise" href="quiz.html" data-p="quiz"><div class="hd" style="background:var(--pink);color:#fff"><span class="n" style="color:var(--brown)">✓</span><h3>Quiz &amp; Exit Ticket</h3><span class="done">✓ visited</span></div><div class="bd"><p>Show what you know and earn your Junior Barista Scientist certificate.</p><span class="go">Test yourself →</span></div></a>
-      <a class="chap rise" href="glossary.html" data-p="glossary"><div class="hd" style="background:var(--yellow)"><span class="n">文</span><h3>Word Bank 词汇</h3><span class="done">✓ visited</span></div><div class="bd"><p>Every science word in English and Chinese, with flashcards to practise.</p><span class="go">50+ words →</span></div></a>
+      <a class="chap rise" href="glossary.html" data-p="glossary"><div class="hd" style="background:var(--yellow)"><span class="n">文</span><h3>Word Bank 词汇</h3><span class="done">✓ visited</span></div><div class="bd"><p>Every science word in English and Chinese, with flashcards to practise.</p><span class="go">100 words →</span></div></a>
+      <a class="chap rise" href="games.html" data-p="games"><div class="hd" style="background:var(--blue);color:#fff"><span class="n" style="color:var(--brown)">🎮</span><h3>Games</h3><span class="done">✓ visited</span></div><div class="bd"><p>Play Barista Rush and NIS Café Tycoon, with missions to complete as you go.</p><span class="go">2 games · more coming →</span></div></a>
     </div>
   </div>
 </section>
@@ -231,9 +255,10 @@
     <span><a href="credits.html">Photo credits</a> · Photos from Wikimedia Commons (CC licences)</span>
   </div>
   <nav class="wrap foot-links" aria-label="All chapters">
-    <a href="hook.html">Diffusion &amp; mixtures</a><a href="history.html">History of coffee</a><a href="bean.html">Coffee cherry to cup</a><a href="science.html">Solvent, solute &amp; filtration</a><a href="types.html">Coffee brewing methods</a><a href="why.html">Separation techniques</a><a href="lab.html">Filtration experiment</a><a href="quiz.html">Separating mixtures quiz</a><a href="glossary.html">English–Chinese science words</a>
+    <a href="hook.html">Diffusion &amp; mixtures</a><a href="history.html">History of coffee</a><a href="bean.html">Coffee cherry to cup</a><a href="science.html">Solvent, solute &amp; filtration</a><a href="types.html">Coffee brewing methods</a><a href="why.html">Separation techniques</a><a href="lab.html">Filtration experiment</a><a href="quiz.html">Separating mixtures quiz</a><a href="filter.html">Filter Lab simulator</a><a href="glossary.html">English–Chinese science words</a><a href="games.html">Coffee science games</a>
   </nav>
 </footer>
+<nav class="tabbar" aria-label="Quick links"><a href="index.html" class="on" aria-current="page"><b>🏠</b>Home</a><button type="button" class="tb-ch"><b>📚</b>Chapters</button><a href="filter.html"><b>🫖</b>Filter Lab</a><a href="games.html"><b>🎮</b>Games</a><a href="glossary.html"><b>词</b>Words</a></nav>
 <script src="assets/app.js"></script>
 
 <script>
@@ -241,7 +266,7 @@
   var F=["Coffee \"beans\" are really the <b>seeds</b> of a cherry-like fruit.","A cup of coffee is about <b>98–99% water</b>.","People drink more than <b>2 billion cups</b> of coffee every day.","The goat legend was first written down in <b>1671</b>, about 800 years after it supposedly happened.","In <b>1908</b>, Melitta Bentz used blotting paper from her son's school book to invent the paper coffee filter.","Roasting makes beans <b>lighter in mass</b> but <b>bigger in size</b>.","Robusta has about <b>twice</b> as much caffeine as Arabica.","Caffeine works like a <b>natural bug spray</b> for the coffee plant.","Fresh coffee <b>blooms</b> because hot water pushes out trapped <b>carbon dioxide</b> gas.","The gaps in filter paper are <b>much thinner than a human hair</b>.","Filtering <b>can't</b> remove the brown colour or caffeine, because they are <b>dissolved</b>.","Instant coffee is made by removing the water, using <b>evaporation</b> or freeze-drying.","London's coffeehouses were called <b>penny universities</b>.","Your <b>kidneys</b> are filters too!","Sometimes a cherry has only one round seed: a <b>peaberry</b>."];
   var fi=0,fb=document.getElementById("factBox");
   document.getElementById("factBtn").onclick=function(e){var n;do{n=Math.floor(Math.random()*F.length)}while(n===fi);fi=n;fb.innerHTML='<span class="ttl">Did you know? ('+(n+1)+'/'+F.length+')</span><p>'+F[n]+'</p>';var r=e.target.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,20);};
-  var list=[["hook","👃","Hook"],["history","🐐","History"],["bean","🍒","Bean"],["science","🔬","Science"],["types","🕵️","Types"],["why","🏆","Filtration"],["lab","🧪","Lab"],["quiz","🎓","Quiz"]];
+  var list=[["hook","👃","Hook"],["history","🐐","History"],["bean","🍒","Bean"],["science","🔬","Science"],["types","🕵️","Types"],["why","🏆","Filtration"],["filter","🫖","Filter Lab"],["lab","🧪","Lab"],["quiz","🎓","Quiz"]];
   var box=document.getElementById("stamps"),n=0;
   list.forEach(function(s){
     var got=zStore("zoffee-visited-"+s[0])==="1"; if(got)n++;
@@ -249,6 +274,7 @@
     a.innerHTML=(got?s[1]:"")+"<small>"+s[2]+"</small>";a.setAttribute("aria-label",s[2]+(got?" (stamped)":" (not yet)"));
     box.appendChild(a);
   });
+  try{var L=JSON.parse(zStore("zoffee-last")||"null");if(L&&L.p){document.getElementById("contT").textContent=L.t;document.getElementById("contA").href=L.p+".html";document.getElementById("cont").classList.add("show");}}catch(e){}
   document.querySelectorAll(".chap").forEach(function(c){ if(zStore("zoffee-visited-"+c.dataset.p)==="1") c.classList.add("visited"); });
   if(n===list.length){var p=document.createElement("p");p.style.cssText="grid-column:1/-1;font-weight:800;color:var(--yellow);margin:16px 0 0";p.textContent="🎉 Card complete! Go to the Quiz page to print your certificate.";box.parentNode.appendChild(p);}
 })();
