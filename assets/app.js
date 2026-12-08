@@ -98,7 +98,12 @@
     inference: ["inference","推断","An explanation or guess you make using your observations and what you already know."],
     solid: ["solid","固体","A state of matter: particles packed close in a pattern that only vibrate."],
     liquid: ["liquid","液体","A state of matter: particles close together that can slide past each other."],
-    "pure substance": ["pure substance","纯净物","Made of only one kind of substance, e.g. pure water, salt, sugar."]
+    "pure substance": ["pure substance","纯净物","Made of only one kind of substance, e.g. pure water, salt, sugar."],
+    funnel: ["funnel","漏斗","A cone with a thin tube. It holds the filter paper and guides liquid into a container."],
+    beaker: ["beaker","烧杯","A glass container with straight sides, used to hold and measure liquids in the lab."],
+    pore: ["pore (gap)","孔隙","A tiny hole in a filter. Particles smaller than the pores pass through; bigger ones are trapped."],
+    prediction: ["prediction","预测","What you think will happen, and why, before you do the experiment."],
+    cloudy: ["cloudy","浑浊","Not clear: tiny undissolved bits are floating in the liquid, so light can't pass straight through."]
   };
   window.ZOFFEE_WORDS = W;
 
@@ -342,4 +347,75 @@
     var c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0);
     return { c: c, w: w, h: h };
   };
+})();
+
+/* ===== v3 · easier browsing: chapters menu, tab bar, jump bar, progress ===== */
+(function () {
+  var S = window.zStore || function () { return null; };
+  var page = document.body.getAttribute("data-page");
+  var seen = function (p) { return S("zoffee-visited-" + p) === "1"; };
+
+  /* ticks on chapter tiles + path dots */
+  var tiles = document.querySelectorAll(".dd-grid a[data-p]"), n = 0;
+  tiles.forEach(function (a) { if (seen(a.dataset.p)) { a.classList.add("seen"); n++; } });
+  var cnt = document.querySelector(".dd-count");
+  if (cnt && tiles.length) cnt.textContent = n + " / " + tiles.length + " done";
+  document.querySelectorAll(".pd[data-p]").forEach(function (a) { if (seen(a.dataset.p)) a.classList.add("seen"); });
+
+  /* chapters dropdown */
+  var dd = document.querySelector(".dd"), ddb = document.querySelector(".dd-btn");
+  function setDD(o) { if (!dd) return; dd.classList.toggle("open", o); ddb.setAttribute("aria-expanded", o); }
+  if (ddb) ddb.addEventListener("click", function (e) { e.stopPropagation(); setDD(!dd.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (dd && !dd.contains(e.target)) setDD(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { setDD(false); var nv = document.querySelector(".nav.open"); if (nv) { nv.classList.remove("open"); var mb = document.querySelector(".menu-btn"); if (mb) { mb.setAttribute("aria-expanded", "false"); mb.focus(); } } }
+  });
+
+  /* tab bar "Chapters" opens the menu */
+  var tb = document.querySelector(".tb-ch");
+  if (tb) tb.addEventListener("click", function () {
+    var nv = document.querySelector(".nav"), mb = document.querySelector(".menu-btn");
+    if (!nv) return;
+    var o = nv.classList.toggle("open"); if (mb) mb.setAttribute("aria-expanded", o);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* remember where the student got to */
+  var h1 = document.querySelector("main h1");
+  if (page && page !== "index" && page !== "404" && h1) {
+    S("zoffee-last", JSON.stringify({ p: page, t: h1.textContent.trim().slice(0, 60) }));
+  }
+
+  /* on-this-page jump bar */
+  var secs = [].slice.call(document.querySelectorAll("main > section")).filter(function (s) {
+    return !s.classList.contains("page-hero") && !s.classList.contains("home-hero") && s.querySelector("h2");
+  });
+  if (secs.length >= 3 && page !== "index") {
+    var bar = document.createElement("nav"); bar.className = "toc"; bar.setAttribute("aria-label", "On this page");
+    var w = document.createElement("div"); w.className = "wrap";
+    w.innerHTML = '<span class="lbl">On this page ↓</span>';
+    var links = [];
+    secs.forEach(function (s, i) {
+      var h = s.querySelector("h2"); if (!s.id) s.id = "s" + (i + 1);
+      var t = h.textContent.replace(/\s+/g, " ").replace(/[·:].*$/, "").trim();
+      if (t.length > 30) t = t.slice(0, 28).replace(/\s\S*$/, "") + "…";
+      var a = document.createElement("a"); a.href = "#" + s.id; a.textContent = t; w.appendChild(a); links.push(a);
+    });
+    bar.appendChild(w);
+    var hero = document.querySelector("main > .page-hero");
+    if (hero) hero.after(bar); else document.querySelector("main").prepend(bar);
+    if ("IntersectionObserver" in window) {
+      var cur = null;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var i = secs.indexOf(en.target); if (i < 0 || links[i] === cur) return;
+          if (cur) cur.classList.remove("on"); cur = links[i]; cur.classList.add("on");
+          var bx = w.getBoundingClientRect(), lx = cur.getBoundingClientRect();
+          if (lx.left < bx.left || lx.right > bx.right) w.scrollBy({ left: lx.left - bx.left - 60, behavior: "smooth" });
+        });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      secs.forEach(function (s) { io.observe(s); });
+    }
+  }
 })();
