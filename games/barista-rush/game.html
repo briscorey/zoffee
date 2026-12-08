@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/barista-rush/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barista Rush — Coffee Science Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b1747;font-family:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;color:#3a1f2b;-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#4a2a7a,#1d0f33 70%)}
+#stage{width:1280px;height:720px;position:relative;flex:none;overflow:hidden;overflow:clip;border-radius:22px;background:#fff4e2;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:center center}
+#stage.shakeAll{animation:stageShake .32s}
+@keyframes stageShake{0%,100%{translate:0 0}20%{translate:-7px 2px}40%{translate:6px -3px}60%{translate:-4px 2px}80%{translate:3px -1px}}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+button:focus-visible{outline:4px solid #2bd9fe;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+.f{font-family:'Fredoka',ui-rounded,'Trebuchet MS',sans-serif}
+.zh{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons */
+.btn{font-family:'Fredoka',ui-rounded,sans-serif;font-weight:600;font-size:24px;color:#fff;padding:14px 30px;border-radius:999px;background:linear-gradient(180deg,#ff6f91,#ff3d6e);box-shadow:0 6px 0 #b8204a,0 10px 20px rgba(0,0,0,.2);transition:transform .08s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(4px) scale(.97);box-shadow:0 2px 0 #b8204a}
+.btn:disabled{filter:grayscale(.8);opacity:.6}
+.btn.teal{background:linear-gradient(180deg,#3ee0c8,#12b5a0);box-shadow:0 6px 0 #0a7c6e,0 10px 20px rgba(0,0,0,.2)}
+.btn.purple{background:linear-gradient(180deg,#9b7bff,#6d48f0);box-shadow:0 6px 0 #4527b0,0 10px 20px rgba(0,0,0,.2)}
+.btn.orange{background:linear-gradient(180deg,#ffb347,#ff8a1f);box-shadow:0 6px 0 #c25d00,0 10px 20px rgba(0,0,0,.2)}
+.btn.blue{background:linear-gradient(180deg,#5ec8ff,#1f8bff);box-shadow:0 6px 0 #0d5bb8,0 10px 20px rgba(0,0,0,.2)}
+.btn.small{font-size:18px;padding:9px 18px}
+.btn.tiny{font-size:15px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+
+/* TITLE */
+#title{background:linear-gradient(160deg,#ffcf6b 0%,#ff8a5c 35%,#ff4f8b 65%,#8a5cff 100%)}
+.rays{position:absolute;left:50%;top:44%;width:1800px;height:1800px;margin:-900px 0 0 -900px;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 10deg,transparent 10deg 20deg);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.floatBean{position:absolute;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(20deg)}}
+#logo{position:absolute;left:0;right:0;top:34px;text-align:center}
+#logo h1{margin:0;font-family:'Fredoka',sans-serif;font-size:100px;line-height:1;color:#fff;text-shadow:0 6px 0 #c2185b,0 12px 0 #6a1b9a,0 18px 30px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#logo p{margin:16px 0 0;font-family:'Fredoka',sans-serif;font-size:27px;color:#fff;font-weight:600;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+#titleCup{position:absolute;left:50%;top:214px;margin-left:-105px;width:210px;height:230px}
+#titleMenu{position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 60px}
+#titleMenu .btn{font-size:22px;padding:13px 24px}
+#titleFoot{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:800;font-size:16px}
+
+/* DAY SELECT */
+#daySel{background:linear-gradient(160deg,#2bd9fe 0%,#6d6bff 55%,#c04dff 100%)}
+#daySel h2{margin:26px 0 4px;text-align:center;font-family:'Fredoka',sans-serif;font-size:52px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2)}
+#daySel .sub{text-align:center;color:#fff;font-size:19px;font-weight:800}
+#dayGrid{display:grid;grid-template-columns:repeat(3,330px);gap:20px;justify-content:center;margin-top:18px}
+.dayCard{position:relative;height:184px;border-radius:26px;background:#fff;padding:14px 18px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .12s;overflow:hidden}
+.dayCard:hover:not(:disabled){transform:translateY(-5px) rotate(-1deg)}
+.dayCard:disabled{filter:grayscale(.9);opacity:.6}
+.dayCard .num{font-family:'Fredoka',sans-serif;font-size:19px;font-weight:700;color:#fff;display:inline-block;padding:3px 14px;border-radius:999px}
+.dayCard h3{margin:6px 0 3px;font-family:'Fredoka',sans-serif;font-size:27px;color:#3a1f2b}
+.dayCard .drinks{font-size:15px;font-weight:700;color:#5b4352;line-height:1.35}
+.dayCard .stars{position:absolute;right:16px;bottom:10px;font-size:26px;letter-spacing:2px}
+.dayCard .rival{position:absolute;left:18px;bottom:12px;font-size:13px;font-weight:800;color:#8a5a72}
+.dayCard .lock{position:absolute;right:18px;top:14px;font-size:30px}
+#dsTop{position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;pointer-events:none}
+#dsTop>*{pointer-events:auto}
+#dsBottom{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:16px;align-items:center}
+.modeToggle{display:flex;background:rgba(255,255,255,.25);border-radius:999px;padding:5px}
+.modeToggle button{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;padding:8px 18px;border-radius:999px;color:#fff;background:transparent}
+.modeToggle button.on{background:#fff;color:#6d48f0}
+.bank{font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;color:#fff;background:rgba(0,0,0,.18);padding:8px 16px;border-radius:999px}
+
+/* DAY INTRO */
+#dayIntro{background:linear-gradient(160deg,#ffe29a,#ffa7c4 60%,#c9a7ff)}
+#dayIntro h2{margin:14px 0 0;text-align:center;font-family:'Fredoka',sans-serif;font-size:52px;color:#fff;text-shadow:0 5px 0 #d14d7d,0 10px 20px rgba(0,0,0,.2)}
+#story{display:flex;flex-direction:column;gap:6px;width:1000px;margin:8px auto 0}
+.line{display:flex;gap:12px;align-items:center;animation:pop .45s both}
+.line:nth-child(2){animation-delay:.35s}.line:nth-child(3){animation-delay:.7s}
+.line.r{flex-direction:row-reverse}
+.line .av{flex:none;width:54px;height:54px}
+.line .bub{background:#fff;border:4px solid #3a1f2b;border-radius:20px;padding:6px 14px;font-size:16px;font-weight:800;line-height:1.3;max-width:820px}
+.line .bub b{font-family:'Fredoka',sans-serif;color:#ff3d6e}
+.line.r .bub b{color:#1f8bff}
+#introCards{display:flex;justify-content:center;gap:14px;margin-top:10px;flex-wrap:wrap;padding:0 24px}
+.recipe{width:262px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.12);animation:pop .5s both}
+.recipe:nth-child(2){animation-delay:.12s}.recipe:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.recipe .top{display:flex;gap:8px;align-items:center}
+.recipe h4{margin:0;font-family:'Fredoka',sans-serif;font-size:23px}
+.recipe .zh{font-size:16px;color:#8a5a72}
+.tech{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
+.recipe ul{margin:6px 0 0;padding-left:20px;font-size:15px;font-weight:700;line-height:1.35}
+.recipe .fact{margin-top:6px;background:#fff6d6;border-radius:12px;padding:6px 9px;font-size:13px;font-weight:700}
+#introGo{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:16px}
+.goal{margin-top:12px;text-align:center;font-weight:800;font-size:18px;color:#6b2c55}
+
+/* GAME */
+#game{background:#fff4e2}
+#hud{position:absolute;left:0;top:0;width:1280px;height:54px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(90deg,#ff7a59,#ff4f8b 45%,#8a5cff);z-index:5}
+.pill{display:flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:17px;white-space:nowrap}
+.pill b{font-family:'Fredoka',sans-serif;font-size:21px;display:inline-block}
+.pill b.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.45)}}
+#hud .grow{flex:1}
+.hudBtn{height:38px;padding:0 12px;border-radius:999px;background:#fff;color:#7a2a5c;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.hudBtn:active{transform:translateY(2px) scale(.95)}
+.hudBtn.on{background:#3ee0c8;color:#0b4d45}
+#progressBar{width:110px;height:12px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+#progressFill{height:100%;width:0;background:#fff;border-radius:99px;transition:width .4s}
+#teamPill{display:none}
+#teamPill.on{display:flex}
+.teamTag{padding:2px 9px;border-radius:999px;font-size:15px}
+.teamTag.active{background:#fff;color:#6d48f0;box-shadow:0 0 0 3px #ffd36b}
+
+#scene{position:absolute;left:0;top:54px;width:1280px;height:290px;overflow:hidden}
+#sceneBg{position:absolute;inset:0}
+#decor{position:absolute;inset:0;pointer-events:none}
+#customers{position:absolute;inset:0}
+.cust{position:absolute;bottom:-6px;width:150px;height:200px;transition:left 1s cubic-bezier(.4,1.4,.5,1),transform .4s,opacity .5s}
+.cust .bodyWrap{animation:custBob 1.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes custBob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-6px) scaleY(1.02)}}
+.cust.walking .bodyWrap{animation:walk .35s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.cust.hop .bodyWrap{animation:hop .45s ease-out 3}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(0) scale(1.12,.86)}60%{transform:translateY(-28px) scale(.92,1.1)}}
+.cust.queue{transform:scale(.72);transform-origin:bottom center}
+.cust.leaving{opacity:0}
+.eyes{animation:blink 4.2s infinite;transform-origin:60px 92px;transform-box:view-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.patience{position:absolute;left:15px;top:-26px;width:120px;height:16px;border-radius:99px;background:#fff;border:3px solid #3a1f2b;overflow:hidden}
+.patience i{display:block;height:100%;width:100%;background:#3ee0c8;transition:width .2s linear,background .3s}
+.badgeTag{position:absolute;left:50%;transform:translateX(-50%);top:-52px;font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;color:#3a1f2b;border:2px solid #3a1f2b}
+.reaction{position:absolute;left:50%;top:-84px;transform:translateX(-50%);font-size:44px;animation:reactPop .9s both}
+@keyframes reactPop{0%{transform:translateX(-50%) scale(0)}40%{transform:translateX(-50%) scale(1.3)}100%{transform:translateX(-50%) translateY(-20px) scale(1)}}
+.think{position:absolute;left:96px;top:-70px;background:#fff;border:3px solid #3a1f2b;border-radius:20px;padding:4px 12px;font-size:26px;font-weight:800;animation:pop .2s both}
+.flyCup{position:absolute;z-index:35;transition:left .55s cubic-bezier(.3,.7,.4,1),top .55s cubic-bezier(.3,.7,.4,1),transform .55s;pointer-events:none}
+
+#ticket{position:absolute;left:640px;top:14px;width:420px;min-height:150px;background:#fff;border-radius:26px;border:4px solid #3a1f2b;padding:10px 16px 12px;box-shadow:0 8px 0 rgba(58,31,43,.25);display:none}
+#ticket.on{display:block;animation:pop .35s both}
+#ticket:before{content:'';position:absolute;left:-26px;top:70px;border:14px solid transparent;border-right:14px solid #3a1f2b}
+#ticket:after{content:'';position:absolute;left:-17px;top:73px;border:11px solid transparent;border-right:11px solid #fff}
+#ticket .row1{display:flex;gap:12px;align-items:center}
+#ticket .say{font-size:15px;font-weight:800;color:#8a5a72}
+#ticket h3{margin:0;font-family:'Fredoka',sans-serif;font-size:32px;line-height:1.05}
+#ticket h3.riddle{font-size:20px;line-height:1.2;color:#6d48f0}
+#ticket .zh{font-size:19px;color:#8a5a72}
+#tChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tchip{display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#f3e9f7;font-weight:800;font-size:14px;border:2px solid transparent}
+.tchip.ok{background:#d4fbef;border-color:#12b5a0}
+.tchip.bad{background:#ffe0e6;border-color:#ff3d6e}
+#ticket .hidden{margin-top:6px;font-weight:800;color:#6d48f0;font-size:15px}
+#revealBtn{margin-top:6px}
+
+#menuBoard{position:absolute;left:18px;top:14px;width:250px;height:262px;border-radius:14px;background:#2f3b36;border:10px solid #9a6a3e;box-shadow:0 6px 0 rgba(0,0,0,.25);padding:8px 12px;color:#fff}
+#menuBoard h4{margin:0;text-align:center;font-family:'Fredoka',sans-serif;font-size:21px;color:#ffe08a}
+#menuList{font-size:14px;font-weight:700;line-height:1.36;margin-top:3px}
+#menuList div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.18)}
+#menuList .new{color:#7ff7d9}
+#comboTag{position:absolute;left:290px;top:224px;display:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#fff;background:linear-gradient(90deg,#ff9a1f,#ff3d6e);padding:6px 14px;border-radius:999px;border:3px solid #3a1f2b;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+#comboTag.on{display:block;animation:pop .3s both}
+
+#counter{position:absolute;left:0;top:344px;width:1280px;height:22px;background:linear-gradient(180deg,#c88a52,#9a5f2e);box-shadow:0 4px 0 #6b3d18;z-index:3}
+#cat{position:absolute;left:300px;top:304px;z-index:4;pointer-events:auto;cursor:pointer}
+#cat .tail{transform-origin:12px 30px;animation:tail 2.2s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(-24deg)}}
+#cat .zzz{animation:zzz 2.5s ease-in-out infinite}
+@keyframes zzz{0%{opacity:0;transform:translate(0,0)}50%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+#cat.awake .zzz{display:none}
+
+#work{position:absolute;left:0;top:366px;width:1280px;height:354px;display:grid;grid-template-columns:292px 412px 258px 268px;grid-template-rows:334px;gap:10px;padding:10px;background:#fff1dc;background-image:radial-gradient(#ffe2bf 2px,transparent 2px);background-size:22px 22px}
+.panel{background:#fff;border-radius:20px;border:4px solid #3a1f2b;padding:8px 10px;position:relative;min-height:0;box-shadow:0 5px 0 rgba(58,31,43,.18)}
+.panel h3{margin:0 0 6px;font-family:'Fredoka',sans-serif;font-size:19px;display:flex;align-items:center;gap:8px}
+.panel h3 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:17px}
+.panel h3 .zh{font-size:15px;color:#8a5a72}
+.col1{display:flex;flex-direction:column;gap:10px}
+#coffeePanel{height:200px;border-color:#b5651d}
+#waterPanel{flex:1;border-color:#2b8cff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.opt{position:relative;display:flex;align-items:center;gap:7px;height:46px;padding:0 7px;border-radius:14px;background:#fff7ee;border:3px solid #ead7c3;font-weight:800;font-size:15px;color:#3a1f2b;text-align:left;line-height:1.05;transition:transform .08s,background .15s,border-color .15s}
+.opt:hover{transform:translateY(-2px);background:#fff0de}
+.opt:active{transform:translateY(1px) scale(.95)}
+.opt.sel{background:#ffe3a3;border-color:#ff9a1f;box-shadow:0 0 0 3px #ffd36b inset}
+.opt small{display:block;font-size:12px;color:#8a5a72;font-weight:700}
+.opt svg{flex:none}
+.waterRow{display:flex;gap:8px;height:76px}
+.waterRow .opt{flex:1;height:100%;flex-direction:column;justify-content:center;gap:2px;text-align:center}
+.waterRow svg{height:40px}
+#brewPanel{border-color:#6d48f0}
+#brewGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.brewer{position:relative;height:131px;border-radius:18px;background:#f6f1ff;border:3px solid #ddd2ff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 4px;transition:transform .1s,background .15s}
+.brewer:hover{transform:translateY(-3px) rotate(-1deg);background:#efe7ff}
+.brewer:active{transform:scale(.95)}
+.brewer.sel{background:#e5dbff;border-color:#6d48f0;box-shadow:0 0 0 3px #b9a6ff inset}
+.brewer .nm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;margin-top:2px}
+.brewer .tg{margin-top:3px;font-size:12px;font-weight:800;color:#fff;padding:2px 8px;border-radius:999px;line-height:1.2;text-align:center}
+.chore{position:absolute;inset:-3px;border-radius:18px;background:rgba(255,61,110,.88);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;text-align:center;padding:6px;animation:chorePulse 1s ease-in-out infinite;line-height:1.15}
+.chore .big{font-size:34px}
+@keyframes chorePulse{50%{background:rgba(255,120,60,.92)}}
+#cupPanel{border-color:#ff3d6e;display:flex;flex-direction:column;align-items:center;padding:6px 8px}
+#cupWrap{position:relative;width:230px;height:218px;display:flex;align-items:flex-end;justify-content:center}
+#cupWrap .grow{animation:growUp .55s ease-out both;transform-box:fill-box;transform-origin:bottom}
+@keyframes growUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#cupWrap.squash svg{animation:squash .35s}
+@keyframes squash{40%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.05)}}
+.stream{position:absolute;left:106px;top:0;width:14px;height:150px;border-radius:8px;transform-origin:top;animation:stream .6s ease-in forwards;z-index:2}
+@keyframes stream{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(60px);opacity:0}}
+#extract{position:absolute;left:8px;right:8px;top:2px;display:none;font-size:12px;font-weight:800;color:#5b4352;text-align:center}
+#extract.on{display:block}
+#extract .bar{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#ffe08a 0%,#ffe08a 35%,#7ee8c4 35%,#7ee8c4 65%,#8a5a3a 65%,#8a5a3a 100%);border:2px solid #3a1f2b;margin-top:2px}
+#extract .needle{position:absolute;top:-6px;width:6px;height:20px;background:#3a1f2b;border-radius:3px;transition:left .6s cubic-bezier(.3,1.5,.5,1)}
+#artBtn{position:absolute;right:2px;top:44px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #3a1f2b;font-size:20px;display:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+#artBtn.on{display:block}
+#artThumb{position:absolute;left:4px;top:44px;width:46px;height:46px;border-radius:50%;border:3px solid #3a1f2b;display:none;background:#c8955f}
+#artThumb.on{display:block}
+#buildLabel{font-family:'Fredoka',sans-serif;font-size:15px;font-weight:600;color:#8a5a72;height:20px;text-align:center;white-space:nowrap;overflow:hidden;max-width:240px}
+#cupBtns{display:flex;gap:8px;margin-top:6px}
+#binBtn{background:linear-gradient(180deg,#b7a6c8,#8f7aa8);box-shadow:0 5px 0 #5f4b78}
+#serveBtn{font-size:22px;padding:10px 26px}
+#extrasPanel{border-color:#12b5a0;display:flex;flex-direction:column}
+#extrasGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#extrasGrid .opt{height:50px;font-size:14px;gap:5px;padding:0 5px}
+#extrasGrid .opt svg{width:30px;height:30px}
+#buildList{margin-top:5px;display:flex;flex-wrap:wrap;gap:3px;height:22px;overflow:hidden}
+#buildList span{padding:2px 8px;border-radius:999px;background:#f3e9f7;font-weight:800;font-size:12px}
+#shelf{margin-top:auto;border-top:3px dashed #bfe9ff;padding-top:5px}
+#shelf .lab{font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;color:#1f7fa8;display:flex;justify-content:space-between}
+#shelfSlots{display:flex;gap:6px;margin-top:4px}
+.jar{flex:1;height:46px;border-radius:12px;border:3px dashed #9fdcf5;background:#f2fbff;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:800;color:#1f7fa8;position:relative;overflow:hidden}
+.jar.busy{border-style:solid}
+.jar.ready{border-style:solid;border-color:#12b5a0;background:#d4fbef;color:#0b4d45;animation:readyGlow 1s ease-in-out infinite}
+@keyframes readyGlow{50%{box-shadow:0 0 0 4px #7ee8c4}}
+.jar .fill{position:absolute;left:0;bottom:0;width:100%;background:rgba(74,40,18,.25);transition:height .3s linear}
+.jar span{position:relative}
+#shelfOff{font-size:12px;font-weight:800;color:#8a5a72;text-align:center;margin-top:4px}
+
+/* brew fx + pour meter */
+#brewFx{position:absolute;inset:0;border-radius:16px;background:rgba(43,23,71,.94);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:8px;z-index:4}
+#brewFx.on{display:flex;animation:pop .25s both}
+#brewFx .cap{font-family:'Fredoka',sans-serif;font-size:17px;font-weight:600;line-height:1.15;margin-top:2px}
+#brewFx .tech{margin-top:4px;background:#3ee0c8;color:#0b3d37}
+.pourRow{display:flex;gap:10px;align-items:center;margin-top:4px}
+.meter{position:relative;width:34px;height:120px;border-radius:12px;background:#fff;border:3px solid #fff;overflow:hidden}
+.meter .zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#3ee0c8 0 6px,#7ff7d9 6px 12px)}
+.meter .lvl{position:absolute;left:0;right:0;bottom:0;height:0}
+.meter .tick{position:absolute;left:-2px;right:-2px;height:2px;background:#3a1f2b}
+.holdBtn{font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:#2b1747;background:#ffd36b;border-radius:16px;padding:10px 12px;box-shadow:0 5px 0 #c99a1f;line-height:1.15;width:118px}
+.holdBtn.holding{transform:translateY(4px);box-shadow:0 1px 0 #c99a1f;background:#ffe9a8}
+.pourInfo{font-size:13px;font-weight:800;color:#d9ccff;margin-top:2px}
+.pourRes{font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;margin-top:4px}
+.drip{animation:drip .6s linear infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(46px);opacity:0}}
+.plunge{animation:plunge 1.6s ease-in-out forwards}
+@keyframes plunge{from{transform:translateY(0)}to{transform:translateY(42px)}}
+.needleA{transform-origin:60px 62px;animation:needleA 1.2s ease-out forwards}
+@keyframes needleA{from{transform:rotate(-80deg)}to{transform:rotate(55deg)}}
+.sink{animation:sink 1.7s ease-in forwards}
+@keyframes sink{from{transform:translateY(-34px)}to{transform:translateY(0)}}
+.clockHand{transform-origin:60px 60px;animation:spin .5s linear infinite}
+.swirl{transform-origin:60px 70px;animation:spin 1s linear infinite}
+.bub{animation:bub 1s ease-in infinite}
+@keyframes bub{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}
+.steam path{animation:steam 2.4s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}30%{opacity:.8}100%{transform:translateY(-22px);opacity:0}}
+.ripple{animation:ripple 1.6s ease-in-out infinite}
+@keyframes ripple{50%{transform:translateX(6px)}}
+
+/* toasts / fx */
+#toast{position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:900px;top:62px;background:#3a1f2b;color:#fff;font-weight:800;font-size:20px;padding:10px 22px;border-radius:999px;z-index:60;display:none}
+#toast.on{display:block;animation:pop .25s both}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.coin{position:absolute;z-index:30;font-size:32px;pointer-events:none;animation:coinFly 1s ease-in forwards}
+@keyframes coinFly{0%{transform:translate(0,0) scale(.6);opacity:1}30%{transform:translate(var(--mx),-60px) scale(1.2)}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.4}}
+.confetti{position:absolute;z-index:30;width:12px;height:16px;border-radius:3px;pointer-events:none;animation:conf 1.6s ease-out forwards}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.spark{position:absolute;z-index:30;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:spark .5s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.floatText{position:absolute;z-index:30;font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;color:#fff;text-shadow:0 3px 0 #3a1f2b,0 0 12px rgba(0,0,0,.3);pointer-events:none;animation:floatUp 1.4s ease-out forwards;white-space:nowrap}
+@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50}
+#flash.on{animation:flash .18s}
+@keyframes flash{30%{opacity:.55}}
+
+/* overlays */
+.overlay{position:absolute;inset:0;background:rgba(29,15,51,.72);display:none;align-items:center;justify-content:center;z-index:40}
+.overlay.on{display:flex}
+.card{background:#fff;border-radius:30px;border:5px solid #3a1f2b;box-shadow:0 12px 0 rgba(0,0,0,.25);padding:20px 26px;animation:pop .3s both;position:relative}
+.closeX{position:absolute;right:16px;top:12px;width:46px;height:46px;border-radius:50%;background:#ff3d6e;color:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 #b8204a;z-index:2}
+
+#fbCard{width:820px}
+#fbCard h2{margin:0;font-family:'Fredoka',sans-serif;font-size:40px;text-align:center}
+#fbCard .sub{text-align:center;font-weight:800;font-size:18px;color:#8a5a72;margin-top:2px}
+#fbScores{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.sc{border-radius:16px;padding:6px;text-align:center;background:#f6f1ff}
+.sc .l{font-size:13px;font-weight:800;color:#5b4352}
+.sc .v{font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700}
+.sc .b{height:8px;border-radius:99px;background:#e6defa;overflow:hidden;margin-top:3px}
+.sc .b i{display:block;height:100%;border-radius:99px;animation:barIn .8s ease-out both}
+@keyframes barIn{from{width:0!important}}
+.sc.total{background:#3a1f2b;color:#fff}.sc.total .l{color:#ffd36b}
+#fbList{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}
+.fbItem{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:16px;font-size:16px;font-weight:700;line-height:1.3}
+.fbItem.good{background:#d4fbef}.fbItem.bad{background:#ffe0e6}.fbItem.info{background:#efe7ff}.fbItem.gold{background:#fff1c2}
+.fbItem .ic{font-size:22px;line-height:1}
+#fbCard .go{display:flex;justify-content:center;margin-top:12px}
+
+#quizCard,#choreCard{width:780px;background:linear-gradient(180deg,#fff,#f4efff)}
+.qbadge{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:linear-gradient(90deg,#2bd9fe,#9b7bff);color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:23px;padding:6px 24px;border-radius:999px;border:4px solid #3a1f2b;white-space:nowrap}
+#choreCard .qbadge{background:linear-gradient(90deg,#ff9a1f,#ff3d6e)}
+.qText{margin:14px 0 4px;font-family:'Fredoka',sans-serif;font-size:30px;font-weight:600;text-align:center;line-height:1.2}
+.qKw{text-align:center;font-size:17px;color:#6d48f0;font-weight:800;min-height:22px}
+.qOpts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.qOpt{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:#fff;border:4px solid #d9cdf7;font-size:21px;font-weight:800;color:#3a1f2b;text-align:left;transition:transform .08s}
+.qOpt:hover:not(:disabled){transform:translateX(6px);border-color:#9b7bff}
+.qOpt .L{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-family:'Fredoka',sans-serif;flex:none}
+.qOpt.right{background:#d4fbef;border-color:#12b5a0}
+.qOpt.wrong{background:#ffe0e6;border-color:#ff3d6e}
+.qExplain{margin-top:12px;font-size:18px;font-weight:700;background:#fff6d6;border-radius:16px;padding:10px 14px;display:none}
+.qGo{display:none;justify-content:center;margin-top:12px}
+
+#artCard{width:520px;text-align:center}
+#artCard h2{margin:0 0 6px;font-family:'Fredoka',sans-serif;font-size:32px}
+#artCanvas{border-radius:50%;border:6px solid #3a1f2b;cursor:crosshair;touch-action:none;background:#c8955f}
+#artCard .row{display:flex;justify-content:center;gap:10px;margin-top:10px}
+
+/* day end */
+#dayEnd{background:linear-gradient(160deg,#8a5cff,#ff4f8b 60%,#ffb347)}
+#dayEnd.screen.on{display:flex;align-items:center;justify-content:center}
+#endCard{width:900px;text-align:center}
+#endCard h2{margin:0;font-family:'Fredoka',sans-serif;font-size:46px}
+#endStars{font-size:64px;letter-spacing:10px;margin:0}
+#endStars span{display:inline-block;animation:pop .5s both}
+#endStars span:nth-child(2){animation-delay:.25s}#endStars span:nth-child(3){animation-delay:.5s}
+#endStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:6px}
+.stat{background:#f6f1ff;border-radius:18px;padding:8px 6px}
+.stat b{display:block;font-family:'Fredoka',sans-serif;font-size:30px;color:#6d48f0}
+.stat span{font-weight:800;font-size:14px;color:#5b4352}
+#endStory{margin-top:10px;display:flex;gap:10px;align-items:center;text-align:left;background:#fff6d6;border-radius:18px;padding:8px 12px;font-weight:800;font-size:16px}
+#endStory .av{flex:none;width:56px;height:56px}
+#endReport{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+#endReport .box{border-radius:16px;padding:8px 12px;font-size:15px;font-weight:700;line-height:1.35}
+#endReport .good{background:#d4fbef}#endReport .prac{background:#ffe0e6}
+#reportCode{margin-top:8px;font-weight:800;font-size:15px;color:#5b4352;display:flex;justify-content:center;gap:10px;align-items:center}
+#reportCode code{font-size:17px;background:#3a1f2b;color:#ffd36b;padding:4px 10px;border-radius:10px;letter-spacing:1px}
+#endBtns{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#endBtns .btn{font-size:19px;padding:10px 18px}
+
+/* book */
+#bookCard{width:1190px;height:670px;padding:16px 22px;display:flex;flex-direction:column}
+#bookCard h2{margin:0;font-family:'Fredoka',sans-serif;font-size:34px}
+.tabs{display:flex;gap:10px;margin-top:6px}
+.tab{padding:8px 18px;border-radius:999px;background:#f3e9f7;font-weight:800;font-size:17px;color:#6b2c55}
+.tab.on{background:#6d48f0;color:#fff}
+#bookBody{flex:1;overflow:auto;margin-top:10px;padding-right:6px}
+#bookGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#bookGrid.four{grid-template-columns:repeat(4,1fr)}
+.bk{border-radius:22px;padding:12px 14px;background:#fff8ef;border:3px solid #f0dcc4}
+.bk .top{display:flex;gap:10px;align-items:center}
+.bk h4{margin:0;font-family:'Fredoka',sans-serif;font-size:23px}
+.bk .zh{font-size:15px;color:#8a5a72}
+.bk .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bk .chips span{padding:3px 9px;border-radius:999px;background:#fff;border:2px solid #ead7c3;font-weight:800;font-size:13px}
+.bk p{margin:6px 0 0;font-size:15px;font-weight:700;line-height:1.35}
+.bk.locked{filter:grayscale(1);opacity:.55}
+.reg{text-align:center;padding:8px}
+.reg .stars{font-size:16px;letter-spacing:1px}
+.award{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;border:2px solid #3a1f2b;margin-top:2px}
+.aw-none{background:#f3e9f7}.aw-bronze{background:#f2b984}.aw-silver{background:#dfe6ee}.aw-gold{background:#ffd36b}
+
+/* help */
+#helpCard{width:960px}
+#helpCard h2{margin:0 0 8px;font-family:'Fredoka',sans-serif;font-size:38px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stp{border-radius:20px;padding:10px;text-align:center;font-weight:800;font-size:15px;line-height:1.3}
+.stp .big{font-size:34px;display:block}
+.stp b{display:block;font-family:'Fredoka',sans-serif;font-size:20px;margin:2px 0}
+#helpCard ul{margin:12px 0 0;font-size:17px;font-weight:700;line-height:1.5}
+
+/* shop */
+#shop{background:linear-gradient(160deg,#ffcf6b,#ff8a5c 50%,#ff4f8b)}
+#shop h2,#arcade h2,#lab h2{margin:20px 0 0;text-align:center;font-family:'Fredoka',sans-serif;font-size:48px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2)}
+#shop .sub,#arcade .sub,#lab .sub{text-align:center;color:#fff;font-weight:800;font-size:18px}
+.topBar{position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+#shopBody{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:1180px;margin:14px auto 0}
+.shopCol{background:rgba(255,255,255,.92);border-radius:24px;padding:12px 14px;border:4px solid #3a1f2b}
+.shopCol h3{margin:0 0 8px;font-family:'Fredoka',sans-serif;font-size:24px}
+.item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:16px;background:#fff8ef;border:3px solid #f0dcc4;margin-bottom:7px}
+.item .ic{font-size:30px;width:40px;text-align:center}
+.item .tx{flex:1;font-weight:700;font-size:14px;line-height:1.25}
+.item .tx b{font-family:'Fredoka',sans-serif;font-size:18px;display:block}
+.item .btn{font-size:16px;padding:7px 14px}
+.item.owned{background:#d4fbef;border-color:#7ee8c4}
+
+/* arcade */
+#arcade{background:linear-gradient(160deg,#2bd9fe,#9b7bff 60%,#ff4f8b)}
+#arcMenu{display:flex;justify-content:center;gap:24px;margin-top:30px}
+.arcCard{width:400px;background:#fff;border-radius:28px;border:5px solid #3a1f2b;padding:18px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.arcCard h3{margin:4px 0;font-family:'Fredoka',sans-serif;font-size:30px}
+.arcCard p{font-size:16px;font-weight:700;margin:6px 0 12px;line-height:1.35}
+.arcCard .big{font-size:64px}
+#arcGame{display:none;width:1100px;margin:12px auto 0;background:#fff;border-radius:28px;border:5px solid #3a1f2b;padding:16px 20px;min-height:520px;position:relative}
+#arcGame.on{display:block}
+.sortItem{font-family:'Fredoka',sans-serif;font-size:36px;font-weight:700;text-align:center;margin:10px 0;min-height:50px}
+.sortZh{text-align:center;color:#8a5a72;font-size:18px;min-height:24px}
+#sortBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+#sortBtns button{padding:18px 10px;border-radius:20px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#sortBtns button:active{transform:translateY(4px)}
+.arcHud{display:flex;justify-content:space-between;font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700}
+#memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.mem{height:100px;border-radius:18px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;background:linear-gradient(160deg,#9b7bff,#6d48f0);color:#fff;box-shadow:0 5px 0 #4527b0;padding:6px;transition:transform .2s}
+.mem.up{background:#fff;color:#3a1f2b;border:4px solid #9b7bff;box-shadow:none}
+.mem.done{background:#d4fbef;color:#0b4d45;border:4px solid #12b5a0;box-shadow:none}
+.arcResult{text-align:center;margin-top:30px}
+.arcResult h3{font-family:'Fredoka',sans-serif;font-size:40px;margin:0}
+
+/* lab */
+#lab{background:linear-gradient(160deg,#7ff7d9,#2bd9fe 50%,#6d6bff)}
+#labBody{display:grid;grid-template-columns:400px 1fr;gap:16px;width:1200px;margin:10px auto 0;height:570px}
+.labCol{overflow:auto}
+.labCol{background:rgba(255,255,255,.95);border-radius:24px;border:4px solid #3a1f2b;padding:12px 14px}
+.labCol h3{margin:0 0 6px;font-family:'Fredoka',sans-serif;font-size:21px}
+.labRow{margin-bottom:8px}
+.labRow .k{font-weight:800;font-size:14px;color:#5b4352;margin-bottom:3px}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{padding:6px 10px;border-radius:12px;background:#f3e9f7;font-weight:800;font-size:14px;border:3px solid transparent}
+.seg button.on{background:#e5dbff;border-color:#6d48f0}
+#labResult{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center;min-height:160px}
+#labCup{display:flex;justify-content:center}
+.res{font-size:16px;font-weight:800;line-height:1.6}
+.res b{font-family:'Fredoka',sans-serif;font-size:20px}
+#fairBox{margin-top:6px;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px}
+#fairBox.ok{background:#d4fbef}#fairBox.bad{background:#ffe0e6}#fairBox.info{background:#efe7ff}
+#trialTable{width:100%;border-collapse:collapse;font-size:13px;font-weight:700;margin-top:6px}
+#trialTable th,#trialTable td{padding:3px 5px;border-bottom:1px solid #eadff5;text-align:left}
+#trialTable th{color:#6d48f0}
+#labChart{margin-top:6px}
+.labNote{font-size:12px;font-weight:800;color:#8a5a72;margin-top:4px}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.quirk{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#ffe3a3;color:#7a4a00;font-size:13px;font-weight:800;border:2px solid #ffb347}
+.exBar{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#ffe08a 0%,#ffe08a 35%,#7ee8c4 35%,#7ee8c4 65%,#8a5a3a 65%,#8a5a3a 100%);border:2px solid #3a1f2b;margin-top:6px;max-width:420px}
+.exBar .needle{position:absolute;top:-6px;width:6px;height:20px;background:#3a1f2b;border-radius:3px}
+details.more{margin-top:2px}
+details.more summary{cursor:pointer;font-weight:800;font-size:16px;color:#6d48f0;padding:6px 12px;border-radius:12px;background:#f3e9f7;display:inline-block;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:6px}
+details.more .fbItem{margin-top:6px}
+#introCards2{display:flex;justify-content:center;gap:14px;margin-top:10px}
+#ruleCard,#twistCard{width:480px;border-radius:20px;border:4px solid #3a1f2b;padding:8px 14px;font-weight:800;font-size:16px;line-height:1.3;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:pop .45s both}
+#ruleCard{background:#d4fbef}#twistCard{background:#fff1c2;animation-delay:.25s}
+#ruleCard b,#twistCard b{font-family:'Fredoka',sans-serif;font-size:19px;display:block}
+.codeIn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;width:170px;padding:9px 14px;border-radius:999px;border:3px solid #fff;background:rgba(255,255,255,.9);color:#3a1f2b;outline:none;text-transform:uppercase}
+.codeIn:focus{border-color:#ffd36b}
+.chore.off{background:rgba(58,31,43,.86);animation:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- TITLE -->
+<section id="title" class="screen on">
+  <div class="rays"></div>
+  <div id="floaters"></div>
+  <div id="logo"><h1>Barista Rush</h1><p>☕ The Coffee Science Café ☕</p></div>
+  <div id="titleCup"></div>
+  <div id="titleMenu">
+    <button class="btn" id="playBtn">▶ Play</button>
+    <button class="btn orange" id="quickBtnT">⏱ Quick Play</button>
+    <button class="btn blue" id="labBtnT">🧪 Free Brew Lab</button>
+    <button class="btn teal" id="bookBtnT">📖 Coffee Book</button>
+    <button class="btn purple" id="helpBtnT">❓ How to Play</button>
+  </div>
+  <div id="titleFoot">Serve the right coffee · Learn the separation science behind every cup · Mr. Zocchi's Grade 6 Science</div>
+</section>
+
+<!-- DAY SELECT -->
+<section id="daySel" class="screen">
+  <div id="dsTop">
+    <button class="btn small purple" id="dsBack">← Back</button>
+    <div class="bank" id="dsBank">🪙 0</div>
+  </div>
+  <h2>Choose a Café Day</h2>
+  <div class="sub">Earn ⭐ to unlock the next day · beat Instant Ivan's target · every day has a surprise twist 🃏</div>
+  <div id="dayGrid"></div>
+  <div id="dsBottom">
+    <div class="modeToggle" role="group" aria-label="Game mode"><button id="modeSolo" class="on">🙂 Solo</button><button id="modeBattle">⚔️ Team Battle</button></div>
+    <button class="btn orange small" id="dsShop">🛍️ Café Shop</button>
+    <button class="btn teal small" id="dsArcade">🕹️ Arcade</button>
+    <button class="btn blue small" id="dsQuick">⏱ Quick Play</button>
+    <input id="codeIn" class="codeIn" placeholder="🔑 Class code" maxlength="12" aria-label="Class code (optional)">
+  </div>
+</section>
+
+<!-- DAY INTRO -->
+<section id="dayIntro" class="screen">
+  <h2 id="diTitle">Day 1</h2>
+  <div id="story"></div>
+  <div id="introCards2"><div id="ruleCard"></div><div id="twistCard"></div></div>
+  <div id="introCards"></div>
+  <div class="goal" id="diGoal"></div>
+  <div id="introGo">
+    <button class="btn teal" id="diBook">📖 Coffee Book</button>
+    <button class="btn" id="diStart">Open the Café! ☕</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div id="hud">
+    <div class="pill">📅 <b id="hDay">Day 1</b></div>
+    <div class="pill">🪙 <b id="hCoins">0</b></div>
+        <div class="pill"><span id="hServedIc">👥</span> <b id="hServed">0/5</b><div id="progressBar"><div id="progressFill"></div></div></div>
+    <div class="pill" id="twistPill" style="background:rgba(255,255,255,.32)"></div>
+    <div class="pill" id="teamPill"><span class="teamTag" id="tagA">🟠 A <b id="scA">0</b></span><span class="teamTag" id="tagB">🔵 B <b id="scB">0</b></span></div>
+    <div class="grow"></div>
+    <button class="hudBtn on" id="hintBtn" title="Recipe hints">💡 Hints ON</button>
+    <button class="hudBtn" id="bookBtnG" aria-label="Coffee Book">📖</button>
+    <button class="hudBtn" id="musicBtn" aria-label="Music">🎵</button>
+    <button class="hudBtn" id="soundBtn" aria-label="Sound effects">🔊</button>
+    <button class="hudBtn" id="quitBtn" aria-label="Quit to days">🏠</button>
+  </div>
+  <div id="scene">
+    <div id="sceneBg"></div>
+    <div id="decor"></div>
+    <div id="menuBoard"><h4>☕ Today's Menu</h4><div id="menuList"></div></div>
+    <div id="comboTag"></div>
+    <div id="customers"></div>
+    <div id="ticket">
+      <div class="row1"><div id="tCup"></div><div style="flex:1"><div class="say" id="tSay"></div><h3 id="tName"></h3><div class="zh" id="tZh"></div></div></div>
+      <div id="tChips"></div>
+    </div>
+  </div>
+  <div id="counter"></div>
+  <div id="cat" title="Bean the café cat"></div>
+  <div id="work">
+    <div class="col1">
+      <div class="panel" id="coffeePanel">
+        <h3><span class="n" style="background:#b5651d">1</span>Coffee <span class="zh">咖啡粉</span></h3>
+        <div class="grid2" id="grindOpts"></div>
+      </div>
+      <div class="panel" id="waterPanel">
+        <h3><span class="n" style="background:#2b8cff">2</span>Water <span class="zh">水</span></h3>
+        <div class="waterRow" id="waterOpts"></div>
+      </div>
+    </div>
+    <div class="panel" id="brewPanel">
+      <h3><span class="n" style="background:#6d48f0">3</span>Brew <span class="zh">冲煮</span><span style="margin-left:auto;font-size:13px;color:#fff;background:#6d48f0;padding:3px 10px;border-radius:99px;font-family:Nunito,sans-serif;font-weight:800">each brewer = a separation technique</span></h3>
+      <div id="brewGrid"></div>
+    </div>
+    <div class="panel" id="cupPanel">
+      <div id="cupWrap"></div>
+      <div id="extract"><span id="exLabel">Extraction</span><div class="bar"><div class="needle" id="exNeedle"></div></div></div>
+      <button id="artBtn" aria-label="Latte art">🎨</button>
+      <canvas id="artThumb" width="46" height="46"></canvas>
+      <div id="buildLabel">Empty cup</div>
+      <div id="cupBtns"><button class="btn small" id="binBtn">🗑 Bin</button><button class="btn teal" id="serveBtn">Serve ✓</button></div>
+      <div id="brewFx"></div>
+    </div>
+    <div class="panel" id="extrasPanel">
+      <h3><span class="n" style="background:#12b5a0">4</span>Extras <span class="zh">配料</span></h3>
+      <div id="extrasGrid"></div>
+      <div id="buildList"></div>
+      <div id="shelf"><div class="lab"><span>🧊 Cold-brew shelf</span><span style="color:#8a5a72">brew ahead!</span></div><div id="shelfSlots"></div><div id="shelfOff"></div></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+</section>
+
+<!-- DAY END -->
+<section id="dayEnd" class="screen">
+  <div class="card" id="endCard">
+    <h2 id="endTitle">Day Complete!</h2>
+    <div id="endStars"></div>
+    <div id="endStats"></div>
+    <div id="endStory"></div>
+    <div id="endReport"></div>
+    <div id="reportCode"></div>
+    <div id="endBtns"></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="screen">
+  <div class="topBar"><button class="btn small purple" id="shopBack">← Back</button><div class="bank" id="shopBank">🪙 0</div></div>
+  <h2>🛍️ Café Shop</h2>
+  <div class="sub">Spend the coins you earned on upgrades, decor and festival themes</div>
+  <div id="shopBody"><div class="shopCol"><h3>⚙️ Upgrades</h3><div id="shopUp"></div></div><div class="shopCol"><h3>🎨 Decor & Festivals</h3><div id="shopDecor"></div></div></div>
+</section>
+
+<!-- ARCADE -->
+<section id="arcade" class="screen">
+  <div class="topBar"><button class="btn small purple" id="arcBack">← Back</button><div class="bank" id="arcBank">🪙 0</div></div>
+  <h2>🕹️ Science Arcade</h2>
+  <div class="sub">Each game costs 5 🪙 — play well and win more coins back!</div>
+  <div id="arcMenu">
+    <div class="arcCard"><div class="big">🧲</div><h3>Sort It!</h3><p>Which separation technique would you use? 30 seconds — as many as you can!</p><button class="btn teal" id="playSort">Play · 5 🪙</button></div>
+    <div class="arcCard"><div class="big">🃏</div><h3>Match It!</h3><p>Flip cards to match each coffee with its separation technique.</p><button class="btn orange" id="playMem">Play · 5 🪙</button></div>
+  </div>
+  <div id="arcGame"></div>
+</section>
+
+<!-- LAB -->
+<section id="lab" class="screen">
+  <div class="topBar"><button class="btn small purple" id="labBack">← Back</button><button class="btn small orange" id="labReset">↺ Clear trials</button></div>
+  <h2>🧪 Free Brew Lab</h2>
+  <div class="sub">Change ONE thing at a time and watch what happens — just like your One Change Challenge!</div>
+  <div id="labBody">
+    <div class="labCol" id="labControls"></div>
+    <div class="labCol">
+      <div id="labResult"><div id="labCup"></div><div class="res" id="labRes">Choose your settings and press <b>Brew!</b></div></div>
+      <div id="fairBox" class="info">🔬 Tip: change only ONE variable between trials for a fair test.</div>
+      <table id="trialTable"></table>
+      <div id="labChart"></div>
+      <div class="labNote">Model results based on coffee science — real brews vary a little.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="fbOv"><div class="card" id="fbCard"><h2 id="fbTitle"></h2><div class="sub" id="fbSub"></div><div id="fbScores"></div><div id="fbList"></div><div class="go"><button class="btn teal" id="fbGo">Next customer →</button></div></div></div>
+<div class="overlay" id="quizOv"><div class="card" id="quizCard"><div class="qbadge" id="qBadge">🔬 Science Sip! +3 🪙</div><div class="qText" id="qText"></div><div class="qKw" id="qKw"></div><div class="qOpts" id="qOpts"></div><div class="qExplain" id="qExplain"></div><div class="qGo" id="qGo"><button class="btn purple" id="qNext">Back to the café →</button></div></div></div>
+<div class="overlay" id="choreOv"><div class="card" id="choreCard"><div class="qbadge" id="chTitle">🧹 Café Chore!</div><div class="qText" id="chText"></div><div class="qOpts" id="chOpts"></div><div class="qExplain" id="chExplain"></div><div class="qGo" id="chGo"><button class="btn orange" id="chNext">Back to work →</button></div></div></div>
+<div class="overlay" id="artOv"><div class="card" id="artCard"><h2>🎨 Latte Art</h2><div style="font-weight:800;color:#8a5a72">Draw on the foam! (No rush — the café pauses.)</div><canvas id="artCanvas" width="300" height="300" style="margin-top:8px"></canvas><div class="row"><button class="btn small orange" id="artClear">Clear</button><button class="btn small teal" id="artDone">Done ✓</button></div></div></div>
+<div class="overlay" id="bookOv"><div class="card" id="bookCard"><button class="closeX" id="bookClose" aria-label="Close">✕</button><h2>📖 The Coffee Book <span class="zh" style="font-size:20px;color:#8a5a72">咖啡百科</span></h2><div class="tabs"><button class="tab on" data-tab="drinks">☕ Recipes</button><button class="tab" data-tab="science">🔬 Separation Science</button><button class="tab" data-tab="regulars">🏅 Regulars</button></div><div id="bookBody"><div id="bookGrid"></div></div></div></div>
+<div class="overlay" id="helpOv"><div class="card" id="helpCard"><button class="closeX" id="helpClose" aria-label="Close">✕</button><h2>How to Play ☕</h2>
+<div class="steps">
+<div class="stp" style="background:#ffe9cf"><span class="big">🗣️</span><b>Read</b>the order — or solve the riddle!</div>
+<div class="stp" style="background:#fbe2c8"><span class="big">🫘</span><b>1 · Coffee</b>pick the grind size</div>
+<div class="stp" style="background:#dbeaff"><span class="big">💧</span><b>2 · Water</b>hot or cold?</div>
+<div class="stp" style="background:#e5dbff"><span class="big">⚗️</span><b>3 · Brew</b>choose a brewer, then HOLD to pour</div>
+<div class="stp" style="background:#d4fbef"><span class="big">🥛</span><b>4 · Extras</b>then press Serve!</div>
+</div>
+<ul>
+<li>Every brewer uses a <b>separation technique</b>: filtration, a mesh filter, settling, or dissolving.</li>
+<li><b>Hold to pour:</b> keep the button (or Space) held and let go in the green zone.</li>
+<li>🔍 <b>Riddle orders</b> describe the science — use the clue to work out the drink.</li>
+<li>🆕 Each café day adds <b>one new rule</b>: pouring (Day 2), riddles (Day 3), chores (Day 4), the cold-brew shelf (Day 5).</li>
+<li>🃏 Every day draws a <b>surprise twist</b> — rain, a power cut, a drink of the day… Customers may be ⏱ in a hurry, 🎯 picky, or even 🍎 Mr. Zocchi!</li>
+<li>⏱ <b>Quick Play</b>: 3 minutes, every coffee — beat your best. 🔑 A <b>class code</b> gives everyone the same orders and twists.</li>
+</ul></div></div>
+<div id="flash"></div>
+</div></div>
+<script>
+(()=>{
+'use strict';
+/* ================= DATA ================= */
+const GRINDS={
+ xfine:{n:'Extra-fine',zh:'特细粉',d:'like flour',i:0},
+ fine:{n:'Fine',zh:'细粉',d:'like salt',i:1},
+ medium:{n:'Medium',zh:'中粉',d:'like sand',i:2},
+ coarse:{n:'Coarse',zh:'粗粉',d:'like breadcrumbs',i:3},
+ instant:{n:'Instant',zh:'速溶粉',d:'dried granules',i:9}
+};
+const WATERS={hot:{n:'Hot water',zh:'热水 93 °C'},cold:{n:'Cold water',zh:'冷水'}};
+const BREWERS={
+ espresso:{n:'Espresso',zh:'意式机',tech:'Pressure filtration',techZh:'加压过滤',c:'#e8505b',topic:'filtration',ideal:1,hot:true,pour:{t:30,max:50,unit:'mL',verb:'Pull the shot',info:'An espresso shot is about 30 mL'}},
+ pourover:{n:'Pour-over',zh:'手冲',tech:'Paper filtration',techZh:'滤纸过滤',c:'#1fa2ff',topic:'filtration',ideal:2,hot:true,pour:{t:250,max:400,unit:'mL',verb:'Pour the water',info:'15 g of coffee needs about 250 mL'}},
+ press:{n:'French press',zh:'法压壶',tech:'Mesh filter (sieve)',techZh:'金属滤网',c:'#ff9a1f',topic:'mesh',ideal:3,hot:true,pour:{t:250,max:400,unit:'mL',verb:'Fill the press',info:'Soak for 4 minutes, then press'}},
+ cezve:{n:'Cezve pot',zh:'土耳其壶',tech:'Settling + decanting',techZh:'沉降·倾析',c:'#c0622e',topic:'settling',ideal:0,hot:true,pour:{t:90,max:150,unit:'mL',verb:'Fill the cezve',info:'Turkish coffee is a small cup, about 90 mL'}},
+ coldbrew:{n:'Cold-brew jar',zh:'冷萃瓶',tech:'Slow extraction + filter',techZh:'慢萃取+过滤',c:'#2bb5d9',topic:'extraction',ideal:3,hot:false,pour:{t:250,max:400,unit:'mL',verb:'Fill the jar',info:'Soak 12–24 hours in COLD water'}},
+ stir:{n:'Stir',zh:'搅拌溶解',tech:'Dissolving',techZh:'溶解',c:'#9b5de5',topic:'dissolving',ideal:9,hot:true,pour:{t:250,max:400,unit:'mL',verb:'Add the water',info:'Granules dissolve in about 250 mL'}}
+};
+const EXTRAS={milk:{n:'Steamed milk',zh:'蒸奶'},foam:{n:'Milk foam',zh:'奶泡'},water:{n:'Hot water',zh:'加热水'},choc:{n:'Chocolate',zh:'巧克力'},ice:{n:'Ice',zh:'冰块'}};
+const ESP_BASE={grind:'fine',water:'hot',brewer:'espresso'};
+const ESP_WHY={
+ grind:'Espresso drinks start with a FINE grind. Tightly packed grains resist the water, so high pressure is needed to push it through in about 25–30 seconds.',
+ water:'Espresso is made with HOT water (about 93 °C). Hot water particles move faster, so flavour dissolves quickly.',
+ brewer:'Espresso drinks start in the ESPRESSO MACHINE: hot water is forced through packed coffee — filtration under pressure (about 9 bar).'
+};
+const DRINKS={
+ pourover:{name:'Pour-over',zh:'手冲咖啡',grind:'medium',water:'hot',brewer:'pourover',extras:[],price:4,
+  riddles:['Medium grounds in a PAPER filter, please — the residue stays behind!','I want my coffee to drip through paper, nothing added.','The kind of filter Melitta Bentz invented in 1908, please!','Hot water drips through a paper cone — the FILTRATE is my drink!','The grounds stay behind as RESIDUE; I want what drips through.'],
+  why:{grind:'Pour-over uses a MEDIUM grind. Too fine clogs the paper (slow and bitter); too coarse lets water rush through (weak and sour).',water:'Hot water (about 93 °C) dissolves flavour quickly because its particles move fast.',brewer:'A pour-over uses a PAPER filter: the grounds stay behind as the RESIDUE and the coffee drips through as the FILTRATE.',extras:'A pour-over is served black — nothing added!'},
+  learn:'Medium coffee in a paper filter. Hot water dissolves the flavour (extraction), then FILTRATION separates the coffee (filtrate) from the grounds (residue).',
+  fact:'Melitta Bentz invented the paper coffee filter in 1908 using blotting paper from her son’s school book!'},
+ press:{name:'French press',zh:'法压咖啡',grind:'coarse',water:'hot',brewer:'press',extras:[],price:4,
+  riddles:['Filter it with a METAL MESH, like a sieve!','Coarse grounds soaked in hot water, then pressed down, please.','I like it a bit cloudy — tiny bits slip through the mesh.','Soak it for 4 minutes, then push the plunger down!','A filter with BIG holes — oils and tiny bits get through.'],
+  why:{grind:'A French press needs COARSE grounds — the metal mesh has big holes, so fine powder would slip into the cup.',water:'The grounds soak in HOT water for about 4 minutes so the flavour can dissolve.',brewer:'In a French press the grounds soak, then a METAL MESH is pushed down. It works like a sieve: big grounds are trapped, tiny bits get through, so the coffee is cloudier.',extras:'French press coffee is served black.'},
+  learn:'Coarse coffee soaks in hot water, then a metal MESH filter is pressed down — it works like a SIEVE. Tiny bits and oils pass through, so the coffee looks cloudier.',
+  fact:'Metal mesh lets coffee oils through, so French press coffee tastes “fuller” than paper-filtered coffee.'},
+ espresso:{name:'Espresso',zh:'意式浓缩',...ESP_BASE,extras:[],price:3,
+  riddles:['A tiny shot — FILTRATION UNDER PRESSURE, about 9 bar!','Fine coffee, forced through fast by a machine. Nothing added!','About 30 mL, strong and small — nothing added.','The base of a latte, but all on its own!'],
+  why:{...ESP_WHY,extras:'An espresso is a small, strong shot — nothing added.'},
+  learn:'Fine coffee packed tightly. The machine forces hot water through at about 9 bar of pressure in 25–30 seconds: FILTRATION UNDER PRESSURE.',
+  fact:'9 bar is about nine times the air pressure around you right now!'},
+ americano:{name:'Americano',zh:'美式咖啡',...ESP_BASE,extras:['water'],price:4,
+  riddles:['A pressure-filtered shot, made more DILUTE with hot water.','Espresso plus more SOLVENT, please!','Pressure-filtered coffee, then topped up with hot water.','One espresso shot spread through more water, please.'],
+  why:{...ESP_WHY,extras:'An Americano is espresso topped up with HOT WATER. The same solute is spread through more solvent, so it is more DILUTE.'},
+  learn:'Espresso + hot water. Adding solvent makes the solution more DILUTE — less concentrated, but the same amount of coffee.',
+  fact:'Adding water never removes coffee — it just spreads the dissolved coffee through more water.'},
+ latte:{name:'Latte',zh:'拿铁',...ESP_BASE,extras:['milk','milk','foam'],price:5,
+  riddles:['Espresso with LOTS of steamed milk and just a little foam.','The coffee whose name means “milk” in Italian!','Milk, milk, foam — on top of one shot!','Lots of steamed milk and a thin cap of foam.'],
+  why:{...ESP_WHY,extras:'A latte is espresso + LOTS of steamed milk (add milk twice) + a thin layer of foam (once).'},
+  learn:'Espresso + lots of steamed milk + a little foam. Milk is itself a mixture of water, fats, proteins and sugars!',
+  fact:'“Latte” means “milk” in Italian.'},
+ cappuccino:{name:'Cappuccino',zh:'卡布奇诺',...ESP_BASE,extras:['milk','foam','foam'],price:5,
+  riddles:['Espresso, steamed milk and a THICK cap of foam (double foam!).','The drink named after friars in brown robes!','One milk, two foams, one espresso shot!','Foamy on top — air bubbles trapped in milk!'],
+  why:{...ESP_WHY,extras:'A cappuccino is espresso + steamed milk (once) + a THICK layer of foam (add foam twice).'},
+  learn:'Espresso + steamed milk + a thick cap of foam. Foam is air bubbles trapped in milk.',
+  fact:'Its name comes from the Capuchin friars, whose robes were a similar brown colour.'},
+ flatwhite:{name:'Flat white',zh:'澳白',...ESP_BASE,extras:['milk'],price:5,
+  riddles:['Espresso with silky steamed milk — and NO foam.','The one that Australia AND New Zealand both say they invented!','Just one pour of silky milk on espresso — no foam hat.','Strong and smooth, milk but no foam.'],
+  why:{...ESP_WHY,extras:'A flat white is espresso + silky steamed milk (once) — no foam on top.'},
+  learn:'Espresso + a little silky steamed milk, with almost no foam. Strong and smooth.',
+  fact:'Both Australia and New Zealand say they invented the flat white!'},
+ turkish:{name:'Turkish coffee',zh:'土耳其咖啡',grind:'xfine',water:'hot',brewer:'cezve',extras:[],price:5,
+  riddles:['NO filter at all! Just let the grounds SETTLE.','Powder as fine as flour — I’ll DECANT it off the top.','The coffee culture on UNESCO’s heritage list, please!','Heat it gently in a small pot with a long handle!','Unfiltered — the grounds sink to the bottom of my cup.'],
+  why:{grind:'Turkish coffee needs an EXTRA-FINE powder, as fine as flour, so the grounds sink and settle.',water:'Turkish coffee is heated gently with HOT water in the cezve.',brewer:'Turkish coffee is NOT filtered! It is made in a CEZVE: the grounds SETTLE to the bottom and you sip the liquid off the top — like DECANTING.',extras:'Turkish coffee is served with nothing added in our café.'},
+  learn:'Extra-fine powder heated in a cezve. No filter: the grounds SETTLE to the bottom and you drink carefully from the top, like DECANTING.',
+  fact:'Turkish coffee culture is on UNESCO’s list of Intangible Cultural Heritage (2013).'},
+ instant:{name:'Instant coffee',zh:'速溶咖啡',grind:'instant',water:'hot',brewer:'stir',extras:[],price:3,
+  riddles:['The coffee whose WATER was removed in a factory!','Granules that DISSOLVE completely — no residue at all.','Just add hot water and stir — no filter needed!','Coffee that was spray-dried in a factory.'],
+  why:{grind:'Instant coffee uses INSTANT granules — coffee that was already brewed, then had its water removed.',water:'Instant granules DISSOLVE quickly in HOT water.',brewer:'Instant coffee only needs a STIR: the granules DISSOLVE completely and make a SOLUTION — no residue, nothing to filter!',extras:'Instant coffee is served black here.'},
+  learn:'Factories brew coffee, then remove the water by EVAPORATION (spray-drying) or freeze-drying. At home the granules DISSOLVE to make a solution — no residue!',
+  fact:'Instant coffee makes a SOLUTION with nothing left to filter out.'},
+ coldbrew:{name:'Cold brew',zh:'冷萃咖啡',grind:'coarse',water:'cold',brewer:'coldbrew',extras:['ice'],price:5,
+  riddles:['SLOW extraction in COLD water, then filtered — over ice!','The one that takes 12 to 24 hours to make.','Coarse grounds + cold water + lots of patience + ice!','Cold particles move slowly, so this took hours to make.'],
+  why:{grind:'Cold brew uses COARSE grounds — they are easy to filter out after the long soak.',water:'Cold brew uses COLD water — that’s the whole point! Cold particles move slowly, so it extracts gently.',brewer:'Cold brew soaks in the COLD-BREW JAR for 12–24 hours, then it is FILTERED.',extras:'Cold brew is served over ICE.'},
+  learn:'Coarse coffee soaks in COLD water for 12–24 hours (slow extraction), then it is FILTERED. Served over ice.',
+  fact:'Cold brew can have as much caffeine as hot coffee — it just takes hours instead of minutes.'},
+ mocha:{name:'Mocha',zh:'摩卡',...ESP_BASE,extras:['choc','milk'],price:6,
+  riddles:['Espresso + CHOCOLATE + steamed milk, please!','The drink named after a coffee port in Yemen!','A shot with chocolate dissolved in, then steamed milk!','Chocolate + espresso + steamed milk, please.'],
+  why:{...ESP_WHY,extras:'A mocha is espresso + CHOCOLATE + steamed milk.'},
+  learn:'Espresso + chocolate + steamed milk. The chocolate dissolves and mixes into the hot coffee.',
+  fact:'It’s named after the port of Mocha in Yemen, one of the first places coffee was traded.'}
+};
+// story: g = Grandma Bean (mentor), i = Instant Ivan (rival)
+const DAYS=[
+ {title:'Filter Friends',drinks:['pourover','press'],nw:['pourover','press'],cust:5,pat:52,col:'#ff7a59',target:20,riddle:0,chores:false,pour:false,weather:'sun',rule:'Choose the coffee, the water and the brewer — then serve! (The machine pours for you today.)',
+  story:[['g','Welcome to Bean Scene Café, dear! My knees are tired — the café is YOURS now. Start with the two classic filters.'],['i','Ha! I’m Instant Ivan from the Instant Hut. Filters are SLOW. Earn 20 coins today? Never!'],['g','Ignore him. Paper filtration and a mesh filter — show him real science!']],
+  win:'Grandma Bean: “You beat Ivan’s target! People love real filter coffee.”',lose:'Ivan: “Ha! Told you filters are slow.” Try again to beat 20 coins!'},
+ {title:'Under Pressure',drinks:['pourover','press','espresso','americano'],nw:['espresso','americano'],cust:6,pat:48,col:'#ff4f8b',target:26,riddle:0,chores:false,weather:'sun',rule:'🆕 HOLD to pour! Keep the button (or Space) held and let go in the green zone.',
+  story:[['i','I heard you bought an espresso machine. NINE bar of pressure? Pfft.'],['g','Pressure pushes hot water through tightly packed coffee — filtration, but faster!'],['i','And now you have to POUR it yourself. Bet you can’t make 26 coins!']],
+  win:'Grandma Bean: “Under pressure, you shine! Ivan is fuming.”',lose:'Ivan: “Too much pressure for you?” Aim for 26 coins.'},
+ {title:'Milk Masters',drinks:['espresso','americano','latte','cappuccino','flatwhite','pourover'],nw:['latte','cappuccino','flatwhite'],cust:7,pat:46,col:'#c04dff',target:34,riddle:.3,chores:false,weather:'sun',rule:'🆕 Riddle orders! Some customers only give a science clue — work out the drink.',
+  story:[['g','Milk time! Fun fact: milk is a MIXTURE of water, fats, proteins and sugars.'],['i','Ha! Some customers will only give you CLUES now. Good luck guessing — I’ll reach 34 coins first!'],['g','Count your milk and foam carefully — a latte and a cappuccino are NOT the same.']],
+  win:'Grandma Bean: “Silky and science-y! You’re a milk master.”',lose:'Ivan: “Foam, schmoam.” Try for 34 coins.'},
+ {title:'Around the World',drinks:['pourover','press','espresso','latte','cappuccino','turkish','instant'],nw:['turkish','instant'],cust:7,pat:44,col:'#6d6bff',target:34,riddle:.35,chores:true,weather:'rain',rule:'🆕 Chores! When a brewer flashes, click it and fix it with a quick science question.',
+  story:[['i','Turkish coffee has NO filter. My instant coffee has no filter either. So we’re the SAME!'],['g','Not at all, Ivan! Turkish coffee uses SETTLING. Instant coffee had its water EVAPORATED away, then it DISSOLVES.'],['i','Whatever. It’s raining AND your machines are getting dirty — chore time! 34 coins? Impossible.']],
+  win:'Grandma Bean: “Settling AND dissolving — you know your separations!”',lose:'Ivan: “Rainy days are MY days.” Aim for 34 coins.'},
+ {title:'Cool Science',drinks:['press','americano','latte','flatwhite','turkish','instant','coldbrew','mocha'],nw:['coldbrew','mocha'],cust:8,pat:44,col:'#1fa2ff',target:42,riddle:.4,chores:true,weather:'sun',rule:'🆕 Cold-brew shelf! Start jars early — they soak for “12 hours”.',
+  story:[['i','New at the Instant Hut: ICED instant! Ready in seconds.'],['g','Cold brew takes 12–24 hours — cold particles move slowly. Start jars EARLY on the shelf!'],['i','Hours?! Ha! I’ll get 42 coins before your jar is ready.']],
+  win:'Grandma Bean: “Patience is a scientist’s superpower. Well done!”',lose:'Ivan: “Slow and steady loses!” Try for 42 coins.'},
+ {title:'Rush Hour Finale',drinks:Object.keys(DRINKS),nw:[],cust:10,pat:40,col:'#12b5a0',target:52,riddle:.5,chores:true,weather:'night',rule:'Everything at once — it’s Rush Hour!',
+  story:[['i','FINAL SHOWDOWN! Rush hour. Every coffee. If I win, Bean Scene becomes Instant Hut 2!'],['g','You’ve learned every separation technique. Trust the science, dear.'],['i','52 coins. Tonight. Let’s brew!']],
+  win:'Ivan: “Okay… your coffee IS better. Could you… teach me the science?” 🤝',lose:'Ivan: “Instant Hut 2 is coming!” Beat 52 coins to save the café.'}
+];
+const REGULARS=[
+ {id:'pip',name:'Pip',kind:'bean',col:'#90e0b0',acc:'headphones',fav:'pourover'},
+ {id:'mei',name:'Mei',kind:'bunny',col:'#ffc8dd',acc:'bow',fav:'pourover'},
+ {id:'tofu',name:'Tofu',kind:'bear',col:'#ffd6a5',acc:'hat',fav:'press'},
+ {id:'ravi',name:'Ravi',kind:'fox',col:'#ffb703',acc:'beanie',fav:'press'},
+ {id:'zara',name:'Zara',kind:'fox',col:'#ff9f68',acc:'glasses',fav:'espresso'},
+ {id:'bao',name:'Bao',kind:'panda',col:'#8ecae6',acc:'scarf',fav:'americano'},
+ {id:'mochi',name:'Mochi',kind:'cat',col:'#ff8fab',acc:'bow',fav:'latte'},
+ {id:'leo',name:'Leo',kind:'bear',col:'#ffadad',acc:'headphones',fav:'latte'},
+ {id:'juno',name:'Juno',kind:'bunny',col:'#c3a6ff',acc:'beanie',fav:'cappuccino'},
+ {id:'yuki',name:'Yuki',kind:'panda',col:'#cdb4db',acc:'hat',fav:'cappuccino'},
+ {id:'kiki',name:'Kiki',kind:'frog',col:'#b5e48c',acc:'glasses',fav:'flatwhite'},
+ {id:'suki',name:'Suki',kind:'cat',col:'#f9c74f',acc:'scarf',fav:'turkish'},
+ {id:'remy',name:'Remy',kind:'robot',col:'#a0c4ff',acc:'none',fav:'instant'},
+ {id:'nova',name:'Nova',kind:'alien',col:'#7bdff2',acc:'none',fav:'coldbrew'},
+ {id:'ollie',name:'Ollie',kind:'octo',col:'#f4a3ff',acc:'glasses',fav:'mocha'},
+ {id:'ziggy',name:'Ziggy',kind:'robot',col:'#90e0b0',acc:'headphones',fav:'mocha'}
+];
+const AWARDS=[{k:'none',n:'New',need:0,tip:0},{k:'bronze',n:'Bronze',need:2,tip:1},{k:'silver',n:'Silver',need:5,tip:2},{k:'gold',n:'Gold',need:9,tip:3}];
+const CHORES={
+ espresso:{t:'Descale the machine!',ic:'🧼',q:'White \u201Cscale\u201D builds up inside the machine from hard tap water. What is it?',o:['Minerals that were dissolved in the water, now a solid','Coffee grounds stuck to the metal'],a:0,e:'Hard water has minerals dissolved in it. Heating makes some of them come out of the solution as a solid — scale. When water evaporates, the minerals are left behind too, like the white ring in a dried-up glass.'},
+ pourover:{t:'Filter clogged!',ic:'🚧',q:'The paper filter clogged and dripped very slowly. What usually causes this?',o:['Grounds that are too fine','Water that is too hot'],a:0,e:'Very fine grounds pack tightly and block the tiny holes in the paper.'},
+ press:{t:'Clean the mesh!',ic:'🕸️',q:'The metal mesh traps coffee grounds because the grounds are…',o:['bigger than the holes','dissolved in the water'],a:0,e:'A mesh separates by SIZE: pieces bigger than the holes are trapped, like a sieve.'},
+ cezve:{t:'Pour off carefully!',ic:'🫗',q:'Carefully pouring the liquid off the settled grounds is called…',o:['decanting','distillation'],a:0,e:'Decanting = pouring the liquid away from the solid that has settled at the bottom.'},
+ stir:{t:'Sticky spoon!',ic:'🥄',q:'Instant coffee granules disappear in hot water because they…',o:['dissolve','melt'],a:0,e:'They DISSOLVE — the coffee spreads through the water as tiny particles to make a solution. Melting needs only heat, no solvent.'},
+ coldbrew:{t:'Strain the old jar!',ic:'🧊',q:'After soaking, cold brew is separated from the grounds by…',o:['filtration','magnetism'],a:0,e:'The insoluble grounds are FILTERED out after the long soak.'}
+};
+const QUIZ=[
+ {t:'filtration',q:'In a pour-over, what is the RESIDUE?',o:['The wet coffee grounds','The coffee in the cup','The hot water'],a:0,k:'residue 滤渣',e:'The residue is the solid that stays in the filter paper — the wet grounds.'},
+ {t:'filtration',q:'The coffee that drips through the filter is called the…',o:['Filtrate','Residue','Grounds'],a:0,k:'filtrate 滤液',e:'The liquid that passes through a filter is the FILTRATE.'},
+ {t:'dissolving',q:'When making coffee, the hot water is the…',o:['Solvent','Solute','Residue'],a:0,k:'solvent 溶剂',e:'The SOLVENT is the liquid that does the dissolving — water.'},
+ {t:'dissolving',q:'Flavour and caffeine that dissolve in the water are the…',o:['Solutes','Solvents','Filters'],a:0,k:'solute 溶质',e:'Substances that dissolve are SOLUTES.'},
+ {t:'filtration',q:'Why does coffee stay brown after filtering?',o:['The colour is dissolved, so it passes through','The filter paper is brown','The holes are too big for water'],a:0,k:'dissolve 溶解',e:'Dissolved substances are spread as tiny particles in the water, so they pass straight through the filter.'},
+ {t:'filtration',q:'Which separation does an espresso machine use?',o:['Filtration under pressure','Magnetism','Evaporation'],a:0,k:'filtration 过滤',e:'The machine forces hot water through packed coffee at about 9 bar — filtration under pressure.'},
+ {t:'settling',q:'In Turkish coffee, the grounds sink to the bottom. This is called…',o:['Settling','Filtration','Evaporation'],a:0,k:'settling 沉降',e:'Heavy solids sinking in a liquid is SETTLING. Pouring the liquid off the top is DECANTING.'},
+ {t:'settling',q:'Pouring liquid off the top of settled solids is called…',o:['Decanting','Sieving','Distillation'],a:0,k:'decanting 倾析',e:'Decanting leaves the settled solid behind at the bottom.'},
+ {t:'mesh',q:'Why is French press coffee cloudier than pour-over?',o:['Its mesh holes are bigger, so tiny bits get through','It uses cold water','It has more sugar'],a:0,k:'mesh 金属滤网',e:'The metal mesh has bigger holes than paper, so very small bits of coffee and oils pass through.'},
+ {t:'mesh',q:'Draining pasta through a colander is closest to…',o:['Sieving','Evaporation','Distillation'],a:0,k:'sieving 筛分',e:'A colander separates big solids from a liquid using holes — like sieving.'},
+ {t:'evaporation',q:'Instant coffee is made by REMOVING the water from brewed coffee. Which technique can do that?',o:['Evaporation','Sieving','Magnetism'],a:0,k:'evaporation 蒸发',e:'Spray-drying evaporates the water, leaving dry coffee behind. (Freeze-drying is another way.)'},
+ {t:'evaporation',q:'How could you get salt back from salty water?',o:['Evaporate the water','Filter it','Use a magnet'],a:0,k:'evaporation 蒸发',e:'Salt is dissolved, so a filter can’t catch it. Evaporating the water leaves the salt behind.'},
+ {t:'extraction',q:'Grinding coffee FINER gives it…',o:['More surface area','Less surface area','The same surface area'],a:0,k:'surface area 表面积',e:'Cutting pieces smaller exposes more surface to the water, so flavour dissolves faster.'},
+ {t:'extraction',q:'Why does a fine grind drip more SLOWLY?',o:['The gaps between grains are smaller','Fine coffee is heavier','Fine coffee freezes the water'],a:0,k:'particle 颗粒',e:'Small grains pack tightly, leaving tiny gaps that slow the water down.'},
+ {t:'extraction',q:'Why does hot water extract flavour faster than cold water?',o:['Its particles move faster','Hot water melts the coffee','Hot water is heavier'],a:0,k:'temperature 温度',e:'Faster-moving particles dissolve solutes more quickly. (Coffee dissolves — it doesn’t melt!)'},
+ {t:'extraction',q:'Why does cold brew take 12–24 hours?',o:['Cold water dissolves flavour slowly','It has to freeze first','The jar is very thick'],a:0,k:'extraction 萃取',e:'Cold water particles move slowly, so extraction takes much longer.'},
+ {t:'extraction',q:'Coffee that is UNDER-extracted usually tastes…',o:['Sour and weak','Bitter and harsh','Salty'],a:0,k:'extraction 萃取',e:'Too little dissolved = sour and weak. Too much (over-extracted) = bitter.'},
+ {t:'dissolving',q:'Ground coffee stirred into water is a…',o:['Mixture','Pure substance','Element'],a:0,k:'mixture 混合物',e:'Coffee and water are different substances mixed together — a MIXTURE.'},
+ {t:'dissolving',q:'Instant coffee dissolves completely in hot water. This makes a…',o:['Solution','Residue','Filter'],a:0,k:'solution 溶液',e:'A solute dissolved completely in a solvent makes a SOLUTION.'},
+ {t:'dissolving',q:'Adding hot water to an espresso (an Americano) makes it…',o:['More dilute','More concentrated','Solid'],a:0,k:'dilute 稀释',e:'The same coffee spread through more water is more DILUTE.'},
+ {t:'history',q:'Who invented the paper coffee filter in 1908?',o:['Melitta Bentz','Isaac Newton','Marie Curie'],a:0,k:'',e:'Melitta Bentz, a housewife in Dresden, Germany, used blotting paper from her son’s school book.'},
+ {t:'history',q:'The legend of the dancing goats who found coffee comes from…',o:['Ethiopia','Canada','Japan'],a:0,k:'',e:'Legend says a goat herder in Ethiopia saw his goats get lively after eating coffee cherries. It’s a legend, not proven history!'},
+ {t:'history',q:'Coffee plants grow best in a warm band near the…',o:['Equator','North Pole','South Pole'],a:0,k:'',e:'The “coffee belt” lies between the tropics, where it is warm, wet and frost-free.'},
+ {t:'history',q:'Which country produces the most coffee?',o:['Brazil','Iceland','Egypt'],a:0,k:'',e:'Brazil is the world’s biggest coffee producer, followed by Vietnam.'},
+ {t:'fairtest',q:'In a fair test, how many variables do you CHANGE?',o:['One','Two','All of them'],a:0,k:'fair test 公平测试',e:'Change ONE variable and keep everything else the same.'},
+ {t:'fairtest',q:'A team tests grind size. What must they keep the SAME?',o:['The mass of coffee','The grind size','The drawdown time'],a:0,k:'controlled variable 控制变量',e:'Grind size is what they change; drawdown time is what they measure; mass must stay the same.'},
+ {t:'filtration',q:'What does the paper filter trap?',o:['Insoluble grounds','Dissolved caffeine','The water'],a:0,k:'insoluble 不溶的',e:'Only solids that did NOT dissolve are trapped. Dissolved substances pass through.'},
+ {t:'dissolving',q:'“Soluble” means…',o:['Can dissolve','Cannot dissolve','Is magnetic'],a:0,k:'soluble 可溶的',e:'A soluble substance can dissolve in a solvent.'},
+ {t:'extraction',q:'Bubbles rise when hot water first hits fresh coffee (the “bloom”). They are…',o:['Carbon dioxide gas','Air from the kettle','Melted sugar'],a:0,k:'gas 气体',e:'Roasted coffee holds carbon dioxide gas. Hot water pushes it out.'},
+ {t:'filtration',q:'A water treatment plant uses layers of sand to…',o:['Filter out dirt','Add colour','Heat the water'],a:0,k:'filtration 过滤',e:'Sand filters trap small solid particles, just like a coffee filter.'},
+ {t:'settling',q:'Which coffee is NOT filtered at all?',o:['Turkish coffee','Pour-over','Espresso'],a:0,k:'',e:'Turkish coffee is unfiltered — the grounds settle at the bottom of the cup.'},
+ {t:'history',q:'True or false: darker ROAST beans have much more caffeine.',o:['False — roasting changes the colour, not the caffeine much','True — dark means strong','True — the dark colour IS caffeine'],a:0,k:'',e:'Roasting turns beans brown but leaves caffeine roughly the same.'},
+ {t:'filtration',q:'An espresso machine uses about how much pressure?',o:['9 bar','1 bar','900 bar'],a:0,k:'pressure 压力',e:'About 9 bar — roughly nine times normal air pressure.'},
+ {t:'history',q:'Coffee “beans” are actually…',o:['Seeds of a cherry-like fruit','Real beans like peas','Roots of a tree'],a:0,k:'',e:'Each coffee cherry usually holds two seeds — the “beans”.'},
+ {t:'filtration',q:'Your kidneys filter your blood. What do they KEEP in the blood?',o:['Blood cells','Urea (waste)','Extra water'],a:0,k:'',e:'Like a filter, kidneys keep large things such as blood cells, and remove waste like urea into urine.'}
+];
+const TOPICS={filtration:'Filtration (pour-over, espresso)',mesh:'Mesh filters & sieving (French press)',settling:'Settling & decanting (Turkish coffee)',dissolving:'Dissolving & solutions (instant, Americano)',extraction:'Extraction, grind & temperature',evaporation:'Evaporation (how instant is made)',history:'Coffee history & facts',fairtest:'Fair tests',milk:'Milk drinks (counting milk & foam)'};
+const SCIENCE=[
+ {t:'Filtration',zh:'过滤',c:'#1fa2ff',ic:'🧻',p:'Separates an INSOLUBLE solid from a liquid. The liquid passes through tiny holes (the FILTRATE); the solid stays behind (the RESIDUE).',cof:'Pour-over, espresso (under pressure), cold brew.'},
+ {t:'Mesh filter / Sieving',zh:'筛分',c:'#ff9a1f',ic:'🕸️',p:'Separates by SIZE using bigger holes. Big pieces are trapped; small pieces pass through.',cof:'French press — that’s why it’s a bit cloudy.'},
+ {t:'Settling + Decanting',zh:'沉降·倾析',c:'#c0622e',ic:'⏬',p:'Heavy solids SINK to the bottom (settling). Then you carefully pour or sip the liquid off the top (decanting).',cof:'Turkish coffee — no filter at all!'},
+ {t:'Dissolving',zh:'溶解',c:'#9b5de5',ic:'🥄',p:'A SOLUTE spreads into a SOLVENT as tiny particles to make a SOLUTION. Dissolved things pass through filters.',cof:'Every coffee! Instant dissolves completely — no residue.'},
+ {t:'Extraction',zh:'萃取',c:'#12b5a0',ic:'♨️',p:'Water pulls the soluble flavour, colour and caffeine OUT of the grounds. Hotter water and finer grounds extract faster. Too little = sour; too much = bitter.',cof:'Hot brews take minutes; cold brew takes 12–24 hours.'},
+ {t:'Evaporation',zh:'蒸发',c:'#ff4f8b',ic:'☀️',p:'Removes the liquid as gas, leaving the dissolved solid behind.',cof:'How factories make instant coffee (spray-drying). Also why a dried-up glass of tap water leaves a white ring.'},
+ {t:'Mixture vs Solution',zh:'混合物·溶液',c:'#6d48f0',ic:'🧪',p:'Ground coffee in water is a MIXTURE. After filtering, the coffee in your cup is a SOLUTION (plus tiny suspended bits in a French press).',cof:'Mixture 混合物 · Solution 溶液 · Suspension 悬浊液'},
+ {t:'Fair Test',zh:'公平测试',c:'#ffb347',ic:'⚖️',p:'Change ONE thing (independent variable), measure the result (dependent variable), keep everything else the same (controlled variables).',cof:'Try it in the 🧪 Free Brew Lab!'},
+ {t:'Particles + Temperature',zh:'粒子·温度',c:'#2bb5d9',ic:'🔥',p:'Particles in hot water move faster and dissolve solutes more quickly than particles in cold water.',cof:'Coffee experts brew at about 90–96 °C.'}
+];
+const SHOP_UP=[
+ {id:'gooseneck',ic:'🫖',n:'Gooseneck kettle',d:'Wider green zone when you hold to pour.',cost:25},
+ {id:'plants',ic:'🪴',n:'Calming plants',d:'Customers wait 15% longer.',cost:30},
+ {id:'tipjar',ic:'🫙',n:'Fancy tip jar',d:'+1 tip on every great drink.',cost:35}
+];
+const SHOP_DECOR=[
+ {id:'wall_mint',ic:'🌿',n:'Mint walls',d:'Fresh green café walls.',cost:15,slot:'wall'},
+ {id:'wall_berry',ic:'🫐',n:'Berry walls',d:'Bold purple café walls.',cost:15,slot:'wall'},
+ {id:'wall_sky',ic:'☁️',n:'Sky walls',d:'Calm blue café walls.',cost:15,slot:'wall'},
+ {id:'neon',ic:'💡',n:'Neon “Science!” sign',d:'A glowing sign on the wall.',cost:20,slot:'neon'},
+ {id:'fest_lny',ic:'🏮',n:'Lunar New Year',d:'Red lanterns. Festival bonus: +1 tip on great drinks.',cost:25,slot:'fest'},
+ {id:'fest_moon',ic:'🥮',n:'Mid-Autumn Festival',d:'Moon and lanterns. Festival bonus: +1 tip.',cost:25,slot:'fest'},
+ {id:'fest_snow',ic:'❄️',n:'Winter Wonderland',d:'Snow and twinkles. Festival bonus: +1 tip.',cost:25,slot:'fest'}
+];
+const SORT_TECH=[
+ {k:'filter',n:'Filtration',c:'#1fa2ff'},{k:'sieve',n:'Sieving',c:'#ff9a1f'},{k:'magnet',n:'Magnet',c:'#e8505b'},
+ {k:'evap',n:'Evaporation',c:'#ff4f8b'},{k:'decant',n:'Settle + decant',c:'#c0622e'},{k:'distil',n:'Distillation',c:'#6d48f0'}
+];
+const SORT_ITEMS=[
+ ['Iron filings from sand','铁屑和沙子','magnet'],['Paper clips from rice','回形针和米','magnet'],['Steel cans from aluminium cans','钢罐和铝罐','magnet'],
+ ['Salt from salty water','从盐水中得到盐','evap'],['Sugar from sugar water','从糖水中得到糖','evap'],['Dry coffee from brewed coffee (instant)','速溶咖啡的制作','evap'],
+ ['Pure water from sea water','从海水中得到纯水','distil'],['Drinking water from salty water (collect the water!)','收集盐水中的水','distil'],
+ ['Sand from water','沙子和水','filter'],['Tea leaves from tea','茶叶和茶水','filter'],['Coffee grounds from coffee','咖啡渣和咖啡','filter'],['Mud from muddy water (with paper)','用滤纸除去泥','filter'],
+ ['Pebbles from sand','石子和沙子','sieve'],['Peas from flour','豌豆和面粉','sieve'],['Pasta from pasta water (colander)','用漏勺捞面','sieve'],
+ ['Turkish coffee grounds from the drink','土耳其咖啡渣','decant'],['Water off a jar of settled mud','倒出沉淀泥浆上的水','decant'],['Water from settled sand in a beaker','倒出沉淀沙子上的水','decant']
+];
+const MEM_PAIRS=[['Pour-over','Paper filtration'],['French press','Mesh (sieve)'],['Espresso','Pressure filtration'],['Turkish coffee','Settling'],['Instant coffee','Dissolving'],['Cold brew','Slow extraction']];
+
+const TWISTS=[
+ {id:'calm',ic:'☀️',t:'Quiet morning',d:'Customers are extra patient today (+30%).',ok:()=>true},
+ {id:'special',ic:'⭐',t:'Drink of the day',d:'+3 bonus coins for every great {drink}!',ok:()=>true},
+ {id:'rain',ic:'🌧️',t:'Rainy day',d:'Rain outside — every tip is doubled!',ok:(c,d)=>d>=1},
+ {id:'power',ic:'⚡',t:'Power cut!',d:'The espresso machine is OFF — no espresso drinks today.',ok:(c,d)=>d>=1&&c.drinks.filter(k=>DRINKS[k].brewer!=='espresso').length>=2},
+ {id:'inspector',ic:'🕵️',t:'Science Inspector visit',d:'Every order is a riddle today (revealing is free).',ok:c=>c.riddle>0},
+ {id:'trip',ic:'🚌',t:'School trip',d:'2 extra customers — and +1 tip from each!',ok:(c,d)=>d>=1&&!c.quick}
+];
+const QUIRKS={hurry:{ic:'⏱',t:'In a hurry!'},picky:{ic:'🎯',t:'Picky: wants a PERFECT pour'},teacher:{ic:'🍎',t:'Bonus question after!'}};
+const QUICK={title:'Quick Play',quick:true,drinks:Object.keys(DRINKS),nw:[],cust:999,pat:42,col:'#ff9a1f',target:0,riddle:.3,chores:false,pour:true,weather:'sun',time:180,rule:'⏱ 3 minutes · every coffee · serve as many as you can!',story:[]};
+/* ================= SVG ART ================= */
+const INK='#3a1f2b';
+const BREW_COL={espresso:'#2e1608',pourover:'#6b3a1a',press:'#4e2b14',cezve:'#2a1407',coldbrew:'#4a2812',stir:'#70401e'};
+const LIQ_COL={milk:'#f3e4cf',foam:'#fffaf1',water:'#8f5a32',choc:'#4a2410'};
+function brewHeight(b){return b==='espresso'?24:b==='cezve'?46:b==='coldbrew'?60:70;}
+function layersFor(r){
+  const L=[];
+  if(r.brewer)L.push({t:'brew',b:r.brewer,h:brewHeight(r.brewer)});
+  (r.extras||[]).forEach(x=>{if(x==='ice')return;L.push({t:x,h:x==='water'?30:x==='milk'?26:x==='foam'?15:12});});
+  return L;
+}
+let _cid=0;
+function cupSVG(r,size,opts={}){
+  const L=layersFor(r);
+  const total=L.reduce((s,l)=>s+l.h,0),k=total>100?100/total:1;
+  const id='c'+(++_cid);
+  let y=128,inner='';
+  L.forEach((l,i)=>{
+    const h=l.h*k;y-=h;
+    const col=l.t==='brew'?(BREW_COL[l.b]||'#5a3215'):LIQ_COL[l.t];
+    let g=`<rect x="20" y="${y.toFixed(1)}" width="84" height="${(h+0.6).toFixed(1)}" fill="${col}"/>`;
+    if(l.t==='brew'&&l.b==='espresso')g+=`<rect x="20" y="${y.toFixed(1)}" width="84" height="4" fill="#c4823f"/>`;
+    if(l.t==='brew'&&l.b==='press'){for(let j=0;j<9;j++)g+=`<circle cx="${28+j*8.5}" cy="${(y+h-4-(j%3)*3).toFixed(1)}" r="1.6" fill="#24110a"/>`;}
+    if(l.t==='brew'&&l.b==='cezve')g+=`<rect x="20" y="${(y+h-8).toFixed(1)}" width="84" height="8" fill="#140802"/>`;
+    if(l.t==='milk')g+=`<path class="ripple" d="M18 ${(y+3).toFixed(1)} q10 -4 21 0 t21 0 t21 0 t21 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>`;
+    if(l.t==='foam'){for(let j=0;j<7;j++)g+=`<circle cx="${28+j*11}" cy="${(y+3+(j%2)*3).toFixed(1)}" r="${(3+(j%3)).toFixed(1)}" fill="#fff" stroke="#efe2cf" stroke-width="1"/>`;}
+    if(l.t==='choc')g+=`<path d="M24 ${(y+h/2).toFixed(1)} q10 -5 20 0 t20 0 t20 0 t18 0" stroke="#7a3b16" stroke-width="2.5" fill="none"/>`;
+    inner+=opts.grow===i?`<g class="grow">${g}</g>`:g;
+  });
+  let ice='';
+  if((r.extras||[]).includes('ice')){const t=y;ice=`<g opacity=".85" ${opts.grow==='ice'?'class="grow"':''}><rect x="30" y="${t+4}" width="22" height="20" rx="4" fill="#dff6ff" stroke="#9fdcf5" stroke-width="2" transform="rotate(-12 41 ${t+14})"/><rect x="62" y="${t+10}" width="22" height="20" rx="4" fill="#dff6ff" stroke="#9fdcf5" stroke-width="2" transform="rotate(14 73 ${t+20})"/><rect x="46" y="${t+26}" width="20" height="18" rx="4" fill="#e9f9ff" stroke="#9fdcf5" stroke-width="2"/></g>`;}
+  const hot=r.water==='hot'&&!(r.extras||[]).includes('ice')&&L.length>0;
+  const steam=hot&&opts.steam!==false?`<g class="steam" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"><path d="M42 18 q-8 -10 0 -20 t0 -20"/><path d="M62 16 q-8 -10 0 -20 t0 -20"/><path d="M82 18 q-8 -10 0 -20 t0 -20"/></g>`:'';
+  return `<svg width="${size}" height="${Math.round(size*1.1)}" viewBox="-6 -40 140 176" aria-hidden="true">
+  <defs><clipPath id="${id}"><path d="M18 22 L106 22 L100 120 Q99 130 88 130 L36 130 Q25 130 24 120 Z"/></clipPath>
+  <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
+  ${steam}<ellipse cx="62" cy="134" rx="52" ry="6" fill="rgba(58,31,43,.15)"/>
+  <path d="M104 42 q26 0 26 28 q0 26 -30 30" fill="none" stroke="${INK}" stroke-width="7"/><path d="M104 42 q22 0 22 28 q0 22 -26 26" fill="none" stroke="#e8f6ff" stroke-width="3"/>
+  <path d="M18 22 L106 22 L100 120 Q99 130 88 130 L36 130 Q25 130 24 120 Z" fill="#eaf7ff" fill-opacity=".55"/>
+  <g clip-path="url(#${id})">${inner}${ice}</g>
+  <path d="M18 22 L106 22 L100 120 Q99 130 88 130 L36 130 Q25 130 24 120 Z" fill="url(#${id}g)" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M30 32 L34 112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>`;
+}
+function grindIcon(g){
+  const sz={xfine:1.1,fine:1.8,medium:2.8,coarse:4.4}[g];
+  if(g==='instant')return `<svg width="34" height="34" viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="26" rx="5" fill="#ffd36b" stroke="${INK}" stroke-width="2.5"/><rect x="4" y="3" width="26" height="6" rx="3" fill="#ff6f91" stroke="${INK}" stroke-width="2.5"/>${[[11,18],[19,16],[15,24],[22,23],[12,13]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="4" height="4" fill="#6b3a1a" transform="rotate(20 ${p[0]+2} ${p[1]+2})"/>`).join('')}</svg>`;
+  let dots='';const n=g==='xfine'?26:g==='fine'?16:g==='medium'?9:5;
+  for(let i=0;i<n;i++){const a=i*2.4,r=3+((i*7)%11);dots+=`<circle cx="${(17+Math.cos(a)*r).toFixed(1)}" cy="${(19+Math.sin(a)*r*.6).toFixed(1)}" r="${sz}" fill="#6b3a1a"/>`;}
+  return `<svg width="34" height="34" viewBox="0 0 34 34"><ellipse cx="17" cy="22" rx="15" ry="9" fill="#fbe7cf" stroke="${INK}" stroke-width="2.5"/>${dots}</svg>`;
+}
+function waterIcon(w){
+  if(w==='hot')return `<svg width="58" height="50" viewBox="0 0 58 50"><g class="steam" stroke="#ff9aa2" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 12 q-4 -5 0 -10"/><path d="M30 12 q-4 -5 0 -10"/><path d="M40 12 q-4 -5 0 -10"/></g><path d="M10 20 h34 l-3 26 h-28 z" fill="#ff5a6e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M44 24 q12 2 10 14 l-8 -4" fill="#ff5a6e" stroke="${INK}" stroke-width="3"/><rect x="18" y="14" width="18" height="6" rx="3" fill="${INK}"/></svg>`;
+  return `<svg width="58" height="50" viewBox="0 0 58 50"><path d="M14 8 h28 l-2 38 h-24 z" fill="#bfe9ff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M16 22 h24 l-1 22 h-22 z" fill="#5ec8ff"/><rect x="20" y="26" width="8" height="8" rx="2" fill="#fff" opacity=".9"/><rect x="30" y="31" width="7" height="7" rx="2" fill="#fff" opacity=".9"/><path d="M42 14 q10 0 8 12 q-2 8 -9 8" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
+}
+function brewerIcon(b,s=62){
+  const v=`width="${s}" height="${s}" viewBox="0 0 80 80"`;
+  switch(b){
+   case 'espresso':return `<svg ${v}><rect x="12" y="10" width="56" height="44" rx="10" fill="#e8505b" stroke="${INK}" stroke-width="3"/><rect x="12" y="10" width="56" height="12" rx="6" fill="#c43d48" stroke="${INK}" stroke-width="3"/><circle cx="54" cy="34" r="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M54 34 l4 -4" stroke="${INK}" stroke-width="2.5"/><rect x="22" y="38" width="20" height="8" rx="3" fill="#555" stroke="${INK}" stroke-width="2.5"/><path d="M42 42 h14" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><rect x="24" y="58" width="16" height="13" rx="3" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="8" y="70" width="64" height="6" rx="3" fill="#888" stroke="${INK}" stroke-width="2.5"/></svg>`;
+   case 'pourover':return `<svg ${v}><path d="M14 12 h52 l-18 26 h-16 z" fill="#4cc9f0" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M20 14 h40 l-13 20 h-14 z" fill="#fff" stroke="#cfd8dc" stroke-width="1.5"/><path d="M24 16 h32 l-6 8 h-20z" fill="#6b3a1a"/><path d="M22 44 h36 l-2 26 q-1 6 -7 6 h-18 q-6 0 -7 -6 z" fill="#e3f4ff" stroke="${INK}" stroke-width="3"/><path d="M24 56 h32 l-1 13 q-1 4 -5 4 h-20 q-4 0 -5 -4z" fill="#6b3a1a"/><circle cx="40" cy="41" r="2.4" fill="#6b3a1a"/></svg>`;
+   case 'press':return `<svg ${v}><rect x="38" y="4" width="4" height="22" fill="#888" stroke="${INK}" stroke-width="2"/><circle cx="40" cy="6" r="5" fill="#ffb703" stroke="${INK}" stroke-width="2.5"/><rect x="20" y="16" width="36" height="7" rx="3" fill="#ffb703" stroke="${INK}" stroke-width="2.5"/><rect x="22" y="22" width="32" height="48" rx="4" fill="#e3f4ff" stroke="${INK}" stroke-width="3"/><rect x="24" y="34" width="28" height="34" rx="2" fill="#4e2b14"/><path d="M24 34 h28" stroke="#c9c9c9" stroke-width="3" stroke-dasharray="2 2"/><path d="M54 30 q12 2 10 18 q-1 8 -10 8" fill="none" stroke="#ffb703" stroke-width="5"/><rect x="18" y="70" width="40" height="6" rx="3" fill="#ffb703" stroke="${INK}" stroke-width="2.5"/></svg>`;
+   case 'cezve':return `<svg ${v}><path d="M18 30 h30 l4 34 q0 8 -8 8 h-22 q-8 0 -8 -8 z" fill="#f4a261" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M16 30 q-6 -4 -4 -8 h40 q2 4 -4 8" fill="#e76f51" stroke="${INK}" stroke-width="3"/><path d="M50 40 l24 -14" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M50 40 l24 -14" stroke="#c0622e" stroke-width="3" stroke-linecap="round"/><path d="M22 46 q12 6 26 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M26 76 q4 -6 8 0 q4 -6 8 0" stroke="#ff7b00" stroke-width="3" fill="none"/></svg>`;
+   case 'coldbrew':return `<svg ${v}><rect x="20" y="8" width="36" height="9" rx="3" fill="#2bb5d9" stroke="${INK}" stroke-width="3"/><path d="M18 18 h40 v48 q0 8 -8 8 h-24 q-8 0 -8 -8 z" fill="#e3f4ff" stroke="${INK}" stroke-width="3"/><path d="M20 32 h36 v34 q0 6 -6 6 h-24 q-6 0 -6 -6 z" fill="#4a2812"/><circle cx="58" cy="58" r="14" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M58 50 v8 l5 3" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="25" y="38" width="8" height="8" rx="2" fill="#bfe9ff" opacity=".8"/></svg>`;
+   case 'stir':return `<svg ${v}><rect x="12" y="34" width="44" height="38" rx="8" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M14 44 h40 v20 q0 6 -6 6 h-28 q-6 0 -6 -6 z" fill="#70401e"/><path d="M56 44 q12 0 10 12 q-1 8 -10 8" fill="none" stroke="${INK}" stroke-width="3"/><path d="M22 54 q10 -6 22 0" stroke="#c99a6b" stroke-width="3" fill="none"/><path d="M48 8 l-12 44" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/><ellipse cx="49" cy="8" rx="6" ry="4" fill="#9aa5b1" stroke="${INK}" stroke-width="2"/><rect x="58" y="12" width="16" height="20" rx="4" fill="#ffd36b" stroke="${INK}" stroke-width="2.5"/><rect x="57" y="9" width="18" height="5" rx="2" fill="#ff6f91" stroke="${INK}" stroke-width="2"/></svg>`;
+  }
+}
+function extraIcon(x){
+  const v='width="40" height="40" viewBox="0 0 40 40"';
+  switch(x){
+   case 'milk':return `<svg ${v}><path d="M10 10 h18 l3 26 h-24 z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 14 q8 0 6 10 q-1 5 -6 5" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M8 10 l-4 -4" stroke="${INK}" stroke-width="2.5"/><path d="M10 20 h19" stroke="#8ecae6" stroke-width="3"/></svg>`;
+   case 'foam':return `<svg ${v}><circle cx="13" cy="24" r="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="25" cy="20" r="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="20" cy="30" r="7" fill="#fffaf1" stroke="${INK}" stroke-width="2.5"/><circle cx="28" cy="16" r="2" fill="#cfe8ff"/></svg>`;
+   case 'water':return `<svg ${v}><path d="M20 4 q12 14 12 22 a12 12 0 0 1 -24 0 q0 -8 12 -22z" fill="#5ec8ff" stroke="${INK}" stroke-width="2.5"/><path d="M14 26 q0 6 6 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 6 l4 -3 M32 11 l5 0" stroke="#ff5a6e" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+   case 'choc':return `<svg ${v}><rect x="6" y="8" width="28" height="26" rx="4" fill="#6b3a1a" stroke="${INK}" stroke-width="2.5" transform="rotate(-8 20 21)"/><path d="M11 16 h18 M11 24 h18 M20 9 v24" stroke="#4a2410" stroke-width="2.5" transform="rotate(-8 20 21)"/></svg>`;
+   case 'ice':return `<svg ${v}><rect x="7" y="9" width="22" height="22" rx="5" fill="#dff6ff" stroke="${INK}" stroke-width="2.5" transform="rotate(-10 18 20)"/><rect x="18" y="16" width="16" height="16" rx="4" fill="#bfe9ff" stroke="${INK}" stroke-width="2.5" transform="rotate(12 26 24)"/></svg>`;
+  }
+}
+/* customers */
+const CPAL=['#ff8fab','#ffb703','#8ecae6','#90e0b0','#c3a6ff','#ffadad','#f9c74f','#7bdff2','#ff9f68','#b5e48c','#f4a3ff','#a0c4ff'];
+const KINDS=['bean','cat','panda','robot','fox','alien','bunny','frog','bear','octo'];
+const ACCS=['none','hat','glasses','scarf','bow','headphones','beanie'];
+const NAMES=['Lulu','Coco','Pablo','Nico','Pepper','Bo','Milo','Bubbles','Taro','Sunny','Indi','Momo','Kai','Rosa','Dot','Fig'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function custSVG(c,mood,crown){
+  const C=c.col,S=`stroke="${INK}" stroke-width="4"`;
+  let back='',body='',front='';
+  switch(c.kind){
+   case 'cat':back=`<path d="M28 70 l6 -34 l22 22 z" fill="${C}" ${S} stroke-linejoin="round"/><path d="M92 70 l-6 -34 l-22 22 z" fill="${C}" ${S} stroke-linejoin="round"/><path d="M34 52 l3 -10 l8 8z M86 52 l-3 -10 l-8 8z" fill="#ffc8dd"/>`;front=`<path d="M40 104 l-18 -3 M40 110 l-18 2 M80 104 l18 -3 M80 110 l18 2" stroke="${INK}" stroke-width="2.5"/>`;break;
+   case 'bunny':back=`<ellipse cx="44" cy="34" rx="10" ry="30" fill="${C}" ${S}/><ellipse cx="76" cy="34" rx="10" ry="30" fill="${C}" ${S}/><ellipse cx="44" cy="36" rx="4" ry="20" fill="#ffc8dd"/><ellipse cx="76" cy="36" rx="4" ry="20" fill="#ffc8dd"/>`;break;
+   case 'panda':back=`<circle cx="30" cy="60" r="14" fill="${INK}"/><circle cx="90" cy="60" r="14" fill="${INK}"/>`;break;
+   case 'bear':back=`<circle cx="30" cy="60" r="14" fill="${C}" ${S}/><circle cx="90" cy="60" r="14" fill="${C}" ${S}/><circle cx="30" cy="60" r="6" fill="#ffc8dd"/><circle cx="90" cy="60" r="6" fill="#ffc8dd"/>`;break;
+   case 'fox':back=`<path d="M26 74 l2 -40 l26 24 z" fill="${C}" ${S} stroke-linejoin="round"/><path d="M94 74 l-2 -40 l-26 24 z" fill="${C}" ${S} stroke-linejoin="round"/>`;front=`<path d="M38 112 q22 26 44 0 q-22 8 -44 0z" fill="#fff8ef"/>`;break;
+   case 'frog':back=`<circle cx="38" cy="58" r="15" fill="${C}" ${S}/><circle cx="82" cy="58" r="15" fill="${C}" ${S}/>`;break;
+   case 'alien':back=`<path d="M46 56 l-10 -30" ${S}/><path d="M74 56 l10 -30" ${S}/><circle cx="36" cy="24" r="7" fill="#7ff7d9" ${S}/><circle cx="84" cy="24" r="7" fill="#7ff7d9" ${S}/>`;break;
+   case 'robot':back=`<path d="M60 52 v-22" ${S}/><circle cx="60" cy="26" r="7" fill="#ff5a6e" ${S}/>`;break;
+   case 'octo':front=`<path d="M22 140 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q6 14 14 0 q4 10 10 4" fill="${C}" ${S} stroke-linejoin="round"/>`;break;
+  }
+  if(c.kind==='robot')body=`<rect x="16" y="52" width="88" height="96" rx="22" fill="${C}" ${S}/><rect x="28" y="70" width="64" height="40" rx="12" fill="#eaf7ff" ${S}/>`;
+  else if(c.kind==='bean')body=`<ellipse cx="60" cy="100" rx="44" ry="52" fill="${C}" ${S}/><path d="M60 52 q-14 48 0 98" stroke="rgba(58,31,43,.25)" stroke-width="5" fill="none"/>`;
+  else if(c.kind==='panda')body=`<ellipse cx="60" cy="102" rx="48" ry="50" fill="#fff" ${S}/><ellipse cx="44" cy="92" rx="11" ry="13" fill="${INK}" transform="rotate(-20 44 92)"/><ellipse cx="76" cy="92" rx="11" ry="13" fill="${INK}" transform="rotate(20 76 92)"/><path d="M14 132 q46 24 92 0 v16 h-92z" fill="${C}"/>`;
+  else body=`<ellipse cx="60" cy="102" rx="48" ry="50" fill="${C}" ${S}/>`;
+  const ey=c.kind==='robot'?88:c.kind==='frog'?58:92;
+  const ex1=c.kind==='frog'?38:46,ex2=c.kind==='frog'?82:74;
+  const ew=c.kind==='panda'?'#fff':INK;
+  let eyes,mouth,brows='';
+  if(mood==='happy'){eyes=`<path d="M${ex1-6} ${ey+2} q6 -9 12 0" stroke="${ew}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${ex2-6} ${ey+2} q6 -9 12 0" stroke="${ew}" stroke-width="4" fill="none" stroke-linecap="round"/>`;mouth=`<path d="M48 108 q12 16 24 0 z" fill="#ff5a6e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;}
+  else if(mood==='upset'){eyes=`<circle cx="${ex1}" cy="${ey}" r="5" fill="${ew}"/><circle cx="${ex2}" cy="${ey}" r="5" fill="${ew}"/>`;brows=`<path d="M${ex1-8} ${ey-14} l14 5 M${ex2+8} ${ey-14} l-14 5" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;mouth=`<path d="M48 116 q12 -10 24 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;}
+  else if(mood==='worried'){eyes=`<circle cx="${ex1}" cy="${ey}" r="5" fill="${ew}"/><circle cx="${ex2}" cy="${ey}" r="5" fill="${ew}"/>`;brows=`<path d="M${ex1-7} ${ey-10} l12 -3 M${ex2+7} ${ey-10} l-12 -3" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;mouth=`<path d="M50 112 h20" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;}
+  else if(mood==='sip'){eyes=`<path d="M${ex1-6} ${ey} h12 M${ex2-6} ${ey} h12" stroke="${ew}" stroke-width="4" stroke-linecap="round"/>`;mouth=`<ellipse cx="60" cy="112" rx="6" ry="5" fill="${INK}"/>`;}
+  else{eyes=`<ellipse cx="${ex1}" cy="${ey}" rx="5" ry="6.5" fill="${ew}"/><ellipse cx="${ex2}" cy="${ey}" rx="5" ry="6.5" fill="${ew}"/><circle cx="${ex1+2}" cy="${ey-2}" r="1.8" fill="#fff"/><circle cx="${ex2+2}" cy="${ey-2}" r="1.8" fill="#fff"/>`;mouth=`<path d="M50 108 q10 9 20 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;}
+  if(c.kind==='alien'){eyes=mood==='happy'?`<path d="M50 ${ey} q10 -12 20 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`:`<circle cx="60" cy="${ey}" r="13" fill="#fff" ${S}/><circle cx="60" cy="${ey}" r="6" fill="${INK}"/>`;}
+  const blush=`<ellipse cx="34" cy="108" rx="7" ry="4" fill="#ff5a8a" opacity=".45"/><ellipse cx="86" cy="108" rx="7" ry="4" fill="#ff5a8a" opacity=".45"/>`;
+  let acc='';
+  switch(c.acc){
+   case 'hat':acc=`<rect x="34" y="34" width="52" height="24" rx="5" fill="#3a1f2b"/><rect x="22" y="54" width="76" height="7" rx="3" fill="#3a1f2b"/><rect x="34" y="48" width="52" height="5" fill="#ff5a6e"/>`;break;
+   case 'glasses':acc=`<circle cx="${ex1}" cy="${ey}" r="11" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="3.5"/><circle cx="${ex2}" cy="${ey}" r="11" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="3.5"/><path d="M${ex1+11} ${ey} h${ex2-ex1-22}" stroke="${INK}" stroke-width="3.5"/>`;break;
+   case 'scarf':acc=`<path d="M22 128 q38 16 76 0 v10 q-38 16 -76 0z" fill="#ff5a6e" stroke="${INK}" stroke-width="3"/><path d="M80 134 l6 18 l10 -4 l-6 -16" fill="#ff5a6e" stroke="${INK}" stroke-width="3"/>`;break;
+   case 'bow':acc=`<path d="M60 58 l-18 -10 v20z M60 58 l18 -10 v20z" fill="#ff4f8b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="58" r="5" fill="#ff4f8b" stroke="${INK}" stroke-width="3"/>`;break;
+   case 'headphones':acc=`<path d="M16 96 q0 -50 44 -50 q44 0 44 50" fill="none" stroke="${INK}" stroke-width="6"/><rect x="8" y="88" width="16" height="26" rx="7" fill="#6d48f0" stroke="${INK}" stroke-width="3"/><rect x="96" y="88" width="16" height="26" rx="7" fill="#6d48f0" stroke="${INK}" stroke-width="3"/>`;break;
+   case 'beanie':acc=`<path d="M22 70 q38 -50 76 0z" fill="#2bb5d9" stroke="${INK}" stroke-width="3.5"/><rect x="20" y="64" width="80" height="12" rx="6" fill="#ffb703" stroke="${INK}" stroke-width="3"/><circle cx="60" cy="30" r="8" fill="#ffb703" stroke="${INK}" stroke-width="3"/>`;break;
+  }
+  const cr=crown?`<path d="M38 ${c.acc==='hat'?30:46} l4 -20 l9 11 l9 -15 l9 15 l9 -11 l4 20z" fill="#ffd36b" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="${c.acc==='hat'?20:36}" r="3" fill="#ff5a6e"/>`:'';
+  return `<svg width="150" height="190" viewBox="0 0 120 160" aria-hidden="true">${back}${body}${front}${blush}<g class="eyes">${eyes}</g>${brows}${mouth}${acc}${cr}</svg>`;
+}
+function avatarSVG(who,s=70){
+  if(who==='g')return `<svg width="${s}" height="${s}" viewBox="0 0 80 80"><circle cx="40" cy="44" r="30" fill="#ffd6a5" stroke="${INK}" stroke-width="4"/><path d="M12 38 q4 -26 28 -26 q24 0 28 26 q-8 -12 -28 -12 q-20 0 -28 12z" fill="#e9e4f2" stroke="${INK}" stroke-width="3"/><circle cx="40" cy="12" r="8" fill="#e9e4f2" stroke="${INK}" stroke-width="3"/><circle cx="30" cy="44" r="7" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="50" cy="44" r="7" fill="none" stroke="${INK}" stroke-width="3"/><path d="M37 44 h6" stroke="${INK}" stroke-width="3"/><circle cx="30" cy="44" r="2.5" fill="${INK}"/><circle cx="50" cy="44" r="2.5" fill="${INK}"/><path d="M32 58 q8 7 16 0" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="54" rx="5" ry="3" fill="#ff8fab" opacity=".6"/><ellipse cx="58" cy="54" rx="5" ry="3" fill="#ff8fab" opacity=".6"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 80 80"><rect x="14" y="14" width="52" height="58" rx="10" fill="#ffd36b" stroke="${INK}" stroke-width="4"/><rect x="10" y="10" width="60" height="12" rx="5" fill="#ff5a6e" stroke="${INK}" stroke-width="3.5"/><text x="40" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">INSTANT</text><path d="M26 38 l10 3 M54 38 l-10 3" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><circle cx="31" cy="46" r="3.5" fill="${INK}"/><circle cx="49" cy="46" r="3.5" fill="${INK}"/><path d="M30 60 q10 -6 20 2" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M28 54 q12 4 24 0" stroke="#6b3a1a" stroke-width="4" fill="none"/></svg>`;
+}
+const WALLS={peach:['#ffd8a8','#ffb5c5'],mint:['#c7f9e5','#9ee6c9'],berry:['#e3c8ff','#c7a2f5'],sky:['#cfe8ff','#a8d0ff']};
+function sceneSVG(wall){
+  const [w1,w2]=WALLS[wall]||WALLS.peach;
+  let lights='';const lc=['#ff5a6e','#ffd36b','#3ee0c8','#9b7bff','#ff9a1f','#2bd9fe'];
+  for(let i=0;i<22;i++){const x=290+i*45,y=18+Math.sin(i*.9)*7;lights+=`<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y+6}" r="7" fill="${lc[i%6]}"><animate attributeName="opacity" values="1;.45;1" dur="${1.4+(i%4)*.4}s" repeatCount="indefinite"/></circle>`;}
+  let jars='';const jc=['#ff8fab','#ffb703','#8ecae6','#90e0b0','#c3a6ff','#ff9f68'];
+  for(let i=0;i<6;i++){const x=300+i*46;jars+=`<rect x="${x}" y="${92-((i%2)*8)}" width="34" height="${44+((i%2)*8)}" rx="8" fill="${jc[i]}" stroke="${INK}" stroke-width="3"/><rect x="${x-2}" y="${86-((i%2)*8)}" width="38" height="9" rx="4" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x+17}" cy="116" r="6" fill="#fff" opacity=".6"/>`;}
+  let stars='';for(let i=0;i<10;i++)stars+=`<circle cx="${1085+(i*37)%165}" cy="${50+(i*23)%70}" r="${1.5+(i%3)*.6}" fill="#fff"/>`;
+  return `<svg width="1280" height="290" viewBox="0 0 1280 290" aria-hidden="true">
+  <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w1}"/><stop offset="1" stop-color="${w2}"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sky1" offset="0" stop-color="#7ab8ff"/><stop id="sky2" offset=".7" stop-color="#ffc6e0"/><stop id="sky3" offset="1" stop-color="#ffe3a3"/></linearGradient>
+  <clipPath id="win"><rect x="1070" y="36" width="190" height="170" rx="14"/></clipPath>
+  <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="40" fill="rgba(255,255,255,.18)"/></pattern></defs>
+  <rect width="1280" height="290" fill="url(#wall)"/><rect width="1280" height="290" fill="url(#stripes)"/>
+  <rect x="0" y="230" width="1280" height="60" fill="#f7a072"/><rect x="0" y="230" width="1280" height="8" fill="#e07a4f"/>
+  <rect x="1070" y="36" width="190" height="170" rx="14" fill="url(#sky)"/>
+  <g clip-path="url(#win)"><g id="starsG" opacity="0">${stars}</g><circle id="sunMoon" cx="1210" cy="80" r="20" fill="#fff3b0"/>
+  <path d="M1076 200 v-50 h22 v-26 h20 v40 h18 v-60 h26 v70 h18 v-34 h24 v30 h26 v30z" fill="#8a5cff" opacity=".55"/><g id="winLights" opacity="0"><rect x="1100" y="160" width="5" height="6" fill="#ffd36b"/><rect x="1140" y="130" width="5" height="6" fill="#ffd36b"/><rect x="1148" y="150" width="5" height="6" fill="#ffd36b"/><rect x="1196" y="172" width="5" height="6" fill="#ffd36b"/></g>
+  <g id="rainG" opacity="0">${[...Array(16)].map((_,i)=>`<line x1="${1075+i*12}" y1="${30+(i*29)%60}" x2="${1069+i*12}" y2="${44+(i*29)%60}" stroke="#dff6ff" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" from="0 -40" to="-10 190" dur="${.7+(i%4)*.12}s" repeatCount="indefinite"/></line>`).join('')}</g></g>
+  <rect x="1070" y="36" width="190" height="170" rx="14" fill="none" stroke="${INK}" stroke-width="6"/>
+  <path d="M1165 36 v170 M1070 120 h190" stroke="${INK}" stroke-width="5"/>
+  <path d="M1062 30 q48 30 96 0 q48 30 106 0 v18 q-50 26 -102 0 q-50 26 -100 0z" fill="#ff5a6e" stroke="${INK}" stroke-width="4"/>
+  <rect x="288" y="136" width="290" height="10" rx="4" fill="#9a6a3e" stroke="${INK}" stroke-width="3"/>${jars}
+  <rect x="610" y="96" width="40" height="40" rx="6" fill="#ff7a59" stroke="${INK}" stroke-width="3"/>
+  <path d="M630 98 q-26 -30 -6 -56 q8 26 6 56 q18 -34 34 -40 q-10 28 -34 40" fill="#5ad19a" stroke="${INK}" stroke-width="3"/>
+  <rect x="604" y="136" width="52" height="10" rx="4" fill="#9a6a3e" stroke="${INK}" stroke-width="3"/>
+  <rect x="300" y="168" width="230" height="44" rx="22" fill="#fff" stroke="${INK}" stroke-width="4"/>
+  <text x="415" y="198" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="24" font-weight="700" fill="#ff4f8b">☕ Bean Scene Café</text>
+  ${lights}</svg>`;
+}
+function decorSVG(eq){
+  let s='';
+  if(eq.neon)s+=`<div style="position:absolute;left:356px;top:46px;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;color:#fff;padding:2px 12px;border:4px solid #ff4fd8;border-radius:14px;text-shadow:0 0 8px #ff4fd8,0 0 16px #ff4fd8;box-shadow:0 0 12px #ff4fd8;animation:neon 2.5s infinite">Science!</div><style>@keyframes neon{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.4}50%{opacity:1}}</style>`;
+  if(eq.fest==='fest_lny'){for(let i=0;i<4;i++)s+=`<svg style="position:absolute;left:${300+i*200}px;top:24px" width="44" height="80" viewBox="0 0 44 80"><line x1="22" y1="0" x2="22" y2="14" stroke="${INK}" stroke-width="2"/><ellipse cx="22" cy="38" rx="20" ry="24" fill="#e8202a" stroke="${INK}" stroke-width="3"/><rect x="12" y="12" width="20" height="6" rx="2" fill="#ffd36b" stroke="${INK}" stroke-width="2"/><rect x="12" y="58" width="20" height="6" rx="2" fill="#ffd36b" stroke="${INK}" stroke-width="2"/><path d="M22 64 v14" stroke="#ffd36b" stroke-width="3"/><text x="22" y="44" text-anchor="middle" font-size="16" fill="#ffd36b" font-weight="800">福</text></svg>`;}
+  if(eq.fest==='fest_moon'){s+=`<div style="position:absolute;left:1186px;top:52px;width:52px;height:52px;border-radius:50%;background:#fff1b8;box-shadow:0 0 24px #fff3b0"></div>`;for(let i=0;i<3;i++)s+=`<svg style="position:absolute;left:${720+i*120}px;top:26px" width="40" height="70" viewBox="0 0 40 70"><line x1="20" y1="0" x2="20" y2="12" stroke="${INK}" stroke-width="2"/><rect x="4" y="12" width="32" height="40" rx="12" fill="${['#ff9a1f','#ffd36b','#ff5a6e'][i]}" stroke="${INK}" stroke-width="3"/><path d="M20 52 v14" stroke="${INK}" stroke-width="2"/></svg>`;}
+  if(eq.fest==='fest_snow'){s+=`<div style="position:absolute;left:0;right:0;top:0;height:290px;overflow:hidden">${[...Array(28)].map((_,i)=>`<div style="position:absolute;left:${(i*47)%1280}px;top:-10px;color:#fff;font-size:${12+(i%3)*6}px;text-shadow:0 0 4px #9fdcf5;animation:snowF ${6+(i%5)}s linear ${-(i%7)}s infinite">❄</div>`).join('')}</div><style>@keyframes snowF{to{transform:translate(30px,310px)}}</style>`;}
+  return s;
+}
+function catSVG(){
+  return `<svg width="84" height="48" viewBox="0 0 84 48"><g class="tail"><path d="M12 30 q-12 -6 -6 -22" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M12 30 q-12 -6 -6 -22" stroke="#ffb347" stroke-width="5" fill="none" stroke-linecap="round"/></g><ellipse cx="38" cy="34" rx="28" ry="13" fill="#ffb347" stroke="${INK}" stroke-width="3.5"/><circle cx="62" cy="26" r="13" fill="#ffb347" stroke="${INK}" stroke-width="3.5"/><path d="M52 18 l2 -12 l8 8z M72 18 l-2 -12 l-8 8z" fill="#ffb347" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path class="catEyes" d="M56 26 q3 3 6 0 M64 26 q3 3 6 0" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M30 26 l4 8 M40 24 l3 9" stroke="#e08a2a" stroke-width="3" stroke-linecap="round"/><text class="zzz" x="70" y="10" font-size="12" font-weight="800" fill="#6d48f0" font-family="sans-serif">z</text></svg>`;
+}
+/* ================= CORE ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*0.98;stage.style.transform=`scale(${s})`;}
+addEventListener('resize',fit);fit();
+stage.addEventListener('scroll',()=>{stage.scrollLeft=0;stage.scrollTop=0;});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- save ---------- */
+const SAVE_KEY='baristaRush.v2';
+let save={unlocked:1,stars:[0,0,0,0,0,0],beat:[0,0,0,0,0,0],coins:0,tix:0,owned:{},equip:{wall:'peach',fest:null,neon:false},regs:{}};
+try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&Array.isArray(s.stars)){save=Object.assign(save,s);save.equip=Object.assign({wall:'peach',fest:null,neon:false},s.equip||{});save.owned=s.owned||{};save.regs=s.regs||{};}}catch(e){}
+if(save.tix){save.coins=(save.coins||0)+save.tix;save.tix=0;}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+const has=id=>!!save.owned[id];
+
+/* ---------- audio ---------- */
+let AC=null,sound=true,music=true;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC;}
+function tone(f,d=.12,type='sine',v=.12,delay=0){if(!sound)return;const a=ac();if(!a)return;try{const t=a.currentTime+delay;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+const sfx={
+ click:()=>tone(660,.07,'triangle',.1),
+ pour:()=>{for(let i=0;i<5;i++)tone(300+Math.random()*200,.08,'sine',.05,i*.06);},
+ brew:()=>{tone(220,.3,'sawtooth',.04);tone(330,.3,'triangle',.05,.15);},
+ good:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.15,'triangle',.12,i*.08));},
+ coin:()=>{tone(988,.08,'square',.06);tone(1319,.15,'square',.06,.08);},
+ bad:()=>{tone(220,.2,'sawtooth',.08);tone(165,.3,'sawtooth',.08,.15);},
+ pop:()=>tone(880,.06,'sine',.12),
+ drum:()=>{for(let i=0;i<14;i++)tone(110+(i%2)*8,.05,'triangle',.09,i*.075);tone(523,.25,'triangle',.12,1.1);},
+ meow:()=>{tone(700,.12,'sine',.08);tone(950,.18,'sine',.07,.1);},
+ award:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,'square',.06,i*.1));}
+};
+// lo-fi café loop
+let musicTimer=null,musicStep=0;
+const CHORDS=[[174.6,220,261.6,329.6],[164.8,196,246.9,293.7],[146.8,174.6,220,261.6],[130.8,164.8,196,246.9]];
+function musicTick(){
+  if(!music)return;const a=ac();if(!a)return;
+  const t=a.currentTime+.05,bar=Math.floor(musicStep/8)%4,beat=musicStep%8;
+  try{
+    if(beat===0)CHORDS[bar].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.3);g.gain.linearRampToValueAtTime(0,t+3.6);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+3.7);});
+    if(beat%2===0){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=beat===0||beat===4?70:0.01;g.gain.setValueAtTime(beat===0||beat===4?.05:0,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.22);}
+    if(beat===2||beat===6||beat===7){const n=CHORDS[bar][(beat+musicStep)%4]*2;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.42);}
+  }catch(e){}
+  musicStep++;
+}
+function startMusic(){if(musicTimer||!music)return;musicTimer=setInterval(musicTick,450);}
+function stopMusic(){clearInterval(musicTimer);musicTimer=null;}
+
+/* ---------- small fx ---------- */
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),1900);}
+function stagePt(el){const r=el.getBoundingClientRect(),st=stage.getBoundingClientRect(),sc=st.width/1280;return{x:(r.left-st.left)/sc,y:(r.top-st.top)/sc,w:r.width/sc,h:r.height/sc};}
+function sparks(el,cols){const p=stagePt(el);const cs=cols||['#ffd36b','#ff5a6e','#3ee0c8','#9b7bff'];for(let i=0;i<10;i++){const s=document.createElement('div');s.className='spark';s.style.background=cs[i%cs.length];s.style.left=(p.x+p.w/2)+'px';s.style.top=(p.y+p.h/2)+'px';const a=Math.random()*6.28,d=30+Math.random()*30;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');stage.appendChild(s);setTimeout(()=>s.remove(),550);}}
+function shakeStage(){stage.classList.remove('shakeAll');void stage.offsetWidth;stage.classList.add('shakeAll');}
+function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');}
+function bump(id){const e=$(id);if(!e)return;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');}
+function nope(el,msg){sfx.bad();el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');toast(msg);}
+function floatText(txt,x,y){const f=document.createElement('div');f.className='floatText';f.textContent=txt;f.style.left=x+'px';f.style.top=y+'px';stage.appendChild(f);setTimeout(()=>f.remove(),1500);}
+function confetti(){const cols=['#ff5a6e','#ffd36b','#3ee0c8','#9b7bff','#ff9a1f','#2bd9fe','#ff8fab'];for(let i=0;i<46;i++){const e=document.createElement('div');e.className='confetti';e.style.background=rnd(cols);e.style.left='590px';e.style.top='300px';e.style.setProperty('--dx',(Math.random()*900-450)+'px');e.style.setProperty('--dy',(Math.random()*500-330)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');stage.appendChild(e);setTimeout(()=>e.remove(),1700);}}
+function coins(n){
+  if(n<=0)return;
+  const src=stagePt($('#cupWrap')),dst=stagePt($('#hCoins'));
+  for(let i=0;i<Math.min(8,n);i++){const e=document.createElement('div');e.className='coin';e.textContent='🪙';const x=src.x+90,y=src.y+60;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',(dst.x-x)+'px');e.style.setProperty('--dy',(dst.y-y)+'px');e.style.setProperty('--mx',(Math.random()*80-40)+'px');e.style.animationDelay=(i*.06)+'s';stage.appendChild(e);setTimeout(()=>e.remove(),1500);}
+  setTimeout(()=>{sfx.coin();bump('#hCoins');},550);
+  floatText('+'+n+' 🪙',880,400);
+}
+
+/* ---------- state ---------- */
+let G=null,hints=true,mode='solo';
+const build={grind:null,water:null,brewer:null,extras:[],pour:0,pourAmt:0,art:false};
+function lock(r){if(G)G.locks.add(r);}
+function unlock(r){if(G)G.locks.delete(r);}
+function paused(){return !G||G.locks.size>0;}
+
+/* ---------- stations ---------- */
+function buildStations(){
+  $('#grindOpts').innerHTML=Object.entries(GRINDS).map(([k,g])=>`<button class="opt" data-grind="${k}" title="${g.d}">${grindIcon(k)}<span>${g.n}<small>${g.zh}</small></span></button>`).join('');
+  $('#waterOpts').innerHTML=Object.entries(WATERS).map(([k,w])=>`<button class="opt" data-water="${k}">${waterIcon(k)}<span>${w.n}<small>${w.zh}</small></span></button>`).join('');
+  $('#brewGrid').innerHTML=Object.entries(BREWERS).map(([k,b])=>`<button class="brewer" data-brewer="${k}">${brewerIcon(k,62)}<span class="nm">${b.n}</span><span class="tg" style="background:${b.c}">${b.tech}</span></button>`).join('');
+  $('#extrasGrid').innerHTML=Object.entries(EXTRAS).map(([k,x])=>`<button class="opt" data-extra="${k}">${extraIcon(k)}<span>${x.n}<small>${x.zh}</small></span></button>`).join('');
+}
+buildStations();
+
+function resetBuild(){Object.assign(build,{grind:null,water:null,brewer:null,extras:[],pour:0,pourAmt:0,art:false});const c=$('#artThumb');c.getContext('2d').clearRect(0,0,46,46);renderBuild();}
+function renderBuild(grow){
+  $$('[data-grind]').forEach(b=>b.classList.toggle('sel',b.dataset.grind===build.grind));
+  $$('[data-water]').forEach(b=>b.classList.toggle('sel',b.dataset.water===build.water));
+  $$('[data-brewer]').forEach(b=>b.classList.toggle('sel',b.dataset.brewer===build.brewer));
+  $('#cupWrap').innerHTML=cupSVG(build,205,{grow});
+  let lab='Empty cup';
+  if(build.brewer)lab=BREWERS[build.brewer].n+(build.extras.length?' + '+build.extras.length+' extra'+(build.extras.length>1?'s':''):'');
+  else if(build.grind||build.water)lab=[build.grind&&GRINDS[build.grind].n+' coffee',build.water&&WATERS[build.water].n].filter(Boolean).join(' · ');
+  $('#buildLabel').textContent=lab;
+  $('#buildList').innerHTML=build.extras.map(x=>`<span>+ ${EXTRAS[x].n}</span>`).join('');
+  const milky=build.extras.some(x=>x==='milk'||x==='foam');
+  $('#artBtn').classList.toggle('on',milky&&!!G);
+  $('#artThumb').classList.toggle('on',build.art);
+  renderExtraction();renderTicketChecks();
+}
+function extractionValue(){
+  if(!build.brewer||build.brewer==='stir')return null;
+  const B=BREWERS[build.brewer],gi=GRINDS[build.grind].i;
+  let ext=50+(gi===9?0:(B.ideal-gi)*18);
+  if(B.hot&&build.water==='cold')ext-=35;
+  if(!B.hot&&build.water==='hot')ext+=30;
+  return Math.max(3,Math.min(97,ext));
+}
+function renderExtraction(){
+  const e=$('#extract');e.classList.remove('on');return;
+  if(!build.brewer){e.classList.remove('on');return;}
+  e.classList.add('on');
+  if(build.brewer==='stir'){$('#exLabel').textContent='Dissolves completely — a solution!';$('#exNeedle').style.left='calc(50% - 3px)';return;}
+  const v=extractionValue();
+  $('#exLabel').textContent=v<35?'Under-extracted: sour & weak':v>65?'Over-extracted: bitter':'Balanced extraction ✓';
+  $('#exNeedle').style.left=`calc(${v}% - 3px)`;
+}
+function stationClick(e){
+  const b=e.target.closest('button');if(!b||paused()||!G.cur)return;
+  if(b.dataset.grind||b.dataset.water){
+    if(build.brewer){nope(b,'Already brewed! Use the Bin to start again.');return;}
+    if(b.dataset.grind)build.grind=b.dataset.grind;else build.water=b.dataset.water;
+    sfx.click();sparks(b);
+  }else if(b.dataset.brewer){
+    const k=b.dataset.brewer;
+    if(G.twist&&G.twist.id==='power'&&k==='espresso'){nope(b,'⚡ Power cut! The espresso machine is off today.');return;}
+    if(G.chores[k]){openChore(k);return;}
+    if(build.brewer){nope(b,'Already brewed! Use the Bin to start again.');return;}
+    if(k==='coldbrew'){coldBrewClick(b);return;}
+    if(!build.grind||!build.water){nope(b,'Choose coffee (1) and water (2) first!');return;}
+    startBrew(k);return;
+  }else if(b.dataset.extra){
+    if(!build.brewer){nope(b,'Brew the coffee (3) first!');return;}
+    if(build.extras.length>=4){nope(b,'The cup is full!');return;}
+    build.extras.push(b.dataset.extra);sfx.pour();sparks(b,['#fff','#ffe3a3','#bfe9ff']);
+    pourStream(b.dataset.extra==='ice'?'#dff6ff':LIQ_COL[b.dataset.extra]);
+    const L=layersFor(build);renderBuild(b.dataset.extra==='ice'?'ice':L.length-1);squashCup();return;
+  }
+  renderBuild();
+}
+function pourStream(col){const s=document.createElement('div');s.className='stream';s.style.background=col;$('#cupWrap').appendChild(s);setTimeout(()=>s.remove(),650);}
+function squashCup(){const c=$('#cupWrap');c.classList.remove('squash');void c.offsetWidth;c.classList.add('squash');}
+['#grindOpts','#waterOpts','#brewGrid','#extrasGrid'].forEach(s=>$(s).addEventListener('click',stationClick));
+$('#binBtn').addEventListener('click',()=>{if(paused())return;sfx.pop();resetBuild();});
+$('#serveBtn').addEventListener('click',()=>serve());
+
+/* ---------- brewing + hold-to-pour ---------- */
+const FX={
+ espresso:{cap:'Hot water is FORCED through packed coffee',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="#fff"/><circle cx="60" cy="62" r="34" fill="#2b1747"/><path d="M28 62 a32 32 0 0 1 64 0" stroke="#3ee0c8" stroke-width="6" fill="none"/><path d="M80 40 a32 32 0 0 1 12 22" stroke="#ff5a6e" stroke-width="6" fill="none"/><line class="needleA" x1="60" y1="62" x2="60" y2="34" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="62" r="5" fill="#ffd36b"/><text x="60" y="90" text-anchor="middle" fill="#fff" font-family="Fredoka" font-weight="700" font-size="16">9 bar!</text></svg>`},
+ pourover:{cap:'Coffee DRIPS through — grounds stay in the paper',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><path d="M20 10 h80 l-28 40 h-24 z" fill="#4cc9f0" stroke="#fff" stroke-width="3"/><path d="M30 13 h60 l-18 28 h-24z" fill="#fff"/><path d="M36 16 h48 l-8 12 h-32z" fill="#6b3a1a"/><text x="60" y="26" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">residue</text><circle class="drip" cx="60" cy="56" r="4" fill="#c4823f"/><circle class="drip" cx="60" cy="56" r="4" fill="#c4823f" style="animation-delay:.3s"/><path d="M34 80 h52 l-3 30 h-46z" fill="#e3f4ff" stroke="#fff" stroke-width="3"/><path d="M36 94 h48 l-2 14 h-44z" fill="#6b3a1a"/><text x="60" y="104" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">filtrate</text></svg>`},
+ press:{cap:'The metal MESH pushes the grounds down — like a sieve',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><rect x="34" y="20" width="52" height="88" rx="6" fill="#e3f4ff" stroke="#fff" stroke-width="3"/><rect x="37" y="40" width="46" height="66" fill="#4e2b14"/><g class="plunge"><rect x="57" y="0" width="6" height="34" fill="#ccc"/><rect x="36" y="32" width="48" height="6" fill="#ddd" stroke="#fff" stroke-width="1" stroke-dasharray="3 2"/></g>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${42+i*5}" cy="${100-(i%3)*3}" r="2.5" fill="#1f0e05"/>`).join('')}</svg>`},
+ cezve:{cap:'No filter! The grounds SETTLE to the bottom',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><path d="M30 30 h50 l6 64 q0 12 -12 12 h-38 q-12 0 -12 -12z" fill="#f4a261" stroke="#fff" stroke-width="3"/><path d="M34 44 h42 l4 50 q0 8 -8 8 h-34 q-8 0 -8 -8z" fill="#2a1407"/><g class="sink">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${42+i*3}" cy="${96-(i%2)*2}" r="2" fill="#c4823f"/>`).join('')}</g><circle class="bub" cx="48" cy="44" r="3" fill="#fff" opacity=".7"/><circle class="bub" cx="64" cy="44" r="3" fill="#fff" opacity=".7" style="animation-delay:.4s"/></svg>`},
+ coldbrew:{cap:'Soak in COLD water… 12–24 hours… then FILTER!',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#2bb5d9" stroke-width="6"/>${[...Array(12)].map((_,i)=>`<circle cx="${(60+36*Math.sin(i*Math.PI/6)).toFixed(1)}" cy="${(60-36*Math.cos(i*Math.PI/6)).toFixed(1)}" r="2.5" fill="#3a1f2b"/>`).join('')}<line class="clockHand" x1="60" y1="60" x2="60" y2="26" stroke="#ff5a6e" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="80" y2="60" stroke="#3a1f2b" stroke-width="5" stroke-linecap="round"/><text x="60" y="88" text-anchor="middle" fill="#2bb5d9" font-family="Fredoka" font-weight="700" font-size="14">12 h</text></svg>`},
+ stir:{cap:'The granules DISSOLVE — a solution, no residue!',svg:`<svg width="120" height="104" viewBox="0 0 120 120"><rect x="24" y="30" width="72" height="72" rx="14" fill="#fff"/><rect x="28" y="44" width="64" height="54" rx="10" fill="#70401e"/><g class="swirl"><path d="M40 70 q20 -16 40 0 q-20 16 -40 0" stroke="#e9c49a" stroke-width="3" fill="none"/></g>${[0,1,2,3].map(i=>`<rect class="bub" x="${44+i*9}" y="62" width="4" height="4" fill="#ffd36b" style="animation-delay:${i*.2}s"/>`).join('')}</svg>`}
+};
+let pourState=null;
+function startBrew(b,onDone){
+  lock('brew');sfx.brew();
+  const B=BREWERS[b],P=B.pour,el=$('#brewFx');
+  const z=has('gooseneck')?.2:.12;
+  const zl=P.t*(1-z),zh=P.t*(1+z);
+  const pct=v=>Math.min(100,v/P.max*100);
+  el.innerHTML=`<div class="cap">💧 ${P.verb}: about ${P.t} ${P.unit}</div><div class="pourRow"><div class="meter"><div class="zone" style="bottom:${pct(zl)}%;height:${pct(zh)-pct(zl)}%"></div><div class="lvl" id="pLvl" style="background:${b==='coldbrew'?'#9fdcf5':build.water==='cold'?'#9fdcf5':'#ffb38a'}"></div><div class="tick" style="bottom:${pct(P.t)}%"></div></div><button class="holdBtn" id="holdBtn">HOLD<br>to pour<br><small>(or Space)</small></button></div><div class="pourInfo" id="pInfo">${P.info}</div>`;
+  el.classList.add('on');
+  pourState={b,P,amt:0,holding:false,done:false,zl,zh,onDone,t0:0,raf:0};
+  if(G&&G.cfg.pour===false){pourState.amt=P.t;finishPour();return;}
+  const hb=$('#holdBtn');
+  const start=e=>{if(e)e.preventDefault();if(!pourState||pourState.done||pourState.holding)return;pourState.holding=true;hb.classList.add('holding');pourState.t0=performance.now();pourLoop();};
+  const stop=()=>{if(!pourState||pourState.done||!pourState.holding)return;pourState.holding=false;hb.classList.remove('holding');finishPour();};
+  hb.addEventListener('pointerdown',start);hb.addEventListener('pointerup',stop);hb.addEventListener('pointerleave',stop);
+  pourState.start=start;pourState.stop=stop;
+  setTimeout(()=>hb.focus(),50);
+}
+function pourLoop(){
+  const s=pourState;if(!s||!s.holding)return;
+  const now=performance.now(),dt=now-s.t0;s.t0=now;
+  s.amt+=s.P.t*dt/1500;
+  if(s.amt>=s.P.max){s.amt=s.P.max;$('#pLvl').style.height='100%';s.holding=false;finishPour();return;}
+  $('#pLvl').style.height=(s.amt/s.P.max*100)+'%';
+  if(Math.random()<.25)tone(300+Math.random()*120,.05,'sine',.03);
+  s.raf=requestAnimationFrame(pourLoop);
+}
+function finishPour(){
+  const s=pourState;if(!s||s.done)return;s.done=true;
+  const diff=Math.abs(s.amt-s.P.t)/s.P.t,z=has('gooseneck')?.2:.12;
+  const score=diff<=z?100:Math.max(0,Math.round(100-(diff-z)/.5*100));
+  const amt=Math.round(s.amt);
+  const msg=score===100?`✨ Perfect pour! ${amt} ${s.P.unit}`:s.amt<s.P.t?`A bit too little: ${amt} ${s.P.unit}`:`Too much: ${amt} ${s.P.unit}`;
+  const B=BREWERS[s.b],fx=FX[s.b];
+  const el=$('#brewFx');
+  if(score===100)sfx.good();else tone(330,.15,'triangle',.08);
+  el.innerHTML=`<div class="pourRes">${msg}</div>${fx.svg}<div class="cap">${fx.cap}</div><span class="tech">${B.tech} · ${B.techZh}</span>`;
+  const dur=has('grinder')?800:1500;
+  setTimeout(()=>{el.classList.remove('on');pourState=null;unlock('brew');if(!G)return;s.onDone?s.onDone(score,amt):brewDone(s.b,score,amt);},dur);
+}
+addEventListener('keydown',e=>{
+  if(e.code==='Space'&&pourState&&!pourState.done){e.preventDefault();if(!e.repeat)pourState.start();return;}
+  if(!$('#game').classList.contains('on')||paused())return;
+  if(e.key==='Enter'){e.preventDefault();serve();}
+});
+addEventListener('keyup',e=>{if(e.code==='Space'&&pourState&&!pourState.done){e.preventDefault();pourState.stop();}});
+function brewDone(b,score,amt){
+  build.brewer=b;build.pour=score;build.pourAmt=amt;sfx.pour();
+  pourStream(BREW_COL[b]);renderBuild(0);squashCup();
+}
+
+/* ---------- cold-brew shelf ---------- */
+function shelfOn(){return G&&G.cfg.drinks.includes('coldbrew');}
+function renderShelf(){
+  const on=shelfOn();
+  $('#shelfSlots').style.display=on?'flex':'none';
+  $('#shelfOff').textContent=on?'':'Cold brew unlocks on Day 5';
+  if(!on)return;
+  $('#shelfSlots').innerHTML=G.shelf.map((j,i)=>{
+    if(j.state==='empty')return `<button class="jar" data-jar="${i}" aria-label="Empty jar">empty jar</button>`;
+    if(j.state==='busy'){const p=Math.round(j.t/j.dur*100);return `<button class="jar busy" data-jar="${i}"><div class="fill" style="height:${p}%"></div><span>⏳ ${Math.round(j.t/j.dur*12)} h / 12 h</span></button>`;}
+    return `<button class="jar ready" data-jar="${i}"><span>✅ Ready! Click to use</span></button>`;
+  }).join('');
+}
+$('#shelfSlots').addEventListener('click',e=>{
+  const b=e.target.closest('.jar');if(!b||paused()||!G.cur)return;
+  const j=G.shelf[+b.dataset.jar];
+  if(j.state==='busy'){toast('Still soaking… cold water extracts slowly!');return;}
+  if(j.state==='empty'){toast('Choose coffee + water, then click the Cold-brew jar to start one.');return;}
+  if(build.brewer){nope(b,'Bin your current drink first!');return;}
+  useJar(j);
+});
+function coldBrewClick(btn){
+  const ready=G.shelf.find(j=>j.state==='ready');
+  if(ready){useJar(ready);return;}
+  if(!build.grind||!build.water){nope(btn,'Choose coffee (1) and water (2) first!');return;}
+  const slot=G.shelf.find(j=>j.state==='empty');
+  if(!slot){nope(btn,'Both jars are busy — wait for one to be ready!');return;}
+  const grind=build.grind,water=build.water;
+  startBrew('coldbrew',(score)=>{
+    Object.assign(slot,{state:'busy',t:0,dur:has('grinder')?16:24,grind,water,pour:score});
+    build.grind=null;build.water=null;renderBuild();renderShelf();
+    toast('🧊 Jar started! It soaks for "12 hours" — serve other customers meanwhile.');
+  });
+}
+function useJar(j){
+  lock('brew');const el=$('#brewFx');
+  el.innerHTML=`${FX.coldbrew.svg}<div class="cap">Filter the soaked jar → cold brew!</div><span class="tech">Slow extraction + filter</span>`;el.classList.add('on');sfx.brew();
+  setTimeout(()=>{el.classList.remove('on');unlock('brew');if(!G)return;build.grind=j.grind;build.water=j.water;Object.assign(j,{state:'empty',t:0});brewDone('coldbrew',j.pour,250);renderShelf();},has('grinder')?600:1100);
+}
+
+/* ---------- chores ---------- */
+function renderChores(){
+  $$('[data-brewer]').forEach(b=>{const k=b.dataset.brewer;let c=b.querySelector('.chore');if(G&&G.twist&&G.twist.id==='power'&&k==='espresso'){if(!c){c=document.createElement('div');c.className='chore off';b.appendChild(c);}c.innerHTML='<span class="big">⚡</span>Power cut!<br><small>no espresso today</small>';}else if(G&&G.chores[k]){if(!c){c=document.createElement('div');c.className='chore';b.appendChild(c);}c.innerHTML=`<span class="big">${CHORES[k].ic}</span>${CHORES[k].t}<br><small>click to fix</small>`;}else if(c)c.remove();});
+}
+function spawnChore(){
+  const used=[...new Set(G.cfg.drinks.map(d=>DRINKS[d].brewer))].filter(b=>!G.chores[b]&&!(G.twist.id==='power'&&b==='espresso'));
+  if(!used.length||Object.keys(G.chores).length)return;
+  const b=rnd(used);G.chores[b]=true;renderChores();sfx.pop();toast(`⚠️ Chore! ${CHORES[b].t} (on the ${BREWERS[b].n})`);
+}
+function openChore(b){
+  lock('chore');const C=CHORES[b];
+  $('#chTitle').textContent=`${C.ic} ${C.t}`;$('#chText').textContent=C.q;
+  const order=C.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $('#chOpts').innerHTML=order.map((oi,j)=>`<button class="qOpt" data-i="${oi}"><span class="L" style="background:${['#ff5a6e','#1fa2ff'][j]}">${'AB'[j]}</span>${esc(C.o[oi])}</button>`).join('');
+  $('#chExplain').style.display='none';$('#chGo').style.display='none';
+  $('#choreOv').classList.add('on');
+  $('#chOpts').onclick=e=>{const btn=e.target.closest('.qOpt');if(!btn||btn.disabled)return;const ok=+btn.dataset.i===C.a;
+    $$('#chOpts .qOpt').forEach(x=>{x.disabled=true;if(+x.dataset.i===C.a)x.classList.add('right');});
+    if(ok){sfx.good();G.coins+=1;G.choresDone++;G.topicHit[BREWERS[b].topic]=(G.topicHit[BREWERS[b].topic]||0)+1;$('#chExplain').innerHTML=`✅ <b>Fixed! +1 🪙</b> ${esc(C.e)}`;}
+    else{sfx.bad();btn.classList.add('wrong');G.topicMiss[BREWERS[b].topic]=(G.topicMiss[BREWERS[b].topic]||0)+1;$('#chExplain').innerHTML=`🔧 <b>Fixed — but here's the science:</b> ${esc(C.e)}`;}
+    $('#chExplain').style.display='block';$('#chGo').style.display='flex';$('#chNext').focus();updateHud();};
+  $('#chNext').onclick=()=>{$('#choreOv').classList.remove('on');delete G.chores[b];renderChores();G.nextChore=30+Math.random()*20;unlock('chore');sfx.click();};
+}
+
+/* ---------- latte art ---------- */
+const artC=$('#artCanvas'),artX=artC.getContext('2d');let artDrawing=false,artStrokes=0;
+function clearArt(){artX.fillStyle='#c8955f';artX.fillRect(0,0,300,300);const g=artX.createRadialGradient(150,150,40,150,150,150);g.addColorStop(0,'#e7c49b');g.addColorStop(1,'#a8703f');artX.fillStyle=g;artX.beginPath();artX.arc(150,150,150,0,6.3);artX.fill();artStrokes=0;}
+$('#artBtn').addEventListener('click',()=>{if(paused())return;lock('art');clearArt();$('#artOv').classList.add('on');sfx.click();});
+function artPos(e){const r=artC.getBoundingClientRect();return[(e.clientX-r.left)/r.width*300,(e.clientY-r.top)/r.height*300];}
+artC.addEventListener('pointerdown',e=>{artDrawing=true;artC.setPointerCapture(e.pointerId);const[x,y]=artPos(e);artX.beginPath();artX.moveTo(x,y);artX.strokeStyle='#fffaf0';artX.lineWidth=9;artX.lineCap='round';artX.lineJoin='round';artStrokes++;});
+artC.addEventListener('pointermove',e=>{if(!artDrawing)return;const[x,y]=artPos(e);artX.lineTo(x,y);artX.stroke();});
+artC.addEventListener('pointerup',()=>artDrawing=false);
+$('#artClear').addEventListener('click',()=>{clearArt();sfx.click();});
+$('#artDone').addEventListener('click',()=>{
+  $('#artOv').classList.remove('on');unlock('art');
+  if(artStrokes>0){build.art=true;const t=$('#artThumb').getContext('2d');t.clearRect(0,0,46,46);t.save();t.beginPath();t.arc(23,23,23,0,6.3);t.clip();t.drawImage(artC,0,0,46,46);t.restore();toast('🎨 Beautiful! Your customer will love it.');}
+  renderBuild();sfx.good();
+});
+
+/* ---------- living café ---------- */
+const SKY=[[0,['#7ab8ff','#ffc6e0','#ffe3a3']],[.5,['#4fa3ff','#bfe3ff','#fff1c4']],[.8,['#ff8a5c','#ff4f8b','#ffb347']],[1,['#1d1a4a','#3b2a7a','#6d48f0']]];
+function lerpC(a,b,t){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+function updateSky(p){
+  if(!G)return;if(G.weather==='night')p=.75+p*.25;
+  let i=0;while(i<SKY.length-2&&p>SKY[i+1][0])i++;
+  const [p0,c0]=SKY[i],[p1,c1]=SKY[i+1],t=Math.min(1,Math.max(0,(p-p0)/(p1-p0)));
+  ['sky1','sky2','sky3'].forEach((id,k)=>{const e=document.getElementById(id);if(e)e.setAttribute('stop-color',lerpC(c0[k],c1[k],t));});
+  const night=p>.82;const st=document.getElementById('starsG');if(st)st.setAttribute('opacity',night?1:0);
+  const wl=document.getElementById('winLights');if(wl)wl.setAttribute('opacity',p>.7?1:0);
+  const sm=document.getElementById('sunMoon');if(sm)sm.setAttribute('fill',night?'#f4f1ff':'#fff3b0');
+  const rn=document.getElementById('rainG');if(rn)rn.setAttribute('opacity',G.weather==='rain'?1:0);
+}
+function renderCafe(){
+  $('#sceneBg').innerHTML=sceneSVG((save.equip.wall||'peach').replace('wall_',''));
+  $('#decor').innerHTML=decorSVG(save.equip);
+  $('#cat').innerHTML=catSVG();
+}
+$('#cat').addEventListener('click',()=>{const c=$('#cat');sfx.meow();c.classList.add('awake');c.animate([{transform:'translateY(0)'},{transform:'translateY(-18px)'},{transform:'translateY(0)'}],{duration:400});setTimeout(()=>c.classList.remove('awake'),2500);});
+function catWander(){const c=$('#cat');if(!c||!G)return;const x=[300,560,820,1000][Math.floor(Math.random()*4)];c.animate([{left:c.style.left||'300px'},{left:x+'px'}],{duration:2500,fill:'forwards',easing:'ease-in-out'});c.style.left=x+'px';}
+
+/* ---------- class codes (seeded randomness) ---------- */
+let classCode='';
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function strHash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function makeRng(tag){return classCode?mulberry32(strHash(classCode.toUpperCase()+'|'+tag)):Math.random;}
+function gpick(r,a){return a[Math.floor(r()*a.length)];}
+function cfgFor(d){return d==='quick'?QUICK:DAYS[d];}
+function pickTwist(d){
+  const cfg=cfgFor(d),r=makeRng('twist'+d),di=d==='quick'?5:d;
+  const ok=TWISTS.filter(t=>t.ok(cfg,di));const t=gpick(r,ok),tw={...t};
+  if(t.id==='special'){const pool=cfg.drinks.filter(k=>DRINKS[k].brewer!=='espresso'||!ok.some(x=>x.id==='power'));tw.drink=gpick(r,pool);}
+  tw.text=tw.d.replace('{drink}',tw.drink?DRINKS[tw.drink].name:'');
+  return tw;
+}
+function genOrders(cfg,d,twist,count){
+  const r=makeRng('orders'+d);
+  let pool=cfg.drinks;if(twist.id==='power')pool=pool.filter(k=>DRINKS[k].brewer!=='espresso');
+  const list=cfg.nw.filter(k=>pool.includes(k));while(list.length<count)list.push(gpick(r,pool));
+  const used=new Set(),seen=new Set();let teacher=false;const di=d==='quick'?5:d;
+  return list.map((drink,i)=>{
+    let c;const regs=REGULARS.filter(x=>x.fav===drink&&!used.has(x.id));const roll=r();
+    if(regs.length&&roll<.75){const x=gpick(r,regs);used.add(x.id);c={...x,reg:true};}
+    else c={id:null,name:gpick(r,NAMES),kind:gpick(r,KINDS),col:gpick(r,CPAL),acc:gpick(r,ACCS),reg:false};
+    const first=!seen.has(drink);seen.add(drink);
+    const rp=twist.id==='inspector'?1:cfg.riddle;
+    c.riddle=(!(first&&cfg.nw.includes(drink))&&r()<rp)?gpick(r,DRINKS[drink].riddles):null;
+    c.quirk=null;const q=r();
+    if(di>=1&&i>0){
+      if(!teacher&&q<.12){teacher=true;c.quirk='teacher';Object.assign(c,{id:null,reg:false,name:'Mr. Zocchi',kind:'bean',col:'#a0c4ff',acc:'glasses'});}
+      else if(q<.27)c.quirk='hurry';
+      else if(q<.4&&cfg.pour!==false)c.quirk='picky';
+    }
+    c.drink=drink;return c;
+  });
+}
+
+/* ---------- game flow ---------- */
+let pendingTwist=null;
+function startDay(d){
+  stopTimers();$$('.overlay').forEach(o=>o.classList.remove('on'));$('#brewFx').classList.remove('on');pourState=null;
+  const cfg=cfgFor(d);
+  const twist=(pendingTwist&&pendingTwist.day===d)?pendingTwist:{...pickTwist(d),day:d};pendingTwist=null;
+  const cust=cfg.cust+(twist.id==='trip'?2:0);
+  G={day:d,quick:!!cfg.quick,cfg,cust,twist,weather:twist.id==='rain'?'rain':cfg.weather,timeLeft:cfg.time||0,served:0,missed:0,coins:0,streak:0,best:0,quizC:0,quizT:0,queue:[],cur:null,locks:new Set(),tick:null,sinceQuiz:0,scores:[],perfect:0,chain:{b:null,n:0},topicMiss:{},topicHit:{},chores:{},nextChore:28,choresDone:0,shelf:[{state:'empty'},{state:'empty'}],team:0,teamCoins:[0,0],ended:false,catT:15,spawned:0};
+  G.orders=genOrders(cfg,d,twist,cust);
+  $('#hDay').textContent=G.quick?'Quick Play':'Day '+(d+1);$('#hServedIc').textContent=G.quick?'⏱':'👥';
+  $('#twistPill').textContent=`${twist.ic} ${twist.t}`;$('#twistPill').title=twist.text;
+  const avail=twist.id==='power'?cfg.drinks.filter(k=>DRINKS[k].brewer!=='espresso'):cfg.drinks;
+  $('#menuList').innerHTML=avail.map(k=>`<div class="${cfg.nw.includes(k)?'new':''}"><span>${cfg.nw.includes(k)?'★ ':''}${twist.drink===k?'⭐ ':''}${DRINKS[k].name}</span><span>🪙${DRINKS[k].price}</span></div>`).join('');
+  $('#customers').innerHTML='';$('#ticket').classList.remove('on');$('#comboTag').classList.remove('on');
+  $('#teamPill').classList.toggle('on',mode==='battle'&&!G.quick);
+  renderCafe();resetBuild();renderShelf();renderChores();updateHud();updateSky(0);show('game');
+  for(let i=0;i<3;i++)spawnCustomer(i*350);
+  G.tick=setInterval(loop,100);
+  if(music)startMusic();
+  toast(`${twist.ic} Today's twist: ${twist.text}`);
+}
+function stopTimers(){if(G){clearInterval(G.tick);G.tick=null;}}
+function awardOf(id){const s=save.regs[id]||0;let a=AWARDS[0];AWARDS.forEach(x=>{if(s>=x.need)a=x;});return a;}
+function spawnCustomer(delay=0){
+  if(!G||G.ended)return;
+  if(G.spawned>=G.cust||G.spawned>=G.orders.length)return;
+  if(G.queue.length>=3)return;
+  const c={...G.orders[G.spawned]};G.spawned++;
+  c.revealed=!c.riddle;
+  let pat=G.cfg.pat*(has('plants')?1.15:1);if(c.drink==='coldbrew')pat*=1.7;if(c.riddle)pat*=1.15;
+  if(G.twist.id==='calm')pat*=1.3;if(c.quirk==='hurry')pat*=.65;
+  c.pat=pat;c.max=pat;
+  const el=document.createElement('div');el.className='cust walking queue';
+  const gold=c.reg&&awardOf(c.id).k==='gold';
+  el.innerHTML=`<div class="bodyWrap">${custSVG(c,'neutral',gold)}</div>`;
+  el.style.left='1300px';$('#customers').appendChild(el);c.el=el;
+  G.queue.push(c);
+  setTimeout(layoutQueue,30+delay);
+  setTimeout(()=>{el.classList.remove('walking');if(G&&!G.cur&&!G.ended)nextCustomer();},1100+delay);
+}
+function layoutQueue(){if(!G)return;G.queue.forEach((c,i)=>{c.el.classList.add('queue');c.el.style.left=(1110+i*60)+'px';c.el.style.zIndex=10-i;});}
+function nextCustomer(){
+  if(!G||G.cur||G.ended)return;
+  const c=G.queue.shift();
+  if(!c){if(G.served+G.missed>=G.cust)endDay();return;}
+  G.cur=c;c.el.classList.remove('queue');c.el.classList.add('walking');c.el.style.left='470px';c.el.style.zIndex=20;
+  const pb=document.createElement('div');pb.className='patience';pb.innerHTML='<i></i>';c.el.appendChild(pb);c.bar=pb.firstChild;
+  if(c.reg){const a=awardOf(c.id);const t=document.createElement('div');t.className=`badgeTag aw-${a.k}`;t.textContent=`${a.k==='none'?'⭐':'🏅'} ${c.name} · ${a.n}`;c.el.appendChild(t);}
+  else if(c.quirk==='teacher'){const t=document.createElement('div');t.className='badgeTag aw-gold';t.textContent='🍎 Mr. Zocchi!';c.el.appendChild(t);}
+  setTimeout(()=>{if(!G||G.cur!==c)return;c.el.classList.remove('walking');showTicket(c);sfx.pop();},900);
+  layoutQueue();spawnCustomer(200);
+}
+function mysteryCup(){return `<svg width="72" height="79" viewBox="-6 -40 140 176"><path d="M18 22 L106 22 L100 120 Q99 130 88 130 L36 130 Q25 130 24 120 Z" fill="#efe7ff" stroke="${INK}" stroke-width="6"/><text x="62" y="98" text-anchor="middle" font-size="76" font-weight="800" fill="#6d48f0" font-family="Fredoka,sans-serif">?</text></svg>`;}
+function showTicket(c){
+  const d=DRINKS[c.drink];
+  const team=mode==='battle'&&!G.quick?` <span style="color:${G.team?'#1f8bff':'#ff8a1f'}">· ${G.team?'🔵 Team B':'🟠 Team A'}'s turn!</span>`:'';
+  const q=c.quirk?` <span class="quirk">${QUIRKS[c.quirk].ic} ${QUIRKS[c.quirk].t}</span>`:'';
+  $('#tSay').innerHTML=`${esc(c.name)}: ${c.revealed?'"Hi! Can I have…"':'"Can you work out my order?"'}${q}${team}`;
+  if(c.revealed){$('#tCup').innerHTML=cupSVG(d,72,{steam:false});$('#tName').textContent=d.name+(G.twist.drink===c.drink?' ⭐':'');$('#tName').className='';$('#tZh').textContent=d.zh;}
+  else{$('#tCup').innerHTML=mysteryCup();$('#tName').textContent='🔍 '+c.riddle;$('#tName').className='riddle';$('#tZh').textContent='';}
+  $('#ticket').classList.add('on');renderTicketChecks();
+}
+function renderTicketChecks(){
+  if(!G||!G.cur){$('#tChips').innerHTML='';return;}
+  const c=G.cur,d=DRINKS[c.drink];
+  if(!c.revealed){const free=G.twist.id==='inspector';$('#tChips').innerHTML=`<div class="hidden">🕵️ Riddle! Solve it for a +2 🪙 detective bonus.</div><button class="btn tiny purple" id="revealBtn">Reveal the drink ${free?'(free today)':'(costs 1 🪙)'}</button>`;$('#revealBtn').onclick=()=>{if(paused())return;if(!free)G.coins=Math.max(0,G.coins-1);c.revealed=true;c.usedReveal=true;sfx.click();updateHud();showTicket(c);};return;}
+  if(!hints){$('#tChips').innerHTML=`<div class="hidden">💡 Hints OFF (×1.5 🪙) — remember the recipe or check the 📖 Book!</div>`;return;}
+  const st=(have,want)=>have==null?'':(have===want?'ok':'bad');
+  const mk=s=>s==='ok'?'✓ ':s==='bad'?'✗ ':'';
+  let h='';
+  const g=st(build.grind,d.grind);h+=`<span class="tchip ${g}">${mk(g)}🫘 ${GRINDS[d.grind].n}</span>`;
+  const w=st(build.water,d.water);h+=`<span class="tchip ${w}">${mk(w)}💧 ${d.water==='hot'?'Hot':'Cold'}</span>`;
+  const b=st(build.brewer,d.brewer);h+=`<span class="tchip ${b}">${mk(b)}⚗️ ${BREWERS[d.brewer].n}</span>`;
+  if(d.extras.length){
+    const cnt={};d.extras.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+    Object.entries(cnt).forEach(([x,n])=>{const hv=build.extras.filter(y=>y===x).length;const s=!build.brewer?'':hv===n?'ok':hv>n?'bad':'';h+=`<span class="tchip ${s}">${mk(s)}${EXTRAS[x].n}${n>1?' ×'+n:''}</span>`;});
+    const extra=build.extras.filter(x=>!cnt[x]);if(extra.length)h+=`<span class="tchip bad">✗ no ${[...new Set(extra)].map(x=>EXTRAS[x].n).join(', ')}</span>`;
+  }else{const s=!build.brewer?'':build.extras.length?'bad':'ok';h+=`<span class="tchip ${s}">${mk(s)}Nothing added</span>`;}
+  $('#tChips').innerHTML=h;
+}
+function moodFor(c){const p=c.pat/c.max;return p>.6?'neutral':p>.3?'worried':'upset';}
+function loop(){
+  if(!G||G.ended)return;
+  const run=!paused();
+  if(run){
+    let ch=false;G.shelf.forEach(j=>{if(j.state==='busy'){j.t+=.1;if(j.t>=j.dur){j.state='ready';sfx.pop();toast('🧊 A cold-brew jar is ready!');G.shR=4;}ch=true;}});
+    if(ch){G.shR=(G.shR||0)+1;if(G.shR%5===0)renderShelf();}
+    if(G.cfg.chores&&G.cur){G.nextChore-=.1;if(G.nextChore<=0){G.nextChore=40+Math.random()*15;spawnChore();}}
+    G.catT-=.1;if(G.catT<=0){G.catT=18+Math.random()*12;catWander();}
+    if(G.quick){G.timeLeft-=.1;if(Math.round(G.timeLeft*10)%10===0)updateHud();updateSky(1-G.timeLeft/G.cfg.time);if(G.timeLeft<=0){endDay();return;}}
+  }
+  if(!run||!G.cur||!$('#ticket').classList.contains('on'))return;
+  const c=G.cur;c.pat-=0.1;
+  const p=Math.max(0,c.pat/c.max);
+  c.bar.style.width=(p*100)+'%';c.bar.style.background=p>.6?'#3ee0c8':p>.3?'#ffb347':'#ff3d6e';
+  const m=moodFor(c);if(m!==c.mood){c.mood=m;setMood(c,m);}
+  if(c.pat<=0)timeout();
+}
+function setMood(c,m){const gold=c.reg&&awardOf(c.id).k==='gold';c.el.querySelector('.bodyWrap').innerHTML=custSVG(c,m,gold);}
+function timeout(){
+  const c=G.cur;lock('fb');sfx.bad();G.missed++;G.streak=0;G.chain={b:null,n:0};$('#comboTag').classList.remove('on');
+  react(c,'😤','upset');G.scores.push(0);
+  const d=DRINKS[c.drink];G.topicMiss[BREWERS[d.brewer].topic]=(G.topicMiss[BREWERS[d.brewer].topic]||0)+1;
+  openFeedback('Too slow! 😤',`${c.name} left without ${art_(d.name)}.`,null,[{k:'info',ic:'📋',t:`<b>${d.name}</b>: ${recipeText(d)}`},{k:'info',ic:'🔬',t:d.learn}],[],false);
+}
+const art_=n=>(/^[AEIOU]/i.test(n)?'an ':'a ')+n;
+function extrasText(d){if(!d.extras.length)return 'Nothing added';const cnt={};d.extras.forEach(x=>cnt[x]=(cnt[x]||0)+1);return Object.entries(cnt).map(([x,n])=>EXTRAS[x].n+(n>1?' ×'+n:'')).join(' + ');}
+function recipeText(d){return `${GRINDS[d.grind].n} coffee + ${d.water} water → ${BREWERS[d.brewer].n} + ${extrasText(d)}`;}
+function extrasScore(have,want){
+  if(!want.length)return have.length?0:100;
+  const pool=[...want];let m=0;have.forEach(x=>{const i=pool.indexOf(x);if(i>=0){pool.splice(i,1);m++;}});
+  return Math.round(100*m/Math.max(want.length,have.length));
+}
+function serve(){
+  if(paused()||!G.cur)return;
+  if(!build.brewer){nope($('#serveBtn'),'Brew a coffee first!');return;}
+  const c=G.cur,d=DRINKS[c.drink];
+  lock('fb');
+  const gAdj=Math.abs(GRINDS[build.grind].i-GRINDS[d.grind].i)===1;
+  const okB=build.brewer===d.brewer;
+  const S={
+    coffee:build.grind===d.grind?100:gAdj?40:0,
+    water:build.water===d.water?100:0,
+    brew:okB?(c.quirk==='picky'?build.pour:Math.round(60+.4*build.pour)):0,
+    extras:extrasScore(build.extras,d.extras),
+    speed:Math.round(Math.max(0,c.pat/c.max)*100)
+  };
+  S.total=Math.round(S.coffee*.225+S.water*.225+S.brew*.225+S.extras*.225+S.speed*.1);
+  const cp=stagePt($('#cupWrap')),fly=document.createElement('div');fly.className='flyCup';fly.innerHTML=cupSVG(build,110,{steam:false});
+  fly.style.left=(cp.x+50)+'px';fly.style.top=(cp.y+40)+'px';stage.appendChild(fly);
+  const cust=stagePt(c.el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fly.style.left=(cust.x+100)+'px';fly.style.top=(cust.y+60)+'px';fly.style.transform='scale(.55) rotate(-8deg)';}));
+  const th=document.createElement('div');th.className='think';th.textContent='🤔 …';
+  setTimeout(()=>{c.el.appendChild(th);setMood(c,'sip');sfx.drum();},450);
+  setTimeout(()=>{fly.remove();th.remove();judge(c,d,S);},1750);
+}
+function exBar(v){return `<div class="exBar"><div class="needle" style="left:calc(${v}% - 3px)"></div></div>`;}
+function judge(c,d,S){
+  const okBr=build.brewer===d.brewer;
+  const ov=S.total,mult=hints?1:1.5,tw=G.twist;
+  const B=d.brewer,topic=BREWERS[B].topic;
+  if(S.coffee<100||S.brew===0)G.topicMiss[topic]=(G.topicMiss[topic]||0)+1;else G.topicHit[topic]=(G.topicHit[topic]||0)+1;
+  if(d.extras.some(x=>x==='milk'||x==='foam')){if(S.extras<100)G.topicMiss.milk=(G.topicMiss.milk||0)+1;else G.topicHit.milk=(G.topicHit.milk||0)+1;}
+  let base=d.price*(ov>=80?1:ov>=60?.5:0),tip=0,combo=0,det=0,bonus=0;
+  if(ov>=80){
+    const aw=c.reg?awardOf(c.id):AWARDS[0];
+    tip=Math.ceil(S.speed/100*3)+aw.tip+(has('tipjar')?1:0)+(save.equip.fest?1:0)+(c.quirk==='hurry'?2:0)+(c.quirk==='picky'&&build.pour===100?1:0)+(tw.id==='trip'?1:0);
+    if(tw.id==='rain')tip*=2;
+    if(G.chain.b===build.brewer&&G.chain.n>0)G.chain.n++;else G.chain={b:build.brewer,n:1};
+    if(G.chain.n>=3)combo=3;else if(G.chain.n===2)combo=2;
+    if(c.riddle&&!c.usedReveal)det=2;
+    if(tw.id==='special'&&tw.drink===c.drink)bonus=3;
+  }else{G.chain={b:null,n:0};}
+  const earned=Math.round((base+tip+combo+det+bonus)*mult);
+  G.coins+=earned;if(mode==='battle'&&!G.quick)G.teamCoins[G.team]+=earned;
+  G.served++;G.sinceQuiz++;G.scores.push(ov);
+  if(ov>=90){G.perfect++;G.streak++;G.best=Math.max(G.best,G.streak);}else G.streak=0;
+  const tag=[];if(G.chain.n>=2)tag.push(`🔗 ${BREWERS[G.chain.b].tech} combo ×${G.chain.n}${G.chain.n>=3?' — FRENZY!':''}`);if(G.streak>=2)tag.push(`🔥 Streak ${G.streak}`);
+  if(tag.length){const t=$('#comboTag');t.textContent=tag.join(' · ');t.classList.remove('on');void t.offsetWidth;t.classList.add('on');}else $('#comboTag').classList.remove('on');
+  let title,react_;
+  if(ov>=90){title=rnd(['Perfect! 🌟','Delicious! 😋','Barista genius! 🏆','Spot on! ✨']);react_=['😍','happy'];}
+  else if(ov>=80){title='Great! 😊';react_=['😊','happy'];}
+  else if(ov>=60){title='Not bad! 🙂';react_=['🙂','neutral'];}
+  else{title='Oops! 😕';react_=['😕','worried'];}
+  const sub=ov>=80?`${c.name} loved the ${d.name}!`:ov>=60?`${c.name} paid half — one or two things were off.`:`That's not quite ${art_(d.name)}.`;
+  // build items, then split into MAIN (max 3) and MORE
+  const main=[],more=[];
+  const parts=[];
+  if(earned){const bits=[`price ${base}`];if(tip)bits.push(`tip ${tip}${tw.id==='rain'?' (rain ×2)':''}`);if(combo)bits.push(`combo +${combo}`);if(det)bits.push('detective +2');if(bonus)bits.push('drink of the day +3');if(mult>1)bits.push('hints off ×1.5');main.push({k:'good',ic:'🪙',t:`<b>+${earned} coins</b>`});more.push({k:'good',ic:'🧾',t:`Coins: ${bits.join(' · ')}`});}
+  if(c.riddle)main.push({k:'info',ic:'🔍',t:`The riddle was ${/^[AEIOU]/i.test(d.name)?'an':'a'} <b>${d.name}</b>.`});
+  [['coffee','Coffee',GRINDS[build.grind].n,GRINDS[d.grind].n,'grind'],['water','Water',WATERS[build.water].n,WATERS[d.water].n,'water'],['brewer','Brewer',BREWERS[build.brewer].n,BREWERS[d.brewer].n,'brewer']].forEach(([k,lab,hv,wt,why])=>{const ok=k==='brewer'?okBr:S[k]===100;if(!ok)parts.push({k:'bad',ic:'❌',t:`<b>${lab}:</b> it needs <b>${wt}</b>, not ${hv}. ${d.why[why]}`});});
+  if(S.extras<100)parts.push({k:'bad',ic:'❌',t:`<b>Extras:</b> it needs <b>${d.extras.length?extrasText(d):'nothing added'}</b>. ${d.why.extras}`});
+  if(parts.length){main.push(parts[0]);more.push(...parts.slice(1));}
+  // awards
+  let award=null;
+  if(c.reg&&ov>=80){
+    const before=awardOf(c.id);save.regs[c.id]=(save.regs[c.id]||0)+1;const after=awardOf(c.id);persist();
+    if(after.k!==before.k){award={k:'gold',ic:'🏅',t:`<b>${c.name} earned ${art_(after.n.toUpperCase())} award!</b> +${after.tip} tip from now on.${after.k==='gold'?' 👑':''}`};setTimeout(sfx.award,700);}
+    else{const nx=AWARDS.find(a=>a.need>save.regs[c.id]);more.push({k:'info',ic:'⭐',t:nx?`${c.name}: ${save.regs[c.id]} ⭐ — ${nx.need-save.regs[c.id]} more for ${nx.n}.`:`${c.name} is a Gold regular! ⭐ ${save.regs[c.id]}`});}
+  }
+  if(award){if(main.length<3)main.push(award);else more.unshift(award);}
+  if(okBr&&build.pour<100)more.push({k:'info',ic:'💧',t:`Pour: ${build.pourAmt} mL (aim for about ${BREWERS[B].pour.t} mL) — ${build.pour}% accurate.${c.quirk==='picky'?' This picky customer only counts the pour!':''}`});
+  const ev=extractionValue();
+  if(ev!==null)more.push({k:'info',ic:'🎚️',t:`<b>Extraction:</b> ${ev<35?'under-extracted — too little dissolved, so sour and weak.':ev>65?'over-extracted — too much dissolved, so bitter.':'balanced ✓'}${exBar(ev)}`});
+  else if(build.brewer==='stir')more.push({k:'info',ic:'🎚️',t:'<b>Extraction:</b> instant granules dissolve completely — a solution with no residue.'});
+  const sci={k:'info',ic:'🔬',t:`<b>The science:</b> ${d.learn}`},fact={k:'info',ic:'🤯',t:`<b>Amazing fact:</b> ${d.fact}`};
+  if(main.length<3)main.push(parts.length?sci:fact);
+  more.push(parts.length?fact:sci);
+  react(c,react_[0],react_[1]);
+  if(ov>=90){sfx.good();confetti();flash();c.el.classList.add('hop');}else if(ov<60){sfx.bad();shakeStage();}else sfx.pop();
+  coins(earned);
+  openFeedback(title,sub,S,main.slice(0,3),more,ov>=80);
+}
+function react(c,emo,mood){const r=document.createElement('div');r.className='reaction';r.textContent=emo;c.el.appendChild(r);setMood(c,mood);}
+function openFeedback(title,sub,S,main,more,good){
+  $('#fbTitle').textContent=title;$('#fbTitle').style.color=good?'#12b5a0':'#ff3d6e';
+  $('#fbSub').textContent=sub;
+  const col=v=>v>=90?'#12b5a0':v>=60?'#ffb347':'#ff3d6e';
+  $('#fbScores').innerHTML=S?[['☕ Coffee',S.coffee],['💧 Water',S.water],['⚗️ Brew',S.brew],['🥛 Extras',S.extras],['⏱ Speed',S.speed]].map(([l,v])=>`<div class="sc"><div class="l">${l}</div><div class="v" style="color:${col(v)}">${v}%</div><div class="b"><i style="width:${v}%;background:${col(v)}"></i></div></div>`).join('')+`<div class="sc total"><div class="l">TOTAL</div><div class="v">${S.total}%</div><div class="b"><i style="width:${S.total}%;background:${col(S.total)}"></i></div></div>`:'';
+  const row=i=>`<div class="fbItem ${i.k}"><span class="ic">${i.ic}</span><span>${i.t}</span></div>`;
+  $('#fbList').innerHTML=main.map(row).join('')+(more.length?`<details class="more"><summary>More ▸ <span>(${more.length})</span></summary>${more.map(row).join('')}</details>`:'');
+  updateHud();
+  setTimeout(()=>{$('#fbOv').classList.add('on');$('#fbGo').focus();},good?650:350);
+}
+$('#fbGo').addEventListener('click',()=>{
+  $('#fbOv').classList.remove('on');sfx.click();
+  const c=G.cur;G.cur=null;$('#ticket').classList.remove('on');resetBuild();
+  if(c){c.el.classList.remove('hop');c.el.classList.add('walking','leaving');c.el.style.left='-200px';setTimeout(()=>c.el.remove(),1100);}
+  if(mode==='battle'&&!G.quick)G.team=1-G.team;
+  const n=G.served+G.missed,done=!G.quick&&n>=G.cust;if(!G.quick)updateSky(n/G.cust);updateHud();
+  const teacher=c&&c.quirk==='teacher'&&!done;
+  if((teacher||G.sinceQuiz>=(G.quick?4:3))&&!done){G.sinceQuiz=0;openQuiz(()=>{unlock('fb');nextCustomer();},teacher);}
+  else if(done){if(G.quizT===0)openQuiz(()=>endDay());else setTimeout(endDay,700);}
+  else{unlock('fb');setTimeout(()=>{if(G&&!G.ended){spawnCustomer(0);nextCustomer();}},500);}
+});
+function updateHud(){
+  if(!G)return;
+  $('#hCoins').textContent=G.coins;
+  if(G.quick){const t=Math.max(0,Math.ceil(G.timeLeft)),m=Math.floor(t/60),s=String(t%60).padStart(2,'0');$('#hServed').textContent=`${m}:${s}`;$('#progressFill').style.width=(G.timeLeft/G.cfg.time*100)+'%';}
+  else{const n=G.served+G.missed;$('#hServed').textContent=`${n}/${G.cust}`;$('#progressFill').style.width=(n/G.cust*100)+'%';}
+  if(mode==='battle'&&!G.quick){$('#scA').textContent=G.teamCoins[0];$('#scB').textContent=G.teamCoins[1];$('#tagA').classList.toggle('active',G.team===0);$('#tagB').classList.toggle('active',G.team===1);}
+}
+
+/* ---------- quiz with smart review ---------- */
+let quizBag=[];
+function pickQuestion(){
+  const weak=Object.entries(G.topicMiss).filter(([t,n])=>n>0&&QUIZ.some(q=>q.t===t)).sort((a,b)=>b[1]-a[1]);
+  if(weak.length&&Math.random()<.7){const t=weak[0][0];const pool=QUIZ.map((q,i)=>i).filter(i=>QUIZ[i].t===t&&!G.asked?.has(i));if(pool.length)return rnd(pool);}
+  if(!quizBag.length)quizBag=QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5);
+  return quizBag.pop();
+}
+function openQuiz(after,teacher){
+  G.asked=G.asked||new Set();
+  const qi=pickQuestion();G.asked.add(qi);const q=QUIZ[qi];
+  lock('quiz');
+  $('#qBadge').textContent=teacher?'🍎 Mr. Zocchi’s bonus question! +3 🪙':'🔬 Science Sip! +3 🪙';
+  const order=q.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $('#qText').textContent=q.q;$('#qKw').textContent=q.k?('🔑 '+q.k):'';
+  const LC=['#ff5a6e','#1fa2ff','#12b5a0'];
+  $('#qOpts').innerHTML=order.map((oi,j)=>`<button class="qOpt" data-i="${oi}"><span class="L" style="background:${LC[j]}">${'ABC'[j]}</span>${esc(q.o[oi])}</button>`).join('');
+  $('#qExplain').style.display='none';$('#qGo').style.display='none';
+  $('#quizOv').classList.add('on');
+  $('#qOpts').onclick=e=>{
+    const b=e.target.closest('.qOpt');if(!b||b.disabled)return;
+    const ok=+b.dataset.i===q.a;G.quizT++;
+    $$('#qOpts .qOpt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('right');});
+    if(ok){G.quizC++;G.coins+=3;if(mode==='battle'&&!G.quick)G.teamCoins[G.team]+=3;G.topicHit[q.t]=(G.topicHit[q.t]||0)+1;sfx.good();b.classList.add('right');$('#qExplain').innerHTML=`✅ <b>Correct! +3 🪙</b> ${esc(q.e)}`;}
+    else{G.topicMiss[q.t]=(G.topicMiss[q.t]||0)+1;sfx.bad();b.classList.add('wrong');$('#qExplain').innerHTML=`❌ <b>Not quite.</b> ${esc(q.e)}`;}
+    $('#qExplain').style.display='block';$('#qGo').style.display='flex';updateHud();$('#qNext').focus();
+  };
+  $('#qNext').onclick=()=>{$('#quizOv').classList.remove('on');unlock('quiz');sfx.click();after&&after();};
+}
+
+/* ---------- day end + report ---------- */
+function hashCode(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))%46656;return h.toString(36).toUpperCase().padStart(3,'0');}
+function endDay(){
+  if(!G||G.ended)return;G.ended=true;stopTimers();G.locks.clear();
+  $$('.overlay').forEach(o=>o.classList.remove('on'));$('#brewFx').classList.remove('on');pourState=null;
+  const d=G.day,total=G.quick?Math.max(1,G.served+G.missed):G.cust;
+  const avg=G.scores.length?Math.round(G.scores.reduce((a,b)=>a+b,0)/total):0;
+  const qr=G.quizT?G.quizC/G.quizT:1;
+  const name=t=>TOPICS[t]||t;
+  const strong=Object.keys(G.topicHit).filter(t=>(G.topicHit[t]||0)>=1&&!(G.topicMiss[t]>0));
+  const prac=Object.entries(G.topicMiss).filter(([t,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([t])=>t);
+  $('#endReport').innerHTML=`<div class="box good">💪 <b>Strong at:</b><br>${strong.length?strong.slice(0,3).map(name).join('<br>'):'Keep playing to find out!'}</div><div class="box prac">🎯 <b>Practise next:</b><br>${prac.length?prac.slice(0,3).map(name).join('<br>'):(strong.length?'Nothing — amazing! ⭐':'Serve some drinks to find out!')}</div>`;
+  save.coins=(save.coins||0)+G.coins;
+  let raw,btns;
+  const cc=classCode?`-K${classCode.toUpperCase()}`:'';
+  if(G.quick){
+    const best=save.quickBest||0,isBest=G.coins>best;if(isBest)save.quickBest=G.coins;persist();
+    $('#endTitle').textContent='⏱ Time’s up!';
+    const st=G.coins>=60?3:G.coins>=35?2:G.coins>=15?1:0;
+    $('#endStars').innerHTML=[0,1,2].map(i=>`<span>${i<st?'⭐':'☆'}</span>`).join('');
+    $('#endStats').innerHTML=`<div class="stat"><b>${G.coins}</b><span>🪙 score</span></div><div class="stat"><b>${G.served}</b><span>drinks served</span></div><div class="stat"><b>${avg}%</b><span>average score</span></div><div class="stat"><b>${Math.max(best,G.coins)}</b><span>🏆 best</span></div>`;
+    $('#endStory').innerHTML=`<div class="av">${avatarSVG(isBest?'g':'i',56)}</div><div>${isBest?'🎉 NEW HIGH SCORE! Grandma Bean is so proud.':'Instant Ivan: “Ha! Not your best…” Your best is '+best+' 🪙 — try again!'} ${G.twist.ic} Twist: ${esc(G.twist.t)}.</div>`;
+    raw=`QP-C${G.coins}-N${G.served}-A${avg}${cc}`;
+    btns=`<button class="btn purple" id="eMenu">🏠 Menu</button><button class="btn teal" id="eRetry">↻ Play again</button>`;
+  }else{
+    let stars=G.served>=Math.ceil(total/2)?1:0;
+    if(stars&&avg>=75)stars=2;
+    if(stars&&avg>=88&&qr>=.66)stars=3;
+    save.stars[d]=Math.max(save.stars[d]||0,stars);
+    if(stars>=1&&d+1<DAYS.length)save.unlocked=Math.max(save.unlocked,d+2);
+    const beat=G.coins>=G.cfg.target;if(beat)save.beat[d]=1;persist();
+    $('#endTitle').textContent=mode==='battle'?(G.teamCoins[0]===G.teamCoins[1]?'⚔️ It’s a tie!':G.teamCoins[0]>G.teamCoins[1]?'🟠 Team A wins!':'🔵 Team B wins!'):(stars?`Day ${d+1} Complete!`:'Café Closed Early…');
+    $('#endStars').innerHTML=[0,1,2].map(i=>`<span>${i<stars?'⭐':'☆'}</span>`).join('');
+    $('#endStats').innerHTML=`<div class="stat"><b>${G.served}/${total}</b><span>served</span></div><div class="stat"><b>${avg}%</b><span>average score</span></div><div class="stat"><b>${G.coins}</b><span>🪙 coins${mode==='battle'?` (A ${G.teamCoins[0]} · B ${G.teamCoins[1]})`:''}</span></div><div class="stat"><b>${G.quizT?Math.round(qr*100)+'%':'—'}</b><span>🔬 science questions</span></div>`;
+    $('#endStory').innerHTML=`<div class="av">${avatarSVG(beat?'g':'i',56)}</div><div>${beat?'🏆 You beat Instant Ivan’s target of '+G.cfg.target+' coins! ':'Instant Ivan’s target: '+G.cfg.target+' coins. '}${esc(beat?G.cfg.win:G.cfg.lose)}</div>`;
+    raw=`D${d+1}-S${stars}-P${G.perfect}of${total}-Q${G.quizC}of${G.quizT}-A${avg}${cc}`;
+    const nextOk=d+1<DAYS.length&&save.unlocked>d+1;
+    btns=`<button class="btn purple" id="eMenu">🏠 Days</button><button class="btn orange" id="eShop">🛍️ Shop</button><button class="btn blue" id="eArc">🕹️ Arcade</button><button class="btn" id="eRetry">↻ Replay</button>${nextOk?'<button class="btn teal" id="eNext">Next day →</button>':''}`;
+  }
+  const code=`${raw}-${hashCode(raw+'zocchi')}`;
+  $('#reportCode').innerHTML=`📋 Report code for your teacher: <code>${esc(code)}</code> <button class="btn tiny purple" id="copyCode">Copy</button>`;
+  $('#copyCode').onclick=()=>{try{navigator.clipboard.writeText(code).then(()=>toast('Copied!'),()=>toast('Write it down: '+code));}catch(e){toast('Write it down: '+code);}};
+  $('#endBtns').innerHTML=btns;
+  $('#eMenu').onclick=()=>{sfx.click();if(G&&G.quick)show('title');else openDaySel();};
+  const sh=$('#eShop');if(sh)sh.onclick=()=>{sfx.click();openShop('dayEnd');};
+  const ar=$('#eArc');if(ar)ar.onclick=()=>{sfx.click();openArcade('dayEnd');};
+  $('#eRetry').onclick=()=>{sfx.click();openIntro(d);};
+  const nx=$('#eNext');if(nx)nx.onclick=()=>{sfx.click();openIntro(d+1);};
+  show('dayEnd');setTimeout(sfx.good,300);
+}
+
+/* ---------- HUD buttons ---------- */
+$('#quitBtn').addEventListener('click',()=>{sfx.click();openDaySel();});
+$('#hintBtn').addEventListener('click',()=>{hints=!hints;const b=$('#hintBtn');b.classList.toggle('on',hints);b.textContent=hints?'💡 Hints ON':'💡 OFF ×1.5';sfx.click();renderTicketChecks();});
+$('#soundBtn').addEventListener('click',()=>{sound=!sound;$('#soundBtn').textContent=sound?'🔊':'🔇';sfx.click();});
+$('#musicBtn').addEventListener('click',()=>{music=!music;$('#musicBtn').classList.toggle('on',music);if(music)startMusic();else stopMusic();sfx.click();});
+$('#musicBtn').classList.add('on');
+/* ================= META: menus, story, shop, arcade, book ================= */
+(function(){let h='';for(let i=0;i<14;i++){const x=Math.random()*1240,y=Math.random()*680,s=26+Math.random()*30,d=Math.random()*5;h+=`<svg class="floatBean" style="left:${x}px;top:${y}px;animation-delay:-${d}s" width="${s}" height="${s}" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="10" ry="14" fill="#6b3a1a" stroke="#3a1f2b" stroke-width="2" transform="rotate(30 15 15)"/><path d="M11 5 q8 10 0 20" stroke="#c4823f" stroke-width="2.5" fill="none" transform="rotate(30 15 15)"/></svg>`;}$('#floaters').innerHTML=h;})();
+$('#titleCup').innerHTML=cupSVG({brewer:'espresso',water:'hot',extras:['milk','foam','foam']},200);
+
+function bankText(){return `🪙 ${save.coins||0}`;}
+function openDaySel(){
+  stopTimers();G=null;pourState=null;
+  $$('.overlay').forEach(o=>o.classList.remove('on'));$('#brewFx').classList.remove('on');
+  $('#dsBank').textContent=bankText();
+  $('#dayGrid').innerHTML=DAYS.map((d,i)=>{const lock=i+1>save.unlocked;const s=save.stars[i]||0;return `<button class="dayCard" data-day="${i}" ${lock?'disabled':''}><span class="num" style="background:${d.col}">Day ${i+1}</span>${lock?'<span class="lock">🔒</span>':''}<h3>${d.title}</h3><div class="drinks">${(d.nw.length?d.nw.map(k=>'★ '+DRINKS[k].name):['★ Every coffee!']).join(' · ')}<br>${['☕ Learn the basics','🆕 Hold to pour','🆕 Riddle orders','🆕 Chores','🆕 Cold-brew shelf','🔥 Everything!'][i]} · ${d.cust} customers</div><div class="rival">${save.beat[i]?'🏆 Beat Ivan':'🎯 Ivan: '+d.target+' 🪙'}</div><div class="stars">${[0,1,2].map(j=>j<s?'⭐':'☆').join('')}</div></button>`;}).join('');
+  show('daySel');
+}
+$('#dayGrid').addEventListener('click',e=>{const b=e.target.closest('.dayCard');if(!b||b.disabled)return;sfx.click();openIntro(+b.dataset.day);});
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.shiftKey&&(e.key==='U'||e.key==='u')&&$('#daySel').classList.contains('on')){save.unlocked=DAYS.length;persist();openDaySel();toast('🔓 Teacher mode: all days unlocked');}});
+$('#modeSolo').onclick=()=>{mode='solo';$('#modeSolo').classList.add('on');$('#modeBattle').classList.remove('on');sfx.click();};
+$('#modeBattle').onclick=()=>{mode='battle';$('#modeBattle').classList.add('on');$('#modeSolo').classList.remove('on');sfx.click();toast('⚔️ Team Battle: Team A and Team B take turns serving customers!');};
+$('#dsShop').onclick=()=>{sfx.click();openShop('daySel');};
+$('#dsArcade').onclick=()=>{sfx.click();openArcade('daySel');};
+$('#dsBack').onclick=()=>{sfx.click();show('title');};
+$('#playBtn').onclick=()=>{sfx.click();ac();openDaySel();};
+$('#labBtnT').onclick=()=>{sfx.click();openLab();};
+$('#quickBtnT').onclick=()=>{sfx.click();ac();openIntro('quick');};
+$('#dsQuick').onclick=()=>{sfx.click();openIntro('quick');};
+$('#codeIn').addEventListener('input',e=>{const v=e.target.value.replace(/[^A-Za-z0-9]/g,'').slice(0,12);e.target.value=v;classCode=v;});
+
+function openIntro(d){
+  const cfg=cfgFor(d),quick=d==='quick';
+  const tw={...pickTwist(d),day:d};pendingTwist=tw;
+  $('#diTitle').textContent=quick?'⏱ Quick Play':`Day ${d+1}: ${cfg.title}`;
+  const story=quick?[['g','Three minutes, every coffee on the menu. Serve as many as you can, dear!'],['i','I bet you can\u2019t beat your own best score of '+(save.quickBest||0)+' coins!']]:cfg.story;
+  $('#story').innerHTML=story.map(([w,t])=>`<div class="line ${w==='i'?'r':''}"><div class="av">${avatarSVG(w,54)}</div><div class="bub"><b>${w==='g'?'Grandma Bean':'Instant Ivan'}:</b> ${esc(t)}</div></div>`).join('');
+  $('#ruleCard').innerHTML=`<b>${quick?'⏱ Quick Play':d===0?'☕ How it works':'📜 Today\u2019s rule'}</b>${esc(cfg.rule)}`;
+  $('#twistCard').innerHTML=`<b>🃏 Today\u2019s twist: ${tw.ic} ${esc(tw.t)}</b>${esc(tw.text)}`;
+  $('#introCards').innerHTML=cfg.nw.map(k=>{const dr=DRINKS[k],br=BREWERS[dr.brewer];return `<div class="recipe"><div class="top">${cupSVG(dr,58,{steam:false})}<div><h4>${dr.name}</h4><div class="zh">${dr.zh}</div><span class="tech" style="background:${br.c}">${br.tech}</span></div></div><ul><li>🫘 ${GRINDS[dr.grind].n} coffee · 💧 ${dr.water==='hot'?'Hot':'Cold'}</li><li>⚗️ ${br.n} · ~${br.pour.t} mL</li><li>➕ ${extrasText(dr)}</li></ul></div>`;}).join('');
+  const goal=quick?`🏆 Your best: ${save.quickBest||0} 🪙`:`🎯 Beat Ivan: earn ${cfg.target} 🪙 · ${cfg.cust+(tw.id==='trip'?2:0)} customers${mode==='battle'?' · ⚔️ Team Battle':''}`;
+  $('#diGoal').textContent=goal+(classCode?` · 🔑 Class code ${classCode.toUpperCase()}`:'');
+  $('#diStart').textContent=quick?'Start the clock! ⏱':'Open the Café! ☕';
+  $('#diStart').onclick=()=>{sfx.click();startDay(d);};
+  show('dayIntro');
+}
+
+/* ---------- shop ---------- */
+let shopBack='daySel';
+function openShop(from){shopBack=from;renderShop();show('shop');}
+function renderShop(){
+  $('#shopBank').textContent=`🪙 ${save.coins||0}`;
+  const row=(it,decor)=>{const own=has(it.id);let btn;
+    if(!own)btn=`<button class="btn small" data-buy="${it.id}" ${(save.coins||0)<it.cost?'disabled':''}>🪙 ${it.cost}</button>`;
+    else if(decor){const on=it.slot==='wall'?save.equip.wall===it.id:it.slot==='fest'?save.equip.fest===it.id:!!save.equip.neon;btn=`<button class="btn small ${on?'teal':'purple'}" data-equip="${it.id}">${on?'✓ On':'Use'}</button>`;}
+    else btn=`<span style="font-weight:800;color:#0b7c6e">✓ Owned</span>`;
+    return `<div class="item ${own?'owned':''}"><div class="ic">${it.ic}</div><div class="tx"><b>${it.n}</b>${it.d}</div>${btn}</div>`;};
+  $('#shopUp').innerHTML=SHOP_UP.map(it=>row(it,false)).join('');
+  $('#shopDecor').innerHTML=`<div class="item ${save.equip.wall==='peach'?'owned':''}"><div class="ic">🍑</div><div class="tx"><b>Peach walls</b>The classic Bean Scene look.</div><button class="btn small ${save.equip.wall==='peach'?'teal':'purple'}" data-equip="wall_peach">${save.equip.wall==='peach'?'✓ On':'Use'}</button></div>`+SHOP_DECOR.map(it=>row(it,true)).join('');
+}
+$('#shopBody').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.buy){const it=[...SHOP_UP,...SHOP_DECOR].find(x=>x.id===b.dataset.buy);if((save.coins||0)<it.cost)return;save.coins-=it.cost;save.owned[it.id]=1;if(it.slot)equip(it);sfx.award();sparks(b);toast(`${it.ic} ${it.n} bought!`);}
+  else if(b.dataset.equip){const id=b.dataset.equip;if(id==='wall_peach')save.equip.wall='peach';else{const it=SHOP_DECOR.find(x=>x.id===id);const on=it.slot==='wall'?save.equip.wall===id:it.slot==='fest'?save.equip.fest===id:!!save.equip.neon;if(on&&it.slot!=='wall'){if(it.slot==='fest')save.equip.fest=null;else save.equip.neon=false;}else equip(it);}sfx.click();}
+  persist();renderShop();
+});
+function equip(it){if(it.slot==='wall')save.equip.wall=it.id;else if(it.slot==='fest')save.equip.fest=it.id;else if(it.slot==='neon')save.equip.neon=true;}
+$('#shopBack').onclick=()=>{sfx.click();if(shopBack==='dayEnd')show('dayEnd');else openDaySel();};
+
+/* ---------- arcade ---------- */
+let arcBack='daySel',arc=null;
+function openArcade(from){arcBack=from;$('#arcMenu').style.display='flex';$('#arcGame').classList.remove('on');$('#arcBank').textContent=`🪙 ${save.coins||0}`;show('arcade');}
+$('#arcBack').onclick=()=>{sfx.click();if(arc&&arc.timer)clearInterval(arc.timer);arc=null;if(arcBack==='dayEnd')show('dayEnd');else openDaySel();};
+function spendTix(){if((save.coins||0)<5){toast('You need 5 🪙 — earn coins in the café first!');sfx.bad();return false;}save.coins-=5;persist();$('#arcBank').textContent=`🪙 ${save.coins}`;return true;}
+$('#playSort').onclick=()=>{if(!spendTix())return;sfx.click();startSort();};
+$('#playMem').onclick=()=>{if(!spendTix())return;sfx.click();startMem();};
+function arcResult(title,msg,coinsWon){
+  save.coins=(save.coins||0)+coinsWon;persist();
+  $('#arcGame').innerHTML=`<div class="arcResult"><div style="font-size:70px">🏆</div><h3>${title}</h3><p style="font-size:20px;font-weight:800">${msg}</p><p style="font-size:24px;font-weight:800;color:#12b5a0">+${coinsWon} 🪙 added to your café bank</p><button class="btn purple" id="arcAgain">Back to the Arcade</button></div>`;
+  $('#arcAgain').onclick=()=>{sfx.click();openArcade(arcBack);};sfx.award();confetti();
+}
+function startSort(){
+  $('#arcMenu').style.display='none';const g=$('#arcGame');g.classList.add('on');
+  const items=[...SORT_ITEMS].sort(()=>Math.random()-.5);
+  arc={i:0,score:0,miss:0,time:30,items};
+  g.innerHTML=`<div class="arcHud"><span>✅ <span id="sScore">0</span> · ❌ <span id="sMiss">0</span></span><span>⏱ <span id="sTime">30</span> s</span></div><div style="text-align:center;font-weight:800;color:#8a5a72;margin-top:10px">Which technique separates this mixture?</div><div class="sortItem" id="sItem"></div><div class="sortZh zh" id="sZh"></div><div id="sortBtns">${SORT_TECH.map(t=>`<button data-k="${t.k}" style="background:${t.c}">${t.n}</button>`).join('')}</div><div id="sFb" style="text-align:center;font-weight:800;font-size:18px;margin-top:14px;min-height:26px"></div>`;
+  const showItem=()=>{const it=arc.items[arc.i%arc.items.length];$('#sItem').textContent=it[0];$('#sZh').textContent=it[1];};
+  showItem();
+  $('#sortBtns').onclick=e=>{const b=e.target.closest('button');if(!b||!arc||arc.time<=0)return;const it=arc.items[arc.i%arc.items.length];const ok=b.dataset.k===it[2];
+    if(ok){arc.score++;sfx.coin();$('#sFb').innerHTML=`✅ Yes! ${esc(it[0])} → <b>${SORT_TECH.find(t=>t.k===it[2]).n}</b>`;}else{arc.miss++;sfx.bad();$('#sFb').innerHTML=`❌ ${esc(it[0])} → <b>${SORT_TECH.find(t=>t.k===it[2]).n}</b>`;}
+    $('#sScore').textContent=arc.score;$('#sMiss').textContent=arc.miss;arc.i++;showItem();};
+  arc.timer=setInterval(()=>{if(!arc)return;arc.time--;const st=$('#sTime');if(st)st.textContent=arc.time;if(arc.time<=0){clearInterval(arc.timer);const c=Math.max(0,arc.score*2-arc.miss);arcResult(arc.score>=10?'Separation Superstar!':arc.score>=5?'Great sorting!':'Good try!',`You sorted ${arc.score} correctly (${arc.miss} missed).`,c);}},1000);
+}
+function startMem(){
+  $('#arcMenu').style.display='none';const g=$('#arcGame');g.classList.add('on');
+  const cards=[];MEM_PAIRS.forEach((p,i)=>{cards.push({t:p[0],p:i,ic:'☕'});cards.push({t:p[1],p:i,ic:'🔬'});});
+  cards.sort(()=>Math.random()-.5);
+  arc={cards,open:[],moves:0,done:0,busy:false};
+  g.innerHTML=`<div class="arcHud"><span>Match each coffee ☕ with its technique 🔬</span><span>Moves: <span id="mMoves">0</span></span></div><div id="memGrid">${cards.map((c,i)=>`<button class="mem" data-i="${i}" aria-label="Card ${i+1}">❓</button>`).join('')}</div>`;
+  $('#memGrid').onclick=e=>{const b=e.target.closest('.mem');if(!b||arc.busy)return;const i=+b.dataset.i,c=arc.cards[i];if(c.done||arc.open.includes(i))return;
+    b.classList.add('up');b.innerHTML=`${c.ic}<br>${esc(c.t)}`;arc.open.push(i);sfx.click();
+    if(arc.open.length===2){arc.moves++;$('#mMoves').textContent=arc.moves;const[a,b2]=arc.open,A=arc.cards[a],B=arc.cards[b2];
+      if(A.p===B.p&&A.ic!==B.ic){A.done=B.done=true;arc.done++;arc.open=[];[a,b2].forEach(k=>$(`.mem[data-i="${k}"]`).classList.add('done'));sfx.coin();
+        if(arc.done===MEM_PAIRS.length){const c2=Math.max(3,18-arc.moves);setTimeout(()=>arcResult('All matched!',`You matched all 6 pairs in ${arc.moves} moves.`,c2),600);}}
+      else{arc.busy=true;setTimeout(()=>{if(!arc||!$('#memGrid'))return;[a,b2].forEach(k=>{const el=$(`.mem[data-i="${k}"]`);el.classList.remove('up');el.textContent='❓';});arc.open=[];arc.busy=false;},850);}}};
+}
+
+/* ---------- book ---------- */
+let bookTab='drinks',bookLocked=false;
+function openBook(){if(G&&!paused()){lock('book');bookLocked=true;}renderBook();$('#bookOv').classList.add('on');sfx.click();}
+function closeBook(){$('#bookOv').classList.remove('on');if(bookLocked)unlock('book');bookLocked=false;sfx.click();}
+function renderBook(){
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===bookTab));
+  const unlocked=new Set();DAYS.slice(0,save.unlocked).forEach(d=>d.drinks.forEach(k=>unlocked.add(k)));
+  const grid=$('#bookGrid');grid.classList.toggle('four',bookTab==='regulars');
+  if(bookTab==='drinks'){
+    grid.innerHTML=Object.entries(DRINKS).map(([k,d])=>{const br=BREWERS[d.brewer];const lk=!unlocked.has(k);return `<div class="bk ${lk?'locked':''}"><div class="top">${cupSVG(d,60,{steam:false})}<div><h4>${lk?'🔒 ':''}${d.name}</h4><div class="zh">${d.zh}</div><span class="tech" style="background:${br.c}">${br.tech} · ${br.techZh}</span></div></div><div class="chips"><span>🫘 ${GRINDS[d.grind].n}</span><span>💧 ${d.water==='hot'?'Hot':'Cold'}</span><span>⚗️ ${br.n}</span><span>➕ ${extrasText(d)}</span></div><p>${d.learn}</p><p style="color:#6d48f0">🤯 ${d.fact}</p></div>`;}).join('');
+  }else if(bookTab==='science'){
+    grid.innerHTML=SCIENCE.map(s=>`<div class="bk" style="border-color:${s.c};background:#fff"><div class="top"><span style="font-size:38px">${s.ic}</span><div><h4 style="color:${s.c}">${s.t}</h4><div class="zh">${s.zh}</div></div></div><p>${s.p}</p><p><b>☕ In coffee:</b> ${s.cof}</p></div>`).join('');
+  }else{
+    grid.innerHTML=REGULARS.map(r=>{const a=awardOf(r.id),n=save.regs[r.id]||0;return `<div class="bk reg">${custSVG(r,n?'happy':'neutral',a.k==='gold').replace('width="150" height="190"','width="96" height="122"')}<h4>${r.name}</h4><div style="font-weight:800;font-size:13px">loves ${DRINKS[r.fav].name}</div><span class="award aw-${a.k}">${a.k==='none'?'⭐ New':'🏅 '+a.n}</span><div class="stars">⭐ ${n}</div></div>`;}).join('');
+  }
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{bookTab=t.dataset.tab;renderBook();sfx.click();}));
+$('#bookBtnT').onclick=openBook;$('#bookBtnG').onclick=()=>{if(pourState&&!pourState.done)return;openBook();};$('#diBook').onclick=openBook;
+$('#bookClose').onclick=closeBook;
+$('#helpBtnT').onclick=()=>{$('#helpOv').classList.add('on');sfx.click();};
+$('#helpClose').onclick=()=>{$('#helpOv').classList.remove('on');sfx.click();};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#bookOv').classList.contains('on'))closeBook();$('#helpOv').classList.remove('on');}});
+/* ================= FREE BREW LAB ================= */
+const LAB_OPTS={
+ brewer:[['pourover','Pour-over'],['press','French press'],['espresso','Espresso'],['coldbrew','Cold brew']],
+ grind:[['xfine','Extra-fine'],['fine','Fine'],['medium','Medium'],['coarse','Coarse']],
+ temp:[['cold','Cold 5 °C'],['warm','Warm 50 °C'],['hot','Hot 93 °C']],
+ mass:[['10','10 g'],['15','15 g'],['20','20 g']]
+};
+const LAB_NAMES={brewer:'brewer',grind:'grind size',temp:'water temperature',mass:'mass of coffee'};
+let lab={brewer:'pourover',grind:'medium',temp:'hot',mass:'15'},trials=[];
+function openLab(){renderLabControls();renderTrials();show('lab');}
+$('#labBack').onclick=()=>{sfx.click();show('title');};
+$('#labReset').onclick=()=>{trials=[];renderTrials();$('#labRes').innerHTML='Choose your settings and press <b>Brew!</b>';$('#labCup').innerHTML='';$('#fairBox').className='info';$('#fairBox').textContent='🔬 Tip: change only ONE variable between trials for a fair test.';sfx.click();};
+function renderLabControls(){
+  $('#labControls').innerHTML=`<h3>🎛️ Your variables</h3>`+Object.entries(LAB_OPTS).map(([k,opts])=>`<div class="labRow"><div class="k">${{brewer:'⚗️ Brewer',grind:'🫘 Grind size',temp:'🌡️ Water temperature',mass:'⚖️ Mass of coffee (250 mL water)'}[k]}</div><div class="seg" data-k="${k}">${opts.map(([v,n])=>`<button data-v="${v}" class="${lab[k]===v?'on':''}">${n}</button>`).join('')}</div></div>`).join('')+`<button class="btn teal" id="labBrew" style="width:100%;margin-top:6px">☕ Brew!</button><div class="labNote" style="margin-top:8px">Independent variable = what you change. Dependent variables = drawdown time, colour, extraction. Keep everything else the same!</div>`;
+  $$('#labControls .seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;lab[s.dataset.k]=b.dataset.v;sfx.click();renderLabControls();});
+  $('#labBrew').onclick=labBrew;
+}
+function labModel(t){
+  const B=BREWERS[t.brewer],gi=GRINDS[t.grind].i,mass=+t.mass;
+  let ext={pourover:20,press:20.5,espresso:20,coldbrew:19}[t.brewer]+(B.ideal-gi)*2.5;
+  if(t.brewer==='coldbrew')ext+=({cold:0,warm:1.5,hot:3})[t.temp];else ext+=({hot:0,warm:-3.5,cold:-8})[t.temp];
+  ext=Math.max(10,Math.min(28,ext));
+  const massF={10:.9,15:1,20:1.12}[mass],tempF={cold:1.06,warm:1.03,hot:1}[t.temp];
+  let time,timeTxt;
+  if(t.brewer==='pourover'){time=Math.round(180*({xfine:2.2,fine:1.5,medium:1,coarse:.7})[t.grind]*massF*tempF);timeTxt=time+' s';}
+  else if(t.brewer==='espresso'){time=Math.round(28*({xfine:2,fine:1,medium:.55,coarse:.35})[t.grind]*massF);timeTxt=time+' s';}
+  else if(t.brewer==='press'){time=260;timeTxt='4 min steep';}
+  else{time=null;timeTxt='12 h soak';}
+  const water=t.brewer==='espresso'?40:250;
+  const tds=ext/100*mass/(water-(t.brewer==='espresso'?0:2*mass))*100;
+  let colour=t.brewer==='espresso'?5:tds<.9?1:tds<1.15?2:tds<1.45?3:tds<1.75?4:5;
+  if(t.brewer==='press'&&gi<=1)colour=Math.min(5,colour+1);
+  const taste=(ext<18?'sour':ext>22?'bitter':'balanced')+(t.brewer!=='espresso'?(tds<1.15?' & watery':tds>1.45?' & strong':''):' & strong');
+  const warn=t.brewer==='pourover'&&t.grind==='xfine'?'⚠️ The paper clogged — very slow!':t.brewer==='press'&&gi<=1?'⚠️ Gritty and cloudy — fine grounds slip through the mesh.':t.brewer==='espresso'&&gi>=2?'⚠️ Water gushed through the big gaps (channelling).':t.brewer==='coldbrew'&&t.temp==='hot'?'⚠️ Hot water isn’t really cold brew!':'';
+  return{ext:Math.round(ext*10)/10,time,timeTxt,colour,taste,warn};
+}
+function labBrew(){
+  const t={...lab};const r=labModel(t);t.r=r;
+  const prev=trials[trials.length-1];trials.push(t);if(trials.length>6)trials.shift();
+  sfx.brew();setTimeout(sfx.good,500);
+  $('#labCup').innerHTML=cupSVG({brewer:t.brewer,water:t.temp==='cold'?'cold':'hot',extras:t.brewer==='coldbrew'?['ice']:[]},150,{grow:0});
+  $('#labRes').innerHTML=`<div>⏱ Drawdown: <b>${r.timeTxt}</b></div><div>🎨 Colour score: <b>${r.colour} / 5</b> ${'●'.repeat(r.colour)}${'○'.repeat(5-r.colour)}</div><div>🎚️ Extraction: <b>${r.ext}%</b> <span style="color:#8a5a72">(ideal 18–22%)</span></div><div>👅 Taste: <b>${r.taste}</b></div>${r.warn?`<div style="color:#e8202a">${r.warn}</div>`:''}`;
+  const fb=$('#fairBox');
+  if(!prev){fb.className='info';fb.textContent='🔬 Trial 1 recorded! Now change ONE variable and brew again.';}
+  else{const ch=Object.keys(LAB_NAMES).filter(k=>prev[k]!==t[k]);
+    if(ch.length===0){fb.className='ok';fb.textContent='🔁 Same settings — a REPEAT! Repeats make results more reliable. ✓';}
+    else if(ch.length===1){fb.className='ok';fb.textContent=`✅ Fair test! You changed only the ${LAB_NAMES[ch[0]]} — so any difference is caused by it.`;}
+    else{fb.className='bad';fb.textContent=`⚠️ Not a fair test: you changed ${ch.length} variables (${ch.map(k=>LAB_NAMES[k]).join(', ')}). Which one caused the change? We can't tell!`;}}
+  renderTrials();
+}
+function renderTrials(){
+  if(!trials.length){$('#trialTable').innerHTML='';$('#labChart').innerHTML='';return;}
+  const nm=(k,v)=>LAB_OPTS[k].find(o=>o[0]===v)[1];
+  $('#trialTable').innerHTML=`<tr><th>#</th><th>Brewer</th><th>Grind</th><th>Water</th><th>Mass</th><th>Time</th><th>Colour</th><th>Extraction</th><th>Taste</th></tr>`+trials.map((t,i)=>`<tr><td>${i+1}</td><td>${nm('brewer',t.brewer)}</td><td>${nm('grind',t.grind)}</td><td>${nm('temp',t.temp)}</td><td>${t.mass} g</td><td>${t.r.timeTxt}</td><td>${t.r.colour}/5</td><td>${t.r.ext}%</td><td>${t.r.taste}</td></tr>`).join('');
+  const W=740,H=112,bw=Math.min(70,(W-60)/trials.length-12),y=v=>H-20-(v-10)/18*(H-36);
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Extraction percentage for each trial"><rect x="40" y="${y(22)}" width="${W-50}" height="${y(18)-y(22)}" fill="#d4fbef"/><text x="${W-12}" y="${y(20)+4}" text-anchor="end" font-size="11" font-weight="800" fill="#0b7c6e">ideal 18–22%</text>`;
+  [10,14,18,22,26].forEach(v=>s+=`<text x="34" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#8a5a72" font-weight="700">${v}%</text><line x1="40" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eadff5"/>`);
+  trials.forEach((t,i)=>{const x=50+i*(bw+12),v=t.r.ext,c=v<18?'#ffb347':v>22?'#8a5a3a':'#12b5a0';s+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${H-20-y(v)}" rx="6" fill="${c}"/><text x="${x+bw/2}" y="${y(v)-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#3a1f2b">${v}%</text><text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" font-weight="800" fill="#3a1f2b">#${i+1}</text>`;});
+  $('#labChart').innerHTML=s+'</svg>';
+}
+
+resetBuild();
+window.__BR={DRINKS,DAYS,REGULARS,startDay,build,get G(){return G},serve,openQuiz,save:()=>save,setMode:m=>{mode=m},openShop,openArcade,openLab,endDay,get pourState(){return pourState},setCode:v=>{classCode=v},genOrders,pickTwist,cfgFor,openIntro,forceTwist:t=>{pendingTwist=t}};
+})();
+</script>
+</body>
+</html>
