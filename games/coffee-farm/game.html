@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/coffee-farm/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Farm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:#b6e04c radial-gradient(circle at 8% 12%,#ffe066 0 10%,transparent 11%),radial-gradient(circle at 94% 88%,#7fd8c9 0 13%,transparent 14%),repeating-linear-gradient(45deg,#b6e04c 0 22px,#a8d63e 22px 44px)}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.btn{border:var(--ln);border-radius:14px;padding:8px 14px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:900;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:12.5px;opacity:.85}
+.badge{display:inline-block;padding:1px 8px;border:2px solid var(--ink);border-radius:99px;font:600 13px Fredoka;background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:calc(100vh / var(--z,1));zoom:var(--z,1);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left}
+.logo .mk{width:46px;height:46px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font-size:24px;background:var(--lime)}
+.logo h1{font-size:24px}.logo small{display:block;font:800 12px Nunito;opacity:.7}
+.stat{display:flex;align-items:center;gap:6px;padding:6px 12px;border:var(--ln);border-radius:999px;font:700 17px Fredoka;white-space:nowrap}
+.s-m{background:#d6e6ff}.s-d{background:#c9f7d6}.s-e{background:#fff1b8}.s-w{background:#ffe0ee}.s-c{background:#e9dcff}
+#endm{margin-left:auto;background:var(--pink);color:#fff;font:700 19px Fredoka;padding:10px 18px}
+#help{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:#fff36b;font:600 20px Fredoka}
+#help .hi{font-size:28px;animation:wig 1.6s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+#htx{flex:1}
+.say{border:2.5px solid var(--ink);border-radius:50%;width:40px;height:40px;background:#fff;font-size:18px;flex:none;padding:0;box-shadow:0 2px 0 var(--ink)}
+.say.sm{width:30px;height:30px;font-size:14px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;min-height:0}
+#nav{display:flex;flex-direction:column;gap:8px}
+#nav button{flex:1;max-height:96px;border:var(--ln);border-radius:16px;box-shadow:var(--sh);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+#nav button span{font-size:26px}#nav button.on{transform:translateX(6px);outline:4px solid #fff}
+#nav .dot{position:absolute;top:6px;right:8px;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+#main{padding:12px;overflow:auto;min-height:0;background:var(--cream)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vh h2{font-size:28px}.vh p{margin:0;opacity:.8}
+/* farm */
+.farm{display:grid;grid-template-columns:190px minmax(0,1fr) 270px;gap:10px;height:100%}
+.tools{padding:10px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.tool{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:6px 8px;font-weight:900;text-align:left;min-height:44px}
+.tool b{font-size:24px;line-height:1}.tool em{font-style:normal;margin-left:auto;font-size:11.5px;opacity:.8}
+.tool.on{background:var(--yel);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);outline:3px solid var(--ink)}
+.field{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:10px;background:linear-gradient(#bfe9ff,#e9f9d8 40%)!important}
+.sky{display:flex;align-items:center;gap:10px;padding:6px 10px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font:600 16px Fredoka}
+.sky .big{font-size:34px}
+.area h3{font-size:16px;margin:4px 0 4px}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plot{position:relative;aspect-ratio:1.25;border:var(--ln);border-radius:16px;background:repeating-linear-gradient(0deg,#9a5b34 0 10px,#8a4f2c 10px 20px);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;padding:0;overflow:hidden}
+.plot.hi{background:repeating-linear-gradient(0deg,#7b6a8f 0 10px,#6d5c82 10px 20px)}
+.plot.sel{outline:5px solid var(--yel);outline-offset:2px}
+.plot .pl{font-size:46px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.plot .ch{position:absolute;left:50%;top:56%;transform:translateX(-50%);font-size:15px;letter-spacing:-3px;white-space:nowrap}
+.plot .wb{position:absolute;left:6px;right:6px;bottom:6px;height:9px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.plot .wb i{display:block;height:100%;background:#3a86ff}
+.plot .hb{position:absolute;left:6px;right:6px;bottom:18px;height:7px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.plot .hb i{display:block;height:100%;background:#14b8a6}
+.plot .tl{position:absolute;top:4px;left:6px;font-size:18px}.plot .tr{position:absolute;top:2px;right:4px;font-size:22px}
+.plot .tag{position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:8px;font:800 10.5px Nunito;padding:0 5px;white-space:nowrap}
+.plot.empty .pl{opacity:.55;font-size:30px}
+.lockf{border:3px dashed var(--ink);border-radius:16px;padding:10px;background:#fffdf6;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.info{padding:10px;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.mrow{display:grid;grid-template-columns:92px 1fr 34px;gap:6px;align-items:center;font-size:13px}
+.track{height:14px;border:2px solid var(--ink);border-radius:99px;background:#f2ece4;overflow:hidden}.track div{height:100%;border-radius:99px}
+.store{display:flex;gap:6px;flex-wrap:wrap}.store span{border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;background:#fff;font:600 16px Fredoka}
+.tipbox{background:#fff8d6;border:2.5px solid var(--ink);border-radius:12px;padding:7px 10px;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.tipbox div{flex:1}
+/* mill */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.steps span{flex:1;min-width:92px;text-align:center;border:2.5px solid var(--ink);border-radius:12px;padding:6px 4px;background:#eee;font:600 14px Fredoka}
+.steps span.done{background:#c9f7d6}.steps span.now{background:var(--yel);outline:3px solid var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.stage>.card{padding:12px}
+.tank{position:relative;height:330px;border:4px solid var(--ink);border-top:0;border-radius:0 0 30px 30px;background:linear-gradient(#bfe9ff 0 14%,#7cc6ff 14%,#3a86ff);overflow:hidden}
+.tank .surf{position:absolute;left:0;right:0;top:14%;height:4px;background:#fff;opacity:.8}
+.cb{position:absolute;font-size:26px;border:0;background:none;padding:0;line-height:1;transition:top 1.2s cubic-bezier(.3,1.4,.6,1),opacity .3s,transform .3s}
+.cb.fl{animation:bob 1.4s ease-in-out infinite;cursor:pointer}
+.cb.fl:hover{transform:scale(1.25)}
+.cb.gone{opacity:0;transform:translateY(-60px) scale(.4);pointer-events:none}
+@keyframes bob{50%{margin-top:-6px}}
+.bed{height:220px;border:var(--ln);border-radius:16px;background:repeating-linear-gradient(90deg,#d6a46c 0 18px,#c99559 18px 20px);position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:10px;font-size:20px}
+.bed .tent{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(58,134,255,.75) 0 24px,rgba(255,255,255,.75) 24px 48px);display:grid;place-items:center;font:700 26px Fredoka;color:#fff;text-shadow:0 2px 0 var(--ink)}
+.gauge{position:relative;height:26px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(90deg,#ffb3a7 0 16%,#fff1b8 16% 26%,#c9f7d6 26% 40%,#ffe0a8 40% 55%,#9be7ff 55%);margin:8px 0 2px}
+.gauge .mk{position:absolute;top:-11px;width:0;height:0;border:10px solid transparent;border-top-color:var(--ink);transform:translateX(-10px);transition:left .5s}
+.gl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:900}
+.lane{position:relative;height:200px;border:var(--ln);border-radius:16px;background:linear-gradient(#e7f6ff,#fffbe6 70%,#f6dcae 70%);overflow:hidden}
+.lane .fan{position:absolute;left:10px;top:40px;font-size:60px}
+.lane .pt{position:absolute;left:80px;top:80px;font-size:20px;transition:left 1.4s cubic-bezier(.2,.8,.4,1),top 1.4s cubic-bezier(.5,0,.8,1)}
+.lane .zone{position:absolute;bottom:0;height:30%;border-left:3px dashed var(--ink);font:700 12px Fredoka;padding:4px;text-align:center}
+input[type=range]{width:100%;height:16px;-webkit-appearance:none;appearance:none;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#c9f7d6,#ffd23f,#ff4f8b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.sieve{position:relative;height:220px;border:var(--ln);border-radius:16px;background:#fff;overflow:hidden}
+.sieve .mesh{position:absolute;left:8%;right:8%;top:40%;height:14px;border:3px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(90deg,#b9c3cc 0 var(--h,10px),transparent var(--h,10px) calc(var(--h,10px) + 4px))}
+.sieve .bn{position:absolute;font-size:var(--s,20px);transition:top 1s ease-in}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:6px;font-weight:900;min-height:36px}.seg button.on{background:var(--org);color:#fff}
+.ring{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;margin:6px auto}
+.ring div{width:78px;height:78px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:700 30px Fredoka}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;margin:4px 0;background:#fff;font-size:14px}
+.fb.good{background:#e1ffe8}.fb.bad{background:#ffe0e0}
+.sci{background:#e7f6ff!important;padding:10px 12px!important;margin-top:10px}.sci p{margin:5px 0}
+/* shop / goals / words */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ut{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:10px;align-items:center}.ut .ic{font-size:36px;grid-row:span 2;text-align:center}.ut h3{font-size:17px}.ut p{margin:0;font-size:13px}.ut .btn{grid-column:1/-1;padding:5px}
+.owned{background:#c9f7d6!important}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal{display:flex;align-items:center;gap:12px;padding:7px 12px;border:var(--ln);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.goal .ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:16px;flex:none}
+.goal.done{background:#c9f7d6}.goal.done .ck{background:var(--tq);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.wd{padding:8px;display:flex;flex-direction:column;gap:3px}
+.lang{display:flex;gap:6px;margin-bottom:8px;max-width:520px}.lang button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px;font-weight:900}.lang button.on{background:var(--org);color:#fff}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(59,31,20,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.modal{zoom:var(--z,1);width:min(720px,100%);max-height:calc(94vh / var(--z,1));overflow:auto;padding:18px;background:var(--cream)}
+.modal h2{font-size:32px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stp div{border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}.stp span{display:block;font-size:30px}
+.namebox{display:flex;gap:6px}.namebox input{flex:1;font:700 16px Nunito;border:2.5px solid var(--ink);border-radius:11px;padding:6px 10px;min-height:40px}
+.rk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.rk div{border:var(--ln);border-radius:14px;padding:8px;text-align:center}.rk b{display:block;font:700 24px Fredoka}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:600 17px Fredoka;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:759px){body{overflow:auto}#app{height:auto!important;min-height:100vh;zoom:1!important}.modal{zoom:1!important}#mid{grid-template-columns:1fr}#nav{flex-direction:row;flex-wrap:wrap}#nav button{min-width:86px;min-height:70px}#endm{margin-left:0}.farm,.stage{grid-template-columns:1fr}.goals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top" class="card">
+  <button class="logo" id="logo" title="Rename your farm"><div class="mk">🌱</div><div><h1 id="brand">Coffee Farm</h1><small>✏️ Change name</small></div></button>
+  <div class="stat s-m" id="sM"></div><div class="stat s-d" id="sD"></div><div class="stat s-e" id="sE"></div><div class="stat s-w" id="sW"></div><div class="stat s-c" id="sC"></div>
+  <button class="btn" id="endm">Next month ▶</button>
+ </header>
+ <div id="help" class="card"><span class="hi">👉</span><span id="htx"></span><button class="say" id="hsay" aria-label="Read aloud">🔊</button></div>
+ <div id="mid"><nav id="nav"></nav><main id="main" class="card"></main></div>
+</div>
+<div id="toast"></div><div id="ovl"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const $m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const rainy=m=>m>=4&&m<=9;
+const WX={sun:{i:'☀️',n:'Hot & sunny',evap:32,rain:0,hot:1},mild:{i:'🌤️',n:'Mild',evap:18,rain:0},rain:{i:'🌧️',n:'Rainy',evap:6,rain:38},storm:{i:'⛈️',n:'Storm',evap:0,rain:55,storm:1}};
+const wxPick=m=>{const r=Math.random();return rainy(m)?(r<.5?'rain':r<.65?'storm':r<.95?'mild':'sun'):(r<.55?'sun':r<.95?'mild':'rain')};
+const FIELDS={low:{n:'Home field',i:'🏡',n2:6,cost:0},east:{n:'East field',i:'🌄',n2:3,cost:60},high:{n:'Mountain field',i:'🏔️',n2:6,cost:150,hi:1}};
+const TOOLS=[['plant','🌱','Plant','$5'],['water','💧','Water','⚡1'],['fert','🧪','Fertilise','$2 ⚡1'],['bug','🐛','Remove pests','⚡1'],['pick','✋','Pick ripe','⚡1'],['shade','🌳','Shade tree','$8'],['clear','🪓','Clear','⚡1']];
+const UPG=[
+ {k:'w1',n:'Farm worker',i:'👩‍🌾',c:20,d:'+4 ⚡ energy every month. Wage: $15 a month.'},
+ {k:'w2',n:'Second worker',i:'👨‍🌾',c:40,d:'+4 more ⚡ energy. Wage: $15 a month.',req:'w1'},
+ {k:'drip',n:'Drip irrigation',i:'🚿',c:80,d:'Gives every plant +25 💧 water each month.'},
+ {k:'birds',n:'Bird house',i:'🐦',c:40,d:'Birds eat pests 🐛. Fewer bugs!'},
+ {k:'bees',n:'Beehive',i:'🐝',c:70,d:'Bees pollinate the flowers 🌸. Plants grow faster.'},
+ {k:'skim',n:'Skimming net',i:'🥅',c:60,d:'In the float tank, skim ALL floaters in one go.'},
+ {k:'solar',n:'Solar dryer',i:'🏠',c:90,d:'A clear roof. Rain cannot wet the beans. Dries a little faster.'},
+ {k:'big',n:'Bigger tank',i:'🛁',c:50,d:'Tip: process more cherries at once (no limit on batches).'}
+];
+const GOALS=[
+ {n:'Plant 3 coffee plants',r:15,ok:()=>S.planted>=3},
+ {n:'Pick your first ripe cherries 🍒',r:20,ok:()=>S.picked>0},
+ {n:'Finish a batch in the mill',r:30,ok:()=>S.batches>0},
+ {n:'Skim every floater in a batch',r:30,ok:()=>S.perfectFloat>0},
+ {n:'Dry beans to 10–12% moisture',r:30,ok:()=>S.perfectDry>0},
+ {n:'Cup score 80+ ⭐ Specialty',r:60,ok:()=>S.best>=80},
+ {n:'Earn $300 altogether',r:60,ok:()=>S.earned>=300},
+ {n:'Hire a farm worker',r:20,ok:()=>!!S.upg.w1},
+ {n:'Open the Mountain field 🏔️',r:100,ok:()=>S.fields.includes('high')},
+ {n:'Farm for a whole year',r:80,ok:()=>S.month>=12},
+ {n:'Cup score 88+ 🏆',r:150,ok:()=>S.best>=88},
+ {n:'Earn $1,500 altogether',r:250,ok:()=>S.earned>=1500}
+];
+const WORDS=[
+ ['seedling','🌱','A very young plant.','幼苗','묘목','plántula'],
+ ['ripe','🍒','Ready to pick. Coffee cherries turn RED.','成熟','익은','maduro'],
+ ['harvest','✋','To pick the crop.','收获','수확','cosecha'],
+ ['shade','🌳','A place out of the hot sun.','树荫','그늘','sombra'],
+ ['pest','🐛','A small animal that eats plants.','害虫','해충','plaga'],
+ ['pollinate','🐝','Bees move pollen so flowers make fruit.','授粉','수분하다','polinizar'],
+ ['density','⚖️','How heavy something is for its size.','密度','밀도','densidad'],
+ ['float','🛟','Stay on top of water. Less dense than water.','漂浮','뜨다','flotar'],
+ ['sink','⚓','Go down in water. More dense than water.','下沉','가라앉다','hundirse'],
+ ['pulp','🍒','The soft fruit around the seed.','果肉','과육','pulpa'],
+ ['compost','♻️','Old plant waste that feeds new plants.','堆肥','퇴비','compost'],
+ ['evaporation','☁️','Liquid water turns into gas (water vapour).','蒸发','증발','evaporación'],
+ ['moisture','💧','The water inside something.','水分','수분','humedad'],
+ ['winnowing','🌬️','Using wind to blow light bits away.','风选','키질','aventado'],
+ ['chaff','🍂','The dry, light skin around a bean.','谷壳','왕겨','cascarilla'],
+ ['sieve','🕳️','A mesh with holes. Small bits fall through.','筛子','체','tamiz'],
+ ['residue','🟤','The bits that stay on the sieve or filter.','残渣','잔여물','residuo'],
+ ['separate','✂️','To take the parts of a mixture apart.','分离','분리하다','separar']
+];
+const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
+
+const mkPlots=f=>Array.from({length:FIELDS[f].n2},()=>({f,p:false,g:0,w:60,h:100,bug:false,shade:false,ripe:0,fert:0}));
+const DEF=()=>({farm:'Coffee Farm',month:0,money:70,energy:8,wx:'mild',next:'sun',plots:mkPlots('low'),fields:['low'],upg:{},cher:{ripe:0,unripe:0,over:0,hi:0},mill:null,mkt:1,compost:0,planted:0,picked:0,batches:0,perfectFloat:0,perfectDry:0,best:0,earned:0,goals:{},seen:['farm','words','goals'],lang:''});
+let S=DEF(),tab='farm',tool='plant',sel=-1;
+const KEY='zoffeeFarm1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const o=JSON.parse(j);return Object.assign(DEF(),o,{cher:{...DEF().cher,...(o.cher||{})}})}catch(e){return null}}
+const maxE=()=>8+(S.upg.w1?4:0)+(S.upg.w2?4:0);
+
+const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)nt()}
+function nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();nt()},320)},2400)}
+function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
+function checkGoals(){GOALS.forEach((g,i)=>{if(!S.goals[i]&&g.ok()){S.goals[i]=1;S.money+=g.r;toast(`🏅 Goal: ${g.n}  +${$m(g.r)}`);confetti()}});renderTop()}
+
+/* ---------- plants ---------- */
+function stage(p){if(!p.p)return p.dead?{i:'🥀',n:'Dead plant',k:'dead'}:{i:'🟫',n:'Empty soil',k:'empty'};
+ if(p.g<20)return{i:'🌱',n:'Seedling',k:'seed'};if(p.g<45)return{i:'🌿',n:'Young plant',k:'young'};if(p.g<60)return{i:'🌿',n:'Flowers 🌸',k:'flower'};
+ if(p.g<85)return{i:'🌿',n:'Green cherries',k:'green'};return p.ripe>=2?{i:'🌿',n:'Over-ripe!',k:'over'}:{i:'🌿',n:'RIPE cherries!',k:'ripe'}}
+const chIcons=k=>({flower:'🌸🌸🌸',green:'🟢🟢🟢🟢',ripe:'🍒🍒🍒🍒',over:'🟤🍒🟤🟤'}[k]||'');
+function grow(p,W){
+ if(!p.p)return null;let ev=null;
+ p.w=clamp(p.w-W.evap*(p.shade?.7:1)+W.rain+(S.upg.drip?25:0),0,100);
+ let f=p.w<20?0:p.w<40?.5:p.w>92?.6:1;
+ if(p.bug)f*=.5;if(p.fert){f*=1.35;p.fert=0}if(p.f==='high')f*=.8;if(W.hot&&!p.shade)f*=.85;if(S.upg.bees&&p.g>=40&&p.g<70)f*=1.25;
+ let dh=0;if(p.w<20)dh-=25;if(p.bug)dh-=12;if(W.hot&&!p.shade)dh-=8;if(p.w>95)dh-=6;if(W.storm&&!p.shade)dh-=10;if(!dh)dh=8;
+ p.h=clamp(p.h+dh,0,100);
+ if(p.h<=0){p.p=false;p.dead=1;return'died'}
+ const was=p.g;p.g=Math.min(100,p.g+13*f*(.6+p.h/250));
+ if(was>=85)p.ripe++;
+ if(p.ripe>=4){p.g=50;p.ripe=0;ev='fell'}
+ if(W.storm&&p.g>=45&&p.g<60&&!p.shade){p.g-=8;ev=ev||'flowers'}
+ if(!p.bug&&Math.random()<(p.shade?.06:.12)*(S.upg.birds?.4:1)){p.bug=true;ev=ev||'bug'}
+ return ev;
+}
+function act(i){
+ const p=S.plots[i],st=stage(p);sel=i;
+ const needE=()=>{if(S.energy<1){toast('😴 No energy ⚡ left. Press Next month ▶');return false}return true};
+ const needM=c=>{if(S.money<c){toast('💸 Not enough money!');return false}return true};
+ if(tool==='plant'){if(p.p)return toast('🌿 There is already a plant here.');if(p.dead)return toast('🪓 Clear the dead plant first.');if(!needM(5)||!needE())return;S.money-=5;S.energy--;Object.assign(p,{p:true,g:0,w:60,h:100,bug:false,ripe:0});S.planted++;toast('🌱 Planted! It needs about 7 months to make cherries.')}
+ else if(tool==='water'){if(!p.p)return toast('🌱 Plant something first.');if(!needE())return;S.energy--;p.w=Math.min(100,p.w+40);if(p.w>92)toast('🌊 Careful! Too much water is bad too.')}
+ else if(tool==='fert'){if(!p.p)return toast('🌱 Plant something first.');if(p.fert)return toast('🧪 Already fertilised this month.');const free=S.compost>0;if(!free&&!needM(2))return;if(!needE())return;if(free){S.compost--;toast('♻️ Used free compost!')}else S.money-=2;S.energy--;p.fert=1}
+ else if(tool==='bug'){if(!p.bug)return toast('🔍 No pests here.');if(!needE())return;S.energy--;p.bug=false;toast('🐛 Pests removed!')}
+ else if(tool==='pick'){
+  if(!['ripe','over','green'].includes(st.k))return toast('⏳ Nothing to pick yet.');if(!needE())return;S.energy--;
+  const n=Math.round((8+p.h/10)*(p.f==='high'?.9:1));
+  if(st.k==='green'){const u=Math.round(n*.7);S.cher.unripe+=u;toast(`🟢 You picked ${u} UNRIPE cherries. They are not ready! Wait for 🍒 red.`)}
+  else if(st.k==='over'){S.cher.over+=n;toast(`🟤 ${n} over-ripe cherries. Pick sooner next time!`)}
+  else{S.cher.ripe+=n;if(p.f==='high')S.cher.hi+=n;S.picked+=n;toast(`🍒 ${n} ripe cherries picked!`)}
+  p.g=50;p.ripe=0}
+ else if(tool==='shade'){if(p.shade)return toast('🌳 This plot already has shade.');if(!needM(8))return;S.money-=8;p.shade=true;toast('🌳 Shade tree planted! Less sun, less water loss.')}
+ else if(tool==='clear'){if(!p.p&&!p.dead)return;if(!needE())return;S.energy--;Object.assign(p,{p:false,dead:0,g:0,bug:false,ripe:0})}
+ save();checkGoals();show('farm');
+}
+function stripPick(){
+ if(S.energy<2)return toast('😴 You need 2 ⚡ energy.');let r=0,u=0;
+ S.plots.forEach(p=>{const k=stage(p).k;const n=Math.round((8+p.h/10)*(p.f==='high'?.9:1));if(k==='ripe'){r+=n;if(p.f==='high')S.cher.hi+=n}else if(k==='over'){S.cher.over+=n}else if(k==='green'){u+=Math.round(n*.7)}else return;p.g=50;p.ripe=0});
+ if(!r&&!u)return toast('⏳ No cherries to pick.');S.energy-=2;S.cher.ripe+=r;S.cher.unripe+=u;S.picked+=r;toast(`🧺 Strip-picked: ${r} ripe 🍒 + ${u} unripe 🟢`);save();checkGoals();show('farm');
+}
+function nextMonth(){
+ if(S.mill&&S.mill.step===2&&!S.mill.bagged){}
+ const W=WX[S.wx],ev={died:0,bug:0,fell:0,flowers:0};
+ S.plots.forEach(p=>{const e=grow(p,W);if(e)ev[e]=(ev[e]||0)+1});
+ const wage=(S.upg.w1?15:0)+(S.upg.w2?15:0);S.money-=wage;
+ S.month++;S.wx=S.next;S.next=wxPick((S.month+1)%12);S.energy=maxE();S.mkt=+clamp(S.mkt*rnd(.88,1.12),.7,1.4).toFixed(2);
+ const lines=[];if(ev.bug)lines.push(`🐛 Pests on ${ev.bug} plant${ev.bug>1?'s':''}!`);if(ev.died)lines.push(`🥀 ${ev.died} plant${ev.died>1?'s':''} died.`);if(ev.fell)lines.push(`🟤 Cherries fell on ${ev.fell} plant${ev.fell>1?'s':''}. Pick on time!`);if(ev.flowers)lines.push('⛈️ The storm knocked off flowers.');
+ if(wage)lines.push(`👩‍🌾 Wages: -${$m(wage)}`);
+ if(S.money<0){S.money=0}
+ save();checkGoals();show(tab);
+ $('#endm').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:400});
+ toast(`📅 ${MON[S.month%12]} · ${WX[S.wx].i} ${WX[S.wx].n}`);lines.forEach(l=>setTimeout(()=>toast(l),100));
+}
+
+/* ---------- top / nav / help ---------- */
+function renderTop(){$('#brand').textContent=S.farm;$('#sM').textContent=`📅 ${MON[S.month%12]} · Year ${Math.floor(S.month/12)+1}`;$("#sD").textContent='💰 '+$m(S.money);$('#sE').textContent=`⚡ ${S.energy}/${maxE()}`;$('#sW').textContent=`${WX[S.wx].i} ${rainy(S.month%12)?'Rainy season':'Dry season'}`;$('#sC').textContent='🏆 Best cup '+(S.best||'–')}
+const NAV=[['farm','🌱','Farm','#c8f7a8',()=>1],['mill','🏭','Mill','#9fd0ff',()=>S.picked>0||S.cher.unripe>0||S.batches>0||!!S.mill],['shop','🛒','Shop','#ffcf7a',()=>S.month>=1],['words','📖','Words','#ffd0a8',()=>1],['goals','🏅','Goals','#ffe88a',()=>1]];
+function renderNav(){const vis=NAV.filter(n=>n[4]());vis.forEach(n=>{if(!S.seen.includes(n[0])&&!(renderNav.a=renderNav.a||[]).includes(n[0])){renderNav.a.push(n[0]);setTimeout(()=>toast(`✨ New: ${n[1]} ${n[2]}`),900)}});
+ $('#nav').innerHTML=vis.map(([k,i,n,c])=>`<button data-t="${k}" class="${tab===k?'on':''}" style="background:${c}"><span>${i}</span>${n}${S.seen.includes(k)?'':'<em class="dot"></em>'}</button>`).join('')}
+function helpText(){
+ if(tab==='farm'){const n=S.plots.filter(p=>p.p).length;
+  if(!n)return['🌱','Choose 🌱 Plant. Then click the brown soil.'];
+  if(S.plots.some(p=>p.bug))return['🐛','Pests! Choose 🐛 Remove pests and click the plant.'];
+  if(S.plots.some(p=>p.p&&p.w<30))return['💧','A plant is thirsty! Choose 💧 Water.'];
+  if(S.plots.some(p=>stage(p).k==='ripe'))return['🍒','Red cherries are RIPE! Choose ✋ Pick ripe.'];
+  if(S.cher.ripe+S.cher.unripe+S.cher.over>=10)return['🏭','You have cherries! Go to 🏭 Mill to make coffee beans.'];
+  if(S.energy<1)return['😴','No energy left. Press Next month ▶.'];
+  return['📅','Look after your plants. Then press Next month ▶.']}
+ if(tab==='mill'){const m=S.mill;if(!m)return['🏭','Start a batch. Your cherries become coffee beans!'];return[['🌊','Click the cherries that FLOAT. Bad cherries float. Good cherries sink.'],['⚙️','Turn the pulper. It takes the beans out of the fruit.'],['☀️','Dry the beans to 10–12%. Cover them when rain is coming!'],['🌬️','Choose the wind power. Blow away the light chaff, not the heavy beans.'],['🕳️','Choose the sieve holes. Big beans stay on top.'],['💰','Taste your coffee and sell it!']][m.step]}
+ if(tab==='shop')return['🛒','Buy tools and land to grow your farm.'];
+ if(tab==='words')return['📖','Learn the key words. Press 🔊 to listen.'];
+ return['🏅','Finish goals to win money!'];
+}
+function updHelp(){const[i,t]=helpText();$('#help .hi').textContent=i;$('#htx').textContent=t}
+$('#hsay').addEventListener('click',()=>say($('#htx').textContent));
+function show(t){tab=t;if(!S.seen.includes(t)){S.seen.push(t);save()}renderTop();renderNav();$('#main').innerHTML=V[t]();if(I[t])I[t]();updHelp()}
+const V={},I={};
+
+/* ---------- FARM view ---------- */
+function plotHTML(p,i){const st=stage(p);return `<button class="plot ${p.f==='high'?'hi':''} ${!p.p?'empty':''} ${sel===i?'sel':''}" data-p="${i}" aria-label="${st.n}">
+ <span class="pl">${st.i}</span>${p.p?`<span class="ch">${chIcons(st.k)}</span>`:''}${p.bug?'<span class="tl">🐛</span>':''}${p.shade?'<span class="tr">🌳</span>':''}
+ ${p.p?`<span class="tag">${st.k==='ripe'?'🍒 RIPE':st.k==='over'?'🟤 Pick now!':Math.round(p.g)+'%'}</span><span class="hb"><i style="width:${p.h}%"></i></span><span class="wb"><i style="width:${p.w}%;background:${p.w<25?'#ff4f8b':p.w>92?'#8b5cf6':'#3a86ff'}"></i></span>`:''}</button>`}
+V.farm=()=>{const p=S.plots[sel];return `<div class="farm">
+ <section class="card tools"><h3>🧰 Tools</h3>${TOOLS.map(([k,i,n,c])=>`<button class="tool ${tool===k?'on':''}" data-tool="${k}"><b>${i}</b>${n}<em>${c}</em></button>`).join('')}
+  <button class="btn" id="strip" style="margin-top:6px;background:#ffe0ee;font-size:13px">🧺 Pick ALL fast<br><span class="small">⚡2 · takes green ones too!</span></button></section>
+ <section class="card field">
+  <div class="sky"><span class="big">${WX[S.wx].i}</span><div style="flex:1">This month: <b>${WX[S.wx].n}</b><div class="small">${rainy(S.month%12)?'🌧️ Rainy season: the rain waters plants.':'☀️ Dry season: water your plants!'} · Next month: ${WX[S.next].i}</div></div></div>
+  ${Object.entries(FIELDS).map(([fk,F])=>S.fields.includes(fk)?`<div class="area"><h3>${F.i} ${F.n}${F.hi?' <span class="badge" style="background:#e9dcff">⛰️ High up: slower, but tastier!</span>':''}</h3><div class="plots">${S.plots.map((p,i)=>p.f===fk?plotHTML(p,i):'').join('')}</div></div>`:`<div class="lockf"><span style="font-size:34px">${F.i}</span><div style="flex:1"><b>${F.n}</b><div class="small">${F.n2} more plots${F.hi?' · ⛰️ high up = better taste':''}</div></div><button class="btn" data-field="${fk}" style="background:var(--yel)">🔓 Buy · ${$m(F.cost)}</button></div>`).join('')}
+ </section>
+ <section class="card info">
+  ${p?`<h3>${stage(p).n}</h3>
+   <div class="mrow"><span>💧 Water</span><div class="track"><div style="width:${p.w}%;background:#3a86ff"></div></div><b>${Math.round(p.w)}</b></div>
+   <div class="mrow"><span>❤️ Health</span><div class="track"><div style="width:${p.h}%;background:#14b8a6"></div></div><b>${Math.round(p.h)}</b></div>
+   <div class="mrow"><span>📈 Growth</span><div class="track"><div style="width:${p.g}%;background:#8bd346"></div></div><b>${Math.round(p.g)}</b></div>
+   <div class="small">${p.shade?'🌳 Shade: less water lost, no sunburn.':'☀️ No shade tree.'} ${p.bug?'🐛 Pests!':''} ${p.fert?'🧪 Fertilised.':''}</div>`:'<h3>👆 Click a plot</h3><p class="small">See its water, health and growth.</p>'}
+  <div class="tipbox"><div><b>${tipFarm().t}</b><div class="small">🔬 ${tipFarm().s}</div></div><button class="say sm" id="tsay" aria-label="Read aloud">🔊</button></div>
+  <h3 style="margin-top:4px">🧺 Picked cherries</h3>
+  <div class="store"><span>🍒 ${S.cher.ripe}</span><span>🟢 ${S.cher.unripe}</span><span>🟤 ${S.cher.over}</span>${S.compost?`<span>♻️ ${S.compost}</span>`:''}</div>
+  ${S.cher.ripe+S.cher.unripe+S.cher.over>=10?'<button class="btn" data-go="mill" style="background:var(--blue);color:#fff">🏭 Take to the Mill ▶</button>':'<p class="small">Pick 10+ cherries, then make coffee in the 🏭 Mill.</p>'}
+ </section></div>`};
+function tipFarm(){const p=S.plots[sel];
+ if(p&&p.p){const k=stage(p).k;if(p.w<25)return{t:'💧 Thirsty! Water this plant.',s:'Plants take in water through their roots.'};if(p.bug)return{t:'🐛 Remove the pests!',s:'Pests eat leaves and cherries. The plant grows slowly.'};if(k==='ripe')return{t:'🍒 Pick it now! Ripe cherries are red.',s:'Ripe cherries are full of sugar. They make the best coffee.'};if(k==='green')return{t:'⏳ Wait! Green cherries are not ripe.',s:'Unripe cherries make sour, grassy coffee.'};if(k==='flower')return{t:'🌸 Flowers! Cherries come next.',s:'Pollinated flowers grow into fruit (cherries).'};if(!p.shade)return{t:'🌳 Add a shade tree.',s:'Coffee grows best in partial shade, like in a forest.'}}
+ return{t:'🌿 Healthy plants need water, shade and care.',s:'Coffee plants grow in warm places near the equator.'}}
+I.farm=()=>{
+ $('#main').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;show('farm')});
+ $('#main').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>act(+b.dataset.p));
+ $('#strip').onclick=stripPick;
+ $('#main').querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const F=FIELDS[b.dataset.field];if(S.money<F.cost)return toast('💸 Not enough money!');S.money-=F.cost;S.fields.push(b.dataset.field);S.plots=S.plots.concat(mkPlots(b.dataset.field));toast(`${F.i} ${F.n} is yours!`);confetti();save();checkGoals();show('farm')});
+ const T=tipFarm();$('#tsay').onclick=()=>say(T.t+' '+T.s);
+};
+
+/* ---------- MILL ---------- */
+const STEPS=['🌊 Float','⚙️ Pulp','☀️ Dry','🌬️ Winnow','🕳️ Sieve','💰 Taste & sell'];
+function startBatch(){const c=S.cher,tot=c.ripe+c.unripe+c.over;if(tot<10)return toast('🧺 You need 10+ cherries.');
+ const dmg=Math.round(c.ripe*.06);
+ S.mill={step:0,good:c.ripe-dmg,bad:c.unripe+c.over+dmg,hi:c.hi,tot,badLeft:null,pred:null,crank:0,moist:55,day:0,cover:false,dryTomorrow:null,chaffLeft:null,lost:0,sieve:null};
+ S.cher={ripe:0,unripe:0,over:0,hi:0};save();show('mill')}
+V.mill=()=>{const m=S.mill,c=S.cher,tot=c.ripe+c.unripe+c.over;
+ if(!m)return `<div class="vh"><h2>🏭 The Mill</h2><p>Turn cherries 🍒 into coffee beans 🫘. Every step SEPARATES something!</p></div>
+ <div class="steps">${STEPS.map(s=>`<span>${s}</span>`).join('')}</div>
+ <div class="card" style="padding:16px;text-align:center"><div style="font-size:50px">🧺</div><h3 style="font-size:22px">Your cherries</h3><div class="store" style="justify-content:center;margin:8px 0"><span>🍒 Ripe ${c.ripe}</span><span>🟢 Unripe ${c.unripe}</span><span>🟤 Over-ripe ${c.over}</span></div>
+ <button class="btn" id="go" style="background:var(--tq);color:#fff;font:700 22px Fredoka;padding:10px 28px" ${tot<10?'disabled':''}>▶ Start a batch (${tot} cherries)</button>${tot<10?'<p class="small">Pick at least 10 cherries on the 🌱 Farm.</p>':''}</div>
+ <div class="card sci"><h3>🔬 From cherry to bean</h3><p>☕ A coffee bean is the SEED inside a red fruit called a coffee cherry 🍒.</p><p>🏭 The mill uses separation techniques: <b>floating</b> (density), <b>drying</b> (evaporation), <b>winnowing</b> (wind) and <b>sieving</b> (particle size).</p></div>`;
+ return `<div class="vh"><h2>🏭 The Mill</h2><p>Batch of ${m.tot} cherries</p></div><div class="steps">${STEPS.map((s,i)=>`<span class="${i<m.step?'done':i===m.step?'now':''}">${i<m.step?'✅ ':''}${s}</span>`).join('')}</div>`+[mFloat,mPulp,mDry,mWin,mSieve,mSell][m.step]()};
+function scaleN(n){return Math.min(n,22)}
+function mFloat(){const m=S.mill;
+ if(!m.pred)return `<div class="stage"><div class="card"><h3 style="font-size:22px">🔮 Predict first!</h3><p style="font-size:17px">You pour the cherries into water. <b>Which cherries will FLOAT?</b></p>
+  <div class="seg" style="margin:10px 0"><button data-pred="good">🍒 Ripe, heavy cherries</button><button data-pred="bad">🟢🟤 Unripe & bad cherries</button><button data-pred="none">❌ None float</button></div>
+  <div class="tank" style="height:200px"><div class="surf"></div></div></div><div class="card sci"><h3>⚖️ Density</h3><p>Things that are <b>less dense</b> than water FLOAT 🛟.</p><p>Things that are <b>more dense</b> than water SINK ⚓.</p><p class="small">Ripe cherries are full and heavy. Bad cherries have air inside.</p></div></div>`;
+ return `<div class="stage"><div class="card"><div class="tank" id="tank"><div class="surf"></div></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><b class="f" style="font-size:18px" id="fleft"></b>${S.upg.skim?'<button class="btn" id="skimall" style="background:#cfe8ff">🥅 Skim all</button>':''}<button class="btn" id="fdone" style="margin-left:auto;background:var(--tq);color:#fff">Done ✓ Next step ▶</button></div></div>
+  <div class="card sci"><h3>🌊 Float tank</h3><p>👆 <b>Click the floating cherries</b> to take them out.</p><p>⚓ Good cherries SINK to the bottom: more dense.</p><p>🛟 Unripe and bad cherries FLOAT: less dense.</p><p class="small">Floaters left in = bad taste in the cup!</p></div></div>`}
+function mPulp(){const m=S.mill;return `<div class="stage"><div class="card" style="text-align:center"><div style="font-size:60px;margin:10px 0" id="pulpart">${'🍒'.repeat(Math.max(0,5-m.crank))}${'🫘'.repeat(m.crank)}</div>
+ <div style="font-size:90px;line-height:1;display:inline-block;transition:transform .3s" id="crankic">⚙️</div><p class="f" style="font-size:20px">Turns: ${m.crank}/5</p>
+ <button class="btn" id="crank" style="background:var(--org);color:#fff;font:700 22px Fredoka;padding:10px 30px">${m.crank<5?'🔄 Turn the pulper':'Next step ▶'}</button></div>
+ <div class="card sci"><h3>⚙️ Pulper</h3><p>The pulper squeezes the seeds (beans 🫘) out of the fruit.</p><p>🍒 Skin and pulp are waste. They become ♻️ <b>compost</b> for your plants!</p><p class="small">Now the beans are wet: about 55% water 💧.</p></div></div>`}
+function dryW(){const r=Math.random(),rn=rainy(S.month%12);return rn?(r<.28?'rain':r<.62?'mild':'sun'):(r<.1?'rain':r<.45?'mild':'sun')}
+function mDry(){const m=S.mill;if(!m.dryTomorrow)m.dryTomorrow=dryW();const f=m.dryTomorrow,show=Math.random()<.8?f:dryW();m.fc=m.fc||show;
+ const L=clamp((m.moist-5)/55*100,0,100);
+ return `<div class="stage"><div class="card"><div class="bed" id="bed">${'🫘'.repeat(Math.min(60,m.good+m.bad))}${m.cover&&!S.upg.solar?'<div class="tent">🏕️ Covered</div>':''}</div>
+  <div class="mrow" style="grid-template-columns:120px 1fr 60px;margin-top:8px"><span class="f" style="font-size:17px">💧 Moisture</span><div></div><b class="f" style="font-size:22px">${m.moist}%</b></div>
+  <div class="gauge"><div class="mk" style="left:${L}%"></div></div><div class="gl"><span>😬 Too dry</span><span>🎯 10–12%</span><span>🍄 Wet = mould</span></div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><span class="badge" style="font-size:16px;background:#e7f6ff">📅 Day ${m.day} · Tomorrow: ${WX[m.fc].i} ${WX[m.fc].n}</span>
+  ${S.upg.solar?'<span class="badge" style="background:#c9f7d6">🏠 Solar dryer</span>':`<button class="btn" id="cover" style="background:${m.cover?'#cfe8ff':'#fff'}">${m.cover?'🏕️ Uncover':'🏕️ Cover beans'}</button>`}
+  <button class="btn" id="dday" style="background:var(--org);color:#fff">☀️ Next day ▶</button><button class="btn" id="bag" style="background:var(--tq);color:#fff;margin-left:auto">🧺 Finish drying ✓</button></div></div>
+  <div class="card sci"><h3>☀️ Drying = evaporation</h3><p>The sun heats the water in the beans. The water <b>EVAPORATES</b> into the air 💧→☁️.</p><p>🌧️ Rain makes the beans wet again. <b>Cover them!</b> (But the cover also blocks the sun.)</p><p>🎯 Stop at <b>10–12%</b>. Too wet = mould 🍄. Too dry = beans break.</p></div></div>`}
+function mWin(){const m=S.mill;return `<div class="stage"><div class="card"><div class="lane" id="lane"><span class="fan">🌀</span><div class="zone" style="left:22%;width:30%;background:rgba(139,211,70,.35)">🧺 Beans land here</div><div class="zone" style="left:52%;width:48%;background:rgba(255,159,28,.25)">🍂 Chaff flies here</div></div>
+  <div class="lbl" style="display:flex;justify-content:space-between;margin:10px 0 4px;font-weight:900">🌬️ Wind power <b class="badge" id="pv">5</b></div><input type="range" id="pow" min="1" max="10" step="1" value="5" aria-label="Wind power">
+  <div class="gl"><span>🍃 Gentle</span><span>💨 Super strong</span></div>
+  <button class="btn" id="blow" style="margin-top:10px;width:100%;background:var(--blue);color:#fff;font:700 22px Fredoka">🌬️ BLOW!</button></div>
+  <div class="card sci"><h3>🌬️ Winnowing</h3><p>First the huller cracks off the dry skin (<b>chaff</b> 🍂).</p><p>🍂 Chaff is <b>light</b>. A little wind blows it far away.</p><p>🫘 Beans are <b>heavy</b>. They fall close.</p><p class="small">Too much wind blows away your beans too! You get ONE try.</p></div></div>`}
+function mSieve(){const m=S.mill;return `<div class="stage"><div class="card"><div class="sieve" id="sv"><div class="mesh" id="mesh"></div></div>
+  <p class="f" style="font-size:17px;margin:8px 0 4px">Choose the hole size:</p><div class="seg" id="holes"><button data-h="s">🔹 Small holes</button><button data-h="m">🔷 Medium holes</button><button data-h="l">🟦 Large holes</button></div>
+  <button class="btn" id="shake" style="margin-top:10px;width:100%;background:var(--org);color:#fff;font:700 20px Fredoka" disabled>🫨 Shake the sieve</button></div>
+  <div class="card sci"><h3>🕳️ Sieving</h3><p>Beans <b>bigger</b> than the holes stay ON TOP (residue).</p><p>Beans <b>smaller</b> than the holes FALL THROUGH.</p><p>💎 Big beans (grade <b>AA</b>) sell for more money. Sort them out!</p></div></div>`}
+function cup(){const m=S.mill,beans=m.good+m.badLeft,dr=beans?m.badLeft/beans:0;let sc=86-dr*70-(m.chaffLeft||0)*18+(m.good?m.hi/m.good*6:0),notes=[];
+ const d=m.moist;let dp=0;if(d>13){dp=16;notes.push(['bad',`🍄 Beans too wet (${d}%): mould!`])}else if(d<8){dp=8;notes.push(['bad',`😬 Beans too dry (${d}%): they broke.`])}else if(d<10){dp=3;notes.push(['bad',`Beans a little dry (${d}%).`])}else notes.push(['good',`🎯 Perfect drying: ${d}% moisture.`]);sc-=dp;
+ notes.unshift(dr<.02?['good','🌊 Almost no bad cherries left. Great floating!']:['bad',`🌊 ${m.badLeft} bad beans left in (${Math.round(dr*100)}%). They taste sour.`]);
+ notes.push((m.chaffLeft||0)<.1?['good','🌬️ Chaff removed. Clean beans!']:['bad',`🌬️ ${Math.round(m.chaffLeft*100)}% chaff left. Use more wind.`]);
+ if(m.lost)notes.push(['bad',`💨 ${m.lost} beans blew away. Too much wind!`]);
+ if(m.hi)notes.push(['good','⛰️ Mountain beans add flavour!']);
+ return{sc:Math.round(clamp(sc,40,95)),notes}}
+function mSell(){const m=S.mill,{sc,notes}=cup(),beans=Math.max(0,m.good+m.badLeft-m.lost),lab=sc>=85?['🏆','Excellent specialty coffee!','#14b8a6']:sc>=80?['⭐','Specialty coffee!','#14b8a6']:sc>=70?['🙂','Good everyday coffee','#ffd23f']:['😕','Low-grade coffee','#ff4f8b'];
+ const per=S.mkt*(sc>=85?2.4:sc>=80?1.8:sc>=70?1.2:.7),grade=m.sieve==='l'?1.25:m.sieve==='m'?1.1:1,inc=+(beans*per*grade).toFixed(2);m.inc=inc;m.sc=sc;
+ return `<div class="stage"><div class="card" style="text-align:center"><h3 style="font-size:22px">☕ Cupping (taste test)</h3><div class="ring" style="background:conic-gradient(${lab[2]} ${sc*3.6}deg,#eee 0)"><div>${sc}</div></div><h3 style="font-size:24px">${lab[0]} ${lab[1]}</h3>
+  <div style="text-align:left;margin-top:8px">${notes.map(([k,t])=>`<div class="fb ${k}">${t}</div>`).join('')}</div></div>
+  <div class="card"><h3>💰 Sell your beans</h3><div class="rk" style="grid-template-columns:1fr 1fr"><div style="background:#fff1b8">🫘 Beans<b>${beans}</b></div><div style="background:#d6e6ff">📈 Market<b>×${S.mkt}</b></div><div style="background:#e9dcff">💎 Sorting<b>×${grade}</b></div><div style="background:#c9f7d6">💰 You get<b>${$m(inc)}</b></div></div>
+  <button class="btn" id="sell" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">💰 SELL</button><p class="small" style="margin-top:6px">80+ = Specialty coffee. Specialty sells for much more!</p></div></div>`}
+function finishFloat(){const m=S.mill;const left=$$('#tank .cb.fl:not(.gone)').length,shown=$$('#tank .cb.fl').length;m.badLeft=shown?Math.round(m.bad*left/shown):0;if(!left&&m.bad)S.perfectFloat++;m.step=1;save();checkGoals();show('mill')}
+I.mill=()=>{const m=S.mill,M=$('#main');
+ if(!m){const g=$('#go');if(g)g.onclick=startBatch;return}
+ if(m.step===0){
+  if(!m.pred){M.querySelectorAll('[data-pred]').forEach(b=>b.onclick=()=>{m.pred=b.dataset.pred;if(m.pred==='bad'){S.money+=5;toast('✅ Correct! Bad cherries are less dense. +$5');confetti()}else toast('❌ Not quite. Watch what happens!');save();show('mill')});return}
+  const t=$('#tank'),G=scaleN(m.good),B=m.bad?Math.max(1,Math.round(scaleN(m.bad)*(m.bad/(m.good+m.bad))*1.6)):0,all=[];
+  for(let i=0;i<G;i++)all.push(0);for(let i=0;i<B;i++)all.push(1);all.sort(()=>Math.random()-.5);
+  all.forEach((b,i)=>{const e=document.createElement('button');e.className='cb'+(b?' fl':'');e.textContent=b?pick(['🟢','🟤','🟢']):'🍒';e.style.left=rnd(4,90)+'%';e.style.top='-8%';e.setAttribute('aria-label',b?'Floating cherry':'Sinking cherry');
+   if(b)e.onclick=()=>{e.classList.add('gone');upd()};t.appendChild(e);setTimeout(()=>{e.style.top=b?rnd(4,12)+'%':rnd(70,88)+'%'},60+i*40)});
+  const upd=()=>{const n=$$('#tank .cb.fl:not(.gone)').length;$('#fleft').textContent=n?`🛟 Floaters left: ${n}`:'✅ All floaters skimmed!'};upd();
+  if($('#skimall'))$('#skimall').onclick=()=>{$$('#tank .cb.fl').forEach(e=>e.classList.add('gone'));upd()};
+  $('#fdone').onclick=finishFloat;return}
+ if(m.step===1){$('#crank').onclick=()=>{if(m.crank>=5){S.compost+=1;toast('♻️ +1 compost: free fertiliser for a plant!');m.step=2;save();show('mill');return}m.crank++;const c=$('#crankic');c.style.transform=`rotate(${m.crank*120}deg)`;setTimeout(()=>show('mill'),250)};return}
+ if(m.step===2){
+  if($('#cover'))$('#cover').onclick=()=>{m.cover=!m.cover;save();show('mill')};
+  $('#dday').onclick=()=>{const w=m.dryTomorrow;let d=0;if(S.upg.solar)d=w==='sun'?-10:w==='mild'?-6:-3;else if(w==='sun')d=m.cover?-3:-10;else if(w==='mild')d=m.cover?-2:-6;else d=m.cover?0:7;
+   m.moist=clamp(m.moist+d,4,60);m.day++;m.dryTomorrow=dryW();m.fc=Math.random()<.8?m.dryTomorrow:dryW();
+   toast(`${WX[w].i} ${d<0?'Water evaporated: '+d+'%':d>0?'Rain! Beans got wetter +'+d+'%':'Covered: no change'}`);save();show('mill')};
+  $('#bag').onclick=()=>{if(m.moist>=10&&m.moist<=12){S.perfectDry++;confetti()}m.step=3;save();checkGoals();show('mill')};return}
+ if(m.step===3){const pw=$('#pow');pw.oninput=()=>$('#pv').textContent=pw.value;
+  $('#blow').onclick=()=>{const p=+pw.value,lane=$('#lane'),W=lane.clientWidth;$('#blow').disabled=true;pw.disabled=true;
+   const chaffGone=clamp((p-2)/3,0,1),lostF=clamp((p-7)/3,0,1)*.6;
+   for(let i=0;i<24;i++){const ch=i%3===0,e=document.createElement('span');e.className='pt';e.textContent=ch?'🍂':'🫘';lane.appendChild(e);
+    const dist=ch?(p<3?rnd(.1,.3):rnd(.4,.95)):(p>=8&&Math.random()<lostF+.2?rnd(.55,.9):rnd(.2,.45));
+    setTimeout(()=>{e.style.left=(80+dist*(W-110))+'px';e.style.top=rnd(150,172)+'px'},40+i*45)}
+   const beans=m.good+m.badLeft;m.chaffLeft=+(1-chaffGone).toFixed(2);m.lost=Math.round(beans*lostF);
+   setTimeout(()=>{toast(p<3?'🍂 Too gentle! The chaff stayed.':p>=8?'💨 Too strong! Beans blew away too.':'🎯 Great! The light chaff flew away.');m.step=4;save();show('mill')},2600)};return}
+ if(m.step===4){let h=null;const mesh=$('#mesh'),sv=$('#sv');
+  const beans=[];for(let i=0;i<28;i++){const sz=i<9?'l':i<23?'m':'s';const e=document.createElement('span');e.className='bn';e.textContent='🫘';e.dataset.s=sz;e.style.setProperty('--s',{l:'28px',m:'20px',s:'14px'}[sz]);e.style.left=rnd(10,86)+'%';e.style.top=rnd(8,30)+'%';sv.appendChild(e);beans.push(e)}
+  $('#holes').onclick=e=>{const b=e.target.closest('button');if(!b)return;h=b.dataset.h;$$('#holes button').forEach(x=>x.classList.toggle('on',x===b));mesh.style.setProperty('--h',{s:'6px',m:'11px',l:'16px'}[h]);$('#shake').disabled=false};
+  $('#shake').onclick=()=>{$('#shake').disabled=true;const thr={s:['s'],m:['s','m'],l:['s','m']}[h];let top=0;
+   beans.forEach((e,i)=>{const through=thr.includes(e.dataset.s)&&!(h==='l'&&e.dataset.s==='m'&&false);setTimeout(()=>{e.style.top=through?rnd(70,88)+'%':rnd(22,34)+'%'},i*30);if(!through)top++});
+   m.sieve=h==='s'?'s':h==='m'?'m':'l';
+   setTimeout(()=>{toast(h==='l'?'💎 Only the BIG AA beans stayed on top! Top price.':h==='m'?'🔷 Big and medium beans stayed on top. Better price.':'🔹 Almost all beans stayed on top. No sorting.');m.step=5;save();show('mill')},2200)};return}
+ if(m.step===5){$('#sell').onclick=()=>{S.money+=m.inc;S.earned+=m.inc;S.batches++;S.best=Math.max(S.best,m.sc);if(m.sc>=80)confetti();toast(`💰 Sold for ${$m(m.inc)}!`);S.mill=null;save();checkGoals();show('mill')};}
+};
+
+/* ---------- SHOP ---------- */
+V.shop=()=>`<div class="vh"><h2>🛒 Farm shop</h2><p>Better tools = a better farm.</p></div>
+ <div class="grid">${UPG.filter(u=>u.k!=='big').map(u=>{const own=S.upg[u.k],lock=u.req&&!S.upg[u.req];return `<div class="card ut ${own?'owned':''}"><div class="ic">${u.i}</div><h3>${u.n}</h3><p>${u.d}</p><button class="btn" data-up="${u.k}" ${own||lock?'disabled':''} style="background:${own?'#c9f7d6':'var(--yel)'}">${own?'✓ You have it':lock?'🔒 Hire the first worker':'Buy · '+$m(u.c)}</button></div>`}).join('')}</div>
+ <div class="card sci"><h3>📈 Coffee market</h3><p>Price this month: <b>×${S.mkt}</b>. It changes every month.</p><p>💡 Specialty coffee (score 80+) sells for much more money.</p></div>`;
+I.shop=()=>$('#main').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.k===b.dataset.up);if(S.money<u.c)return toast('💸 Not enough money!');S.money-=u.c;S.upg[u.k]=1;if(u.k[0]==='w')S.energy+=4;toast(`${u.i} ${u.n}!`);save();checkGoals();show('shop')});
+
+/* ---------- WORDS / GOALS ---------- */
+V.words=()=>{const li={zh:3,ko:4,es:5}[S.lang||''];return `<div class="vh"><h2>📖 Key words</h2><p>Press 🔊 to listen.</p></div><div class="lang" id="lang">${LANGS.map(([k,n])=>`<button data-lg="${k}" class="${(S.lang||'')===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="wgrid">${WORDS.map((w,i)=>`<div class="card wd"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">${w[1]}</span><div style="flex:1"><h3>${w[0]}</h3>${li?`<div class="f" style="font-size:17px;color:#d6127e">${w[li]}</div>`:''}</div><button class="say sm" data-w="${i}" aria-label="Listen">🔊</button></div><p style="margin:0;font-size:13px">${w[2]}</p></div>`).join('')}</div>`};
+I.words=()=>{$('#lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.lg;save();show('words')};$$('[data-w]').forEach(b=>b.onclick=()=>{const w=WORDS[+b.dataset.w];say(w[0]+'. '+w[2])})};
+V.goals=()=>`<div class="vh"><h2>🏅 Goals</h2><p>${Object.keys(S.goals).length}/${GOALS.length} done.</p></div><div class="goals">${GOALS.map((g,i)=>`<div class="goal ${S.goals[i]?'done':''}"><div class="ck">${S.goals[i]?'✓':i+1}</div><b style="flex:1">${g.n}</b><span class="badge">+${$m(g.r)}</span></div>`).join('')}</div>
+ <div class="card sci"><h3>📈 Your farm</h3><p>🏆 Best cup: <b>${S.best||'–'}</b> · 🫘 Batches: <b>${S.batches}</b> · 💰 Earned: <b>${$m(S.earned)}</b></p><button class="btn" id="wipe" style="background:#ffe0e0">🗑️ Start a new farm</button></div>`;
+I.goals=()=>$('#wipe').onclick=()=>startModal(true);
+
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+$('#endm').addEventListener('click',nextMonth);
+$('#logo').addEventListener('click',()=>startModal(1));
+
+function startModal(fresh){const saved=!fresh&&load();
+ $('#ovl').innerHTML=`<div class="ov"><div class="card modal"><h2>🌱 Coffee Farm</h2><p style="margin:0;font-size:18px">Grow coffee. Pick cherries. Make beans. Sell!</p>
+ <div class="stp"><div style="background:#c9f7d6"><span>🌱</span><b>1.</b> Plant & care</div><div style="background:#ffe0ee"><span>🍒</span><b>2.</b> Pick ripe cherries</div><div style="background:#d6e6ff"><span>🏭</span><b>3.</b> Separate in the mill</div><div style="background:#fff1b8"><span>💰</span><b>4.</b> Sell & grow</div></div>
+ <div style="font-weight:900;margin:6px 0 3px">✏️ Farm name</div><div class="namebox"><input id="fn" maxlength="24" value="${esc(saved?saved.farm:S.farm)}" aria-label="Farm name"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue (${MON[saved.month%12]}, Year ${Math.floor(saved.month/12)+1})</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new farm'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div></div></div>`;
+ const nm=()=>$('#fn').value.trim()||'Coffee Farm';
+ if($('#cont'))$('#cont').onclick=()=>{S=saved;S.farm=nm();close()};
+ $('#new').onclick=()=>{if(fresh===1)S.farm=nm();else{S=DEF();S.farm=nm();tool='plant';sel=-1}close()};
+ if($('#cx'))$('#cx').onclick=()=>$('#ovl').innerHTML='';
+ function close(){$('#ovl').innerHTML='';save();show(S.mill?'mill':'farm');if(!S.planted)setTimeout(()=>toast('🌱 Start here: plant your first coffee seedling!'),500)}
+}
+function fit(){const w=innerWidth,h=innerHeight;const z=w<760?1:Math.max(.5,Math.min(1.2,w/1360,h/760));document.documentElement.style.setProperty('--z',z)}
+addEventListener('resize',fit);fit();show('farm');startModal(false);
+}
+</script>
+</body>
+</html>
