@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/choco-detective/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choco Detective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#c99a76;--bg2:#bd8d68;--bgA:#ffd23f;--bgB:#ff9fc4;--mk:#8a4b22}
+:root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:var(--bg1) radial-gradient(circle at 8% 12%,var(--bgA) 0 10%,transparent 11%),radial-gradient(circle at 94% 88%,var(--bgB) 0 13%,transparent 14%),repeating-linear-gradient(45deg,var(--bg1) 0 22px,var(--bg2) 22px 44px)}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.btn{border:var(--ln);border-radius:14px;padding:8px 14px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:900;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:12.5px;opacity:.85}
+.badge{display:inline-block;padding:1px 8px;border:2px solid var(--ink);border-radius:99px;font:600 13px Fredoka;background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:calc(100vh / var(--z,1));zoom:var(--z,1);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left}
+.logo .mk{width:46px;height:46px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font-size:24px;background:var(--mk,#ffd23f)}
+.logo h1{font-size:24px}.logo small{display:block;font:800 12px Nunito;opacity:.7}
+.stat{display:flex;align-items:center;gap:6px;padding:6px 12px;border:var(--ln);border-radius:999px;font:700 17px Fredoka;white-space:nowrap}
+#help{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:#fff36b;font:600 20px Fredoka}
+#help .hi{font-size:28px;animation:wig 1.6s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+#htx{flex:1}
+.say{border:2.5px solid var(--ink);border-radius:50%;width:40px;height:40px;background:#fff;font-size:18px;flex:none;padding:0;box-shadow:0 2px 0 var(--ink)}
+.say.sm{width:30px;height:30px;font-size:14px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;min-height:0}
+#nav{display:flex;flex-direction:column;gap:8px}
+#nav button{flex:1;max-height:96px;border:var(--ln);border-radius:16px;box-shadow:var(--sh);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button span{font-size:26px}#nav button.on{transform:translateX(6px);outline:4px solid #fff}#nav button[disabled]{opacity:.5}
+#main{padding:12px;overflow:auto;min-height:0;background:var(--cream)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vh h2{font-size:28px}.vh p{margin:0;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ut{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:10px;align-items:center}.ut .ic{font-size:36px;grid-row:span 2;text-align:center}.ut h3{font-size:17px}.ut p{margin:0;font-size:13px}.ut .btn{grid-column:1/-1;padding:5px}
+.owned{background:#c9f7d6!important}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal{display:flex;align-items:center;gap:12px;padding:7px 12px;border:var(--ln);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.goal .ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:16px;flex:none}
+.goal.done{background:#c9f7d6}.goal.done .ck{background:var(--tq);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.wd{padding:8px;display:flex;flex-direction:column;gap:3px}
+.lang{display:flex;gap:6px;margin-bottom:8px;max-width:520px}.lang button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px;font-weight:900}.lang button.on{background:var(--org);color:#fff}
+.sci{background:#e7f6ff!important;padding:10px 12px!important;margin-top:10px}.sci p{margin:5px 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px 6px;font-weight:900;min-height:36px;white-space:nowrap}.seg button.on{background:var(--org);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.seg button.lock{background:#eee;color:#888;border-style:dashed}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:8px 0 3px;font-weight:900;font-size:13.5px}.lbl b{font:600 14px Fredoka;background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+input[type=range]{width:100%;height:16px;-webkit-appearance:none;appearance:none;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#7cc6ff,#ffd23f,#ff4f8b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.track{height:14px;border:2px solid var(--ink);border-radius:99px;background:#f2ece4;overflow:hidden}.track div{height:100%;border-radius:99px;transition:width .3s}
+.mrow{display:grid;grid-template-columns:100px 1fr 40px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.ring{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;margin:6px auto}
+.ring div{width:78px;height:78px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:700 26px Fredoka}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;margin:4px 0;background:#fff;font-size:14px;text-align:left}
+.fb.good{background:#e1ffe8}.fb.bad{background:#ffe0e0}.fb.tip{background:#fff8d6}
+.ov{position:fixed;inset:0;background:rgba(59,31,20,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.modal{zoom:var(--z,1);width:min(740px,100%);max-height:calc(94vh / var(--z,1));overflow:auto;padding:18px;background:var(--cream)}
+.modal h2{font-size:32px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stp div{border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}.stp span{display:block;font-size:30px}
+.namebox{display:flex;gap:6px}.namebox input{flex:1;font:700 16px Nunito;border:2.5px solid var(--ink);border-radius:11px;padding:6px 10px;min-height:40px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:600 17px Fredoka;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:759px){body{overflow:auto}#app{height:auto!important;min-height:100vh;zoom:1!important}.modal{zoom:1!important}#mid{grid-template-columns:1fr}#nav{flex-direction:row;flex-wrap:wrap}#nav button{min-width:80px;min-height:64px}.goals{grid-template-columns:1fr}}
+
+.sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.su{padding:10px;display:flex;flex-direction:column;gap:4px}.su .em{font-size:46px;text-align:center;line-height:1}.su h3{text-align:center;font-size:18px}
+.su .at{border:2px solid var(--ink);border-radius:10px;padding:2px 8px;background:#fff8d6;font-size:13px}
+.su.out{opacity:.45;filter:grayscale(.7)}.su.out .em::after{content:' ❌'}
+.clues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.cl{padding:10px;display:flex;flex-direction:column;gap:4px}.cl.done{background:#c9f7d6}.cl h3{font-size:17px}
+.chrom{display:grid;grid-template-columns:270px 190px minmax(0,1fr);gap:10px}
+.chrom>section{padding:10px 12px;overflow:auto}
+.chrom h3{font-size:18px}
+#strip{width:170px;height:360px;display:block;margin:0 auto}
+.board{display:flex;gap:8px;flex-wrap:wrap}
+.bs{border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:3px;text-align:center;font-size:11.5px;font-weight:900;width:84px}
+.bs canvas{width:76px;height:160px;display:block}
+.bs.ev{background:#ffe0ee}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:6px 10px;font-weight:900}.pick button.on{background:var(--org);color:#fff}
+.mud{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px}
+.bench{position:relative;height:300px;border:var(--ln);border-radius:16px;background:linear-gradient(#e7f6ff,#fff 60%,#d9c2a4 60%);display:flex;align-items:flex-end;justify-content:space-around;padding:10px}
+.vessel{text-align:center;font:600 13px Fredoka}
+.vessel .v{font-size:58px;line-height:1}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.tools .btn{padding:7px 4px;font-size:14px}
+.found{display:flex;flex-wrap:wrap;gap:6px}.found span{border:2.5px solid var(--ink);border-radius:10px;padding:3px 8px;background:#c9f7d6;font:600 15px Fredoka}
+.log{max-height:170px;overflow:auto}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.places button{border:var(--ln);border-radius:14px;background:#fff;padding:8px;text-align:center;font-weight:900;box-shadow:0 3px 0 var(--ink)}
+.places button span{display:block;font-size:34px}
+@media (max-width:759px){.chrom,.mud,.clues,.places{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top" class="card">
+  <button class="logo" id="logo"><div class="mk">🕵️</div><div><h1 id="brand">Choco Detective</h1><small>✏️ Change name</small></div></button>
+  <div class="stat" id="sC" style="background:#fff1b8"></div><div class="stat" id="sS" style="background:#c9f7d6"></div>
+ </header>
+ <div id="help" class="card"><span class="hi">👉</span><span id="htx"></span><button class="say" id="hsay" aria-label="Read aloud">🔊</button></div>
+ <div id="mid"><nav id="nav"></nav><main id="main" class="card"></main></div>
+</div>
+<div id="toast"></div><div id="ovl"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const $m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)_nt()}
+function _nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();_nt()},320)},2400)}
+function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346','#8b5cf6'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
+const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
+function wordsHTML(W,lang){const li={zh:3,ko:4,es:5}[lang||''];return `<div class="vh"><h2>📖 Key words</h2><p>Press 🔊 to listen.</p></div><div class="lang" id="lang">${LANGS.map(([k,n])=>`<button data-lg="${k}" class="${(lang||'')===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="wgrid">${W.map((w,i)=>`<div class="card wd"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">${w[1]}</span><div style="flex:1"><h3>${w[0]}</h3>${li?`<div class="f" style="font-size:17px;color:#d6127e">${w[li]}</div>`:''}</div><button class="say sm" data-w="${i}" aria-label="Listen">🔊</button></div><p style="margin:0;font-size:13px">${w[2]}</p></div>`).join('')}</div>`}
+function wordsInit(W,setLang){$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.lg)};$$('[data-w]').forEach(b=>b.onclick=()=>{const w=W[+b.dataset.w];say(w[0]+'. '+w[2])})}
+function fitZoom(after){const f=()=>{const w=innerWidth,h=innerHeight;const z=w<760?1:Math.max(.5,Math.min(1.2,w/1360,h/760));document.documentElement.style.setProperty('--z',z);if(after)after()};addEventListener('resize',f);f()}
+function modal(html){$('#ovl').innerHTML=`<div class="ov"><div class="card modal">${html}</div></div>`}
+const closeModal=()=>$('#ovl').innerHTML='';
+
+const DYES={yel:{c:'#f5c400',rf:.88,n:'yellow'},org:{c:'#ff8c1a',rf:.72,n:'orange'},red:{c:'#e63946',rf:.58,n:'red'},pnk:{c:'#ff4f8b',rf:.47,n:'pink'},blu:{c:'#3a86ff',rf:.35,n:'blue'},pur:{c:'#7b3fe4',rf:.2,n:'purple'}};
+const PENS=['InkJet','Scribbo','MegaMark'],SWEETS=['Choco-Dots','Rainbow Buttons','Fizz Bites'];
+const PLACES={work:{n:'Workshop',i:'🔧',mix:['iron','sand']},beach:{n:'Beach',i:'🏖️',mix:['sand','salt']},kitchen:{n:'Kitchen',i:'👩‍🍳',mix:['sugar','cocoa']},lab:{n:'Science lab',i:'🧪',mix:['iron','salt']}};
+const SUB={iron:{n:'Iron filings',i:'🧲'},sand:{n:'Sand',i:'🏖️'},salt:{n:'Salt',i:'🧂'},sugar:{n:'Sugar',i:'🍬'},cocoa:{n:'Cocoa powder',i:'🟤'}};
+const PEOPLE=[{n:'Chef Coco',i:'👩‍🍳',job:'Chocolate maker'},{n:'Mr Bolt',i:'🧑‍🔧',job:'Caretaker'},{n:'Sandy',i:'🏄',job:'Swim coach'},{n:'Ms Palette',i:'👩‍🎨',job:'Art teacher'},{n:'Dr Fizz',i:'🧑‍🔬',job:'Science teacher'}];
+const WORDS=[
+ ['chromatography','🌈','A way to separate the colours (dyes) in an ink.','色谱法','크로마토그래피','cromatografía'],
+ ['dye','🎨','A coloured chemical. Inks are often a mix of dyes.','染料','염료','tinte'],
+ ['solvent','💧','The liquid that carries the dyes up the paper (water).','溶剂','용매','disolvente'],
+ ['baseline','✏️','The PENCIL line where you put the ink dot.','基线','기준선','línea base'],
+ ['soluble','✅','Can dissolve.','可溶的','녹는','soluble'],
+ ['insoluble','❌','Cannot dissolve.','不溶的','녹지 않는','insoluble'],
+ ['mixture','🥣','Two or more things mixed together.','混合物','혼합물','mezcla'],
+ ['magnetic','🧲','Pulled by a magnet. Iron is magnetic.','有磁性的','자성의','magnético'],
+ ['filter','🧻','Paper with tiny holes. Solids stay, liquid goes through.','过滤器','필터','filtro'],
+ ['residue','🟤','The solid left in the filter paper.','残渣','잔여물','residuo'],
+ ['filtrate','🫗','The liquid that goes through the filter.','滤液','여과액','filtrado'],
+ ['evaporate','☁️','Heat a liquid so it turns into gas.','蒸发','증발하다','evaporar'],
+ ['crystals','💎','Solid shapes left when water evaporates.','晶体','결정','cristales'],
+ ['evidence','🔍','Facts that help you find the truth.','证据','증거','evidencia'],
+ ['suspect','🕵️','A person who might have done it.','嫌疑人','용의자','sospechoso']
+];
+const DEF=()=>({name:'Choco Detective',solved:0,stars:0,lang:'',C:null});
+let S=DEF(),tab='case',cs={sample:null,base:'pencil',level:'low',run:null},mud=null;
+const KEY='zoffeeChocoDetective1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function newCase(){
+ const ids=shuf([0,1,2,3,4]),c=ids[0],[d1,d2,d3,o]=ids.slice(1);
+ const dk=Object.keys(DYES),inks=[],sw=[];
+ const combo=(n,used)=>{let k;do{k=shuf(dk).slice(0,n).sort().join(',')}while(used.includes(k));used.push(k);return k.split(',')};
+ const iu=[],su=[];for(let i=0;i<3;i++)inks.push(combo(3,iu));for(let i=0;i<3;i++)sw.push(combo(2+(i%2),su));
+ const places=shuf(Object.keys(PLACES)).slice(0,3);
+ const pen={},swt={},pl={};pen[c]=pen[d1]=0;swt[c]=swt[d2]=0;pl[c]=pl[d3]=0;
+ ids.forEach(i=>{if(pen[i]==null)pen[i]=1+Math.floor(Math.random()*2);if(swt[i]==null)swt[i]=1+Math.floor(Math.random()*2);if(pl[i]==null)pl[i]=1+Math.floor(Math.random()*2)});
+ const pm=shuf([0,1,2]),sm=shuf([0,1,2]),lm=shuf([0,1,2]);
+ const sus=PEOPLE.map((p,i)=>({...p,pen:pm[pen[i]],sw:sm[swt[i]],pl:places[lm[pl[i]]]}));
+ S.C={culprit:c,sus,inks,sw,places,note:pm[0],sweet:sm[0],mud:places[lm[0]],strips:[],clue:{},out:{},mist:0,tries:0};
+ cs={sample:null,base:'pencil',level:'low',run:null};mud=null;save()}
+const C=()=>S.C;
+function renderTop(){$('#brand').textContent=S.name;$('#sC').textContent=`🔍 Clues ${C()?Object.keys(C().clue).length:0}/3`;$('#sS').textContent=`🏅 Cases solved: ${S.solved}`}
+const NAV=[['case','📁','Case','#ffcf7a'],['ink','🖊️','Ink test','#9fd0ff'],['sweet','🍬','Sweet test','#ffb3d9'],['mud','👟','Mud test','#c8f7a8'],['accuse','🕵️','Accuse','#ffd0a8'],['words','📖','Words','#e9dcff']];
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,n,c])=>`<button data-t="${k}" class="${tab===k?'on':''}" style="background:${c}"><span>${i}</span>${n}${C()&&C().clue[k]?' ✅':''}</button>`).join('')}
+function helpText(){
+ if(tab==='case')return['📁','Read about the suspects. Then test the evidence!'];
+ if(tab==='ink'||tab==='sweet'){if(!cs.sample)return['👆','Choose a sample to test.'];return['🧪','Draw the baseline in PENCIL. Keep the water BELOW the line. Then press Run.']}
+ if(tab==='mud')return['👟','Use the tools to find what is in the mud. Think about the right ORDER!'];
+ if(tab==='accuse')return['🕵️','Who has ALL three clues? Choose carefully!'];
+ return['📖','Learn the key words. Press 🔊 to listen.'];
+}
+function updHelp(){const[i,t]=helpText();$('#help .hi').textContent=i;$('#htx').textContent=t}
+$('#hsay').onclick=()=>say($('#htx').textContent);
+function show(t){tab=t;renderTop();renderNav();$('#main').innerHTML=V[t]();if(I[t])I[t]();updHelp()}
+const V={},I={};
+
+/* ---------- CASE ---------- */
+const CLUES=[['ink','📝','The note','A note was left: "The golden bar is MINE!" Which PEN wrote it?','pen',i=>PENS[i]],['sweet','🍬','The sweets','Coloured chocolate sweets were dropped. Which BRAND are they?','sw',i=>SWEETS[i]],['mud','👟','The footprint','Muddy footprints by the case. WHERE did the mud come from?','pl',k=>PLACES[k].i+' '+PLACES[k].n]];
+V.case=()=>{const c=C();return `<div class="vh"><h2>📁 The Golden Chocolate Mystery</h2><p>Case #${S.solved+1}</p></div>
+ <div class="card fb tip" style="font-size:16px;margin-bottom:10px">🏆 The <b>Golden Chocolate Bar</b> was stolen from the NIS Chocolate Fair! Five people were near it. Use <b>separation science</b> to find the thief.</div>
+ <div class="clues">${CLUES.map(([k,i,n,d,f,lab])=>`<div class="card cl ${c.clue[k]?'done':''}"><h3>${i} ${n} ${c.clue[k]?'✅':''}</h3><p style="margin:0;font-size:13.5px">${d}</p>${c.clue[k]?`<b class="f">➡️ ${lab(k==='ink'?c.note:k==='sweet'?c.sweet:c.mud)}</b>`:`<button class="btn" data-go="${k}" style="background:var(--yel)">🔍 Investigate</button>`}</div>`).join('')}</div>
+ <div class="sus">${c.sus.map((s,i)=>`<div class="card su ${c.out[i]?'out':''}"><div class="em">${s.i}</div><h3>${s.n}</h3><div class="small" style="text-align:center">${s.job}</div>
+  <div class="at">🖊️ Pen: <b>${PENS[s.pen]}</b></div><div class="at">🍬 Sweets: <b>${SWEETS[s.sw]}</b></div><div class="at">📍 Today in: <b>${PLACES[s.pl].i} ${PLACES[s.pl].n}</b></div>
+  <button class="btn" data-x="${i}" style="font-size:12.5px;padding:4px">${c.out[i]?'↩ Put back':'❌ Cross out'}</button></div>`).join('')}</div>
+ <div class="card sci"><p>🧠 Detective tip: each clue matches <b>TWO</b> suspects. Only the thief matches <b>ALL THREE</b>.</p></div>`};
+I.case=()=>{$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$$('[data-x]').forEach(b=>b.onclick=()=>{const c=C(),i=+b.dataset.x;c.out[i]=!c.out[i];save();show('case')})};
+
+/* ---------- CHROMATOGRAPHY ---------- */
+function samples(kind){const c=C();return kind==='ink'?[{k:'ev',n:'📝 The note',d:c.inks[0],ev:1}].concat(PENS.map((p,i)=>({k:'p'+i,n:'🖊️ '+p,d:c.inks[c.sus.find(s=>s.pen===i)?0:0]&&inkOf(i)}))):[{k:'ev',n:'🍬 Crime-scene sweet',d:c.sw[0],ev:1}].concat(SWEETS.map((p,i)=>({k:'s'+i,n:'🍬 '+p,d:swOf(i)})))}
+function inkOf(brand){const c=C();const idx=[c.note].concat([0,1,2].filter(x=>x!==c.note));return c.inks[idx.indexOf(brand)]}
+function swOf(brand){const c=C();const idx=[c.sweet].concat([0,1,2].filter(x=>x!==c.sweet));return c.sw[idx.indexOf(brand)]}
+V.ink=()=>chromHTML('ink');V.sweet=()=>chromHTML('sweet');
+function chromHTML(kind){const c=C(),sm=samples(kind),strips=c.strips.filter(s=>s.kind===kind),opts=kind==='ink'?PENS:SWEETS;
+ return `<div class="vh"><h2>${kind==='ink'?'🖊️ Ink test':'🍬 Sweet test'}: chromatography</h2><p>Separate the dyes. Then compare!</p></div>
+ <div class="chrom"><section class="card"><h3>1️⃣ Choose a sample</h3><div class="pick" id="smp">${sm.map(s=>`<button data-v="${s.k}" class="${cs.sample===s.k?'on':''}">${s.n}</button>`).join('')}</div>
+  <h3 style="margin-top:10px">2️⃣ Draw the baseline with…</h3><div class="seg" id="base"><button data-v="pencil" class="${cs.base==='pencil'?'on':''}">✏️ Pencil</button><button data-v="pen" class="${cs.base==='pen'?'on':''}">🖊️ Pen</button></div>
+  <h3 style="margin-top:10px">3️⃣ Water level</h3><div class="seg" id="lev"><button data-v="low" class="${cs.level==='low'?'on':''}">⬇️ Below the line</button><button data-v="high" class="${cs.level==='high'?'on':''}">⬆️ Above the line</button></div>
+  <button class="btn" id="run" style="width:100%;margin-top:12px;background:var(--tq);color:#fff;font:700 20px Fredoka" ${cs.sample?'':'disabled'}>▶ Run the test</button>
+  <div class="card sci" style="font-size:13px"><p>💧 The water climbs up the paper. It carries each dye a different distance.</p><p>🌈 Same dyes = same pattern = same ink!</p></div></section>
+ <section class="card" style="text-align:center"><canvas id="strip"></canvas><div class="small" id="smsg">Paper strip in a beaker</div></section>
+ <section class="card"><h3>🧾 Evidence board</h3><p class="small" style="margin:2px 0 6px">Your finished strips. Compare the crime-scene strip with the others.</p><div class="board" id="board">${strips.length?strips.map((s,i)=>`<div class="bs ${s.ev?'ev':''}"><canvas data-bs="${c.strips.indexOf(s)}"></canvas>${esc(s.n)}</div>`).join(''):'<p class="small">No strips yet.</p>'}</div>
+  ${c.clue[kind]?`<div class="fb good" style="margin-top:10px">✅ Solved: it is <b>${opts[kind==='ink'?c.note:c.sweet]}</b>!</div>`:`<h3 style="margin-top:10px">❓ Which one matches the crime scene?</h3><div class="pick" id="match">${opts.map((o,i)=>`<button data-v="${i}">${o}</button>`).join('')}</div>`}</section></div>`}
+function drawStrip(cv,st,prog,big){const r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);
+ const px=W*.18,pw=W*.64,top=H*.05,bot=H*.95,base=bot-H*.17,wl=st.level==='high'?base-H*.06:bot-H*.08,front=wl-(wl-top-H*.06)*prog;
+ if(big){c.strokeStyle='#3b1f14';c.lineWidth=3;c.strokeRect(W*.06,H*.45,W*.88,H*.53)}
+ c.fillStyle='#fffdf6';c.fillRect(px,top,pw,bot-top);c.strokeStyle='#3b1f14';c.lineWidth=2;c.strokeRect(px,top,pw,bot-top);
+ c.fillStyle='rgba(124,198,255,.35)';c.fillRect(px,front,pw,bot-front);
+ if(big){c.fillStyle='rgba(58,134,255,.45)';c.fillRect(W*.06+2,wl,W*.88-4,H*.98-wl)}
+ c.strokeStyle=st.base==='pen'?'#222':'#888';c.lineWidth=st.base==='pen'?3:1.5;c.setLineDash(st.base==='pen'?[]:[4,3]);c.beginPath();c.moveTo(px+4,base);c.lineTo(px+pw-4,base);c.stroke();c.setLineDash([]);
+ const cx=px+pw/2,trav=Math.max(0,base-front);
+ if(st.level==='high'){const a=Math.max(0,1-prog*1.5);st.d.forEach((k,j)=>{c.fillStyle=DYES[k].c;c.globalAlpha=a;c.beginPath();c.arc(cx-6+j*6,base,6,0,7);c.fill()});c.globalAlpha=1;
+  if(big){c.fillStyle=`rgba(90,40,90,${.25*prog})`;c.fillRect(W*.06+2,wl,W*.88-4,H*.98-wl)}}
+ else st.d.forEach(k=>{const D=DYES[k],y=base-trav*D.rf,sp=3+trav*.04;c.fillStyle=D.c;c.globalAlpha=.85;c.beginPath();c.ellipse(cx,y,7+sp*.3,5+sp,0,0,7);c.fill();c.globalAlpha=1});
+ if(st.base==='pen'&&prog>.2){['#3a86ff','#7b3fe4'].forEach((col,j)=>{c.fillStyle=col;c.globalAlpha=.5;c.fillRect(px+3,base-trav*(j?.2:.35)-3,pw-6,6);c.globalAlpha=1})}
+ if(!st.level||st.level==='low'){if(prog<1){}else{c.strokeStyle='#ff4f8b';c.setLineDash([3,3]);c.beginPath();c.moveTo(px,front);c.lineTo(px+pw,front);c.stroke();c.setLineDash([])}}}
+function chromInit(kind){const c=C();
+ $('#smp').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs.sample=b.dataset.v;show(kind)};
+ $('#base').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs.base=b.dataset.v;show(kind)};
+ $('#lev').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs.level=b.dataset.v;show(kind)};
+ const sm=samples(kind),cur=sm.find(s=>s.k===cs.sample),cv=$('#strip');
+ const st={d:cur?cur.d:[],base:cs.base,level:cs.level};drawStrip(cv,cur?st:{d:[],base:cs.base,level:cs.level},0,1);
+ $$('[data-bs]').forEach(x=>{const s=c.strips[+x.dataset.bs];drawStrip(x,s,1,0)});
+ $('#run').onclick=()=>{if(!cur)return;$('#run').disabled=true;let t0=performance.now();
+  const anim=ts=>{const p=Math.min(1,(ts-t0)/4500);drawStrip(cv,st,p,1);if(p<1&&tab===kind)requestAnimationFrame(anim);else if(tab===kind)fin()};requestAnimationFrame(anim);
+  const fin=()=>{const m=$('#smsg');
+   if(st.level==='high'){c.mist++;save();m.innerHTML='❌ The water was ABOVE the line. The dyes dissolved into the water! Try again.';toast('❌ Water too high! Keep it BELOW the baseline.');$('#run').disabled=false;return}
+   if(st.base==='pen'){c.mist++;save();m.innerHTML='❌ The pen line ALSO separated! Its dyes mixed with the sample. Use a PENCIL (graphite does not dissolve).';toast('❌ Use a pencil for the baseline!');$('#run').disabled=false;return}
+   c.strips=c.strips.filter(s=>!(s.kind===kind&&s.k===cur.k));c.strips.push({kind,k:cur.k,n:cur.n.replace(/^\S+\s/,''),d:cur.d,base:'pencil',level:'low',ev:!!cur.ev});save();
+   m.innerHTML='✅ Great strip! It is on the evidence board.';toast(`✅ ${cur.n}: ${cur.d.length} dyes separated!`);setTimeout(()=>show(kind),900)}};
+ if($('#match'))$('#match').onclick=e=>{const b=e.target.closest('button');if(!b)return;const have=c.strips.filter(s=>s.kind===kind);
+  if(!have.some(s=>s.ev))return toast('🔍 First test the crime-scene sample!');if(have.length<2)return toast('🔍 Test some other samples to compare!');
+  const ans=kind==='ink'?c.note:c.sweet;if(+b.dataset.v===ans){c.clue[kind]=1;save();confetti();const two=c.sus.filter(s=>(kind==='ink'?s.pen:s.sw)===ans).map(s=>s.i+' '+s.n).join(' and ');
+   modal(`<h2>✅ Clue found!</h2><p class="f" style="font-size:19px">The ${kind==='ink'?'note was written with a <b>'+PENS[ans]+'</b> pen':'sweets are <b>'+SWEETS[ans]+'</b>'}.</p><div class="fb good">🌈 Same dyes, same heights = same ${kind==='ink'?'ink':'sweets'}!</div><div class="fb tip">🕵️ Suspects who match: <b>${two}</b></div><button class="btn" id="ok" style="width:100%;background:var(--tq);color:#fff;font:700 20px Fredoka">📁 Back to the case</button>`);$('#ok').onclick=()=>{closeModal();show('case')}}
+  else{c.mist++;save();toast('❌ Not a match. Compare the colours AND their heights.')}}}
+I.ink=()=>chromInit('ink');I.sweet=()=>chromInit('sweet');
+
+/* ---------- MUD ---------- */
+function newMud(){const mix=PLACES[C().mud].mix;mud={mix,wet:false,filtered:false,evap:false,magnet:false,look:false,found:[],log:[]}}
+V.mud=()=>{const c=C();if(!mud)newMud();const m=mud;
+ const res=m.filtered?m.mix.filter(x=>x==='sand'||x==='cocoa'):[],sol=m.mix.filter(x=>x==='salt'||x==='sugar');
+ return `<div class="vh"><h2>👟 Mud test: separate the mixture</h2><p>What is in the mud from the footprint?</p></div>
+ <div class="mud"><div><div class="bench">
+  <div class="vessel"><div class="v">${m.wet?'🥣':'🫙'}</div>${m.wet?(m.filtered?'Beaker (empty)':'Muddy water'):'Dry mud sample'}</div>
+  ${m.magnet?`<div class="vessel"><div class="v">🧲</div>${m.mix.includes('iron')?'Iron filings stuck! ✨':'Nothing stuck'}</div>`:''}
+  ${m.filtered?`<div class="vessel"><div class="v">🧻</div>Filter paper:<br><b>${res.length?res.map(x=>SUB[x].i).join(' '):'nothing'}</b> ${m.look&&res.length?'<br>'+res.map(x=>SUB[x].n).join(' + '):''}</div><div class="vessel"><div class="v">🫗</div>Filtrate:<br><b>${sol.length?'clear solution':'just water'}</b></div>`:''}
+  ${m.evap?`<div class="vessel"><div class="v">${m.mix.includes('salt')?'🧂':m.mix.includes('sugar')?'🍯':'🔥'}</div>${m.mix.includes('salt')?'White cube crystals!':m.mix.includes('sugar')?'Brown, sticky caramel!':'Nothing left'}</div>`:''}
+ </div>
+ <div class="tools"><button class="btn" data-t="magnet">🧲 Use a magnet</button><button class="btn" data-t="water">💧 Add water & stir</button><button class="btn" data-t="filter">🧻 Filter</button><button class="btn" data-t="evap">🔥 Evaporate the filtrate</button><button class="btn" data-t="look">🔍 Look at the residue</button><button class="btn" data-t="reset" style="background:#ffe0e0">↺ New sample</button></div></div>
+ <div><div class="card" style="padding:10px"><h3>🔎 Found so far</h3><div class="found">${m.found.length?m.found.map(x=>`<span>${SUB[x].i} ${SUB[x].n}</span>`).join(''):'<span style="background:#fff">nothing yet</span>'}</div>
+  <h3 style="margin-top:8px">📝 Lab notes</h3><div class="log">${m.log.map(l=>`<div class="fb ${l[0]}">${l[1]}</div>`).join('')||'<p class="small">Choose a tool.</p>'}</div></div>
+  ${c.clue.mud?`<div class="fb good">✅ The mud is from the <b>${PLACES[c.mud].i} ${PLACES[c.mud].n}</b>!</div>`:`<div class="card" style="padding:10px;margin-top:8px"><h3>❓ Where is the mud from?</h3><div class="places" id="plc">${c.places.map(k=>`<button data-v="${k}"><span>${PLACES[k].i}</span>${PLACES[k].n}<div class="small">${PLACES[k].mix.map(x=>SUB[x].i+' '+SUB[x].n).join(' + ')}</div></button>`).join('')}</div></div>`}</div></div>`};
+I.mud=()=>{const c=C();
+ $$('.tools [data-t]').forEach(b=>b.onclick=()=>{const m=mud,t=b.dataset.t,L=(k,s)=>m.log.unshift([k,s]),add=x=>{if(!m.found.includes(x))m.found.push(x)};
+  if(t==='reset'){newMud();return show('mud')}
+  if(t==='magnet'){if(m.wet){L('tip','💡 Use the magnet on the DRY sample first. It is easier!')}m.magnet=true;if(m.mix.includes('iron')){add('iron');L('good','🧲 Iron filings stick to the magnet. Iron is MAGNETIC!')}else L('tip','🧲 Nothing sticks. No iron in this mud.')}
+  if(t==='water'){if(m.wet)L('tip','💧 Already added.');else{m.wet=true;L('good','💧 Water added and stirred. Soluble things DISSOLVE. Insoluble things do not.')}}
+  if(t==='filter'){if(!m.wet){c.mist++;L('bad','❌ Dry powder just sits in the filter. Add water first!')}else if(m.filtered)L('tip','🧻 Already filtered.');else{m.filtered=true;const res=m.mix.filter(x=>x==='sand'||x==='cocoa');L('good',res.length?'🧻 Something stayed in the filter paper (residue). Look at it with 🔍!':'🧻 Nothing stayed in the filter.')}}
+  if(t==='look'){if(!m.filtered){c.mist++;L('bad','❌ Filter first to get the residue.')}else{m.look=true;m.mix.filter(x=>x==='sand'||x==='cocoa').forEach(x=>{add(x);L('good',x==='sand'?'🔍 Tiny rocky grains: SAND. Sand is insoluble.':'🔍 Fine brown powder that smells of chocolate: COCOA. It does not dissolve.')})}}
+  if(t==='evap'){if(!m.filtered){c.mist++;L('bad','❌ Filter first! The solids are still mixed in.')}else{m.evap=true;if(m.mix.includes('salt')){add('salt');L('good','🔥 The water EVAPORATED. White cube CRYSTALS are left: SALT!')}else if(m.mix.includes('sugar')){add('sugar');L('good','🔥 The water evaporated. The sugar melted into brown CARAMEL: SUGAR!')}else L('tip','🔥 Nothing was dissolved in the water.')}}
+  save();show('mud')});
+ if($('#plc'))$('#plc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=mud;
+  if(m.found.length<2)return toast('🔍 Find what is in the mud first! (Find 2 things.)');
+  if(b.dataset.v===c.mud){c.clue.mud=1;save();confetti();const two=c.sus.filter(s=>s.pl===c.mud).map(s=>s.i+' '+s.n).join(' and ');
+   modal(`<h2>✅ Clue found!</h2><p class="f" style="font-size:19px">The mud has ${m.found.map(x=>SUB[x].i+' '+SUB[x].n).join(' and ')}. It is from the <b>${PLACES[c.mud].i} ${PLACES[c.mud].n}</b>.</p><div class="fb tip">🕵️ Suspects who were there: <b>${two}</b></div><button class="btn" id="ok" style="width:100%;background:var(--tq);color:#fff;font:700 20px Fredoka">📁 Back to the case</button>`);$('#ok').onclick=()=>{closeModal();show('case')}}
+  else{c.mist++;save();toast('❌ That place has different things in its mud.')}}};
+
+/* ---------- ACCUSE ---------- */
+V.accuse=()=>{const c=C(),n=Object.keys(c.clue).length;return `<div class="vh"><h2>🕵️ Who stole the Golden Chocolate Bar?</h2><p>Clues found: ${n}/3</p></div>
+ ${n<3?'<div class="fb tip" style="font-size:16px">💡 Find all 3 clues first. Only the thief matches ALL of them.</div>':''}
+ <div class="sus">${c.sus.map((s,i)=>{const mk=[c.clue.ink?(s.pen===c.note?'✅':'❌'):'❓',c.clue.sweet?(s.sw===c.sweet?'✅':'❌'):'❓',c.clue.mud?(s.pl===c.mud?'✅':'❌'):'❓'];return `<div class="card su"><div class="em">${s.i}</div><h3>${s.n}</h3><div class="at">🖊️ ${PENS[s.pen]} ${mk[0]}</div><div class="at">🍬 ${SWEETS[s.sw]} ${mk[1]}</div><div class="at">📍 ${PLACES[s.pl].i} ${PLACES[s.pl].n} ${mk[2]}</div><button class="btn" data-acc="${i}" style="background:var(--pink);color:#fff">👉 It was ${s.n}!</button></div>`}).join('')}</div>`};
+I.accuse=()=>$$('[data-acc]').forEach(b=>b.onclick=()=>{const c=C(),i=+b.dataset.acc,s=c.sus[i];c.tries++;
+ if(i===c.culprit){const st=Math.max(1,3-Math.floor(c.mist/2)-(c.tries-1));S.solved++;S.stars+=st;save();confetti();
+  modal(`<h2>🎉 Case closed!</h2><div style="text-align:center;font-size:60px">${s.i}🍫</div><p class="f" style="font-size:20px;text-align:center"><b>${s.n}</b> stole the Golden Chocolate Bar!</p><div style="font-size:42px;color:#e6a700;text-align:center">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+  <div class="fb good">🌈 <b>Chromatography</b> showed the ink was ${PENS[c.note]} and the sweets were ${SWEETS[c.sweet]}.</div><div class="fb good">🧲💧🧻🔥 <b>Magnet, dissolving, filtering and evaporating</b> showed the mud came from the ${PLACES[c.mud].n}.</div><div class="fb tip">Mistakes: ${c.mist} · Wrong accusations: ${c.tries-1}</div>
+  <button class="btn" id="nc" style="width:100%;background:var(--tq);color:#fff;font:700 20px Fredoka">🔍 New case (new thief!)</button>`);$('#nc').onclick=()=>{closeModal();newCase();show('case')}}
+ else{const why=[];if(c.clue.ink&&s.pen!==c.note)why.push('their pen ink does not match the note');if(c.clue.sweet&&s.sw!==c.sweet)why.push('they eat different sweets');if(c.clue.mud&&s.pl!==c.mud)why.push('they were not in the '+PLACES[c.mud].n);save();
+  modal(`<h2>❌ Not ${s.n}!</h2><p class="f" style="font-size:18px">${s.i} ${s.n} says: "It wasn't me!"</p><div class="fb bad">${why.length?'The evidence shows '+why.join(', and ')+'.':'You do not have enough evidence. Find more clues!'}</div><button class="btn" id="ok" style="width:100%">OK</button>`);$('#ok').onclick=closeModal}});
+V.words=()=>wordsHTML(WORDS,S.lang);I.words=()=>wordsInit(WORDS,l=>{S.lang=l;save();show('words')});
+
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+$('#logo').onclick=()=>start(1);
+function start(fresh){const saved=!fresh&&load();
+ modal(`<h2>🕵️ Choco Detective</h2><p style="margin:0;font-size:18px">The Golden Chocolate Bar is gone! Use SCIENCE to catch the thief.</p>
+ <div class="stp"><div style="background:#fff1b8"><span>📁</span><b>1.</b> Meet the suspects</div><div style="background:#d6e6ff"><span>🌈</span><b>2.</b> Chromatography</div><div style="background:#c9f7d6"><span>👟</span><b>3.</b> Separate the mud</div><div style="background:#ffe0ee"><span>👉</span><b>4.</b> Catch the thief</div></div>
+ <div style="font-weight:900;margin:6px 0 3px">✏️ Detective name</div><div class="namebox"><input id="fn" maxlength="24" value="${esc(saved?saved.name:S.name)}" aria-label="Detective name"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved&&saved.C?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue the case</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new case'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div>`);
+ const nm=()=>$('#fn').value.trim()||'Choco Detective';
+ if($('#cont'))$('#cont').onclick=()=>{S=saved;S.name=nm();done()};
+ $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{const s=saved||S;S=DEF();S.name=nm();S.solved=s.solved||0;S.stars=s.stars||0;newCase()}done()};
+ if($('#cx'))$('#cx').onclick=closeModal;
+ function done(){closeModal();if(!S.C)newCase();save();show('case')}}
+fitZoom();if(!S.C)newCase();show('case');start(false);
+}
+</script>
+</body>
+</html>

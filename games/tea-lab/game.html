@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/tea-lab/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tea Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#9be7c4;--bg2:#8ddfb9;--bgA:#ffe066;--bgB:#ffb3d9;--mk:#8bd346}
+:root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:var(--bg1) radial-gradient(circle at 8% 12%,var(--bgA) 0 10%,transparent 11%),radial-gradient(circle at 94% 88%,var(--bgB) 0 13%,transparent 14%),repeating-linear-gradient(45deg,var(--bg1) 0 22px,var(--bg2) 22px 44px)}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.btn{border:var(--ln);border-radius:14px;padding:8px 14px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:900;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:12.5px;opacity:.85}
+.badge{display:inline-block;padding:1px 8px;border:2px solid var(--ink);border-radius:99px;font:600 13px Fredoka;background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:calc(100vh / var(--z,1));zoom:var(--z,1);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left}
+.logo .mk{width:46px;height:46px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font-size:24px;background:var(--mk,#ffd23f)}
+.logo h1{font-size:24px}.logo small{display:block;font:800 12px Nunito;opacity:.7}
+.stat{display:flex;align-items:center;gap:6px;padding:6px 12px;border:var(--ln);border-radius:999px;font:700 17px Fredoka;white-space:nowrap}
+#help{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:#fff36b;font:600 20px Fredoka}
+#help .hi{font-size:28px;animation:wig 1.6s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+#htx{flex:1}
+.say{border:2.5px solid var(--ink);border-radius:50%;width:40px;height:40px;background:#fff;font-size:18px;flex:none;padding:0;box-shadow:0 2px 0 var(--ink)}
+.say.sm{width:30px;height:30px;font-size:14px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;min-height:0}
+#nav{display:flex;flex-direction:column;gap:8px}
+#nav button{flex:1;max-height:96px;border:var(--ln);border-radius:16px;box-shadow:var(--sh);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button span{font-size:26px}#nav button.on{transform:translateX(6px);outline:4px solid #fff}#nav button[disabled]{opacity:.5}
+#main{padding:12px;overflow:auto;min-height:0;background:var(--cream)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vh h2{font-size:28px}.vh p{margin:0;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ut{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:10px;align-items:center}.ut .ic{font-size:36px;grid-row:span 2;text-align:center}.ut h3{font-size:17px}.ut p{margin:0;font-size:13px}.ut .btn{grid-column:1/-1;padding:5px}
+.owned{background:#c9f7d6!important}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal{display:flex;align-items:center;gap:12px;padding:7px 12px;border:var(--ln);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.goal .ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:16px;flex:none}
+.goal.done{background:#c9f7d6}.goal.done .ck{background:var(--tq);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.wd{padding:8px;display:flex;flex-direction:column;gap:3px}
+.lang{display:flex;gap:6px;margin-bottom:8px;max-width:520px}.lang button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px;font-weight:900}.lang button.on{background:var(--org);color:#fff}
+.sci{background:#e7f6ff!important;padding:10px 12px!important;margin-top:10px}.sci p{margin:5px 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px 6px;font-weight:900;min-height:36px;white-space:nowrap}.seg button.on{background:var(--org);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.seg button.lock{background:#eee;color:#888;border-style:dashed}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:8px 0 3px;font-weight:900;font-size:13.5px}.lbl b{font:600 14px Fredoka;background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+input[type=range]{width:100%;height:16px;-webkit-appearance:none;appearance:none;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#7cc6ff,#ffd23f,#ff4f8b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.track{height:14px;border:2px solid var(--ink);border-radius:99px;background:#f2ece4;overflow:hidden}.track div{height:100%;border-radius:99px;transition:width .3s}
+.mrow{display:grid;grid-template-columns:100px 1fr 40px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.ring{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;margin:6px auto}
+.ring div{width:78px;height:78px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:700 26px Fredoka}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;margin:4px 0;background:#fff;font-size:14px;text-align:left}
+.fb.good{background:#e1ffe8}.fb.bad{background:#ffe0e0}.fb.tip{background:#fff8d6}
+.ov{position:fixed;inset:0;background:rgba(59,31,20,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.modal{zoom:var(--z,1);width:min(740px,100%);max-height:calc(94vh / var(--z,1));overflow:auto;padding:18px;background:var(--cream)}
+.modal h2{font-size:32px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stp div{border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}.stp span{display:block;font-size:30px}
+.namebox{display:flex;gap:6px}.namebox input{flex:1;font:700 16px Nunito;border:2.5px solid var(--ink);border-radius:11px;padding:6px 10px;min-height:40px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:600 17px Fredoka;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:759px){body{overflow:auto}#app{height:auto!important;min-height:100vh;zoom:1!important}.modal{zoom:1!important}#mid{grid-template-columns:1fr}#nav{flex-direction:row;flex-wrap:wrap}#nav button{min-width:80px;min-height:64px}.goals{grid-template-columns:1fr}}
+
+.lab{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:10px;height:100%}
+.lab>section{padding:10px 12px;overflow:auto}
+.lab h3{font-size:18px}
+.cupw{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#e7f6ff,#fff7e6)!important}
+#cup{width:100%;flex:1;min-height:300px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#go{background:var(--tq);color:#fff;font:700 20px Fredoka;padding:8px 22px}
+#take{background:var(--org);color:#fff;font:700 18px Fredoka}
+.clock{font:700 30px Fredoka;text-align:center}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);flex:none}
+.taste{display:flex;align-items:center;gap:10px;margin:6px 0}
+#graph{width:100%;height:170px;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.tog{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:6px 10px;width:100%;font-weight:900;margin-top:6px}
+.tog.on{background:var(--yel)}
+.mis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mi{padding:10px 12px;display:flex;flex-direction:column;gap:4px}.mi.done{background:#e1ffe8}.mi h3{font-size:17px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.tbl th,.tbl td{border:2px solid var(--ink);padding:4px 6px;text-align:center}.tbl th{background:var(--yel)}
+#plot{width:100%;height:260px;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.pred{padding:10px 12px;margin-bottom:10px;background:#fff1b8!important}
+@media (max-width:759px){.lab{grid-template-columns:1fr;height:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top" class="card">
+  <button class="logo" id="logo"><div class="mk">🍵</div><div><h1 id="brand">Tea Lab</h1><small>✏️ Change name</small></div></button>
+  <div class="stat" id="sB" style="background:#d6e6ff"></div><div class="stat" id="sM" style="background:#fff1b8"></div>
+ </header>
+ <div id="help" class="card"><span class="hi">👉</span><span id="htx"></span><button class="say" id="hsay" aria-label="Read aloud">🔊</button></div>
+ <div id="mid"><nav id="nav"></nav><main id="main" class="card"></main></div>
+</div>
+<div id="toast"></div><div id="ovl"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const $m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)_nt()}
+function _nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();_nt()},320)},2400)}
+function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346','#8b5cf6'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
+const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
+function wordsHTML(W,lang){const li={zh:3,ko:4,es:5}[lang||''];return `<div class="vh"><h2>📖 Key words</h2><p>Press 🔊 to listen.</p></div><div class="lang" id="lang">${LANGS.map(([k,n])=>`<button data-lg="${k}" class="${(lang||'')===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="wgrid">${W.map((w,i)=>`<div class="card wd"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">${w[1]}</span><div style="flex:1"><h3>${w[0]}</h3>${li?`<div class="f" style="font-size:17px;color:#d6127e">${w[li]}</div>`:''}</div><button class="say sm" data-w="${i}" aria-label="Listen">🔊</button></div><p style="margin:0;font-size:13px">${w[2]}</p></div>`).join('')}</div>`}
+function wordsInit(W,setLang){$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.lg)};$$('[data-w]').forEach(b=>b.onclick=()=>{const w=W[+b.dataset.w];say(w[0]+'. '+w[2])})}
+function fitZoom(after){const f=()=>{const w=innerWidth,h=innerHeight;const z=w<760?1:Math.max(.5,Math.min(1.2,w/1360,h/760));document.documentElement.style.setProperty('--z',z);if(after)after()};addEventListener('resize',f);f()}
+function modal(html){$('#ovl').innerHTML=`<div class="ov"><div class="card modal">${html}</div></div>`}
+const closeModal=()=>$('#ovl').innerHTML='';
+
+const TEA={green:{n:'🍵 Green',col:[78,60],str:.85,thr:80,bf:1,best:'75–85°C'},black:{n:'🫖 Black',col:[22,70],str:1,thr:92,bf:.9,best:'90–100°C'},herbal:{n:'🌼 Herbal',col:[8,70],str:.8,thr:999,bf:0,best:'95–100°C'}};
+const LEAF={bag:{n:'🛍️ Tea bag',f:1},loose:{n:'🍃 Loose leaves',f:.45}};
+const SPD=[1,5,30];
+const MIS=[
+ {k:'first',n:'Your first cup ☕',d:'Brew any tea. Then take it out.',ok:r=>r.str>=20},
+ {k:'hot',n:'Hot water test 🔥',d:'Use water 85°C or hotter. Reach strength 40.',ok:r=>r.T>=85&&r.t40!=null},
+ {k:'cold',n:'Cold water test ❄️',d:'Use water 40°C or colder. Reach strength 40. Compare the times!',ok:r=>r.T<=40&&r.t40!=null},
+ {k:'stir',n:'Stir it! 🥄',d:'Turn stirring ON. Reach strength 40.',ok:r=>r.stir&&r.t40!=null},
+ {k:'green',n:'Perfect green tea 🍵',d:'Green tea: strength 55–75, bitterness under 25.',ok:r=>r.type==='green'&&r.str>=55&&r.str<=75&&r.bit<25},
+ {k:'black',n:'Perfect black tea 🫖',d:'Black tea: strength 65–85, bitterness under 30.',ok:r=>r.type==='black'&&r.str>=65&&r.str<=85&&r.bit<30},
+ {k:'loose',n:'Loose leaves + strain 🧺',d:'Loose leaves to strength 50+. Then STRAIN them out.',ok:r=>r.leaf==='loose'&&r.strained&&r.str>=50},
+ {k:'herbal',n:'Herbal tea 🌼',d:'Herbal tea at 95°C or hotter. Strength 60+.',ok:r=>r.type==='herbal'&&r.T>=95&&r.str>=60},
+ {k:'iced',n:'Cold brew tea 🧊',d:'Water 25°C or colder. Reach strength 40. Use ⏩ fast time!',ok:r=>r.T<=25&&r.str>=40}
+];
+const WORDS=[
+ ['diffusion','🌫️','Particles spread out from where there are many to where there are few.','扩散','확산','difusión'],
+ ['particle','⚪','A very, very small piece of something.','粒子','입자','partícula'],
+ ['solute','🍃','The thing that dissolves (tea flavour).','溶质','용질','soluto'],
+ ['solvent','🚰','The liquid that dissolves it (water).','溶剂','용매','disolvente'],
+ ['solution','🍵','Solute + solvent mixed together. Your tea!','溶液','용액','disolución'],
+ ['dissolve','💧','Mix into a liquid and seem to disappear.','溶解','용해되다','disolver'],
+ ['concentration','💪','How much solute is in the liquid. Strong or weak.','浓度','농도','concentración'],
+ ['infuse','⏳','Leave leaves in water so the flavour comes out.','浸泡','우려내다','infusionar'],
+ ['strainer','🧺','A small sieve. It keeps leaves out of the cup.','滤网','거름망','colador'],
+ ['residue','🍂','The solid bits left in the strainer or filter.','残渣','잔여물','residuo'],
+ ['filtrate','🫗','The liquid that goes through.','滤液','여과액','filtrado'],
+ ['tannins','😣','Bitter chemicals in tea leaves. Very hot water pulls them out.','单宁','탄닌','taninos'],
+ ['variable','🎚️','A thing you can change in an experiment.','变量','변수','variable'],
+ ['fair test','⚖️','Change only ONE variable. Keep the others the same.','公平测试','공정한 실험','prueba justa']
+];
+const DEF=()=>({name:'Tea Lab',done:{},log:[],pred:'',lang:'',set:{type:'black',leaf:'bag',T:90,stir:false}});
+let S=DEF(),tab='lab',B=null,spd=0,raf=0;
+const KEY='zoffeeTeaLab1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+const fmtT=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
+const tempWord=T=>T<=25?'❄️ Cold':T<=45?'🌤️ Warm':T<=70?'♨️ Hot':T<=90?'🔥 Very hot':'🌋 Boiling';
+function newBrew(){const s=S.set;B={on:false,t:0,f:0,bit:0,removed:false,strained:false,parts:[],hist:[],t40:null,type:s.type,leaf:s.leaf,T:s.T,stir:s.stir,leaves:Array.from({length:12},()=>({x:rnd(.25,.75),y:rnd(.15,.35),vy:0,a:rnd(0,6)}))}}
+const kRel=()=>.01*Math.exp((B.T-95)/22)*LEAF[B.leaf].f*(B.stir?1.4:1);
+const kTan=()=>{const P=TEA[B.type];return .006*Math.pow(Math.max(0,(B.T-P.thr)/12),1.5)+.0006*Math.max(0,(B.T-60)/40)};
+const strength=()=>B.f*100*TEA[B.type].str;
+const bitter=()=>B.bit*100*TEA[B.type].bf;
+function tasteWord(st,bi){if(st<15)return'💧 Just water';if(bi>45)return'😣 Very bitter!';if(st<35)return'🫗 Weak';if(bi>25)return'😕 A bit bitter';if(st<55)return'🙂 Light';if(st<=85)return'😋 Delicious!';return'💪 Very strong'}
+
+/* ---------- nav/help ---------- */
+const NAV=[['lab','🧪','Lab','#c8f7a8'],['mis','🎯','Missions','#ffcf7a'],['res','📊','Results','#9fd0ff'],['words','📖','Words','#ffd0a8']];
+function renderTop(){$('#brand').textContent=S.name;$('#sB').textContent=`🍵 ${S.log.length} brews`;$('#sM').textContent=`🎯 ${Object.keys(S.done).length}/${MIS.length} missions`}
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,n,c])=>`<button data-t="${k}" class="${tab===k?'on':''}" style="background:${c}" ${B&&B.on?'disabled':''}><span>${i}</span>${n}</button>`).join('')}
+function helpText(){
+ if(tab==='lab'){if(!B||(!B.on&&!B.t))return['👉','Choose the tea, leaves and water heat. Then press ▶ Put tea in.'];if(B.on)return['👀','Watch the particles spread out. This is DIFFUSION!'];if(B.leaf==='loose'&&!B.strained&&B.removed===false)return['🧺','Press 🧺 Strain to take the leaves out.'];return['📊','Check the result. Try again with ONE change!']}
+ if(tab==='mis')return['🎯','Choose a mission. Then go to the 🧪 Lab and brew!'];
+ if(tab==='res')return['📊','Compare your brews. Hotter water = faster?'];
+ return['📖','Learn the key words. Press 🔊 to listen.'];
+}
+function updHelp(){const[i,t]=helpText();$('#help .hi').textContent=i;$('#htx').textContent=t}
+$('#hsay').onclick=()=>say($('#htx').textContent);
+function show(t){tab=t;cancelAnimationFrame(raf);renderTop();renderNav();$('#main').innerHTML=V[t]();if(I[t])I[t]();updHelp()}
+const V={},I={};
+
+/* ---------- LAB ---------- */
+V.lab=()=>{const s=S.set,busy=B&&(B.on||B.t>0);return `<div class="lab">
+ <section class="card"><h3>🧪 Set up</h3>
+  <div class="lbl">🍃 Tea</div><div class="seg" id="sType">${Object.entries(TEA).map(([k,o])=>`<button data-v="${k}" class="${s.type===k?'on':''}" ${busy?'disabled':''}>${o.n}</button>`).join('')}</div>
+  <div class="small" style="margin-top:3px">Best water: ${TEA[s.type].best}</div>
+  <div class="lbl">📦 Leaves</div><div class="seg" id="sLeaf">${Object.entries(LEAF).map(([k,o])=>`<button data-v="${k}" class="${s.leaf===k?'on':''}" ${busy?'disabled':''}>${o.n}</button>`).join('')}</div>
+  <div class="lbl">🌡️ Water heat <b id="tv">${s.T}°C</b></div><input type="range" id="temp" min="20" max="100" step="1" value="${s.T}" ${busy?'disabled':''} aria-label="Water temperature">
+  <div class="small" id="tw" style="text-align:center">${tempWord(s.T)}</div>
+  <button class="tog ${s.stir?'on':''}" id="stir">🥄 Stirring: <b>${s.stir?'ON':'OFF'}</b></button>
+  <div class="lbl">⏩ Time speed</div><div class="seg" id="sSpd">${SPD.map((v,i)=>`<button data-v="${i}" class="${spd===i?'on':''}">×${v}</button>`).join('')}</div>
+  <button class="btn" id="reset" style="width:100%;margin-top:10px">↺ New cup</button>
+  <div class="card sci"><p>🔬 Change <b>ONE</b> thing each time. That is a <b>fair test</b>.</p></div>
+ </section>
+ <section class="card cupw"><canvas id="cup"></canvas>
+  <div class="acts"><button class="btn" id="go">${B&&B.on?'⏸ Pause':B&&B.t?'▶ Continue':'▶ Put tea in'}</button><button class="btn" id="take" ${B&&B.t&&!B.removed?'':'disabled'}>${(B?B.leaf:s.leaf)==='loose'?'🧺 Strain':'✋ Take bag out'}</button></div>
+ </section>
+ <section class="card"><div class="clock" id="clk">0:00</div>
+  <div class="taste"><div class="sw" id="sw"></div><div><b class="f" style="font-size:20px" id="tw2">💧 Just water</b><div class="small" id="tw3"></div></div></div>
+  <div class="mrow"><span>💪 Strength</span><div class="track"><div id="mS" style="width:0;background:#c98a4b"></div></div><b id="vS">0</b></div>
+  <div class="mrow"><span>😣 Bitterness</span><div class="track"><div id="mB" style="width:0;background:#b5304a"></div></div><b id="vB">0</b></div>
+  <canvas id="graph"></canvas><div class="small">📈 <span style="color:#c98a4b">━ strength</span> · <span style="color:#b5304a">━ bitterness</span> · dashed line = 40</div>
+  <div class="card sci" id="note" style="font-size:13px"></div>
+ </section></div>`};
+I.lab=()=>{
+ const set=(k,v)=>{S.set[k]=v;save();if(!B||!B.t)newBrew();show('lab')};
+ $('#sType').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)set('type',b.dataset.v)};
+ $('#sLeaf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)set('leaf',b.dataset.v)};
+ $('#sSpd').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.dataset.v;$$('#sSpd button').forEach(x=>x.classList.toggle('on',x===b))};
+ $('#temp').oninput=e=>{S.set.T=+e.target.value;$('#tv').textContent=S.set.T+'°C';$('#tw').textContent=tempWord(S.set.T);if(!B||!B.t){newBrew();draw()}};
+ $('#temp').onchange=()=>save();
+ $('#stir').onclick=()=>{S.set.stir=!S.set.stir;if(B)B.stir=S.set.stir;save();$('#stir').classList.toggle('on',S.set.stir);$('#stir').innerHTML=`🥄 Stirring: <b>${S.set.stir?'ON':'OFF'}</b>`};
+ $('#reset').onclick=()=>{newBrew();show('lab')};
+ $('#go').onclick=()=>{if(!B||B.removed)newBrew();B.on=!B.on;if(B.on&&B.t===0)toast('🍃 Tea in! Watch the particles spread.');renderNav();$('#go').textContent=B.on?'⏸ Pause':'▶ Continue';$('#take').disabled=false;$$('#sType button,#sLeaf button').forEach(b=>b.disabled=true);$('#temp').disabled=true;updHelp()};
+ $('#take').onclick=finish;
+ if(!B)newBrew();
+ last=performance.now();raf=requestAnimationFrame(loop);
+};
+let last=0;
+function loop(ts){if(tab!=='lab')return;const dt=Math.min(.05,(ts-last)/1000);last=ts;
+ if(B&&B.on&&!B.removed){const sd=dt*10*SPD[spd];B.t+=sd;B.f=1-(1-B.f)*Math.exp(-kRel()*sd);B.bit=1-(1-B.bit)*Math.exp(-kTan()*sd);
+  if(B.t40==null&&strength()>=40){B.t40=B.t;toast(`⏱️ Strength 40 after ${fmtT(B.t)}!`)}
+  if(!B.hist.length||B.t-B.hist[B.hist.length-1][0]>=Math.max(2,B.t/200))B.hist.push([B.t,strength(),bitter()])}
+ if(B)step(dt);draw();updMeters();raf=requestAnimationFrame(loop)}
+function geom(){const cv=$('#cup');const W=cv.clientWidth,H=cv.clientHeight;const cw=Math.min(W*.7,H*.8),x0=(W-cw)/2,y0=H*.12,y1=H*.92;return{W,H,x0,x1:x0+cw,y0,y1,cx:W/2}}
+function src(g){if(B.leaf==='bag')return{x:g.cx+rnd(-16,16),y:g.y0+60+rnd(0,40)};const l=pick(B.leaves);return{x:g.x0+l.x*(g.x1-g.x0),y:g.y0+l.y*(g.y1-g.y0)}}
+function step(dt){const cv=$('#cup');if(!cv)return;const g=geom(),N=Math.round(B.f*320);
+ while(B.parts.length<N){const p=src(g);B.parts.push({x:p.x,y:p.y,tan:Math.random()<B.bit*.6})}
+ if(B.leaf==='loose'&&!B.removed)B.leaves.forEach(l=>{l.y=Math.min(.9,l.y+dt*.04*(B.on?1:0)*Math.min(4,SPD[spd]))});
+ const sig=(.12+B.T/85)*Math.sqrt(Math.min(SPD[spd],8))*(B.on?1:.4),om=(B.stir?1.6:0)*Math.min(3,SPD[spd]);
+ for(const p of B.parts){p.x+=(Math.random()-.5)*sig*2;p.y+=(Math.random()-.5)*sig*2;
+  if(om){const dx=p.x-g.cx,dy=p.y-(g.y0+g.y1)/2;p.x+=-dy*om*dt;p.y+=dx*om*dt*.5}
+  p.x=clamp(p.x,g.x0+6,g.x1-6);p.y=clamp(p.y,g.y0+8,g.y1-6)}}
+function draw(){const cv=$('#cup');if(!cv||!B)return;const r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*r||cv.height!==H*r){cv.width=W*r;cv.height=H*r}
+ const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);const g=geom(),P=TEA[B.type],st=strength();
+ c.fillStyle=`hsla(${P.col[0]},${P.col[1]}%,${Math.max(22,62-st*.35)}%,${Math.min(.85,st/110)})`;c.fillStyle;
+ c.save();c.beginPath();c.moveTo(g.x0,g.y0);c.lineTo(g.x1,g.y0);c.lineTo(g.x1-14,g.y1);c.quadraticCurveTo(g.cx,g.y1+14,g.x0+14,g.y1);c.closePath();c.clip();
+ c.fillStyle='#dff4ff';c.fillRect(0,0,W,H);c.fillStyle=`hsla(${P.col[0]},${P.col[1]}%,${Math.max(22,62-st*.35)}%,${Math.min(.8,st/120)})`;c.fillRect(0,0,W,H);
+ for(const p of B.parts){c.fillStyle=p.tan?'rgba(120,30,40,.85)':`hsla(${P.col[0]},${P.col[1]+10}%,38%,.8)`;c.beginPath();c.arc(p.x,p.y,2.4,0,7);c.fill()}
+ if(B.leaf==='loose'&&!B.strained)B.leaves.forEach(l=>{const x=g.x0+l.x*(g.x1-g.x0),y=g.y0+l.y*(g.y1-g.y0);c.save();c.translate(x,y);c.rotate(l.a);c.fillStyle=B.type==='green'?'#5f9e33':B.type==='herbal'?'#e0a33a':'#5a3a1e';c.beginPath();c.ellipse(0,0,11,5,0,0,7);c.fill();c.restore()});
+ c.restore();
+ c.strokeStyle='#3b1f14';c.lineWidth=4;c.beginPath();c.moveTo(g.x0,g.y0-10);c.lineTo(g.x0,g.y0);c.lineTo(g.x0+14,g.y1);c.quadraticCurveTo(g.cx,g.y1+14,g.x1-14,g.y1);c.lineTo(g.x1,g.y0);c.lineTo(g.x1,g.y0-10);c.stroke();
+ c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=6;c.beginPath();c.moveTo(g.x0+16,g.y0+20);c.lineTo(g.x0+26,g.y1-30);c.stroke();
+ if(B.leaf==='bag'&&!B.removed){const bx=g.cx-22,by=g.y0+50;c.strokeStyle='#3b1f14';c.lineWidth=2;c.beginPath();c.moveTo(g.cx,by);c.lineTo(g.cx+30,g.y0-30);c.stroke();c.fillStyle='#ffd23f';c.fillRect(g.cx+22,g.y0-44,26,18);c.strokeRect(g.cx+22,g.y0-44,26,18);
+  c.fillStyle='rgba(255,250,235,.92)';c.fillRect(bx,by,44,56);c.strokeRect(bx,by,44,56);c.fillStyle=B.type==='green'?'#5f9e33':B.type==='herbal'?'#e0a33a':'#5a3a1e';for(let i=0;i<14;i++){c.beginPath();c.arc(bx+6+(i*13)%34,by+30+(i*7)%22,3,0,7);c.fill()}
+  c.font='700 11px Fredoka, sans-serif';c.fillStyle='#3b1f14';c.textAlign='center';c.fillText('tea bag',g.cx,by+14)}
+ if(B.stir&&B.on){c.font='34px sans-serif';c.textAlign='center';c.fillText('🥄',g.x1-30,g.y0+10)}
+ c.font='700 14px Fredoka, sans-serif';c.fillStyle='#3b1f14';c.textAlign='left';c.fillText(`🌡️ ${B.T}°C`,8,22);
+ const steam=clamp((B.T-40)/60,0,1);if(steam>0){c.strokeStyle=`rgba(150,160,170,${steam})`;c.lineWidth=3;for(let i=0;i<3;i++){const x=g.cx-30+i*30,ph=performance.now()/400+i;c.beginPath();c.moveTo(x,g.y0-12);c.quadraticCurveTo(x+8*Math.sin(ph),g.y0-30,x,g.y0-46);c.stroke()}}}
+function updMeters(){if(!B||!$('#clk'))return;const st=strength(),bi=bitter(),P=TEA[B.type];$('#clk').textContent='⏱️ '+fmtT(B.t);$('#mS').style.width=st+'%';$('#vS').textContent=Math.round(st);$('#mB').style.width=bi+'%';$('#vB').textContent=Math.round(bi);
+ $('#sw').style.background=`hsl(${P.col[0]} ${P.col[1]}% ${Math.max(22,90-st*.6)}%)`;$('#tw2').textContent=tasteWord(st,bi);$('#tw3').textContent=B.t40!=null?`Strength 40 at ${fmtT(B.t40)}`:'';
+ const n=$('#note');if(n){const t=B.T<45?'❄️ Cold water: the particles move SLOWLY, so the tea dissolves slowly.':B.T>=P.thr?'🔥 Very hot water pulls out bitter tannins too!':'♨️ Hot water: the particles move fast and spread quickly.';n.innerHTML=`<p>${t}</p><p>🌫️ The coloured dots spread from the leaves into the water. This is <b>diffusion</b>.</p>${B.stir?'<p>🥄 Stirring moves the tea around, so it spreads faster.</p>':''}`}
+ drawGraph()}
+function drawGraph(){const cv=$('#graph');if(!cv||!B)return;const r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*r){cv.width=W*r;cv.height=H*r}const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H);
+ const tm=Math.max(300,B.t*1.15),X=t=>28+(W-36)*t/tm,Y=v=>H-18-(H-28)*v/100;
+ c.strokeStyle='#ddd';c.lineWidth=1;for(let v=0;v<=100;v+=20){c.beginPath();c.moveTo(28,Y(v));c.lineTo(W-6,Y(v));c.stroke()}
+ c.fillStyle='#3b1f14';c.font='700 10px Nunito, sans-serif';c.textAlign='right';[0,50,100].forEach(v=>c.fillText(v,24,Y(v)+3));c.textAlign='center';c.fillText('time → '+fmtT(tm),W/2,H-4);
+ c.setLineDash([5,4]);c.strokeStyle='#888';c.beginPath();c.moveTo(28,Y(40));c.lineTo(W-6,Y(40));c.stroke();c.setLineDash([]);
+ [[1,'#c98a4b'],[2,'#b5304a']].forEach(([i,col])=>{c.strokeStyle=col;c.lineWidth=3;c.beginPath();B.hist.forEach((h,j)=>{j?c.lineTo(X(h[0]),Y(h[i])):c.moveTo(X(h[0]),Y(h[i]))});if(B.hist.length)c.lineTo(X(B.t),Y(i===1?strength():bitter()));c.stroke()})}
+function finish(){if(!B||!B.t)return;B.on=false;B.removed=true;const loose=B.leaf==='loose';
+ const go=()=>{const rec={type:B.type,leaf:B.leaf,T:B.T,stir:B.stir,time:Math.round(B.t),t40:B.t40==null?null:Math.round(B.t40),str:Math.round(strength()),bit:Math.round(bitter()),strained:loose};
+  const got=MIS.filter(m=>!S.done[m.k]&&m.ok(rec));got.forEach(m=>S.done[m.k]=1);rec.m=got.map(m=>m.k);S.log.unshift(rec);S.log=S.log.slice(0,30);save();renderTop();renderNav();
+  if(got.length)confetti();
+  modal(`<h2>${tasteWord(rec.str,rec.bit)}</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="sw" style="width:80px;height:80px;background:${$('#sw').style.background}"></div><div style="flex:1"><div class="mrow"><span>💪 Strength</span><div class="track"><div style="width:${rec.str}%;background:#c98a4b"></div></div><b>${rec.str}</b></div><div class="mrow"><span>😣 Bitterness</span><div class="track"><div style="width:${rec.bit}%;background:#b5304a"></div></div><b>${rec.bit}</b></div><p class="small">${TEA[rec.type].n} · ${LEAF[rec.leaf].n} · ${rec.T}°C · ${rec.stir?'🥄 stirred':'no stirring'} · ⏱️ ${fmtT(rec.time)}</p></div></div>
+  ${loose?'<div class="fb good">🧺 The strainer caught the leaves (<b>residue</b>). The tea went through (<b>filtrate</b>).</div>':'<div class="fb good">🛍️ The tea bag is a filter: water and flavour go in and out, but the leaves stay inside.</div>'}
+  ${got.length?got.map(m=>`<div class="fb good">🎯 Mission complete: <b>${m.n}</b></div>`).join(''):'<div class="fb tip">💡 Try a mission in 🎯 Missions. Change ONE thing and compare!</div>'}
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="m1" style="flex:1;background:var(--tq);color:#fff">🍵 New cup</button><button class="btn" id="m2" style="flex:1">📊 Results</button></div>`);
+  $('#m1').onclick=()=>{closeModal();newBrew();show('lab')};$('#m2').onclick=()=>{closeModal();newBrew();show('res')}};
+ if(loose){B.strained=true;toast('🧺 Straining… the leaves stay in the strainer!');setTimeout(go,900)}else go()}
+
+/* ---------- MISSIONS / RESULTS ---------- */
+V.mis=()=>`<div class="vh"><h2>🎯 Missions</h2><p>${Object.keys(S.done).length}/${MIS.length} done</p></div>
+ <div class="card pred"><b class="f" style="font-size:18px">🔮 Predict: Which makes tea FASTER?</b><div class="seg" id="pred" style="margin-top:6px">${[['hot','🔥 Hot water'],['cold','❄️ Cold water'],['same','➡️ The same']].map(([k,t])=>`<button data-v="${k}" class="${S.pred===k?'on':''}">${t}</button>`).join('')}</div>${S.done.hot&&S.done.cold&&S.pred?`<p class="f" style="margin:6px 0 0;font-size:17px">${S.pred==='hot'?'✅ You were right! Hot particles move faster, so tea dissolves and spreads faster.':'❌ Look at your results: hot water was much faster!'}</p>`:'<p class="small" style="margin:6px 0 0">Do the 🔥 and ❄️ missions to check.</p>'}</div>
+ <div class="mis">${MIS.map(m=>`<div class="card mi ${S.done[m.k]?'done':''}"><h3>${S.done[m.k]?'✅':'🎯'} ${m.n}</h3><p style="margin:0;font-size:14px">${m.d}</p></div>`).join('')}</div>`;
+I.mis=()=>$('#pred').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pred=b.dataset.v;save();show('mis')};
+V.res=()=>`<div class="vh"><h2>📊 Results</h2><p>Every brew is saved here.</p></div>
+ <div class="card" style="padding:10px"><h3>🌡️ Water heat vs ⏱️ time to strength 40</h3><canvas id="plot"></canvas><p class="small">Each dot is one brew. What pattern do you see?</p></div>
+ <div style="overflow:auto;margin-top:10px">${S.log.length?`<table class="tbl"><tr><th>#</th><th>Tea</th><th>Leaves</th><th>🌡️</th><th>🥄</th><th>⏱️ to 40</th><th>💪</th><th>😣</th><th>🎯</th></tr>${S.log.map((r,i)=>`<tr><td>${S.log.length-i}</td><td>${TEA[r.type].n}</td><td>${LEAF[r.leaf].n}</td><td>${r.T}°C</td><td>${r.stir?'✅':'–'}</td><td>${r.t40==null?'–':fmtT(r.t40)}</td><td>${r.str}</td><td>${r.bit}</td><td>${r.m&&r.m.length?'⭐'.repeat(r.m.length):''}</td></tr>`).join('')}</table>`:'<p class="small">No brews yet.</p>'}</div>`;
+I.res=()=>{const cv=$('#plot'),r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);
+ const pts=S.log.filter(x=>x.t40!=null),tm=Math.max(300,...pts.map(p=>p.t40))*1.1,X=T=>46+(W-60)*(T-20)/80,Y=t=>H-30-(H-46)*t/tm;
+ c.strokeStyle='#3b1f14';c.lineWidth=2;c.beginPath();c.moveTo(46,10);c.lineTo(46,H-30);c.lineTo(W-10,H-30);c.stroke();
+ c.fillStyle='#3b1f14';c.font='700 11px Nunito, sans-serif';c.textAlign='center';[20,40,60,80,100].forEach(T=>c.fillText(T+'°C',X(T),H-14));c.save();c.translate(12,H/2);c.rotate(-Math.PI/2);c.fillText('time to strength 40',0,0);c.restore();
+ c.textAlign='right';[0,.5,1].forEach(f=>c.fillText(fmtT(tm*f),44,Y(tm*f)+4));
+ pts.forEach(p=>{c.fillStyle=p.stir?'#3a86ff':p.leaf==='loose'?'#8bd346':'#ff4f8b';c.strokeStyle='#3b1f14';c.beginPath();c.arc(X(p.T),Y(p.t40),7,0,7);c.fill();c.stroke()});
+ c.textAlign='left';c.font='700 11px Nunito, sans-serif';[['#ff4f8b','tea bag'],['#8bd346','loose'],['#3a86ff','stirred']].forEach(([col,t],i)=>{c.fillStyle=col;c.beginPath();c.arc(W-120,16+i*16,5,0,7);c.fill();c.fillStyle='#3b1f14';c.fillText(t,W-110,20+i*16)})};
+V.words=()=>wordsHTML(WORDS,S.lang);I.words=()=>wordsInit(WORDS,l=>{S.lang=l;save();show('words')});
+
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(b.dataset.t)});
+$('#logo').onclick=()=>{if(!(B&&B.on))start(1)};
+function start(fresh){const saved=!fresh&&load();
+ modal(`<h2>🍵 Tea Lab</h2><p style="margin:0;font-size:18px">Be a tea scientist! Watch tea DIFFUSE into water.</p>
+ <div class="stp"><div style="background:#c9f7d6"><span>🍃</span><b>1.</b> Choose tea & water heat</div><div style="background:#fff1b8"><span>🌫️</span><b>2.</b> Watch diffusion</div><div style="background:#d6e6ff"><span>📈</span><b>3.</b> Read the graph</div><div style="background:#ffe0ee"><span>🎯</span><b>4.</b> Do the missions</div></div>
+ <div style="font-weight:900;margin:6px 0 3px">✏️ Your lab name</div><div class="namebox"><input id="fn" maxlength="24" value="${esc(saved?saved.name:S.name)}" aria-label="Lab name"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue (${saved.log.length} brews)</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new lab'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div>`);
+ const nm=()=>$('#fn').value.trim()||'Tea Lab';
+ if($('#cont'))$('#cont').onclick=()=>{S=saved;S.name=nm();done()};
+ $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{S=DEF();S.name=nm()}done()};
+ if($('#cx'))$('#cx').onclick=closeModal;
+ function done(){closeModal();save();newBrew();show('lab')}}
+fitZoom();newBrew();show('lab');start(false);
+}
+</script>
+</body>
+</html>
