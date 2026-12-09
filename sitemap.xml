@@ -2,18 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zoffee.org/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/hook.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/green-beans.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/ground-coffee.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/roasted-beans.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/history.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/cezve.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/cherries-tree.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/coffee-farm.jpg</image:loc></image:image>
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://zoffee.org/bean.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/arabica.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/cherries-tree.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/cherry-cut.jpg</image:loc></image:image>
@@ -36,12 +36,12 @@
   </url>
   <url>
     <loc>https://zoffee.org/science.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/bloom.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/types.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/cold-brew.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/espresso.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/french-press.jpg</image:loc></image:image>
@@ -51,53 +51,53 @@
   </url>
   <url>
     <loc>https://zoffee.org/why.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+e[0]+'.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/colander.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/pour-over.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/filter.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/lab.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/pour-over.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/quiz.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+s[0]+'.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/glossary.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/games.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/barista-rush.jpg</image:loc></image:image>
-    <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
-    <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/bean-factory.jpg</image:loc></image:image>
-    <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/bubble-tea-stand.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/choco-detective.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/credits.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+k+'.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/games/barista-rush/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/barista-rush.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/games/nis-cafe-tycoon/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
   </url>
   <url>

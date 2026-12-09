@@ -13,38 +13,113 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Bubble Tea Stand", "url": "https://zoffee.org/games/bubble-tea-stand/", "description": "Bubble Tea Stand: a free Grade 6 time-management game. Brew and strain tea, sieve tapioca pearls and dissolve sugar into syrup for your customers.", "genre": "Time-management game", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": ["en", "zh"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "image": "https://zoffee.org/assets/img/games/bubble-tea-stand.jpg", "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}}</script>
 <style>
 @font-face{font-family:"Caprasimo";src:url(/assets/fonts/caprasimo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Figtree";src:url(/assets/fonts/figtree-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/assets/fonts/figtree-600.woff2) format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#3B2314;font-family:Figtree,system-ui,sans-serif}
-.bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#F5EAD8;border-bottom:3px solid #3B2314;position:relative}
+html,body{margin:0;height:100%;background:#3B2314;font-family:Figtree,system-ui,sans-serif;color:#3B2314}
+.bar{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#F5EAD8;border-bottom:3px solid #3B2314;position:relative}
 .bar:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:5px;background:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%);z-index:2}
-.bar a,.bar button{display:inline-flex;align-items:center;gap:6px;font:800 .92rem Figtree,system-ui,sans-serif;color:#3B2314;text-decoration:none;background:#fff;border:2.5px solid #3B2314;border-radius:999px;padding:5px 13px;cursor:pointer;box-shadow:2px 2px 0 #3B2314;white-space:nowrap}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:6px;font:800 .9rem Figtree,system-ui,sans-serif;color:#3B2314;text-decoration:none;background:#fff;border:2.5px solid #3B2314;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 #3B2314;white-space:nowrap}
 .bar a:hover,.bar button:hover{background:#FFF0BF}
-.bar .t{font-family:Caprasimo,Georgia,serif;font-size:1.35rem;color:#3B2314;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{font-family:Caprasimo,Georgia,serif;font-size:1.3rem;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .t i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C8246F;border:2px solid #3B2314;margin-right:8px;vertical-align:1px}
-.bar .fs{background:#C8246F;color:#fff}
+.bar .fs{background:#C8246F}
+.chip{font:800 .82rem Figtree,system-ui,sans-serif;background:#E4F6DA;border:2px solid #3B2314;border-radius:999px;padding:4px 10px;white-space:nowrap;transition:background .3s}
+.chip.flash{background:#B6E04C}
+.chip.warn{background:#FBDDEA}
 :focus-visible{outline:3px solid #1F5EFF;outline-offset:2px}
 iframe{display:block;width:100%;height:calc(100vh - 52px);height:calc(100dvh - 52px);border:0;background:#fff}
-@media (max-width:640px){.bar .t{font-size:1.05rem}.bar .nt{display:none}.bar a,.bar button{padding:5px 10px;font-size:.85rem}}
+dialog{max-width:560px;width:calc(100% - 28px);border:3px solid #3B2314;border-radius:22px;box-shadow:8px 8px 0 #3B2314;background:#FFFBF3;color:#3B2314;padding:22px 24px;font:600 1rem/1.5 Figtree,system-ui,sans-serif}
+dialog::backdrop{background:rgba(42,23,13,.6)}
+dialog h2{font:400 1.7rem Caprasimo,Georgia,serif;margin:0 0 8px}
+dialog h3{font:800 1.02rem Figtree,system-ui,sans-serif;margin:16px 0 4px}
+dialog .ok{background:#E4F6DA;border:2px solid #3B2314;border-radius:14px;padding:8px 12px;margin:0}
+dialog .sum{font-weight:800;margin:8px 0 0}
+dialog ol{margin:4px 0 10px;padding-left:22px}
+dialog textarea{width:100%;height:68px;border:2.5px solid #3B2314;border-radius:12px;padding:8px;font:600 .8rem/1.3 ui-monospace,Menlo,monospace;resize:vertical;background:#fff;color:#3B2314;word-break:break-all}
+dialog .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+dialog button{font:800 .95rem Figtree,system-ui,sans-serif;color:#3B2314;background:#FFCC33;border:2.5px solid #3B2314;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:3px 3px 0 #3B2314}
+dialog button.ghost{background:#fff}
+dialog button.red{background:#FBDDEA}
+dialog .msg{font-weight:800;min-height:1.4em;margin:6px 0 0}
+dialog .x{position:absolute;right:14px;top:12px;box-shadow:none;padding:3px 11px}
+dialog details{margin-top:14px;border-top:2px dotted #D9C4A3;padding-top:8px;font-size:.92rem}
+dialog summary{cursor:pointer;font-weight:800}
+@media (max-width:760px){.bar .t{font-size:1rem}.bar .nt,.chip{display:none}.bar a,.bar button{padding:5px 9px;font-size:.8rem}}
 </style>
 </head>
 <body>
 <div class="bar">
   <a href="/games.html" aria-label="Back to all games">← Games</a>
   <span class="t"><i></i>Bubble Tea Stand</span>
+  <span class="chip" id="chip" role="status" aria-live="polite">💾 Saves automatically</span>
+  <button type="button" id="svBtn">💾 Save code</button>
   <a class="nt" href="game.html" target="_blank" rel="noopener">↗ New tab</a>
   <button class="fs" type="button" id="fs">⛶ Full screen</button>
 </div>
 <iframe id="g" src="game.html" title="Bubble Tea Stand game" allow="fullscreen; autoplay"></iframe>
+
+<dialog id="sv" aria-labelledby="svT">
+  <button class="x ghost" type="button" id="svX" aria-label="Close">✕</button>
+  <h2 id="svT">💾 Your progress</h2>
+  <p class="ok">✅ Your game <b>saves automatically</b> on this computer. Just come back to this page and carry on. No download needed!</p>
+  <p class="sum" id="svSum"></p>
+  <h3>Playing on a different computer?</h3>
+  <ol><li>Press <b>Copy my save code</b>.</li><li>Keep the code somewhere safe (a note, or send it to yourself).</li><li>On the other computer, open this game, press <b>💾 Save code</b> and paste it in the box below.</li></ol>
+  <div class="row"><button type="button" id="cp">📋 Copy my save code</button></div>
+  <textarea id="code" readonly aria-label="Your save code" placeholder="Your code will appear here"></textarea>
+  <h3>Load a save code</h3>
+  <textarea id="inp" aria-label="Paste a save code" placeholder="Paste your save code here"></textarea>
+  <div class="row"><button type="button" id="ld" class="ghost">⬆ Load this code</button></div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <details><summary>Start the game again from the beginning</summary><p style="margin:6px 0">This deletes your progress in this game on this computer. Copy your save code first if you might want it back.</p><button type="button" id="wipe" class="red">🗑 Delete my progress</button></details>
+</dialog>
 <script>
-(function(){var f=document.getElementById("g"),b=document.getElementById("fs");
-if(!(f.requestFullscreen||f.webkitRequestFullscreen))b.style.display="none";
-b.addEventListener("click",function(){(f.requestFullscreen||f.webkitRequestFullscreen).call(f);});
-f.addEventListener("load",function(){try{f.contentWindow.focus();}catch(e){}});
-try{localStorage.setItem("zoffee-visited-game-bubble-tea-stand","1");}catch(e){}})();
+(function(){
+var SLUG="bubble-tea-stand",BASE=["zoffeeBubbleTea1"],f=document.getElementById("g"),chip=document.getElementById("chip"),last=0,ok=true;
+function LS(){try{return window.localStorage}catch(e){return null}}
+var ls=LS();
+try{ls.setItem("zoffee-visited-game-"+SLUG,"1");last=+ls.getItem("zoffee-saved-"+SLUG)||0}catch(e){ok=false}
+function ago(t){var s=Math.round((Date.now()-t)/1000);if(s<10)return"just now";if(s<60)return s+" s ago";var m=Math.round(s/60);if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+" h ago";return Math.round(h/24)+" days ago";}
+function paint(){if(!ok){chip.textContent="⚠️ This browser can't save. Use 💾 Save code";chip.classList.add("warn");return}chip.textContent=last?"💾 Saved "+ago(last):"💾 Saves automatically";}
+paint();setInterval(paint,15000);
+addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||e.data.game!==SLUG)return;
+  if(e.data.zoffee==="saved"){last=e.data.t;paint();chip.classList.add("flash");setTimeout(function(){chip.classList.remove("flash")},700)}
+  if(e.data.zoffee==="nostorage"){ok=false;paint()}});
+var fs=document.getElementById("fs");
+if(!(f.requestFullscreen||f.webkitRequestFullscreen))fs.style.display="none";
+fs.addEventListener("click",function(){(f.requestFullscreen||f.webkitRequestFullscreen).call(f)});
+f.addEventListener("load",function(){try{f.contentWindow.focus()}catch(e){}});
+
+/* ---- save codes ---- */
+function keys(){var k=BASE.slice();try{JSON.parse(ls.getItem("zoffee-keys-"+SLUG)||"[]").forEach(function(x){if(k.indexOf(x)<0)k.push(x)})}catch(e){}k.push("zoffee-summary-"+SLUG,"zoffee-saved-"+SLUG,"zoffee-keys-"+SLUG);return k}
+function b64(u8){var s="";for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function pipe(u8,Kind){var cs=new Kind("deflate-raw");var r=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await r.arrayBuffer())}
+async function makeCode(){var d={},n=0;keys().forEach(function(k){var v=ls.getItem(k);if(v!=null){d[k]=v;if(k.indexOf("zoffee-")!==0)n++}});
+  if(!n)return"";var raw=new TextEncoder().encode(JSON.stringify({g:SLUG,d:d}));
+  if(window.CompressionStream){try{return"ZOF1."+SLUG+"."+b64(await pipe(raw,CompressionStream))}catch(e){}}
+  return"ZOF0."+SLUG+"."+b64(raw)}
+async function readCode(c){c=c.replace(/\s+/g,"");var p=c.split(".");if(p.length!==3||!/^ZOF[01]$/.test(p[0]))throw new Error("That doesn't look like a Zoffee save code.");
+  if(p[1]!==SLUG)throw new Error("That code is for a different game ("+p[1]+").");
+  var u=unb64(p[2]);if(p[0]==="ZOF1"){if(!window.DecompressionStream)throw new Error("This browser is too old to open that code.");u=await pipe(u,DecompressionStream)}
+  var o=JSON.parse(new TextDecoder().decode(u));if(!o||o.g!==SLUG||typeof o.d!=="object")throw new Error("That code is damaged. Try copying it again.");return o.d}
+var dlg=document.getElementById("sv"),msg=document.getElementById("msg"),code=document.getElementById("code");
+function sum(){try{var s=JSON.parse(ls.getItem("zoffee-summary-"+SLUG)||"null");document.getElementById("svSum").textContent=s&&s.line?"📊 Your progress: "+s.line:"📊 No progress saved yet. Start playing!"}catch(e){}}
+document.getElementById("svBtn").addEventListener("click",function(){msg.textContent="";code.value="";sum();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+document.getElementById("svX").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open");try{f.contentWindow.focus()}catch(e){}});
+document.getElementById("cp").addEventListener("click",async function(){try{var c=await makeCode();if(!c){msg.textContent="Nothing to copy yet. Play a bit first!";return}code.value=c;code.select();
+  try{await navigator.clipboard.writeText(c);msg.textContent="✅ Copied! Keep it somewhere safe."}catch(e){msg.textContent="✅ Here is your code. Select it and copy it (Ctrl+C / ⌘C)."}}catch(e){msg.textContent="⚠️ Couldn't make a code: "+e.message}});
+document.getElementById("ld").addEventListener("click",async function(){var v=document.getElementById("inp").value.trim();if(!v){msg.textContent="👆 Paste a code into the box first.";return}
+  try{var d=await readCode(v);keys().forEach(function(k){if(k.indexOf("zoffee-keys")!==0)ls.removeItem(k)});Object.keys(d).forEach(function(k){ls.setItem(k,d[k])});
+  last=+(d["zoffee-saved-"+SLUG]||Date.now());paint();sum();f.src="game.html?r="+Date.now();msg.textContent="✅ Progress loaded! The game has restarted with your save."}catch(e){msg.textContent="⚠️ "+e.message}});
+var w=document.getElementById("wipe");w.addEventListener("click",function(){if(!w.dataset.sure){w.dataset.sure=1;w.textContent="Tap again to delete for good";return}
+  keys().forEach(function(k){ls.removeItem(k)});last=0;paint();sum();f.src="game.html?r="+Date.now();w.textContent="🗑 Delete my progress";delete w.dataset.sure;msg.textContent="Progress deleted. The game starts fresh."});
+})();
 </script>
 </body>
 </html>

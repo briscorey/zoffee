@@ -80,7 +80,7 @@ dialog summary{cursor:pointer;font-weight:800}
 </dialog>
 <script>
 (function(){
-var SLUG="nis-cafe-tycoon",BASE=["nisCafeTycoon1"],f=document.getElementById("g"),chip=document.getElementById("chip"),last=0,ok=true;
+var SLUG="nis-cafe-tycoon",BASE=["nisCafeTycoon1", "nisCafeBoard"],f=document.getElementById("g"),chip=document.getElementById("chip"),last=0,ok=true;
 function LS(){try{return window.localStorage}catch(e){return null}}
 var ls=LS();
 try{ls.setItem("zoffee-visited-game-"+SLUG,"1");last=+ls.getItem("zoffee-saved-"+SLUG)||0}catch(e){ok=false}

@@ -3,11 +3,25 @@
 <head>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://zoffee.org/games/tea-lab/">
+<style id="zoffee-fonts">
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+</style>
+<link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/tea-lab/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tea Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#9be7c4;--bg2:#8ddfb9;--bgA:#ffe066;--bgB:#ffb3d9;--mk:#8bd346}
 :root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
@@ -93,6 +107,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .pred{padding:10px 12px;margin-bottom:10px;background:#fff1b8!important}
 @media (max-width:759px){.lab{grid-template-columns:1fr;height:auto}}
 </style>
+<script src="/assets/zsave.js" data-game="tea-lab"></script>
 </head>
 <body>
 <div id="app">
@@ -155,7 +170,8 @@ const WORDS=[
 const DEF=()=>({name:'Tea Lab',done:{},log:[],pred:'',lang:'',set:{type:'black',leaf:'bag',T:90,stir:false}});
 let S=DEF(),tab='lab',B=null,spd=0,raf=0;
 const KEY='zoffeeTeaLab1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ try{localStorage.setItem('zoffee-summary-tea-lab',JSON.stringify({t:Date.now(),line:`${S.name} · 🍵 ${(S.log||[]).length} brews · 🎯 ${Object.keys(S.done||{}).length}/9 missions`}))}catch(e){}};
 function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
 const fmtT=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
 const tempWord=T=>T<=25?'❄️ Cold':T<=45?'🌤️ Warm':T<=70?'♨️ Hot':T<=90?'🔥 Very hot':'🌋 Boiling';
@@ -302,5 +318,35 @@ function start(fresh){const saved=!fresh&&load();
 fitZoom();newBrew();show('lab');start(false);
 }
 </script>
+<style id="zoffee-theme">
+/* ===== Zoffee sticker-book theme shared by the café-sim family of games ===== */
+body{background:#FFE07A radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 3.5px) 0 0/30px 30px}
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50;background:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%)}
+#app{padding-top:14px}
+.card{box-shadow:0 5px 0 var(--ink)}
+#top{background:#FFFBF3}
+.logo .cupmark{box-shadow:0 3px 0 var(--ink)}
+.logo h1{font-weight:700;letter-spacing:.2px}
+.stat{box-shadow:0 3px 0 var(--ink)}
+#open{border-radius:16px;box-shadow:0 5px 0 var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+#help{border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);background:#FFF3A6}
+#nav button{transition:transform .12s}
+#nav button:hover{transform:translateX(3px)}
+#nav button.on{transform:translateX(8px);outline:none;box-shadow:0 5px 0 var(--ink),-6px 0 0 #fff inset}
+#main{background:#FFFBF3 radial-gradient(circle,#F3E4CC 1.5px,transparent 2px) 0 0/22px 22px}
+
+.ov{background:rgba(42,23,13,.58)!important;backdrop-filter:blur(2px)}
+.modal{box-shadow:0 10px 0 var(--ink)!important;border-radius:24px!important}
+.modal h2{font-weight:700}
+.btn:hover:not([disabled]){transform:translateY(-1px)}
+#toast{box-shadow:0 5px 0 rgba(0,0,0,.25)}
+/* ===== Tea Lab: tiled lab bench ===== */
+.cupw{background:
+  linear-gradient(#C77B30,#A8642A) 0 100%/100% 16% no-repeat,
+  linear-gradient(#3B2314,#3B2314) 0 84%/100% 3px no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.7) 2px,transparent 2px) 0 0/48px 48px,
+  linear-gradient(0deg,rgba(255,255,255,.7) 2px,transparent 2px) 0 0/48px 48px,
+  linear-gradient(#D6F1EE,#BFE6E1)!important}
+</style>
 </body>
 </html>

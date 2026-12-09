@@ -79,6 +79,9 @@
 .gcard .rel{font-size:.9rem;font-weight:700}
 .gcard details{font-size:.92rem;border-top:2px dotted var(--tan);padding-top:8px}
 .gcard summary{cursor:pointer;font-weight:800}
+.gsave{background:var(--green-l);border:2.5px solid var(--brown);border-radius:14px;padding:8px 12px;font-weight:800;font-size:.95rem;display:flex;gap:10px;align-items:center}
+.gsave small{display:block;font-weight:600;opacity:.8}
+.gsave .ic{font-size:1.6rem}
 .soon{border:3px dashed var(--brown);border-radius:24px;display:grid;place-items:center;text-align:center;padding:30px;background:repeating-linear-gradient(45deg,var(--cream) 0 18px,var(--cream-2) 18px 36px);min-height:260px}
 .soon .lock{font-size:3.4rem}
 .chooser{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
@@ -114,7 +117,7 @@
 
 <section class="block" id="play">
   <div class="wrap">
-    <div class="sec-head"><div><span class="chip">Arcade</span><h2>Pick a game</h2><p class="intro">Press <b>▶ Play</b>. Your progress is saved on this computer, so you can carry on next lesson.</p></div></div>
+    <div class="sec-head"><div><span class="chip">Arcade</span><h2>Pick a game</h2><p class="intro">Press <b>▶ Play</b>. Your game <b>saves automatically</b>, so you can carry on next lesson. Changing computer? Use <b>💾 Save code</b> on the game page.</p></div></div>
     <div class="gcards">
       <article class="gcard rise" style="--gc:#F07A2E;--gl:#FFE1CC">
         <a class="shot" href="games/barista-rush/" aria-label="Play Barista Rush"><img src="assets/img/games/barista-rush.jpg" alt="Screenshot of Barista Rush" loading="lazy" width="960" height="600" decoding="async"><span class="badge">⚡ Café rush game</span><span class="play" aria-hidden="true">▶</span></a>
@@ -124,8 +127,9 @@
           <p style="margin:0">Customers queue up and order 11 kinds of coffee. Pick the grind, the water and the right brewer, then serve before they get grumpy. Every brewer is a separation technique in disguise!</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Paper filtration</li><li>Pressure filtration (espresso)</li><li>Mesh filters (French press)</li><li>Settling &amp; decanting</li><li>Dissolving (instant)</li><li>Grind size &amp; surface area</li></ul></div>
           <ul class="feat"><li>6 café days to unlock</li><li>Science Sip questions</li><li>Free Brew Lab</li><li>中文 labels</li></ul>
-          <div class="acts"><a class="btn" href="games/barista-rush/">▶ Play now</a><span class="rel">Goes with: <a href="types.html">4 · Separation Detectives</a> · <a href="science.html">3 · The Science</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Teacher shortcut: on the “Choose a Café Day” screen press Shift + U to unlock all six days.</p></details>
+          <div class="gsave" data-g="barista-rush" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="barista-rush" href="games/barista-rush/">▶ Play now</a><span class="rel">Goes with: <a href="types.html">4 · Separation Detectives</a> · <a href="science.html">3 · The Science</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Progress saves automatically after every customer. On the “Choose a Café Day” screen, press Shift + U to unlock all six days.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#33B5AE;--gl:#D6F1EE">
@@ -136,8 +140,9 @@
           <p style="margin:0">Run your own school café. Choose the filter, water temperature and brew time, taste the result, name your drink, set a price and grow your shop from the cafeteria to the airport. Make tea, hot chocolate and cold brew, decorate your café, please tricky customers and run fair tests in your lab notebook.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Choosing a filter</li><li>Residue &amp; filtrate</li><li>Water temperature 90–96 °C</li><li>Bitter vs sour (extraction)</li><li>Fair tests: change one variable</li><li>Predictions &amp; results</li><li>Suspensions (hot chocolate)</li><li>Cold water dissolves slowly</li><li>Profit &amp; price</li></ul></div>
           <ul class="feat"><li>Yellow helper bar + 🔊 read-aloud</li><li>Word bank in 中文 / 한국어 / Español</li><li>8 café levels</li><li>31 goals</li><li>7 places to expand</li><li>🎨 Decorate your café</li><li>😠 Tricky customers</li><li>📓 Lab notebook</li><li>🏆 Class contest codes</li></ul>
-          <div class="acts"><a class="btn" href="games/nis-cafe-tycoon/">▶ Play now</a><span class="rel">Goes with: <a href="filter.html">6 · Filter Lab</a> · <a href="lab.html">7 · Barista Lab</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">The first brew is weak and sour on purpose: students must change the settings to fix it. Progress is saved in each student&#x27;s own browser. For the weekly class contest, students copy their café code from 🏅 Goals and give it to you; paste all the codes into the box on your device to see the ranking.</p></details>
+          <div class="gsave" data-g="nis-cafe-tycoon" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="nis-cafe-tycoon" href="games/nis-cafe-tycoon/">▶ Play now</a><span class="rel">Goes with: <a href="filter.html">6 · Filter Lab</a> · <a href="lab.html">7 · Barista Lab</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Progress saves automatically after every action. The first brew is weak and sour on purpose: students must change the settings to fix it. For the weekly class contest, students copy their café code from 🏅 Goals and give it to you; paste all the codes into the box on your device to see the ranking.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#8BD346;--gl:#EAF7D6">
@@ -148,8 +153,9 @@
           <p style="margin:0">Grow your own coffee plants. Water them, give them shade, fight pests and pick the cherries when they turn red. Then take them to the mill: float, pulp, dry, winnow and sieve your way to specialty coffee beans.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Floating &amp; sinking (density)</li><li>Drying = evaporation</li><li>Winnowing (light vs heavy)</li><li>Sieving by particle size</li><li>Residue on the sieve</li><li>How coffee plants grow</li></ul></div>
           <ul class="feat"><li>Yellow helper bar + 🔊 read-aloud</li><li>Word bank in 中文 / 한국어 / Español</li><li>Seasons &amp; weather</li><li>12 goals</li></ul>
-          <div class="acts"><a class="btn" href="games/coffee-farm/">▶ Play now</a><span class="rel">Goes with: <a href="bean.html">★ Bean to Cup</a> · <a href="why.html">5 · Why Filtration Wins</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">The float tank starts with a prediction question (“Which cherries will float?”). Ask students to explain their answer using the word <b>density</b> before they click.</p></details>
+          <div class="gsave" data-g="coffee-farm" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="coffee-farm" href="games/coffee-farm/">▶ Play now</a><span class="rel">Goes with: <a href="bean.html">★ Bean to Cup</a> · <a href="why.html">5 · Why Filtration Wins</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">The float tank starts with a prediction question (“Which cherries will float?”). Ask students to explain their answer using the word density before they click. Progress saves automatically.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#1F5EFF;--gl:#DCE6FF">
@@ -160,8 +166,9 @@
           <p style="margin:0">Dirty sacks arrive full of nails, stones, chaff, dust, salt and bad beans. Use the properties table to choose machines, put them in the right order on the conveyor belt, and send out pure coffee beans.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Magnetic separation</li><li>Sieving (big &amp; small holes)</li><li>Floating &amp; dissolving</li><li>Evaporation (drying)</li><li>Using properties to plan</li><li>Pure vs mixture</li></ul></div>
           <ul class="feat"><li>📋 Properties table</li><li>8 levels + free play</li><li>⭐ 3-star challenges</li><li>Word bank in 中文 / 한국어 / Español</li></ul>
-          <div class="acts"><a class="btn" href="games/bean-factory/">▶ Play now</a><span class="rel">Goes with: <a href="why.html">5 · Why Filtration Wins</a> · <a href="hook.html">1 · Mixtures</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Great before or after the iron, sand and salt practical. After each shift the “What happened?” box explains which property each machine used. Ask students to write one sentence for each machine.</p></details>
+          <div class="gsave" data-g="bean-factory" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="bean-factory" href="games/bean-factory/">▶ Play now</a><span class="rel">Goes with: <a href="why.html">5 · Why Filtration Wins</a> · <a href="hook.html">1 · Mixtures</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Great before or after the iron, sand and salt practical. After each shift the “What happened?” box explains which property each machine used. Ask students to write one sentence for each machine. Progress saves automatically.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#14B8A6;--gl:#D6F7F1">
@@ -172,8 +179,9 @@
           <p style="margin:0">Drop a tea bag into water and watch the tea particles spread out. Change the water heat, stirring, tea type and leaves, read the live graph, and compare every brew in your results table.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Diffusion</li><li>Solute, solvent &amp; solution</li><li>Temperature and dissolving speed</li><li>Concentration (strength)</li><li>Straining: residue &amp; filtrate</li><li>Fair tests &amp; graphs</li></ul></div>
           <ul class="feat"><li>Live particle simulation</li><li>📈 Live graph + scatter plot</li><li>🔮 Prediction question</li><li>Word bank in 中文 / 한국어 / Español</li></ul>
-          <div class="acts"><a class="btn" href="games/tea-lab/">▶ Play now</a><span class="rel">Goes with: <a href="hook.html">1 · Diffusion &amp; mixtures</a> · <a href="science.html">3 · The Science</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Ask students to predict first, then do the hot (85°C) and cold (40°C) missions. The Results tab plots water heat against time, so students can describe the pattern in a sentence.</p></details>
+          <div class="gsave" data-g="tea-lab" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="tea-lab" href="games/tea-lab/">▶ Play now</a><span class="rel">Goes with: <a href="hook.html">1 · Diffusion &amp; mixtures</a> · <a href="science.html">3 · The Science</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">Ask students to predict first, then do the hot (85°C) and cold (40°C) missions. The Results tab plots water heat against time, so students can describe the pattern in a sentence. Progress saves automatically.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#C8246F;--gl:#FBDDEA">
@@ -184,8 +192,9 @@
           <p style="margin:0">Run a busy bubble tea stand. Brew tea and strain out the leaves, cook tapioca pearls and sieve them, and dissolve sugar into syrup, then build each drink before customers lose patience.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Infusing (dissolving flavour)</li><li>Straining &amp; sieving</li><li>Hot vs cold dissolving</li><li>Soluble &amp; insoluble</li><li>Residue &amp; filtrate</li><li>Solutions (syrup)</li></ul></div>
           <ul class="feat"><li>Stations that work at the same time</li><li>🔬 Science bonus question each day</li><li>Upgrades</li><li>Word bank in 中文 / 한국어 / Español</li></ul>
-          <div class="acts"><a class="btn" href="games/bubble-tea-stand/">▶ Play now</a><span class="rel">Goes with: <a href="science.html">3 · The Science</a> · <a href="filter.html">6 · Filter Lab</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">On day 1 syrup is made with cold water only and is slow. Once students buy the ♨️ kettle, ask them why hot water makes syrup faster (particles move faster).</p></details>
+          <div class="gsave" data-g="bubble-tea-stand" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="bubble-tea-stand" href="games/bubble-tea-stand/">▶ Play now</a><span class="rel">Goes with: <a href="science.html">3 · The Science</a> · <a href="filter.html">6 · Filter Lab</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">On day 1 syrup is made with cold water only and is slow. Once students buy the ♨️ kettle, ask them why hot water makes syrup faster (particles move faster). Progress saves automatically.</p></details>
         </div>
       </article>
       <article class="gcard rise" style="--gc:#8A4B22;--gl:#F3E2D3">
@@ -196,8 +205,9 @@
           <p style="margin:0">The Golden Chocolate Bar has been stolen! Run chromatography on a ransom note and on dropped sweets, then separate a muddy footprint with a magnet, water, a filter and heat. Only one suspect matches all three clues.</p>
           <div class="learn"><b>🔬 You will learn</b><ul><li>Paper chromatography</li><li>Pencil baseline, water below the line</li><li>Magnetic separation</li><li>Dissolving &amp; filtering</li><li>Evaporation &amp; crystals</li><li>Using evidence</li></ul></div>
           <ul class="feat"><li>New thief every case</li><li>🧾 Evidence board</li><li>5 suspects to check</li><li>Word bank in 中文 / 한국어 / Español</li></ul>
-          <div class="acts"><a class="btn" href="games/choco-detective/">▶ Play now</a><span class="rel">Goes with: <a href="why.html">5 · Why Filtration Wins</a> · <a href="lab.html">7 · Barista Lab</a></span></div>
-          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">The mud test is the iron, sand and salt practical in disguise. If students filter before adding water, or evaporate before filtering, the game explains why the order matters.</p></details>
+          <div class="gsave" data-g="choco-detective" hidden></div>
+          <div class="acts"><a class="btn gplay" data-g="choco-detective" href="games/choco-detective/">▶ Play now</a><span class="rel">Goes with: <a href="why.html">5 · Why Filtration Wins</a> · <a href="lab.html">7 · Barista Lab</a></span></div>
+          <details><summary>👩‍🏫 Teacher tip</summary><p style="margin:6px 0 0">The mud test is the iron, sand and salt practical in disguise. If students filter before adding water, or evaporate before filtering, the game explains why the order matters. Progress saves automatically.</p></details>
         </div>
       </article>
       <div class="soon rise"><div><div class="lock">🔒</div><h3>More games on the way</h3><p style="max-width:330px;margin:6px auto 0">New coffee and separation games will appear here. Have an idea for one? Tell Mr. Zocchi!</p></div></div>
@@ -278,7 +288,7 @@
 <section class="block" id="teachers">
   <div class="wrap">
     <div class="grid g2">
-      <div class="callout think"><span class="ttl">Teacher corner</span><p>All the games run in the browser on laptops and tablets, with no login or install. Saves are kept in each student's own browser, so a different computer starts fresh. Use <b>⛶ Full screen</b> on the play page for the best view.</p></div>
+      <div class="callout think"><span class="ttl">Teacher corner</span><p>Both games run in the browser on laptops and tablets, with no login or install. All the games save automatically in each student's browser (Barista Rush even saves halfway through a café day). If students switch computers, they press <b>💾 Save code</b>, copy the code, and paste it in on the new computer. Use <b>⛶ Full screen</b> for the best view.</p></div>
       <div class="callout zh"><span class="ttl">中文支持 · Chinese support</span><p>所有游戏都有中文关键词。玩游戏的时候，注意“滤液”（filtrate）和“滤渣”（residue）这两个词。</p></div>
     </div>
   </div>
@@ -303,12 +313,12 @@
   var a={q1:null,q2:null},pick=document.getElementById("pick");
   var G={
     br:{c:"var(--orange-l)",h:"⚡ Barista Rush",p:"Fast and busy! You'll match every coffee to its <b>separation technique</b> while customers wait.",u:"games/barista-rush/"},
+    nc:{c:"var(--teal-l)",h:"🏪 NIS Café Tycoon",p:"Take your time and plan. You'll test <b>filters, temperature and brew time</b> to make the perfect cup, then grow your shop.",u:"games/nis-cafe-tycoon/"},
     cf:{c:"#EAF7D6",h:"🌱 Coffee Farm",p:"Grow, care and harvest! You'll <b>float, dry, winnow and sieve</b> your own coffee cherries.",u:"games/coffee-farm/"},
     bf:{c:"var(--blue-l)",h:"🏭 Bean Factory",p:"Plan a machine line! You'll use <b>properties</b> like magnetic, floats and size to separate dirty mixtures.",u:"games/bean-factory/"},
     tl:{c:"#D6F7F1",h:"🍵 Tea Lab",p:"Be a scientist! Watch tea <b>diffuse</b>, change one variable at a time and read the graph.",u:"games/tea-lab/"},
     bt:{c:"var(--pink-l)",h:"🧋 Bubble Tea Stand",p:"Fast and busy! You'll <b>strain, sieve and dissolve</b> to make bubble tea before customers leave.",u:"games/bubble-tea-stand/"},
-    cd:{c:"#F3E2D3",h:"🕵️ Choco Detective",p:"Solve a mystery with <b>chromatography</b>, magnets, filtering and evaporation!",u:"games/choco-detective/"},
-    nc:{c:"var(--teal-l)",h:"🏪 NIS Café Tycoon",p:"Take your time and plan. You'll test <b>filters, temperature and brew time</b> to make the perfect cup, then grow your shop.",u:"games/nis-cafe-tycoon/"}
+    cd:{c:"#F3E2D3",h:"🕵️ Choco Detective",p:"Solve a mystery with <b>chromatography</b>, magnets, filtering and evaporation!",u:"games/choco-detective/"}
   };
   function show(){
     if(!a.q1||!a.q2)return;
@@ -319,6 +329,13 @@
   }
   zSeg(document.getElementById("q1"),function(v){a.q1=v;show();});
   zSeg(document.getElementById("q2"),function(v){a.q2=v;show();});
+  function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<2)return"just now";if(m<60)return m+" minutes ago";var h=Math.round(m/60);if(h<24)return h+(h>1?" hours ago":" hour ago");var d=Math.round(h/24);return d+(d>1?" days ago":" day ago");}
+  document.querySelectorAll(".gsave").forEach(function(el){
+    var g=el.dataset.g,sum=null,t=0;try{sum=JSON.parse(zStore("zoffee-summary-"+g)||"null");t=+zStore("zoffee-saved-"+g)||(sum&&sum.t)||0;}catch(e){}
+    if(!sum||!sum.line)return;
+    el.innerHTML='<span class="ic">💾</span><span>Your saved game<small>'+sum.line.replace(/</g,"&lt;")+(t?" · last played "+ago(t):"")+'</small></span>';el.hidden=false;
+    var b=document.querySelector('.gplay[data-g="'+g+'"]');if(b)b.textContent="▶ Continue";
+  });
   document.querySelectorAll(".mission input").forEach(function(cb){
     var k="zoffee-mission-"+cb.dataset.m;cb.checked=zStore(k)==="1";
     cb.addEventListener("change",function(){zStore(k,cb.checked?"1":"0");if(cb.checked){var r=cb.getBoundingClientRect();zConfetti(r.left,r.top,14);}});
