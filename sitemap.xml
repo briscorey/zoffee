@@ -81,6 +81,9 @@
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/bean-factory.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/bubble-tea-stand.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/choco-detective.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/credits.html</loc>
@@ -106,5 +109,20 @@
     <loc>https://zoffee.org/games/bean-factory/</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/bean-factory.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/tea-lab/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/bubble-tea-stand/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/bubble-tea-stand.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/choco-detective/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/choco-detective.jpg</image:loc></image:image>
   </url>
 </urlset>

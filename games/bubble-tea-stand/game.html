@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/bubble-tea-stand/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubble Tea Stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffb3d9;--bg2:#ffa6d1;--bgA:#c9f7d6;--bgB:#fff36b;--mk:#ff4f8b}
+:root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:var(--bg1) radial-gradient(circle at 8% 12%,var(--bgA) 0 10%,transparent 11%),radial-gradient(circle at 94% 88%,var(--bgB) 0 13%,transparent 14%),repeating-linear-gradient(45deg,var(--bg1) 0 22px,var(--bg2) 22px 44px)}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.btn{border:var(--ln);border-radius:14px;padding:8px 14px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:900;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:12.5px;opacity:.85}
+.badge{display:inline-block;padding:1px 8px;border:2px solid var(--ink);border-radius:99px;font:600 13px Fredoka;background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:calc(100vh / var(--z,1));zoom:var(--z,1);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left}
+.logo .mk{width:46px;height:46px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font-size:24px;background:var(--mk,#ffd23f)}
+.logo h1{font-size:24px}.logo small{display:block;font:800 12px Nunito;opacity:.7}
+.stat{display:flex;align-items:center;gap:6px;padding:6px 12px;border:var(--ln);border-radius:999px;font:700 17px Fredoka;white-space:nowrap}
+#help{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:#fff36b;font:600 20px Fredoka}
+#help .hi{font-size:28px;animation:wig 1.6s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+#htx{flex:1}
+.say{border:2.5px solid var(--ink);border-radius:50%;width:40px;height:40px;background:#fff;font-size:18px;flex:none;padding:0;box-shadow:0 2px 0 var(--ink)}
+.say.sm{width:30px;height:30px;font-size:14px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;min-height:0}
+#nav{display:flex;flex-direction:column;gap:8px}
+#nav button{flex:1;max-height:96px;border:var(--ln);border-radius:16px;box-shadow:var(--sh);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button span{font-size:26px}#nav button.on{transform:translateX(6px);outline:4px solid #fff}#nav button[disabled]{opacity:.5}
+#main{padding:12px;overflow:auto;min-height:0;background:var(--cream)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vh h2{font-size:28px}.vh p{margin:0;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ut{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:10px;align-items:center}.ut .ic{font-size:36px;grid-row:span 2;text-align:center}.ut h3{font-size:17px}.ut p{margin:0;font-size:13px}.ut .btn{grid-column:1/-1;padding:5px}
+.owned{background:#c9f7d6!important}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal{display:flex;align-items:center;gap:12px;padding:7px 12px;border:var(--ln);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+.goal .ck{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:16px;flex:none}
+.goal.done{background:#c9f7d6}.goal.done .ck{background:var(--tq);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.wd{padding:8px;display:flex;flex-direction:column;gap:3px}
+.lang{display:flex;gap:6px;margin-bottom:8px;max-width:520px}.lang button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px;font-weight:900}.lang button.on{background:var(--org);color:#fff}
+.sci{background:#e7f6ff!important;padding:10px 12px!important;margin-top:10px}.sci p{margin:5px 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px 6px;font-weight:900;min-height:36px;white-space:nowrap}.seg button.on{background:var(--org);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.seg button.lock{background:#eee;color:#888;border-style:dashed}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:8px 0 3px;font-weight:900;font-size:13.5px}.lbl b{font:600 14px Fredoka;background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+input[type=range]{width:100%;height:16px;-webkit-appearance:none;appearance:none;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#7cc6ff,#ffd23f,#ff4f8b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.track{height:14px;border:2px solid var(--ink);border-radius:99px;background:#f2ece4;overflow:hidden}.track div{height:100%;border-radius:99px;transition:width .3s}
+.mrow{display:grid;grid-template-columns:100px 1fr 40px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.ring{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;margin:6px auto}
+.ring div{width:78px;height:78px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:700 26px Fredoka}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;margin:4px 0;background:#fff;font-size:14px;text-align:left}
+.fb.good{background:#e1ffe8}.fb.bad{background:#ffe0e0}.fb.tip{background:#fff8d6}
+.ov{position:fixed;inset:0;background:rgba(59,31,20,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.modal{zoom:var(--z,1);width:min(740px,100%);max-height:calc(94vh / var(--z,1));overflow:auto;padding:18px;background:var(--cream)}
+.modal h2{font-size:32px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stp div{border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}.stp span{display:block;font-size:30px}
+.namebox{display:flex;gap:6px}.namebox input{flex:1;font:700 16px Nunito;border:2.5px solid var(--ink);border-radius:11px;padding:6px 10px;min-height:40px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:600 17px Fredoka;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:759px){body{overflow:auto}#app{height:auto!important;min-height:100vh;zoom:1!important}.modal{zoom:1!important}#mid{grid-template-columns:1fr}#nav{flex-direction:row;flex-wrap:wrap}#nav button{min-width:80px;min-height:64px}.goals{grid-template-columns:1fr}}
+
+.stand{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr);gap:10px;height:100%}
+.queue{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 150px;gap:8px;padding:8px;background:linear-gradient(#bfe9ff,#ffe0ee)!important}
+.cust{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:6px 8px;display:flex;align-items:center;gap:8px;min-height:84px;text-align:left;box-shadow:0 4px 0 var(--ink)}
+.cust.empty{border-style:dashed;background:rgba(255,255,255,.5);box-shadow:none;justify-content:center;opacity:.6}
+.cust .em{font-size:40px;line-height:1}
+.cust .ord{display:flex;flex-wrap:wrap;gap:3px;font-size:13px;font-weight:900}
+.cust .ord span{border:2px solid var(--ink);border-radius:8px;padding:0 5px;background:#fff8d6}
+.cust .pt{height:8px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#eee;margin-top:4px}.cust .pt i{display:block;height:100%}
+.cust.ready{outline:4px solid var(--tq);cursor:pointer;animation:pulse 1s infinite}@keyframes pulse{50%{outline-color:var(--yel)}}
+.clockbox{border:3px solid var(--ink);border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.clockbox b{font:700 26px Fredoka}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-content:start;overflow:auto;padding:2px}
+.st{padding:10px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.st h3{font-size:17px;display:flex;align-items:center;gap:6px}.st h3 span{font-size:28px}
+.st .big{font-size:46px;text-align:center;line-height:1}
+.pb{height:16px;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#f2ece4}.pb i{display:block;height:100%;transition:width .15s linear}
+.st .row{display:flex;gap:6px}.st .row .btn{flex:1;padding:6px;font-size:14px}
+.st.hot{background:#fff1b8}.st.done{background:#c9f7d6}.st.bad{background:#ffe0e0}
+.stock{display:flex;flex-wrap:wrap;gap:6px}.stock span{border:2.5px solid var(--ink);border-radius:12px;padding:3px 8px;background:#fff;font:600 16px Fredoka}
+.asm{padding:10px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.cupw{position:relative;width:130px;height:170px;margin:4px auto}
+.cupb{position:absolute;inset:18px 6px 0 6px;border:4px solid var(--ink);border-top:0;border-radius:0 0 26px 26px;overflow:hidden;background:#f5fbff;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.cupb .liq{position:absolute;left:0;right:0;bottom:0;transition:height .3s,background .3s}
+.cupb .prl{position:absolute;left:0;right:0;bottom:0;height:26%;background:radial-gradient(circle,#2b1a12 0 4px,transparent 5px) 0 0/16px 14px}
+.cupb .ice{position:absolute;left:10%;right:10%;top:12%;font-size:22px;text-align:center;letter-spacing:4px}
+.lid{position:absolute;left:0;right:0;top:4px;height:18px;border:4px solid var(--ink);border-radius:50%;background:rgba(255,255,255,.7)}
+.straw{position:absolute;left:58%;top:-18px;width:12px;height:110px;background:repeating-linear-gradient(0deg,#ff4f8b 0 10px,#fff 10px 20px);border:3px solid var(--ink);border-radius:6px;transform:rotate(8deg)}
+.abtn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.abtn .btn{padding:6px 4px;font-size:13.5px}
+.abtn .btn.on{background:var(--yel)}
+.cupinfo{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:24px}.cupinfo span{border:2px solid var(--ink);border-radius:8px;padding:0 6px;background:#fff;font-size:13px;font-weight:900}
+.dayc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dc{border:var(--ln);border-radius:16px;padding:10px;background:#fff;box-shadow:var(--sh);text-align:center}.dc.lock{opacity:.5}
+.dc .s{font-size:22px;color:#e6a700}
+@media (max-width:759px){.stand{grid-template-columns:1fr}.queue{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top" class="card">
+  <button class="logo" id="logo"><div class="mk">🧋</div><div><h1 id="brand">Bubble Tea Stand</h1><small>✏️ Change name</small></div></button>
+  <div class="stat" id="sD" style="background:#d6e6ff"></div><div class="stat" id="sM" style="background:#c9f7d6"></div><div class="stat" id="sS" style="background:#fff1b8"></div>
+ </header>
+ <div id="help" class="card"><span class="hi">👉</span><span id="htx"></span><button class="say" id="hsay" aria-label="Read aloud">🔊</button></div>
+ <div id="mid"><nav id="nav"></nav><main id="main" class="card"></main></div>
+</div>
+<div id="toast"></div><div id="ovl"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const $m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)_nt()}
+function _nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();_nt()},320)},2400)}
+function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346','#8b5cf6'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
+const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
+function wordsHTML(W,lang){const li={zh:3,ko:4,es:5}[lang||''];return `<div class="vh"><h2>📖 Key words</h2><p>Press 🔊 to listen.</p></div><div class="lang" id="lang">${LANGS.map(([k,n])=>`<button data-lg="${k}" class="${(lang||'')===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="wgrid">${W.map((w,i)=>`<div class="card wd"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">${w[1]}</span><div style="flex:1"><h3>${w[0]}</h3>${li?`<div class="f" style="font-size:17px;color:#d6127e">${w[li]}</div>`:''}</div><button class="say sm" data-w="${i}" aria-label="Listen">🔊</button></div><p style="margin:0;font-size:13px">${w[2]}</p></div>`).join('')}</div>`}
+function wordsInit(W,setLang){$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.lg)};$$('[data-w]').forEach(b=>b.onclick=()=>{const w=W[+b.dataset.w];say(w[0]+'. '+w[2])})}
+function fitZoom(after){const f=()=>{const w=innerWidth,h=innerHeight;const z=w<760?1:Math.max(.5,Math.min(1.2,w/1360,h/760));document.documentElement.style.setProperty('--z',z);if(after)after()};addEventListener('resize',f);f()}
+function modal(html){$('#ovl').innerHTML=`<div class="ov"><div class="card modal">${html}</div></div>`}
+const closeModal=()=>$('#ovl').innerHTML='';
+
+const TEA={black:{n:'Black tea',i:'🟤',col:'#a0562c',mcol:'#c99a76'},green:{n:'Green tea',i:'🟢',col:'#9bbb3c',mcol:'#cfe0a0'}};
+const DAYS=[
+ {n:'Opening day',new:'🫖 Brew & strain tea, 🫧 cook & sieve pearls, 🍯 dissolve sugar into syrup.',tgt:22,gap:11,pat:40,menu:{green:0,milk:.5,sug:[1],ice:0}},
+ {n:'Green tea day',new:'🟢 Green tea and 3 sweetness levels (0, 1 or 2 pumps).',tgt:32,gap:10,pat:38,menu:{green:.5,milk:.5,sug:[0,1,2],ice:0}},
+ {n:'Hot afternoon',new:'🧊 Ice! Some customers want cold drinks.',tgt:42,gap:9,pat:36,menu:{green:.5,milk:.5,sug:[0,1,2],ice:.5}},
+ {n:'School fair',new:'👫 More customers! Be fast.',tgt:52,gap:7.5,pat:34,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.5}},
+ {n:'Bubble tea festival',new:'🎉 The busiest day! Use every station.',tgt:62,gap:6.5,pat:32,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}}
+];
+const FREE={n:'Endless stand',new:'♾️ Customers never stop coming faster…',tgt:70,gap:6,pat:30,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}};
+const UPG=[
+ {k:'pot2',n:'Second tea pot',i:'🫖',c:40,d:'Brew two teas at the same time.'},
+ {k:'stove',n:'Fast stove',i:'🔥',c:50,d:'Tea and pearls cook 30% faster.'},
+ {k:'bigpot',n:'Big pearl pot',i:'🍲',c:30,d:'Each pot of pearls makes 8 servings (not 5).'},
+ {k:'kettle',n:'Hot water kettle',i:'♨️',c:20,d:'Syrup with hot water: sugar dissolves FAST.'},
+ {k:'jar',n:'Tip jar',i:'🫙',c:25,d:'Happy customers tip 50% more.'}
+];
+const QUIZ=[
+ ['Sugar dissolves faster in…',['Hot water','Cold water','Both the same'],0],
+ ['The strainer keeps the tea leaves. The leaves are the…',['Residue','Filtrate','Solvent'],0],
+ ['The tea that goes through the strainer is the…',['Filtrate','Residue','Solute'],0],
+ ['In sugar syrup, the sugar is the…',['Solute','Solvent','Residue'],0],
+ ['We use a sieve to separate pearls from water because pearls are…',['Too big to go through the holes','Magnetic','Dissolved'],0],
+ ['Why do we leave tea in hot water for a few minutes?',['So the flavour can dissolve out of the leaves','So the leaves melt','So the water gets cold'],0],
+ ['If you leave tea too long it becomes…',['Bitter','Sweet','Salty'],0],
+ ['Tapioca pearls do not dissolve in water. They are…',['Insoluble','Soluble','A solvent'],0]
+];
+const WORDS=[
+ ['dissolve','💧','A solid mixes into a liquid and seems to disappear.','溶解','용해되다','disolver'],
+ ['solute','🍬','The thing that dissolves (sugar).','溶质','용질','soluto'],
+ ['solvent','🚰','The liquid that dissolves it (water).','溶剂','용매','disolvente'],
+ ['solution','🍯','Solute + solvent. Sugar syrup is a solution!','溶液','용액','disolución'],
+ ['syrup','🍯','Sugar dissolved in water.','糖浆','시럽','almíbar'],
+ ['infuse','🫖','Leave leaves in hot water so the flavour comes out.','泡','우려내다','infusionar'],
+ ['strain','🧺','Pour through a strainer to take out solids.','过滤','거르다','colar'],
+ ['sieve','🕳️','A mesh with holes. Pearls stay, water goes through.','筛子','체','tamiz'],
+ ['residue','🍂','The solid bits left behind (leaves, pearls).','残渣','잔여물','residuo'],
+ ['filtrate','🫗','The liquid that goes through.','滤液','여과액','filtrado'],
+ ['insoluble','🫧','Does NOT dissolve. Tapioca pearls are insoluble.','不溶的','녹지 않는','insoluble'],
+ ['bitter','😣','A strong, hard taste. Tea left too long is bitter.','苦','쓴맛','amargo'],
+ ['customer','🧑','A person who buys from your stand.','顾客','손님','cliente']
+];
+const DEF=()=>({name:'Bubble Tea Stand',day:0,money:20,stars:{},upg:{},served:0,lang:'',seen:{}});
+let S=DEF(),tab='home',R=null,raf=0,lastT=0;
+const KEY='zoffeeBubbleTea1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+const DY=i=>i>=DAYS.length?FREE:DAYS[i];
+const fast=()=>S.upg.stove?.7:1;
+const BREW=4.5,PEARL=7,SYR_HOT=3,SYR_COLD=12;
+const once=(k,t)=>{if(!S.seen[k]){S.seen[k]=1;save();setTimeout(()=>toast(t),300)}};
+const totStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+function renderTop(){$('#brand').textContent=S.name;$('#sD').textContent=R?`📅 ${DY(R.d).n}`:`📅 Day ${Math.min(S.day,DAYS.length)+1}`;$('#sM').textContent='💰 '+$m(R?S.money:S.money);$('#sS').textContent=`⭐ ${totStars()}/${DAYS.length*3}`}
+const NAV=[['home','🧋','Stand','#ffb3d9'],['upg','🛒','Upgrades','#ffcf7a'],['words','📖','Words','#ffd0a8']];
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,n,c])=>`<button data-t="${k}" class="${tab===k?'on':''}" style="background:${c}" ${R?'disabled':''}><span>${i}</span>${n}</button>`).join('')}
+function helpText(){
+ if(R){if(R.cup&&R.cup.sealed)return['👆','Click the customer who ordered this drink!'];
+  if(!R.jugs.black.n&&!R.jugs.green.n&&R.pots.every(p=>p.st==='empty'))return['🫖','Brew some tea in the tea pot first!'];
+  if(R.pots.some(p=>p.st==='ready'))return['🧺','Tea is ready! Press 🧺 Strain before it gets bitter.'];
+  if(R.pearl.st==='ready')return['🕳️','Pearls are cooked! Press 🕳️ Sieve.'];
+  if(!R.pearls&&R.pearl.st==='empty')return['🫧','Cook some tapioca pearls.'];
+  if(!R.syrup&&R.syr.st==='empty')return['🍯','Make syrup: sugar dissolves in water.'];
+  return['🧋','Make the drink in the cup. Then press ✅ Seal.']}
+ if(tab==='upg')return['🛒','Buy upgrades to work faster.'];
+ if(tab==='words')return['📖','Learn the key words. Press 🔊 to listen.'];
+ return['▶️','Press ▶ Open the stand to start the day!'];
+}
+function updHelp(){const[i,t]=helpText();$('#help .hi').textContent=i;$('#htx').textContent=t}
+$('#hsay').onclick=()=>say($('#htx').textContent);
+function show(t){tab=t;renderTop();renderNav();$('#main').innerHTML=V[t]();if(I[t])I[t]();updHelp()}
+const V={},I={};
+
+/* ---------- HOME ---------- */
+V.home=()=>`<div class="vh"><h2>🧋 ${esc(S.name)}</h2><p>Make bubble tea with SCIENCE: infuse, strain, dissolve and sieve!</p></div>
+ <div class="dayc">${DAYS.map((d,i)=>{const ok=i<=S.day,st=S.stars[i]||0;return `<div class="dc ${ok?'':'lock'}"><div style="font-size:30px">${ok?['🌅','🍵','☀️','🎪','🎉'][i]:'🔒'}</div><b class="f" style="font-size:17px">Day ${i+1}</b><div class="small">${d.n}</div><div class="s">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${ok?`<button class="btn" data-day="${i}" style="margin-top:4px;background:${i===S.day?'var(--pink)':'#fff'};color:${i===S.day?'#fff':'inherit'}">${st?'↺ Play again':'▶ Play'}</button>`:''}</div>`}).join('')}
+  <div class="dc ${S.day>=DAYS.length?'':'lock'}"><div style="font-size:30px">${S.day>=DAYS.length?'♾️':'🔒'}</div><b class="f" style="font-size:17px">Endless</b><div class="small">Finish day 5</div>${S.day>=DAYS.length?'<button class="btn" data-day="5" style="margin-top:4px">▶ Play</button>':''}</div></div>
+ <div class="card sci"><h3>🔬 Bubble tea science</h3><p>🫖 <b>Infusing</b>: hot water dissolves flavour out of tea leaves.</p><p>🧺 <b>Straining</b>: the strainer keeps the leaves (residue). Tea goes through (filtrate).</p><p>🍯 <b>Dissolving</b>: sugar dissolves faster in HOT water.</p><p>🕳️ <b>Sieving</b>: pearls are insoluble and big, so they stay in the sieve.</p></div>`;
+I.home=()=>$$('[data-day]').forEach(b=>b.onclick=()=>brief(+b.dataset.day));
+function brief(d){const D=DY(d);modal(`<h2>📅 Day ${d+1}: ${D.n}</h2><div class="fb tip" style="font-size:17px">✨ ${D.new}</div><p class="f" style="font-size:18px">🎯 Earn <b>${$m(D.tgt)}</b> for ⭐ · ${$m(D.tgt*1.4)} for ⭐⭐ · ${$m(D.tgt*1.8)} for ⭐⭐⭐</p><p class="small">⏱️ The day lasts 2 minutes. Customers wait. Watch their 😊 bar!</p><button class="btn" id="go" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">▶ Open the stand</button>`);$('#go').onclick=()=>{closeModal();startDay(d)}}
+
+/* ---------- DAY ---------- */
+function startDay(d){R={d,D:DY(d),t:0,len:120,next:1,cust:[],pots:Array.from({length:S.upg.pot2?2:1},()=>({st:'empty',type:null,t:0})),pearl:{st:'empty',t:0},syr:{st:'empty',t:0,hot:false},jugs:{black:{n:0,b:0},green:{n:0,b:0}},pearls:0,mush:0,syrup:0,cup:null,earned:0,ok:0,bad:0,lost:0,nid:1};
+ tab='play';renderTop();renderNav();$('#main').innerHTML=standHTML();bindStand();render();lastT=performance.now();raf=requestAnimationFrame(tick)}
+function newOrder(){const M=R.D.menu;return{tea:Math.random()<M.green?'green':'black',milk:Math.random()<M.milk,sug:pick(M.sug),pearl:Math.random()<.8,ice:Math.random()<M.ice}}
+const ordHTML=o=>`<span>${TEA[o.tea].i} ${o.tea==='green'?'Green':'Black'}</span>${o.milk?'<span>🥛 Milk</span>':''}<span>🍯 ${['0%','50%','100%'][o.sug]}</span>${o.pearl?'<span>🫧 Pearls</span>':''}${o.ice?'<span>🧊 Ice</span>':''}`;
+function standHTML(){return `<div class="stand">
+ <div class="card queue" id="q"></div>
+ <div class="stations" id="sts"></div>
+ <div class="card asm" id="asm"></div></div>`}
+function bindStand(){
+ $('#q').onclick=e=>{const b=e.target.closest('[data-c]');if(b)serve(+b.dataset.c)};
+ $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+  if(a==='brew'){const p=R.pots[i];p.st='brew';p.type=b.dataset.v;p.t=0;once('infuse','🫖 Infusing: hot water dissolves the flavour out of the leaves.')}
+  if(a==='strain'){const p=R.pots[i],bit=p.t>BREW*fast()+6;R.jugs[p.type].n+=4;if(bit)R.jugs[p.type].b+=4;p.st='empty';toast(bit?'😣 This tea was left too long. It is BITTER!':'🧺 Strained! Leaves = residue. Tea = filtrate.')}
+  if(a==='cook'){R.pearl={st:'cook',t:0};once('pearl','🫧 Tapioca pearls are made of starch. They do NOT dissolve.')}
+  if(a==='sieve'){const m=R.pearl.t>PEARL*fast()+8,n=S.upg.bigpot?8:5;R.pearls+=n;if(m)R.mush+=n;R.pearl={st:'empty',t:0};toast(m?'😖 Over-cooked pearls are mushy!':'🕳️ Sieved! The pearls stay in the sieve, the water drains away.')}
+  if(a==='syr'){R.syr={st:'dis',t:0,hot:b.dataset.v==='hot'};toast(R.syr.hot?'♨️ Hot water: sugar dissolves FAST!':'🧊 Cold water: sugar dissolves slowly…')}
+  render()};
+ $('#asm').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,c=R.cup||(R.cup={tea:null,milk:false,sug:0,pearl:false,ice:false,sealed:false,bitter:false,mush:false});
+  if(c.sealed&&a!=='bin')return toast('✅ This cup is sealed. Serve it!');
+  if(a==='pearl'){if(c.pearl)return;if(!R.pearls)return toast('🫧 No pearls! Cook some.');R.pearls--;if(R.mush>0){R.mush--;c.mush=true}c.pearl=true}
+  if(a==='tea'){if(c.tea)return toast('🍵 There is already tea in the cup.');const J=R.jugs[b.dataset.v];if(!J.n)return toast('🫖 No '+TEA[b.dataset.v].n+'! Brew and strain some.');J.n--;if(J.b>0){J.b--;c.bitter=true}c.tea=b.dataset.v}
+  if(a==='syrup'){if(c.sug>=2)return toast('🍯 That is 100% sweet already!');if(!R.syrup)return toast('🍯 No syrup! Dissolve some sugar.');R.syrup--;c.sug++}
+  if(a==='milk')c.milk=!c.milk;
+  if(a==='ice')c.ice=!c.ice;
+  if(a==='seal'){if(!c.tea)return toast('🍵 Add tea first!');c.sealed=true;once('seal','👆 Now click the customer who ordered this drink.')}
+  if(a==='bin'){R.cup=null;toast('🗑️ Cup thrown away.')}
+  render()};
+}
+function render(){if(!R)return;
+ const q=[];for(let i=0;i<4;i++){const c=R.cust[i];q.push(c?`<button class="cust ${R.cup&&R.cup.sealed?'ready':''}" data-c="${c.id}"><span class="em">${c.em}</span><div style="flex:1"><div class="ord">${ordHTML(c.o)}</div><div class="pt"><i id="pt${c.id}" style="width:${c.p*100}%;background:${c.p>.5?'#14b8a6':c.p>.25?'#ffd23f':'#ff4f8b'}"></i></div></div></button>`:'<div class="cust empty">🪑 …</div>')}
+ q.push(`<div class="clockbox"><span class="small">⏱️ Time left</span><b id="clk"></b><span class="small">💰 <b id="earn" style="font-size:18px">${$m(R.earned)}</b> / ${$m(R.D.tgt)}</span></div>`);$('#q').innerHTML=q.join('');
+ const st=[];
+ R.pots.forEach((p,i)=>{const ready=BREW*fast(),bitter=p.st==='ready'&&p.t>ready+6;st.push(`<div class="card st ${p.st==='brew'?'hot':p.st==='ready'?(bitter?'bad':'done'):''}"><h3><span>🫖</span>Tea pot ${R.pots.length>1?i+1:''}</h3>
+  ${p.st==='empty'?`<div class="big">🫖</div><div class="row"><button class="btn" data-a="brew" data-i="${i}" data-v="black">🟤 Black</button>${R.D.menu.green?`<button class="btn" data-a="brew" data-i="${i}" data-v="green">🟢 Green</button>`:''}</div>`
+  :`<div class="big">${TEA[p.type].i}🍃</div><div class="pb"><i id="pp${i}" style="width:0;background:${TEA[p.type].col}"></i></div><div class="small" id="pl${i}">${p.st==='brew'?'Infusing… flavour dissolves out':'✅ Ready!'}</div>${p.st==='ready'?`<button class="btn" data-a="strain" data-i="${i}" style="background:var(--tq);color:#fff">🧺 Strain</button>`:''}`}</div>`)});
+ const P=R.pearl;st.push(`<div class="card st ${P.st==='cook'?'hot':P.st==='ready'?(P.t>PEARL*fast()+8?'bad':'done'):''}"><h3><span>🫧</span>Pearl pot</h3>${P.st==='empty'?'<div class="big">🍲</div><button class="btn" data-a="cook">🔥 Cook pearls</button>':`<div class="big">🍲🫧</div><div class="pb"><i id="pp9" style="width:0;background:#2b1a12"></i></div><div class="small" id="pl9">${P.st==='cook'?'Cooking in boiling water…':'✅ Cooked!'}</div>${P.st==='ready'?'<button class="btn" data-a="sieve" style="background:var(--tq);color:#fff">🕳️ Sieve</button>':''}`}</div>`);
+ const Y=R.syr;st.push(`<div class="card st ${Y.st==='dis'?'hot':''}"><h3><span>🍯</span>Syrup jar</h3>${Y.st==='empty'?`<div class="big">🍬➕💧</div><div class="row">${S.upg.kettle?'<button class="btn" data-a="syr" data-v="hot">♨️ Hot water</button>':''}<button class="btn" data-a="syr" data-v="cold">🧊 Cold water</button></div>${S.upg.kettle?'':'<p class="small" style="margin:0">💡 Buy a ♨️ kettle: hot water dissolves sugar faster!</p>'}`:`<div class="big" id="sug">🍬🍬🍬</div><div class="pb"><i id="pp8" style="width:0;background:#ffb020"></i></div><div class="small">${Y.hot?'♨️ Hot':'🧊 Cold'} water: sugar is dissolving…</div>`}</div>`);
+ st.push(`<div class="card st"><h3><span>📦</span>Ready to use</h3><div class="stock"><span>🟤 ${R.jugs.black.n}${R.jugs.black.b?' 😣':''}</span>${R.D.menu.green?`<span>🟢 ${R.jugs.green.n}${R.jugs.green.b?' 😣':''}</span>`:''}<span>🫧 ${R.pearls}</span><span>🍯 ${R.syrup}</span></div><p class="small" style="margin:0">Tea servings · pearl servings · syrup pumps</p></div>`);
+ $('#sts').innerHTML=st.join('');
+ const c=R.cup||{},T=c.tea?TEA[c.tea]:null,liq=c.tea?(c.milk?T.mcol:T.col):c.milk?'#f4f1ea':'transparent';
+ $('#asm').innerHTML=`<h3>🥤 Your cup</h3><div class="cupw">${c.sealed?'<div class="straw"></div>':''}<div class="cupb"><div class="liq" style="height:${c.tea||c.milk?72:0}%;background:${liq}"></div>${c.pearl?'<div class="prl"></div>':''}${c.ice?'<div class="ice">🧊🧊</div>':''}</div>${c.sealed?'<div class="lid"></div>':''}</div>
+  <div class="cupinfo">${c.tea?`<span>${T.i} ${T.n}</span>`:''}${c.milk?'<span>🥛</span>':''}${R.cup?`<span>🍯 ${['0%','50%','100%'][c.sug]}</span>`:''}${c.pearl?'<span>🫧</span>':''}${c.ice?'<span>🧊</span>':''}</div>
+  <div class="abtn"><button class="btn ${c.pearl?'on':''}" data-a="pearl">🫧 Pearls</button><button class="btn" data-a="tea" data-v="black">🟤 Black tea</button>${R.D.menu.green?'<button class="btn" data-a="tea" data-v="green">🟢 Green tea</button>':''}<button class="btn" data-a="syrup">🍯 Syrup +1</button><button class="btn ${c.milk?'on':''}" data-a="milk">🥛 Milk</button>${R.D.menu.ice?`<button class="btn ${c.ice?'on':''}" data-a="ice">🧊 Ice</button>`:''}</div>
+  <button class="btn" data-a="seal" style="background:var(--tq);color:#fff;font:700 18px Fredoka" ${c.sealed?'disabled':''}>✅ Seal the cup</button><button class="btn" data-a="bin" style="background:#ffe0e0;font-size:13px">🗑️ Throw away</button>`;
+ renderTop();updHelp()}
+function serve(id){const c=R.cup;if(!c||!c.sealed)return toast('🥤 Make a drink and ✅ seal it first!');const i=R.cust.findIndex(x=>x.id===id),C=R.cust[i],o=C.o;
+ const wrong=[];if(c.tea!==o.tea)wrong.push('tea');if(c.milk!==o.milk)wrong.push('milk');if(c.sug!==o.sug)wrong.push('sugar');if(c.pearl!==o.pearl)wrong.push('pearls');if(c.ice!==o.ice)wrong.push('ice');
+ R.cup=null;R.cust.splice(i,1);
+ if(wrong.length){R.bad++;toast(`😠 Wrong drink! (${wrong.join(', ')})`)}
+ else{let price=3+(o.pearl?.5:0)+(o.milk?.5:0),q=1,msg='😋 Yummy!';if(c.bitter){q*=.5;msg='😣 Bitter tea! Strain it sooner.'}if(c.mush&&o.pearl){q*=.7;msg='😖 Mushy pearls!'}
+  const tip=q===1?Math.round(C.p*2*(S.upg.jar?1.5:1)*4)/4:0,pay=+(price*q+tip).toFixed(2);R.earned+=pay;S.money+=pay;R.ok++;S.served++;toast(`${msg} +${$m(pay)}`)}
+ render()}
+function tick(ts){if(!R)return;const dt=Math.min(.1,(ts-lastT)/1000);lastT=ts;R.t+=dt;let re=false;
+ R.pots.forEach((p,i)=>{if(p.st==='empty')return;p.t+=dt;const rd=BREW*fast()*(p.type==='green'?.85:1);if(p.st==='brew'&&p.t>=rd){p.st='ready';re=true}
+  const el=$('#pp'+i);if(el){el.style.width=Math.min(100,p.t/rd*100)+'%';if(p.st==='ready'&&p.t>rd+6){el.style.background='#b5304a';const l=$('#pl'+i);if(l&&!l.dataset.b){l.dataset.b=1;l.textContent='😣 Too long: BITTER!';re=true}}}});
+ const P=R.pearl;if(P.st!=='empty'){P.t+=dt;const rd=PEARL*fast();if(P.st==='cook'&&P.t>=rd){P.st='ready';re=true}const el=$('#pp9');if(el)el.style.width=Math.min(100,P.t/rd*100)+'%';if(P.st==='ready'&&P.t>rd+8&&!P.m){P.m=1;re=true}}
+ const Y=R.syr;if(Y.st==='dis'){Y.t+=dt;const rd=Y.hot?SYR_HOT:SYR_COLD;const el=$('#pp8');if(el)el.style.width=Math.min(100,Y.t/rd*100)+'%';const sg=$('#sug');if(sg)sg.textContent='🍬'.repeat(Math.max(0,3-Math.floor(Y.t/rd*3)))+'💧';if(Y.t>=rd){R.syrup+=6;R.syr={st:'empty',t:0};toast('🍯 Sugar dissolved! Syrup is a SOLUTION. +6 pumps');re=true}}
+ R.next-=dt;if(R.t<R.len-8&&R.next<=0&&R.cust.length<4){R.cust.push({id:R.nid++,em:pick(['🧒','👧','👦','🧑‍🎓','👩','👨','👵','🧔','👩‍🏫']),o:newOrder(),p:1});R.next=R.D.gap*rnd(.8,1.2);re=true}
+ for(let i=R.cust.length-1;i>=0;i--){const C=R.cust[i];C.p-=dt/R.D.pat;const el=$('#pt'+C.id);if(el){el.style.width=Math.max(0,C.p*100)+'%';el.style.background=C.p>.5?'#14b8a6':C.p>.25?'#ffd23f':'#ff4f8b'}if(C.p<=0){R.cust.splice(i,1);R.lost++;toast('😢 A customer left. Too slow!');re=true}}
+ const left=Math.max(0,R.len-R.t),ck=$('#clk');if(ck)ck.textContent=`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}`;
+ if(re)render();
+ if(R.t>=R.len){endDay();return}
+ raf=requestAnimationFrame(tick)}
+function endDay(){const r=R;R=null;const D=r.D,st=r.earned>=D.tgt*1.8?3:r.earned>=D.tgt*1.4?2:r.earned>=D.tgt?1:0;
+ if(r.d<DAYS.length){if(st>(S.stars[r.d]||0))S.stars[r.d]=st;if(st&&r.d===S.day)S.day++}save();if(st)confetti();
+ const qz=pick(QUIZ),ord=[0,1,2].sort(()=>Math.random()-.5);
+ modal(`<h2>${st?'🎉 Great day!':'😅 Not enough money'}</h2><div style="font-size:46px;color:#e6a700;text-align:center">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+ <div class="mrow" style="grid-template-columns:repeat(4,1fr);text-align:center"><div class="fb good">💰 ${$m(r.earned)}</div><div class="fb good">😋 ${r.ok} happy</div><div class="fb bad">😠 ${r.bad} wrong</div><div class="fb bad">😢 ${r.lost} left</div></div>
+ <div class="card" style="padding:10px;margin-top:8px;background:#fff1b8"><b class="f" style="font-size:18px">🔬 Science bonus: ${qz[0]}</b><div class="seg" id="qz" style="margin-top:6px">${ord.map(i=>`<button data-v="${i}">${qz[1][i]}</button>`).join('')}</div><div id="qr" class="f" style="margin-top:6px;font-size:17px"></div></div>
+ <button class="btn" id="ok" style="width:100%;margin-top:10px;background:var(--pink);color:#fff;font:700 20px Fredoka">${st?'🛒 Upgrades & next day ▶':'↺ Back to the stand'}</button>`);
+ $('#qz').onclick=e=>{const b=e.target.closest('button');if(!b||$('#qz').dataset.done)return;$('#qz').dataset.done=1;const ok=+b.dataset.v===0;b.style.background=ok?'#c9f7d6':'#ffe0e0';if(ok){S.money+=5;save();confetti()}$('#qr').textContent=ok?'✅ Correct! +$5.00':'❌ The answer is: '+qz[1][0]};
+ $('#ok').onclick=()=>{closeModal();show(st?'upg':'home')}}
+
+/* ---------- UPGRADES ---------- */
+V.upg=()=>`<div class="vh"><h2>🛒 Upgrades</h2><p>💰 ${$m(S.money)}</p></div><div class="grid">${UPG.map(u=>{const own=S.upg[u.k];return `<div class="card ut ${own?'owned':''}"><div class="ic">${u.i}</div><h3>${u.n}</h3><p>${u.d}</p><button class="btn" data-up="${u.k}" ${own?'disabled':''} style="background:${own?'#c9f7d6':'var(--yel)'}">${own?'✓ You have it':'Buy · '+$m(u.c)}</button></div>`}).join('')}</div>
+ <button class="btn" id="nx" style="margin-top:12px;background:var(--pink);color:#fff;font:700 20px Fredoka">▶ Go to Day ${Math.min(S.day,DAYS.length)+1}</button>
+ <div class="card sci"><h3>♨️ Why does hot water help?</h3><p>In hot water the particles move FASTER. They hit the sugar more often, so the sugar dissolves faster.</p></div>`;
+I.upg=()=>{$$('[data-up]').forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.k===b.dataset.up);if(S.money<u.c)return toast('💸 Not enough money!');S.money-=u.c;S.upg[u.k]=1;toast(`${u.i} ${u.n}!`);save();show('upg')});$('#nx').onclick=()=>brief(Math.min(S.day,DAYS.length))};
+V.words=()=>wordsHTML(WORDS,S.lang);I.words=()=>wordsInit(WORDS,l=>{S.lang=l;save();show('words')});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(b.dataset.t)});
+$('#logo').onclick=()=>{if(!R)start(1)};
+function start(fresh){const saved=!fresh&&load();
+ modal(`<h2>🧋 Bubble Tea Stand</h2><p style="margin:0;font-size:18px">Run your own bubble tea stand. Be fast, be a scientist!</p>
+ <div class="stp"><div style="background:#ffe0ee"><span>🫖</span><b>1.</b> Brew & strain tea</div><div style="background:#e7f6ff"><span>🫧</span><b>2.</b> Cook & sieve pearls</div><div style="background:#fff1b8"><span>🍯</span><b>3.</b> Dissolve sugar</div><div style="background:#c9f7d6"><span>🧋</span><b>4.</b> Build & serve</div></div>
+ <div style="font-weight:900;margin:6px 0 3px">✏️ Stand name</div><div class="namebox"><input id="fn" maxlength="24" value="${esc(saved?saved.name:S.name)}" aria-label="Stand name"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue (Day ${Math.min(saved.day,DAYS.length)+1})</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new stand'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div>`);
+ const nm=()=>$('#fn').value.trim()||'Bubble Tea Stand';
+ if($('#cont'))$('#cont').onclick=()=>{S=saved;S.name=nm();done()};
+ $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{S=DEF();S.name=nm()}done()};
+ if($('#cx'))$('#cx').onclick=closeModal;
+ function done(){closeModal();save();show('home')}}
+fitZoom();show('home');start(false);
+}
+</script>
+</body>
+</html>

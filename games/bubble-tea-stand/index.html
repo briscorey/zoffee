@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Tea Stand · Play the coffee science game | Zoffee</title>
+<meta name="description" content="Bubble Tea Stand: a free Grade 6 time-management game. Brew and strain tea, sieve tapioca pearls and dissolve sugar into syrup for your customers.">
+<link rel="canonical" href="https://zoffee.org/games/bubble-tea-stand/">
+<meta name="theme-color" content="#C8246F">
+<meta property="og:type" content="website"><meta property="og:title" content="Bubble Tea Stand | Zoffee games"><meta property="og:description" content="Bubble Tea Stand: a free Grade 6 time-management game. Brew and strain tea, sieve tapioca pearls and dissolve sugar into syrup for your customers.">
+<meta property="og:url" content="https://zoffee.org/games/bubble-tea-stand/"><meta property="og:image" content="https://zoffee.org/assets/img/games/bubble-tea-stand.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Bubble Tea Stand", "url": "https://zoffee.org/games/bubble-tea-stand/", "description": "Bubble Tea Stand: a free Grade 6 time-management game. Brew and strain tea, sieve tapioca pearls and dissolve sugar into syrup for your customers.", "genre": "Time-management game", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": ["en", "zh"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "image": "https://zoffee.org/assets/img/games/bubble-tea-stand.jpg", "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}}</script>
+<style>
+@font-face{font-family:"Caprasimo";src:url(/assets/fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(/assets/fonts/figtree-800.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#3B2314;font-family:Figtree,system-ui,sans-serif}
+.bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#F5EAD8;border-bottom:3px solid #3B2314;position:relative}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:5px;background:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%);z-index:2}
+.bar a,.bar button{display:inline-flex;align-items:center;gap:6px;font:800 .92rem Figtree,system-ui,sans-serif;color:#3B2314;text-decoration:none;background:#fff;border:2.5px solid #3B2314;border-radius:999px;padding:5px 13px;cursor:pointer;box-shadow:2px 2px 0 #3B2314;white-space:nowrap}
+.bar a:hover,.bar button:hover{background:#FFF0BF}
+.bar .t{font-family:Caprasimo,Georgia,serif;font-size:1.35rem;color:#3B2314;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C8246F;border:2px solid #3B2314;margin-right:8px;vertical-align:1px}
+.bar .fs{background:#C8246F;color:#fff}
+:focus-visible{outline:3px solid #1F5EFF;outline-offset:2px}
+iframe{display:block;width:100%;height:calc(100vh - 52px);height:calc(100dvh - 52px);border:0;background:#fff}
+@media (max-width:640px){.bar .t{font-size:1.05rem}.bar .nt{display:none}.bar a,.bar button{padding:5px 10px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/games.html" aria-label="Back to all games">← Games</a>
+  <span class="t"><i></i>Bubble Tea Stand</span>
+  <a class="nt" href="game.html" target="_blank" rel="noopener">↗ New tab</a>
+  <button class="fs" type="button" id="fs">⛶ Full screen</button>
+</div>
+<iframe id="g" src="game.html" title="Bubble Tea Stand game" allow="fullscreen; autoplay"></iframe>
+<script>
+(function(){var f=document.getElementById("g"),b=document.getElementById("fs");
+if(!(f.requestFullscreen||f.webkitRequestFullscreen))b.style.display="none";
+b.addEventListener("click",function(){(f.requestFullscreen||f.webkitRequestFullscreen).call(f);});
+f.addEventListener("load",function(){try{f.contentWindow.focus();}catch(e){}});
+try{localStorage.setItem("zoffee-visited-game-bubble-tea-stand","1");}catch(e){}})();
+</script>
+</body>
+</html>
