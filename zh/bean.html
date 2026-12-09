@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-CN" class="zh" dir="ltr">
 <head>
 <meta charset="utf-8">
 <script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
 <link rel="alternate" hreflang="en" href="https://zoffee.org/bean.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/bean.html">
 <link rel="alternate" hreflang="x-default" href="https://zoffee.org/bean.html">
-<script>(function(){try{var p=localStorage.getItem("zoffee-lang"),zh=document.documentElement.lang!=="en",f=location.pathname.split("/").pop()||"index.html",q=location.search+location.hash;if(p==="zh"&&!zh)location.replace("zh/"+f+q);else if(p==="en"&&zh)location.replace("../"+f+q)}catch(e){}})()</script>
+<script>(function(){try{var p=localStorage.getItem("zoffee-lang"),zh=/\/zh\//.test(location.pathname),f=location.pathname.split("/").pop()||"index.html",q=location.search+location.hash;if(p==="zh"&&!zh)location.replace("zh/"+f+q);else if(p==="en"&&zh)location.replace("../"+f+q)}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>从咖啡果到咖啡杯：种子、烘焙与处理 | Zoffee</title>
 <meta name="description" content="切开一颗咖啡果，按密度给咖啡果分类，比较不同的处理方法，再烘焙一颗咖啡豆来观察化学变化。给孩子的互动科学课。">
@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="../assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=38767693">
+<link rel="stylesheet" href="../assets/style.css?v=f97d311f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "★ Bean to Cup", "item": "https://zoffee.org/bean.html"}]}, {"@type": "LearningResource", "@id": "https://zoffee.org/bean.html#resource", "name": "Coffee Cherry to Cup: Seeds, Roasting & Processing", "description": "Cut open a coffee cherry, sort cherries by density, compare processing methods and roast a bean to see a chemical change. Interactive science for kids.", "url": "https://zoffee.org/bean.html", "image": "https://zoffee.org/assets/og/bean.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Interactive lesson", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Plant life cycle", "Density", "Physical and chemical changes", "Roasting"]}]}</script>
 
 </head>
@@ -433,7 +433,7 @@ input[type=range]{width:100%;accent-color:var(--brown);height:30px}
 </footer>
 <nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>首页</a><button type="button" class="tb-ch"><b>📚</b>章节</button><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a><a href="challenge.html"><b>🏆</b>挑战</a></nav>
 <script>window.ZPATH=[["hook", "1", "引入", "#F07A2E", "👃"], ["history", "2", "从山羊到咖啡杯", "#33B5AE", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFCC33", "🍒"], ["science", "3", "科学原理", "#1F5EFF", "🔬"], ["types", "4", "分离小侦探", "#C8246F", "🕵️"], ["why", "5", "为什么过滤最好", "#B6E04C", "🏆"], ["filter", "6", "过滤实验室", "#33B5AE", "🫖"], ["lab", "7", "咖啡师实验室", "#F07A2E", "🧪"], ["chromatography", "8", "色谱法", "#C8246F", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFCC33", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#1F5EFF", "💧"], ["quiz", "✓", "测验与离场小卡", "#C8246F", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="../assets/app-zh.js?v=38767693"></script>
+<script src="../assets/app-zh.js?v=f97d311f"></script>
 
 <script>
 (function(){
