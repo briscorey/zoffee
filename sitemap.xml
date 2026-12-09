@@ -79,6 +79,8 @@
     <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/barista-rush.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/bean-factory.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/credits.html</loc>
@@ -94,5 +96,15 @@
     <loc>https://zoffee.org/games/nis-cafe-tycoon/</loc>
     <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/coffee-farm/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/bean-factory/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/bean-factory.jpg</image:loc></image:image>
   </url>
 </urlset>

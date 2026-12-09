@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/bean-factory/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bean Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b1f14;--pink:#ff4f8b;--org:#ff9f1c;--yel:#ffd23f;--tq:#14b8a6;--blue:#3a86ff;--vio:#8b5cf6;--lime:#8bd346;--cream:#fff8ec;--ln:3px solid var(--ink);--sh:0 5px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:700 15px/1.35 Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden;background:#7cc6ff radial-gradient(circle at 10% 15%,#ffd23f 0 9%,transparent 10%),radial-gradient(circle at 90% 85%,#ff9fc4 0 12%,transparent 13%),repeating-linear-gradient(45deg,#7cc6ff 0 22px,#6dbdfb 22px 44px)}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.card{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.btn{border:var(--ln);border-radius:14px;padding:8px 14px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:900;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:12.5px;opacity:.85}
+.badge{display:inline-block;padding:1px 8px;border:2px solid var(--ink);border-radius:99px;font:600 13px Fredoka;background:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:calc(100vh / var(--z,1));zoom:var(--z,1);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;padding:10px}
+#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left}
+.logo .mk{width:46px;height:46px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font-size:24px;background:var(--blue)}
+.logo h1{font-size:24px}.logo small{display:block;font:800 12px Nunito;opacity:.7}
+.stat{display:flex;align-items:center;gap:6px;padding:6px 12px;border:var(--ln);border-radius:999px;font:700 17px Fredoka;white-space:nowrap}
+#help{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;background:#fff36b;font:600 20px Fredoka}
+#help .hi{font-size:28px;animation:wig 1.6s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+#htx{flex:1}
+.say{border:2.5px solid var(--ink);border-radius:50%;width:40px;height:40px;background:#fff;font-size:18px;flex:none;padding:0;box-shadow:0 2px 0 var(--ink)}
+.say.sm{width:30px;height:30px;font-size:14px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;min-height:0}
+#nav{display:flex;flex-direction:column;gap:8px}
+#nav button{flex:1;max-height:96px;border:var(--ln);border-radius:16px;box-shadow:var(--sh);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button span{font-size:26px}#nav button.on{transform:translateX(6px);outline:4px solid #fff}#nav button[disabled]{opacity:.5}
+#main{padding:12px;overflow:auto;min-height:0;background:var(--cream)}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}.vh h2{font-size:28px}.vh p{margin:0;opacity:.8}
+/* levels */
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.lv{padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;border:var(--ln);border-radius:18px;box-shadow:var(--sh);background:#fff}
+.lv .n{font:700 34px Fredoka;width:52px;height:52px;border-radius:50%;border:var(--ln);display:grid;place-items:center;color:#fff}
+.lv .mx{font-size:22px;letter-spacing:2px}
+.lv .st{font-size:22px;color:#e6a700;letter-spacing:2px}
+.lv.lock{opacity:.5;background:#eee}
+/* play */
+.ctr{display:flex;align-items:center;gap:12px;padding:8px 12px;flex-wrap:wrap}
+.ctr h3{font-size:22px}
+.mixbar{display:flex;height:26px;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;min-width:220px;flex:1}
+.mixbar span{display:grid;place-items:center;font-size:14px;border-right:2px solid var(--ink)}
+.mixbar span:last-child{border:0}
+#run{background:var(--pink);color:#fff;font:700 20px Fredoka;padding:8px 22px}
+.spd{display:flex;gap:4px}.spd button{padding:5px 10px}.spd .on{background:var(--yel)}
+.beltc{margin-top:10px;padding:8px;background:linear-gradient(#dff1ff,#fff 60%)!important}
+.bw{position:relative;height:250px}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;top:4px;width:96px;height:96px;transform:translateX(-50%);border:3px dashed var(--ink);border-radius:16px;background:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12.5px Fredoka;padding:2px;text-align:center;line-height:1.05}
+.slot.m{border-style:solid;box-shadow:0 4px 0 var(--ink)}
+.slot b{font-size:34px;line-height:1.1}
+.slot .no{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px Fredoka}
+.slot.drop{outline:4px solid var(--pink);animation:pulse 1s infinite}@keyframes pulse{50%{outline-color:var(--yel)}}
+.bin{position:absolute;top:196px;width:96px;transform:translateX(-50%);min-height:48px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;background:#f3ece4;font-size:13px;text-align:center;padding:2px;line-height:1.15}
+.hop{position:absolute;left:4px;top:100px;font-size:46px}.bag{position:absolute;right:4px;top:104px;font-size:44px}
+.bot{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:10px;margin-top:10px}
+.pal{padding:10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-top:6px}
+.mc{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;font-size:12px;font-weight:800;min-height:104px;position:relative}
+.mc b{font-size:30px;line-height:1.1}.mc .nm{font:600 13.5px Fredoka}.mc .tk{font-size:15px}
+.mc.on{outline:4px solid var(--pink);background:#fff1f6}
+.mc.lock{opacity:.45;border-style:dashed}
+.mc .ct{position:absolute;top:4px;right:5px;font:700 12px Fredoka;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:0 5px}
+.props{padding:10px;font-size:12.5px}
+.props table{width:100%;border-collapse:collapse;margin-top:6px;background:#fff}
+.props th,.props td{border:2px solid var(--ink);padding:3px 4px;text-align:center}
+.props th{background:var(--yel);font-size:16px}.props td:first-child{text-align:left;font-weight:900;white-space:nowrap}
+.props tr.keep td{background:#c9f7d6}
+.ring{width:110px;height:110px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;margin:6px auto}
+.ring div{width:80px;height:80px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:700 24px Fredoka}
+.fb{border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;margin:4px 0;background:#fff;font-size:14px;text-align:left}
+.fb.good{background:#e1ffe8}.fb.bad{background:#ffe0e0}.fb.tip{background:#fff8d6}
+.stars{font-size:46px;color:#e6a700;letter-spacing:4px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ut{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;padding:10px;align-items:center}.ut .ic{font-size:38px;grid-row:span 3;text-align:center}.ut h3{font-size:17px}.ut p{margin:0;font-size:13px}.ut .row{grid-column:1/-1;display:flex;gap:6px}.ut .row .btn{flex:1;padding:5px;font-size:13px}
+.lvlbar{display:flex;gap:3px}.lvlbar i{width:18px;height:10px;border:2px solid var(--ink);border-radius:4px;background:#fff}.lvlbar i.on{background:var(--tq)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.wd{padding:8px;display:flex;flex-direction:column;gap:3px}
+.lang{display:flex;gap:6px;margin-bottom:8px;max-width:520px}.lang button{flex:1;border:2.5px solid var(--ink);border-radius:11px;background:#fff;padding:5px;font-weight:900}.lang button.on{background:var(--org);color:#fff}
+.sci{background:#e7f6ff!important;padding:10px 12px!important;margin-top:10px}.sci p{margin:5px 0}
+.ov{position:fixed;inset:0;background:rgba(59,31,20,.55);display:grid;place-items:center;z-index:50;padding:12px}
+.modal{zoom:var(--z,1);width:min(760px,100%);max-height:calc(94vh / var(--z,1));overflow:auto;padding:18px;background:var(--cream)}
+.modal h2{font-size:32px;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stp div{border:2.5px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}.stp span{display:block;font-size:30px}
+.namebox{display:flex;gap:6px}.namebox input{flex:1;font:700 16px Nunito;border:2.5px solid var(--ink);border-radius:11px;padding:6px 10px;min-height:40px}
+.res{display:grid;grid-template-columns:200px 1fr;gap:12px}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rk div{border:2.5px solid var(--ink);border-radius:12px;padding:5px;text-align:center;font-size:12.5px}.rk b{display:block;font:700 20px Fredoka}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font:600 17px Fredoka;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-20px;width:12px;height:16px;z-index:70;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:759px){body{overflow:auto}#app{height:auto!important;min-height:100vh;zoom:1!important}.modal{zoom:1!important}#mid{grid-template-columns:1fr}#nav{flex-direction:row}#nav button{min-height:64px}.bot,.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="top" class="card">
+  <button class="logo" id="logo" title="Rename your factory"><div class="mk">🏭</div><div><h1 id="brand">Bean Factory</h1><small>✏️ Change name</small></div></button>
+  <div class="stat" id="sD" style="background:#c9f7d6"></div><div class="stat" id="sS" style="background:#fff1b8"></div><div class="stat" id="sB" style="background:#d6e6ff"></div>
+ </header>
+ <div id="help" class="card"><span class="hi">👉</span><span id="htx"></span><button class="say" id="hsay" aria-label="Read aloud">🔊</button></div>
+ <div id="mid"><nav id="nav"></nav><main id="main" class="card"></main></div>
+</div>
+<div id="toast"></div><div id="ovl"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const $m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* items: magnetic, floats, light, size, dissolves, dark */
+const IT={
+ bean:{n:'Coffee bean',i:'🫘',c:'#8fbf5a',p:['❌','❌ sinks','❌','Medium','❌','❌']},
+ bad:{n:'Bad bean',i:'⚫',c:'#2b2b2b',p:['❌','✅ floats','❌','Medium','❌','✅']},
+ iron:{n:'Iron nail',i:'🔩',c:'#9aa5b1',p:['✅','❌ sinks','❌','Small','❌','❌']},
+ stone:{n:'Stone',i:'🪨',c:'#8d8d8d',p:['❌','❌ sinks','❌','BIG','❌','❌']},
+ chaff:{n:'Chaff',i:'🍂',c:'#e0a35a',p:['❌','✅ floats','✅','Medium','❌','❌']},
+ dust:{n:'Dust & sand',i:'🟫',c:'#b88a5a',p:['❌','❌ sinks','✅','Tiny','❌','❌']},
+ stick:{n:'Stick',i:'🪵',c:'#a0703a',p:['❌','✅ floats','❌','BIG','❌','❌']},
+ salt:{n:'Sea salt',i:'🧂',c:'#ffffff',p:['❌','❌ sinks','❌','Tiny','✅','❌']}
+};
+const PCOLS=['🧲 Magnetic','🛟 Floats','🪶 Light','📏 Size','💧 Dissolves','⚫ Dark'];
+const MC={
+ mag:{n:'Magnet',i:'🧲',c:40,col:'#ff8fb3',lv:0,take:{iron:.97},why:'Iron is MAGNETIC. The magnet pulls it out.'},
+ fan:{n:'Wind fan',i:'🌬️',c:50,col:'#a9dcff',lv:1,take:{chaff:.95,dust:.6},oops:.01,why:'Chaff and dust are LIGHT. Wind blows them away. Beans are heavier, so they stay.'},
+ big:{n:'Big-hole sieve',i:'🥅',c:45,col:'#ffe27a',lv:2,take:{stone:.92,stick:.95},oops:.02,why:'Beans are SMALLER than the holes, so they fall through. Big stones and sticks stay on top.'},
+ stoner:{n:'Shaking table',i:'⚖️',c:60,col:'#d9d2c5',lv:2,take:{stone:.95,iron:.3},oops:.03,why:'Stones are more DENSE (heavier) than beans. Shaking separates them.'},
+ water:{n:'Water tank',i:'🌊',c:70,col:'#7cc6ff',lv:3,take:{bad:.92,chaff:.9,stick:.9,salt:1,dust:.5},wets:1,why:'Bad beans, chaff and sticks FLOAT. Good beans SINK. Salt DISSOLVES. But the beans get WET!'},
+ dry:{n:'Dryer',i:'♨️',c:55,col:'#ffb37a',lv:3,dries:1,why:'Heat makes the water EVAPORATE. Wet beans become dry again.'},
+ small:{n:'Small-hole sieve',i:'🕳️',c:45,col:'#ffc9a0',lv:4,take:{dust:.95,salt:.6},why:'Dust and salt are TINY. They fall through the small holes. Beans are too big, so they stay on top.'},
+ eye:{n:'Colour sorter',i:'👁️',c:120,col:'#d6c8ff',lv:6,take:{bad:.95},oops:.03,why:'A camera sees DARK beans. A puff of air pushes them out.'},
+ roast:{n:'Roaster',i:'🔥',c:100,col:'#ff9a76',lv:7,roast:1,why:'Heat turns green beans into brown roasted beans. Keep metal and stones OUT!'}
+};
+const LV=[
+ {n:'Rusty nails',mix:{bean:85,iron:15},slots:2,tgt:95,col:'#ff4f8b',story:'A farmer\'s sack has old iron nails in it!'},
+ {n:'Windy harvest',mix:{bean:75,iron:10,chaff:15},slots:3,tgt:95,col:'#3a86ff',story:'Now there is chaff (dry skins) too.'},
+ {n:'Rocky road',mix:{bean:72,iron:8,chaff:8,stone:12},slots:3,tgt:95,col:'#8d8d8d',story:'The truck drove on a rocky road. Stones got in!'},
+ {n:'Floating troubles',mix:{bean:66,bad:16,chaff:8,stone:10},slots:4,tgt:95,col:'#14b8a6',story:'Bad beans! They look almost the same as good ones…'},
+ {n:'Dusty warehouse',mix:{bean:64,dust:16,iron:10,chaff:10},slots:4,tgt:96,col:'#b88a5a',story:'The sacks sat in a dusty, sandy warehouse.'},
+ {n:'Sea salt spray',mix:{bean:66,salt:12,stick:10,bad:12},slots:4,tgt:96,col:'#8b5cf6',story:'The ship was hit by salty waves. Sticks fell in too.'},
+ {n:'The big mix',mix:{bean:58,iron:7,chaff:7,stone:7,bad:7,dust:7,stick:7},slots:6,tgt:96,col:'#ff9f1c',story:'EVERYTHING is in this sack. Plan your line!'},
+ {n:'Roastery order',mix:{bean:60,iron:7,chaff:7,stone:7,bad:7,dust:6,stick:6},slots:7,tgt:97,roast:1,col:'#c8246f',story:'A café wants ROASTED beans. End your line with a 🔥 Roaster.'}
+];
+const FREE={n:'Free factory',slots:7,tgt:95,col:'#8bd346',story:'A new random sack every shift. Earn money!'};
+const WORDS=[
+ ['mixture','🥣','Two or more things mixed together.','混合物','혼합물','mezcla'],
+ ['separate','✂️','To take the parts of a mixture apart.','分离','분리하다','separar'],
+ ['property','🏷️','What something is like: size, mass, magnetic…','性质','성질','propiedad'],
+ ['magnetic','🧲','Pulled by a magnet. Iron is magnetic.','有磁性的','자성의','magnético'],
+ ['density','⚖️','How heavy something is for its size.','密度','밀도','densidad'],
+ ['float','🛟','Stay on top of water.','漂浮','뜨다','flotar'],
+ ['sink','⚓','Go down in water.','下沉','가라앉다','hundirse'],
+ ['dissolve','💧','Mix into a liquid and disappear. Salt dissolves.','溶解','용해되다','disolver'],
+ ['evaporate','☁️','Liquid turns into gas.','蒸发','증발하다','evaporar'],
+ ['sieve','🕳️','A mesh with holes. Small bits fall through.','筛子','체','tamiz'],
+ ['particle size','📏','How big each bit is.','颗粒大小','입자 크기','tamaño de partícula'],
+ ['winnowing','🌬️','Using wind to blow light bits away.','风选','키질','aventado'],
+ ['pure','💎','Only ONE thing. Nothing mixed in.','纯的','순수한','puro'],
+ ['contaminant','🦠','Something unwanted mixed in.','污染物','오염 물질','contaminante'],
+ ['efficient','⚡','Works well with little waste.','高效的','효율적인','eficiente']
+];
+const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
+
+const DEF=()=>({name:'Bean Factory',money:100,own:{},up:{},stars:{},best:{},lay:{},lang:'',shifts:0,clean:0});
+let S=DEF(),tab='levels',cur=null,selM=null,run=null,spd=1;
+const KEY='zoffeeFactory1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)nt()}
+function nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();nt()},320)},2400)}
+function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
+function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
+
+const totStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const unlocked=i=>i===0||(S.stars[i-1]||0)>0;
+const freeOpen=()=>(S.stars[7]||0)>0;
+const lvl=()=>cur==='free'?FREE:LV[cur];
+const maxLv=()=>{let m=0;LV.forEach((l,i)=>{if(unlocked(i))m=i});return m};
+const mUnlocked=k=>MC[k].lv<=maxLv();
+const eff=(k,p)=>1-(1-p)*Math.pow(.45,S.up[k]||0);
+const upCost=k=>Math.round(MC[k].c*.8*((S.up[k]||0)+1));
+function layout(){const L=lvl(),key=String(cur);if(!S.lay[key]||S.lay[key].length!==L.slots)S.lay[key]=Array(L.slots).fill(null);return S.lay[key]}
+const used=k=>layout().filter(x=>x===k).length;
+function renderTop(){$('#brand').textContent=S.name;$('#sD').textContent='💰 '+$m(S.money);$('#sS').textContent=`⭐ ${totStars()}/${LV.length*3}`;$('#sB').textContent=`🫘 ${S.clean} clean beans`}
+const NAV=[['levels','🗺️','Levels','#ffcf7a'],['play','🏭','Factory','#9fd0ff'],['mach','🔧','Machines','#ffb3d9'],['words','📖','Words','#ffd0a8']];
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,n,c])=>`<button data-t="${k}" class="${tab===k?'on':''}" style="background:${c}" ${(k==='play'&&cur===null)||run?'disabled':''}><span>${i}</span>${n}</button>`).join('')}
+function helpText(){
+ if(tab==='levels')return['🗺️','Choose a level. Each sack has a different mixture!'];
+ if(tab==='mach')return['🔧','Buy machines. Upgrade them to work better.'];
+ if(tab==='words')return['📖','Learn the key words. Press 🔊 to listen.'];
+ if(run)return['👀','Watch the belt! Which machine takes out each thing?'];
+ const lay=layout();if(!lay.some(Boolean))return['👆','Click a machine below. Then click an empty slot on the belt.'];
+ if(selM)return['👆','Now click a slot on the belt to put the '+MC[selM].n+' there.'];
+ return['▶️','Check the table: what is special about each thing? Then press START.'];
+}
+function updHelp(){const[i,t]=helpText();$('#help .hi').textContent=i;$('#htx').textContent=t}
+$('#hsay').addEventListener('click',()=>say($('#htx').textContent));
+function show(t){tab=t;renderTop();renderNav();$('#main').innerHTML=V[t]();if(I[t])I[t]();updHelp()}
+const V={},I={};
+const mixIcons=mx=>Object.keys(mx).map(k=>IT[k].i).join('');
+
+/* ---------- LEVELS ---------- */
+V.levels=()=>`<div class="vh"><h2>🗺️ Orders</h2><p>Clean each sack. Get ⭐ to open the next level.</p></div>
+ <div class="lvls">${LV.map((L,i)=>{const ok=unlocked(i),st=S.stars[i]||0;return `<button class="lv ${ok?'':'lock'}" data-lv="${i}" ${ok?'':'disabled'}><div style="display:flex;align-items:center;gap:10px"><span class="n" style="background:${L.col}">${ok?i+1:'🔒'}</span><h3 style="font-size:18px">${L.n}</h3></div>
+  <div class="mx">${mixIcons(L.mix)}</div><div class="small">${L.story}</div><div class="small">🎯 ${L.tgt}% pure · 🔲 ${L.slots} slots${L.roast?' · 🔥 roast':''}</div><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div></button>`}).join('')}
+  <button class="lv ${freeOpen()?'':'lock'}" data-lv="free" ${freeOpen()?'':'disabled'}><div style="display:flex;align-items:center;gap:10px"><span class="n" style="background:${FREE.col}">${freeOpen()?'♾️':'🔒'}</span><h3 style="font-size:18px">${FREE.n}</h3></div><div class="mx">🎲❓🎲</div><div class="small">${FREE.story}</div><div class="small">${freeOpen()?'💰 ×1.5 money':'Finish level 8 to open.'}</div></button></div>
+ <div class="card sci"><h3>🔬 How do we separate a mixture?</h3><p>Look at the <b>properties</b> of each thing: Is it magnetic 🧲? Does it float 🛟? Is it light 🪶? Is it big or tiny 📏? Does it dissolve 💧?</p><p>Choose a machine that uses that property!</p></div>`;
+I.levels=()=>$$('[data-lv]').forEach(b=>b.onclick=()=>{cur=b.dataset.lv==='free'?'free':+b.dataset.lv;if(cur==='free')newFree();selM=null;show('play');if(!S.seenLv)S.seenLv={};if(!S.seenLv[cur]&&cur!=='free'){S.seenLv[cur]=1;save();brief()}});
+function newFree(){const ks=['iron','chaff','stone','bad','dust','stick','salt'].sort(()=>Math.random()-.5).slice(0,4+Math.floor(Math.random()*3));const mx={bean:55};let left=45;ks.forEach((k,i)=>{const v=i===ks.length-1?left:Math.max(4,Math.round(left/(ks.length-i)*rnd(.7,1.3)));mx[k]=v;left-=v});FREE.mix=mx}
+function brief(){const L=lvl();$('#ovl').innerHTML=`<div class="ov"><div class="card modal" style="text-align:center"><div class="n" style="font:700 30px Fredoka;width:60px;height:60px;border-radius:50%;border:var(--ln);display:grid;place-items:center;margin:0 auto;background:${L.col};color:#fff">${cur+1}</div><h2 style="margin-top:8px">${L.n}</h2><p class="f" style="font-size:19px">${L.story}</p>
+ <div style="font-size:40px;letter-spacing:6px;margin:8px 0">${mixIcons(L.mix)}</div><p class="f" style="font-size:18px">🎯 Make the beans <b>${L.tgt}% pure</b>. You have <b>${L.slots}</b> slots.</p>
+ <button class="btn" id="bok" style="width:100%;background:var(--tq);color:#fff;font:700 20px Fredoka">Let's build! 🔧</button></div></div>`;$('#bok').onclick=()=>$('#ovl').innerHTML=''}
+
+/* ---------- PLAY ---------- */
+V.play=()=>{const L=lvl(),lay=layout(),mx=L.mix,tot=Object.values(mx).reduce((a,b)=>a+b,0);
+ const keys=Object.keys(mx);
+ return `<div class="card ctr"><span class="badge" style="background:${L.col};color:#fff;font-size:16px">${cur==='free'?'♾️':'Level '+(cur+1)}</span><h3>${L.n}</h3>
+  <div class="mixbar" title="What is in the sack">${keys.map(k=>`<span style="width:${mx[k]/tot*100}%;background:${IT[k].c}">${IT[k].i}</span>`).join('')}</div>
+  <span class="badge" style="font-size:15px">🎯 ${L.tgt}% pure${L.roast?' + 🔥':''}</span>
+  <div class="spd">${[1,2,4].map(s=>`<button class="btn ${spd===s?'on':''}" data-s="${s}">×${s}</button>`).join('')}</div>
+  <button class="btn" id="run" ${run?'disabled':''}>▶ START</button></div>
+ <div class="card beltc"><div class="bw" id="bw"><canvas id="cv"></canvas><span class="hop">🛍️</span><span class="bag">👜</span>
+  ${lay.map((k,i)=>`<button class="slot ${k?'m':''}" data-slot="${i}" style="left:${sxPct(i)}%;${k?'background:'+MC[k].col:''}" aria-label="Slot ${i+1}"><span class="no">${i+1}</span>${k?`<b>${MC[k].i}</b>${MC[k].n}`:'➕<br>Empty'}</button><div class="bin" id="bin${i}" style="left:${sxPct(i)}%"></div>`).join('')}
+ </div></div>
+ <div class="bot"><div class="card pal"><h3>🔧 Your machines <span class="small">· click one, then click a slot · click a machine on the belt to take it off</span></h3>
+  <div class="pgrid">${Object.entries(MC).map(([k,M])=>{const ul=mUnlocked(k),own=S.own[k]||0,free=own-used(k);return `<button class="mc ${selM===k?'on':''} ${ul?'':'lock'}" data-mc="${k}" ${ul&&!run?'':'disabled'} style="background:${ul?M.col:'#eee'}">${ul&&own?`<span class="ct">${free}/${own}</span>`:''}<b>${ul?M.i:'🔒'}</b><span class="nm">${M.n}</span><span class="tk">${M.take?Object.keys(M.take).map(t=>IT[t].i).join(''):M.dries?'💧➡️☁️':'🫘➡️🟤'}</span><span>${!ul?'Level '+(M.lv+1):own?'':'Buy '+$m(M.c)}</span></button>`}).join('')}</div></div>
+ <div class="card props"><h3>📋 Properties</h3><table><tr><th></th>${PCOLS.map(c=>`<th title="${c}">${c.split(' ')[0]}</th>`).join('')}</tr>${keys.map(k=>`<tr class="${k==='bean'?'keep':''}"><td>${IT[k].i} ${IT[k].n}${k==='bean'?' ✅':''}</td>${IT[k].p.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>
+  <p class="small" style="margin:5px 0 0">${PCOLS.join(' · ')}</p><p class="small" style="margin:3px 0 0">✅ Keep the 🫘 beans. Take everything else out!</p></div></div>`};
+function sxPct(i){const n=lvl().slots;return 9+(i+.5)*(82/n)}
+I.play=()=>{
+ $$('[data-s]').forEach(b=>b.onclick=()=>{spd=+b.dataset.s;$$('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+ $$('[data-mc]').forEach(b=>b.onclick=()=>{const k=b.dataset.mc,M=MC[k],own=S.own[k]||0;
+  if(!own){if(S.money<M.c)return toast('💸 Not enough money! Earn more in earlier levels.');S.money-=M.c;S.own[k]=1;toast(`${M.i} ${M.n} bought!`);save()}
+  if((S.own[k]||0)-used(k)<=0){toast(`${M.i} All your ${M.n}s are on the belt. Buy another in 🔧 Machines.`);selM=null;return show('play')}
+  selM=selM===k?null:k;show('play');if(selM)$$('.slot:not(.m)').forEach(s=>s.classList.add('drop'))});
+ $$('[data-slot]').forEach(b=>b.onclick=()=>{if(run)return;const i=+b.dataset.slot,lay=layout();
+  if(lay[i]&&!selM){lay[i]=null;save();return show('play')}
+  if(selM){lay[i]=selM;if((S.own[selM]||0)-used(selM)<=0)selM=null;save();show('play')}
+  else toast('👇 First click a machine below.')});
+ $('#run').onclick=startShift;
+ drawIdle();
+};
+function cvSetup(){const cv=$('#cv'),bw=$('#bw');if(!cv)return null;const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;const r=devicePixelRatio||1,w=bw.clientWidth,h=bw.clientHeight;cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);return{c,w,h}}
+let beltOff=0;
+function drawBelt(g){const{c,w}=g,y0=128,y1=172,x0=60,x1=w-60;
+ c.clearRect(0,0,w,g.h);
+ c.fillStyle='#3b1f14';c.beginPath();if(c.roundRect)c.roundRect(x0-6,y0-6,x1-x0+12,y1-y0+12,22);else c.rect(x0-6,y0-6,x1-x0+12,y1-y0+12);c.fill();
+ c.fillStyle='#5a5a66';c.fillRect(x0,y0,x1-x0,y1-y0);
+ c.strokeStyle='#7d7d8a';c.lineWidth=4;for(let x=x0+((beltOff%28)+28)%28;x<x1;x+=28){c.beginPath();c.moveTo(x,y0+2);c.lineTo(x-10,y1-2);c.stroke()}
+ const lay=layout();lay.forEach((k,i)=>{const sx=w*sxPct(i)/100;if(k){c.fillStyle=MC[k].col;c.globalAlpha=.55;c.fillRect(sx-44,y0-26,88,y1-y0+38);c.globalAlpha=1;c.strokeStyle='#3b1f14';c.lineWidth=3;c.strokeRect(sx-44,y0-26,88,y1-y0+38)}
+  c.fillStyle='#3b1f14';c.beginPath();c.moveTo(sx,100);c.lineTo(sx-7,92);c.lineTo(sx+7,92);c.fill()});
+ c.fillStyle='#ffd23f';c.font='700 13px Fredoka, sans-serif';c.textAlign='center';c.fillText('➡️ ➡️ ➡️',w/2,238)}
+function drawItem(c,it){const x=it.x,y=it.y;
+ if(it.t==='bean'||it.t==='bad'){c.save();c.translate(x,y);c.rotate(it.r);c.fillStyle=it.t==='bad'?'#2b2b2b':it.roast?'#5a2e17':'#8fbf5a';c.strokeStyle='#3b1f14';c.lineWidth=2;c.beginPath();c.ellipse(0,0,10,7,0,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.moveTo(-6,0);c.quadraticCurveTo(0,3,6,0);c.stroke();c.restore()}
+ else if(it.t==='dust'){c.fillStyle='#b88a5a';for(let j=0;j<5;j++){c.beginPath();c.arc(x+Math.cos(j*1.3)*6,y+Math.sin(j*2.1)*5,2.2,0,7);c.fill()}}
+ else if(it.t==='salt'){c.fillStyle='#fff';c.strokeStyle='#8aa';c.lineWidth=1.5;for(let j=0;j<3;j++){c.fillRect(x-7+j*5,y-3+(j%2)*4,5,5);c.strokeRect(x-7+j*5,y-3+(j%2)*4,5,5)}}
+ else{c.font='20px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(IT[it.t].i,x,y)}
+ if(it.wet){c.fillStyle='#3a86ff';c.beginPath();c.arc(x+9,y-8,3.5,0,7);c.fill()}}
+function drawIdle(){const g=cvSetup();if(!g)return;drawBelt(g);const c=g.c;
+ const ks=Object.keys(lvl().mix);ks.forEach((k,i)=>drawItem(c,{t:k,x:110+i*26,y:150,r:0}))}
+function startShift(){
+ const lay=layout();if(!lay.some(Boolean))return toast('🔧 Put at least one machine on the belt!');
+ if(lvl().roast&&lay[lay.length-1]!=='roast'&&!lay.includes('roast'))return toast('🔥 This order needs a Roaster on the belt!');
+ const L=lvl(),N=70,tot=Object.values(L.mix).reduce((a,b)=>a+b,0),queue=[];
+ Object.entries(L.mix).forEach(([k,v])=>{const n=Math.round(N*v/tot);for(let i=0;i<n;i++)queue.push(k)});queue.sort(()=>Math.random()-.5);
+ selM=null;run={queue,items:[],t:0,spawn:0,bins:lay.map(()=>({})),out:[],beansIn:queue.filter(k=>k==='bean').length,damage:0,steam:0,last:0};
+ show('play');requestAnimationFrame(ts=>{run.last=ts;requestAnimationFrame(frame)});
+}
+function proc(k,it){const M=MC[k];
+ if(M.dries){it.wet=false;return 0}
+ if(M.roast){if(it.t==='iron'||it.t==='stone'){run.damage++;return 'boom'}if(it.wet)run.steam++;it.roast=1;return 0}
+ let p=M.take[it.t]||0;if(p){p=eff(k,p);if(k==='fan'&&it.wet)p*=.25;if(Math.random()<p)return 1}
+ if(it.t==='bean'&&M.oops&&Math.random()<M.oops*Math.pow(.5,S.up[k]||0))return 1;
+ if(M.wets)it.wet=true;return 0}
+function frame(ts){
+ if(!run)return;const g=cvSetup();if(!g){run=null;return}
+ const dt=Math.min(.05,(ts-run.last)/1000)*spd;run.last=ts;run.t+=dt;beltOff+=dt*110;
+ const{c,w}=g,x0=60,x1=w-60,lay=layout(),sxs=lay.map((_,i)=>w*sxPct(i)/100);
+ run.spawn-=dt;if(run.queue.length&&run.spawn<=0){run.spawn=.32;run.items.push({t:run.queue.pop(),x:x0+4,y:150+rnd(-10,10),r:rnd(-.5,.5),done:{}})}
+ drawBelt(g);
+ for(const it of run.items){
+  if(it.fall!=null){it.vy+=900*dt;it.y+=it.vy*dt;it.x+=(it.tx-it.x)*Math.min(1,dt*6);if(it.y>222){it.gone=1;const b=run.bins[it.fall];b[it.t]=(b[it.t]||0)+1;renderBin(it.fall)}}
+  else{const px=it.x;it.x+=110*dt;
+   lay.forEach((k,i)=>{if(k&&!it.done[i]&&px<sxs[i]&&it.x>=sxs[i]){it.done[i]=1;const r=proc(k,it);if(r===1){it.fall=i;it.vy=-60;it.tx=sxs[i]+rnd(-20,20)}else if(r==='boom'){it.fall=i;it.vy=-260;it.tx=sxs[i];toast(`💥 ${IT[it.t].i} went into the roaster! Damage!`)}}});
+   if(it.x>=x1){it.gone=1;run.out.push(it)}}
+  if(!it.gone)drawItem(c,it)}
+ run.items=run.items.filter(i=>!i.gone);
+ if(!run.queue.length&&!run.items.length){endShift();return}
+ requestAnimationFrame(frame)}
+function renderBin(i){const b=run.bins[i],el=$('#bin'+i);if(!el)return;const k=layout()[i];el.innerHTML=Object.entries(b).map(([t,n])=>`${t==='salt'&&k==='water'?'💧':IT[t].i}${n}`).join(' ')}
+function endShift(){
+ const L=lvl(),r=run;run=null;S.shifts++;
+ const out=r.out,good=out.filter(i=>i.t==='bean'&&!i.wet&&(!L.roast||i.roast)).length,wet=out.filter(i=>i.t==='bean'&&i.wet).length,unr=L.roast?out.filter(i=>i.t==='bean'&&!i.roast).length:0;
+ const pur=out.length?good/out.length*100:0,yld=r.beansIn?good/r.beansIn*100:0;
+ const p1=Math.round(pur*10)/10;
+ let st=0;if(p1>=L.tgt)st=1;if(p1>=Math.min(99.5,L.tgt+2)&&yld>=80)st=2;if(p1>=99&&yld>=90)st=3;
+ const mult=(L.roast?2:1)*(cur==='free'?1.5:1),pay=Math.max(0,+(good*.6*mult-r.damage*15+st*10).toFixed(2));
+ S.money+=pay;S.clean+=good;
+ const k=String(cur),prev=S.stars[k]||0;if(cur!=='free'){if(st>prev)S.stars[k]=st;S.best[k]=Math.max(S.best[k]||0,p1)}
+ const left={};out.forEach(i=>{if(i.t!=='bean')left[i.t]=(left[i.t]||0)+1});
+ const fb=[];
+ layout().forEach((m,i)=>{if(!m)return;const b=r.bins[i],n=Object.values(b).reduce((a,x)=>a+x,0);
+  if(MC[m].dries)fb.push(['good',`${MC[m].i} ${MC[m].n} dried the wet beans. ${MC[m].why}`]);
+  else if(MC[m].roast)fb.push([r.damage?'bad':'good',`${MC[m].i} Roaster: ${r.damage?r.damage+' hard things went in! 💥':'roasted the beans 🟤.'}`]);
+  else if(n)fb.push(['good',`${MC[m].i} ${MC[m].n} took out ${Object.entries(b).map(([t,c])=>c+' '+IT[t].i).join(' ')}. ${MC[m].why}`]);
+  else fb.push(['tip',`${MC[m].i} ${MC[m].n} took out nothing. Is it in the right place?`])});
+ Object.entries(left).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>fb.push(['bad',`Still in the bag: ${n} ${IT[t].i} ${IT[t].n}. ${hintFor(t)}`]));
+ if(wet)fb.push(['bad',`💧 ${wet} beans were still WET. Wet beans go mouldy 🍄! Put a ♨️ Dryer AFTER the 🌊 Water tank.`]);
+ if(unr)fb.push(['bad',`🔥 ${unr} beans were not roasted.`]);
+ if(r.steam)fb.push(['tip',`♨️ ${r.steam} wet beans went into the roaster. Dry them first!`]);
+ const lost=r.beansIn-good-wet-unr;if(lost>2)fb.push(['tip',`🫘 ${lost} good beans were lost by machines.`]);
+ save();renderTop();
+ const ok=st>0,col=ok?'#14b8a6':'#ff4f8b';
+ if(st>prev)confetti();
+ $('#ovl').innerHTML=`<div class="ov"><div class="card modal"><h2>${ok?'🎉 Order complete!':'😬 Not pure enough'}</h2>
+ <div class="res"><div><div class="ring" style="background:conic-gradient(${col} ${pur*3.6}deg,#eee 0)"><div>${p1}%</div></div><p class="f" style="text-align:center;margin:0">pure 🫘 · target ${L.tgt}%</p>
+  <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+  <div class="rk"><div style="background:#c9f7d6">🫘 Clean<b>${good}</b></div><div style="background:#fff1b8">📦 Kept<b>${Math.round(yld)}%</b></div><div style="background:#d6e6ff;grid-column:1/-1">💰 Earned<b>${$m(pay)}</b></div></div>
+  <p class="small" style="text-align:center">⭐⭐ ${Math.min(99.5,L.tgt+2)}% + keep 80% · ⭐⭐⭐ 99% + keep 90%</p></div>
+  <div><h3>🔍 What happened?</h3>${fb.map(([k,t])=>`<div class="fb ${k}">${t}</div>`).join('')}</div></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="again" style="flex:1">🔧 Change my line</button>${ok&&cur!=='free'&&cur<LV.length-1?'<button class="btn" id="nextl" style="flex:1;background:var(--tq);color:#fff">Next level ▶</button>':''}${cur==='free'?'<button class="btn" id="nextl" style="flex:1;background:var(--tq);color:#fff">🎲 New sack ▶</button>':''}<button class="btn" id="tomap" style="flex:1">🗺️ Levels</button></div></div></div>`;
+ $('#again').onclick=()=>{$('#ovl').innerHTML='';show('play')};
+ $('#tomap').onclick=()=>{$('#ovl').innerHTML='';show('levels')};
+ if($('#nextl'))$('#nextl').onclick=()=>{$('#ovl').innerHTML='';if(cur==='free')newFree();else{cur++;if(!S.seenLv)S.seenLv={};if(!S.seenLv[cur]){S.seenLv[cur]=1;save();setTimeout(brief,50)}}show('play')};
+}
+function hintFor(t){return{iron:'Iron is magnetic → try the 🧲 Magnet.',chaff:'Chaff is light → try the 🌬️ Wind fan or 🌊 Water tank.',stone:'Stones are big and heavy → try the 🥅 Big-hole sieve or ⚖️ Shaking table.',bad:'Bad beans float and are dark → try the 🌊 Water tank or 👁️ Colour sorter.',dust:'Dust is tiny → try the 🕳️ Small-hole sieve.',stick:'Sticks are big and float → try the 🥅 Big-hole sieve or 🌊 Water tank.',salt:'Salt dissolves → try the 🌊 Water tank.'}[t]}
+
+/* ---------- MACHINES ---------- */
+V.mach=()=>`<div class="vh"><h2>🔧 Machines</h2><p>Each machine uses a different property to separate.</p></div>
+ <div class="grid">${Object.entries(MC).map(([k,M])=>{const ul=mUnlocked(k),own=S.own[k]||0,u=S.up[k]||0;return `<div class="card ut" style="background:${ul?M.col:'#eee'}"><div class="ic">${ul?M.i:'🔒'}</div><h3>${M.n} ${own?`<span class="badge">×${own}</span>`:''}</h3>
+  <p>${ul?M.why:'Opens at level '+(M.lv+1)+'.'}</p>${M.take?`<p>Takes out: <b style="font-size:18px">${Object.keys(M.take).map(t=>IT[t].i).join(' ')}</b></p>`:''}
+  ${M.take?`<div class="row" style="align-items:center">⚡ <div class="lvlbar">${[0,1,2].map(j=>`<i class="${j<u?'on':''}"></i>`).join('')}</div></div>`:''}
+  <div class="row"><button class="btn" data-buy="${k}" ${ul?'':'disabled'}>${own?'➕ Buy another':'Buy'} · ${$m(M.c)}</button>${M.take&&own?`<button class="btn" data-up="${k}" ${u>=3?'disabled':''}>${u>=3?'⚡ Max':'⚡ Upgrade · '+$m(upCost(k))}</button>`:''}</div></div>`}).join('')}</div>`;
+I.mach=()=>{$$('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,M=MC[k];if(S.money<M.c)return toast('💸 Not enough money!');S.money-=M.c;S.own[k]=(S.own[k]||0)+1;toast(`${M.i} ${M.n} bought!`);save();show('mach')});
+ $$('[data-up]').forEach(b=>b.onclick=()=>{const k=b.dataset.up,c=upCost(k);if(S.money<c)return toast('💸 Not enough money!');S.money-=c;S.up[k]=(S.up[k]||0)+1;toast(`⚡ ${MC[k].n} works better now!`);save();show('mach')})};
+
+/* ---------- WORDS ---------- */
+V.words=()=>{const li={zh:3,ko:4,es:5}[S.lang||''];return `<div class="vh"><h2>📖 Key words</h2><p>Press 🔊 to listen.</p></div><div class="lang" id="lang">${LANGS.map(([k,n])=>`<button data-lg="${k}" class="${(S.lang||'')===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="wgrid">${WORDS.map((w,i)=>`<div class="card wd"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">${w[1]}</span><div style="flex:1"><h3>${w[0]}</h3>${li?`<div class="f" style="font-size:17px;color:#d6127e">${w[li]}</div>`:''}</div><button class="say sm" data-w="${i}" aria-label="Listen">🔊</button></div><p style="margin:0;font-size:13px">${w[2]}</p></div>`).join('')}</div>
+ <div class="card sci"><h3>🏆 Your factory</h3><p>⭐ Stars: <b>${totStars()}</b> · 🫘 Clean beans: <b>${S.clean}</b> · 🔁 Shifts: <b>${S.shifts}</b></p><button class="btn" id="wipe" style="background:#ffe0e0">🗑️ Start a new factory</button></div>`};
+I.words=()=>{$('#lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.lg;save();show('words')};$$('[data-w]').forEach(b=>b.onclick=()=>{const w=WORDS[+b.dataset.w];say(w[0]+'. '+w[2])});$('#wipe').onclick=()=>startModal(true)};
+
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(b.dataset.t)});
+$('#logo').addEventListener('click',()=>{if(!run)startModal(1)});
+function startModal(fresh){const saved=!fresh&&load();
+ $('#ovl').innerHTML=`<div class="ov"><div class="card modal"><h2>🏭 Bean Factory</h2><p style="margin:0;font-size:18px">Dirty sacks come in. Clean coffee beans go out!</p>
+ <div class="stp"><div style="background:#ffe0ee"><span>🛍️</span><b>1.</b> Look at the mixture</div><div style="background:#fff1b8"><span>📋</span><b>2.</b> Check the properties</div><div style="background:#d6e6ff"><span>🔧</span><b>3.</b> Build your machine line</div><div style="background:#c9f7d6"><span>▶</span><b>4.</b> Run it & improve</div></div>
+ <div style="font-weight:900;margin:6px 0 3px">✏️ Factory name</div><div class="namebox"><input id="fn" maxlength="24" value="${esc(saved?saved.name:S.name)}" aria-label="Factory name"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue (⭐ ${Object.values(saved.stars).reduce((a,b)=>a+b,0)})</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new factory'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div></div></div>`;
+ const nm=()=>$('#fn').value.trim()||'Bean Factory';
+ if($('#cont'))$('#cont').onclick=()=>{S=saved;S.name=nm();close()};
+ $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{S=DEF();S.name=nm();cur=null}close()};
+ if($('#cx'))$('#cx').onclick=()=>$('#ovl').innerHTML='';
+ function close(){$('#ovl').innerHTML='';save();show('levels')}
+}
+function fit(){const w=innerWidth,h=innerHeight;const z=w<760?1:Math.max(.5,Math.min(1.2,w/1360,h/760));document.documentElement.style.setProperty('--z',z);if(tab==='play'&&!run)drawIdle()}
+addEventListener('resize',fit);fit();show('levels');startModal(false);
+}
+</script>
+</body>
+</html>
