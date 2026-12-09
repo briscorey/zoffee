@@ -318,6 +318,7 @@
           if (ok) { score++; var r = o.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top, 18); }
           box.querySelector(".score span").textContent = score;
           if (done === Q.length) {
+            try { var pk = "zoffee-cyu-" + document.body.getAttribute("data-page"), prev = (store(pk) || "0/1").split("/"); if (score / Q.length >= prev[0] / prev[1]) store(pk, score + "/" + Q.length); } catch (e) {}
             var p = document.createElement("p"); p.className = "feedback " + (score === Q.length ? "ok" : "no");
             p.textContent = score === Q.length ? "🏆 Perfect score! You've mastered this section." : "Good effort! Read the explanations and try the ones you missed again.";
             var again = document.createElement("button"); again.className = "btn sm light"; again.type = "button"; again.textContent = "↺ Try again";

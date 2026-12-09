@@ -375,3 +375,18 @@ main section[id]{scroll-margin-top:140px}
 .continue a{margin-left:auto}
 body.ch-games .seg button.on,body.ch-science .seg button.on,body.ch-types .seg button.on{color:#fff}
 @media (max-width:560px){.seg{display:flex;flex-wrap:wrap;border-radius:18px}.seg button{flex:1 1 auto}.seg button+button{border-left:0;border-top:0}.seg button{border-bottom:2px solid var(--brown)}}
+
+/* ===== v4 · Drippy the mascot ===== */
+.drippy-sec{padding:34px 0 0}
+.drippy-say{display:flex;align-items:flex-end;gap:14px;max-width:760px}
+.drippy-say img{flex-shrink:0;width:96px;height:auto;filter:drop-shadow(0 5px 0 rgba(59,35,20,.15))}
+.drippy-say .bubble{position:relative;margin:0 0 36px;background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow-s);padding:14px 18px;font-size:1.05rem;line-height:1.5}
+.drippy-say .bubble:before{content:"";position:absolute;left:-15px;bottom:18px;width:22px;height:22px;background:var(--white);border-left:3px solid var(--brown);border-bottom:3px solid var(--brown);transform:rotate(45deg) skew(10deg,10deg);border-radius:0 0 0 6px}
+.drippy-say .who{display:block;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ch-d,var(--brown));margin-bottom:2px}
+.drippy-hero{position:absolute;left:-30px;bottom:-34px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.drippy-hero img{width:150px;height:auto;filter:drop-shadow(0 8px 0 rgba(59,35,20,.2));animation:drippyBob 3s ease-in-out infinite}
+.drippy-hero .say{background:var(--white);border:3px solid var(--brown);border-radius:18px;box-shadow:var(--shadow-s);padding:8px 14px;font-weight:800;font-size:.95rem;max-width:210px;margin:0 0 6px 60px;position:relative}
+@keyframes drippyBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.drippy-hero img{animation:none}}
+@media (max-width:860px){.drippy-hero{left:auto;right:-6px;bottom:-26px}.drippy-hero img{width:104px}.drippy-hero .say{display:none}}
+@media (max-width:560px){.drippy-say img{width:72px}.drippy-say .bubble{font-size:.98rem}}
