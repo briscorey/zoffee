@@ -3,11 +3,23 @@
 <head>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://zoffee.org/games/barista-rush/">
+<style id="zoffee-fonts">
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+</style>
+<link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barista Rush — Coffee Science Café</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito:wght@400;700;800&display=swap">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#2b1747;font-family:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;color:#3a1f2b;-webkit-user-select:none;user-select:none}
@@ -458,6 +470,7 @@ details.more .fbItem{margin-top:6px}
 .codeIn:focus{border-color:#ffd36b}
 .chore.off{background:rgba(58,31,43,.86);animation:none}
 </style>
+<script src="/assets/zsave.js" data-game="barista-rush"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -475,6 +488,7 @@ details.more .fbItem{margin-top:6px}
     <button class="btn teal" id="bookBtnT">📖 Coffee Book</button>
     <button class="btn purple" id="helpBtnT">❓ How to Play</button>
   </div>
+  <div id="resumeCard" role="region" aria-label="Paused day"></div>
   <div id="titleFoot">Serve the right coffee · Learn the separation science behind every cup · Mr. Zocchi's Grade 6 Science</div>
 </section>
 
@@ -1045,7 +1059,17 @@ const SAVE_KEY='baristaRush.v2';
 let save={unlocked:1,stars:[0,0,0,0,0,0],beat:[0,0,0,0,0,0],coins:0,tix:0,owned:{},equip:{wall:'peach',fest:null,neon:false},regs:{}};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(s&&Array.isArray(s.stars)){save=Object.assign(save,s);save.equip=Object.assign({wall:'peach',fest:null,neon:false},s.equip||{});save.owned=s.owned||{};save.regs=s.regs||{};}}catch(e){}
 if(save.tix){save.coins=(save.coins||0)+save.tix;save.tix=0;}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}
+  try{const st=(save.stars||[]).reduce((a,b)=>a+b,0),m=save.mid;localStorage.setItem('zoffee-summary-barista-rush',JSON.stringify({t:Date.now(),line:(m?`⏸️ Day ${m.day+1} paused (customer ${m.served+m.missed+1} of ${m.cust})`:`Day ${Math.min(save.unlocked,DAYS.length)} unlocked`)+` · ⭐ ${st}/18 · 🪙 ${save.coins||0}`}));}catch(e){}}
+function renderResume(){
+  const el=document.getElementById('resumeCard');if(!el)return;const m=save.mid;
+  if(!m||!(m.day<DAYS.length)){el.classList.remove('on');return;}
+  el.innerHTML=`<span style="font-size:30px">⏸️</span><div>Day ${m.day+1} is paused<small>Customer ${m.served+m.missed+1} of ${m.cust} next · 🪙 ${m.coins} earned so far</small></div><button class="btn teal small" id="resumeGo">▶ Resume</button><button class="x" id="resumeX" title="Forget this paused day" aria-label="Forget this paused day">✕</button>`;
+  el.classList.add('on');
+  el.querySelector('#resumeGo').onclick=()=>{sfx.click();resumeDay();};
+  const x=el.querySelector('#resumeX');x.onclick=()=>{if(x.dataset.sure){delete save.mid;persist();renderResume();}else{x.dataset.sure=1;x.textContent='Forget? ✕';}};
+}
+function resumeDay(){const m=save.mid;if(!m)return;mode='solo';resumeMid=m;pendingTwist={...m.twist,day:m.day};startDay(m.day);}
 const has=id=>!!save.owned[id];
 
 /* ---------- audio ---------- */
@@ -1081,7 +1105,7 @@ function startMusic(){if(musicTimer||!music)return;musicTimer=setInterval(musicT
 function stopMusic(){clearInterval(musicTimer);musicTimer=null;}
 
 /* ---------- small fx ---------- */
-function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='title')renderResume();}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),1900);}
 function stagePt(el){const r=el.getBoundingClientRect(),st=stage.getBoundingClientRect(),sc=st.width/1280;return{x:(r.left-st.left)/sc,y:(r.top-st.top)/sc,w:r.width/sc,h:r.height/sc};}
 function sparks(el,cols){const p=stagePt(el);const cs=cols||['#ffd36b','#ff5a6e','#3ee0c8','#9b7bff'];for(let i=0;i<10;i++){const s=document.createElement('div');s.className='spark';s.style.background=cs[i%cs.length];s.style.left=(p.x+p.w/2)+'px';s.style.top=(p.y+p.h/2)+'px';const a=Math.random()*6.28,d=30+Math.random()*30;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');stage.appendChild(s);setTimeout(()=>s.remove(),550);}}
@@ -1374,7 +1398,7 @@ function genOrders(cfg,d,twist,count){
 }
 
 /* ---------- game flow ---------- */
-let pendingTwist=null;
+let pendingTwist=null,resumeMid=null;
 function startDay(d){
   stopTimers();$$('.overlay').forEach(o=>o.classList.remove('on'));$('#brewFx').classList.remove('on');pourState=null;
   const cfg=cfgFor(d);
@@ -1382,13 +1406,15 @@ function startDay(d){
   const cust=cfg.cust+(twist.id==='trip'?2:0);
   G={day:d,quick:!!cfg.quick,cfg,cust,twist,weather:twist.id==='rain'?'rain':cfg.weather,timeLeft:cfg.time||0,served:0,missed:0,coins:0,streak:0,best:0,quizC:0,quizT:0,queue:[],cur:null,locks:new Set(),tick:null,sinceQuiz:0,scores:[],perfect:0,chain:{b:null,n:0},topicMiss:{},topicHit:{},chores:{},nextChore:28,choresDone:0,shelf:[{state:'empty'},{state:'empty'}],team:0,teamCoins:[0,0],ended:false,catT:15,spawned:0};
   G.orders=genOrders(cfg,d,twist,cust);
+  if(resumeMid&&resumeMid.day===d&&Array.isArray(resumeMid.orders)){const m=resumeMid;['served','missed','coins','streak','best','quizC','quizT','scores','perfect','chain','topicMiss','topicHit','choresDone','sinceQuiz'].forEach(k=>{if(m[k]!==undefined)G[k]=m[k];});G.orders=m.orders;G.spawned=m.served+m.missed;G.resumed=true;}
+  resumeMid=null;
   $('#hDay').textContent=G.quick?'Quick Play':'Day '+(d+1);$('#hServedIc').textContent=G.quick?'⏱':'👥';
   $('#twistPill').textContent=`${twist.ic} ${twist.t}`;$('#twistPill').title=twist.text;
   const avail=twist.id==='power'?cfg.drinks.filter(k=>DRINKS[k].brewer!=='espresso'):cfg.drinks;
   $('#menuList').innerHTML=avail.map(k=>`<div class="${cfg.nw.includes(k)?'new':''}"><span>${cfg.nw.includes(k)?'★ ':''}${twist.drink===k?'⭐ ':''}${DRINKS[k].name}</span><span>🪙${DRINKS[k].price}</span></div>`).join('');
   $('#customers').innerHTML='';$('#ticket').classList.remove('on');$('#comboTag').classList.remove('on');
   $('#teamPill').classList.toggle('on',mode==='battle'&&!G.quick);
-  renderCafe();resetBuild();renderShelf();renderChores();updateHud();updateSky(0);show('game');
+  renderCafe();resetBuild();renderShelf();renderChores();updateHud();updateSky(G.resumed?(G.served+G.missed)/G.cust:0);show('game');if(G.resumed)setTimeout(()=>toast(`▶ Welcome back! Customer ${G.served+G.missed+1} of ${G.cust} is coming.`),2600);
   for(let i=0;i<3;i++)spawnCustomer(i*350);
   G.tick=setInterval(loop,100);
   if(music)startMusic();
@@ -1583,6 +1609,7 @@ $('#fbGo').addEventListener('click',()=>{
   if(c){c.el.classList.remove('hop');c.el.classList.add('walking','leaving');c.el.style.left='-200px';setTimeout(()=>c.el.remove(),1100);}
   if(mode==='battle'&&!G.quick)G.team=1-G.team;
   const n=G.served+G.missed,done=!G.quick&&n>=G.cust;if(!G.quick)updateSky(n/G.cust);updateHud();
+  if(!G.quick&&mode!=='battle'){if(!done){save.mid={day:G.day,cust:G.cust,twist:G.twist,orders:G.orders.map(o=>{const x={...o};delete x.el;delete x.bar;return x;}),served:G.served,missed:G.missed,coins:G.coins,streak:G.streak,best:G.best,quizC:G.quizC,quizT:G.quizT,scores:G.scores,perfect:G.perfect,chain:G.chain,topicMiss:G.topicMiss,topicHit:G.topicHit,choresDone:G.choresDone,sinceQuiz:G.sinceQuiz,t:Date.now()};}else delete save.mid;persist();}
   const teacher=c&&c.quirk==='teacher'&&!done;
   if((teacher||G.sinceQuiz>=(G.quick?4:3))&&!done){G.sinceQuiz=0;openQuiz(()=>{unlock('fb');nextCustomer();},teacher);}
   else if(done){if(G.quizT===0)openQuiz(()=>endDay());else setTimeout(endDay,700);}
@@ -1638,7 +1665,7 @@ function endDay(){
   const strong=Object.keys(G.topicHit).filter(t=>(G.topicHit[t]||0)>=1&&!(G.topicMiss[t]>0));
   const prac=Object.entries(G.topicMiss).filter(([t,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([t])=>t);
   $('#endReport').innerHTML=`<div class="box good">💪 <b>Strong at:</b><br>${strong.length?strong.slice(0,3).map(name).join('<br>'):'Keep playing to find out!'}</div><div class="box prac">🎯 <b>Practise next:</b><br>${prac.length?prac.slice(0,3).map(name).join('<br>'):(strong.length?'Nothing — amazing! ⭐':'Serve some drinks to find out!')}</div>`;
-  save.coins=(save.coins||0)+G.coins;
+  save.coins=(save.coins||0)+G.coins;if(save.mid&&save.mid.day===G.day)delete save.mid;
   let raw,btns;
   const cc=classCode?`-K${classCode.toUpperCase()}`:'';
   if(G.quick){
@@ -1692,10 +1719,10 @@ function openDaySel(){
   stopTimers();G=null;pourState=null;
   $$('.overlay').forEach(o=>o.classList.remove('on'));$('#brewFx').classList.remove('on');
   $('#dsBank').textContent=bankText();
-  $('#dayGrid').innerHTML=DAYS.map((d,i)=>{const lock=i+1>save.unlocked;const s=save.stars[i]||0;return `<button class="dayCard" data-day="${i}" ${lock?'disabled':''}><span class="num" style="background:${d.col}">Day ${i+1}</span>${lock?'<span class="lock">🔒</span>':''}<h3>${d.title}</h3><div class="drinks">${(d.nw.length?d.nw.map(k=>'★ '+DRINKS[k].name):['★ Every coffee!']).join(' · ')}<br>${['☕ Learn the basics','🆕 Hold to pour','🆕 Riddle orders','🆕 Chores','🆕 Cold-brew shelf','🔥 Everything!'][i]} · ${d.cust} customers</div><div class="rival">${save.beat[i]?'🏆 Beat Ivan':'🎯 Ivan: '+d.target+' 🪙'}</div><div class="stars">${[0,1,2].map(j=>j<s?'⭐':'☆').join('')}</div></button>`;}).join('');
+  $('#dayGrid').innerHTML=DAYS.map((d,i)=>{const lock=i+1>save.unlocked;const s=save.stars[i]||0;return `<button class="dayCard" data-day="${i}" ${lock?'disabled':''}><span class="num" style="background:${d.col}">Day ${i+1}</span>${lock?'<span class="lock">🔒</span>':''}<h3>${d.title}</h3><div class="drinks">${(d.nw.length?d.nw.map(k=>'★ '+DRINKS[k].name):['★ Every coffee!']).join(' · ')}<br>${['☕ Learn the basics','🆕 Hold to pour','🆕 Riddle orders','🆕 Chores','🆕 Cold-brew shelf','🔥 Everything!'][i]} · ${d.cust} customers</div><div class="rival">${save.beat[i]?'🏆 Beat Ivan':'🎯 Ivan: '+d.target+' 🪙'}</div><div class="stars">${[0,1,2].map(j=>j<s?'⭐':'☆').join('')}</div>${save.mid&&save.mid.day===i?'<span class="paused">⏸️ Paused · tap to resume</span>':''}</button>`;}).join('');
   show('daySel');
 }
-$('#dayGrid').addEventListener('click',e=>{const b=e.target.closest('.dayCard');if(!b||b.disabled)return;sfx.click();openIntro(+b.dataset.day);});
+$('#dayGrid').addEventListener('click',e=>{const b=e.target.closest('.dayCard');if(!b||b.disabled)return;sfx.click();if(save.mid&&save.mid.day===+b.dataset.day){resumeDay();return;}openIntro(+b.dataset.day);});
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(e.shiftKey&&(e.key==='U'||e.key==='u')&&$('#daySel').classList.contains('on')){save.unlocked=DAYS.length;persist();openDaySel();toast('🔓 Teacher mode: all days unlocked');}});
 $('#modeSolo').onclick=()=>{mode='solo';$('#modeSolo').classList.add('on');$('#modeBattle').classList.remove('on');sfx.click();};
 $('#modeBattle').onclick=()=>{mode='battle';$('#modeBattle').classList.add('on');$('#modeSolo').classList.remove('on');sfx.click();toast('⚔️ Team Battle: Team A and Team B take turns serving customers!');};
@@ -1867,9 +1894,94 @@ function renderTrials(){
   $('#labChart').innerHTML=s+'</svg>';
 }
 
-resetBuild();
-window.__BR={DRINKS,DAYS,REGULARS,startDay,build,get G(){return G},serve,openQuiz,save:()=>save,setMode:m=>{mode=m},openShop,openArcade,openLab,endDay,get pourState(){return pourState},setCode:v=>{classCode=v},genOrders,pickTwist,cfgFor,openIntro,forceTwist:t=>{pendingTwist=t}};
+resetBuild();renderResume();
+window.__BR={resume:()=>resumeDay(),DRINKS,DAYS,REGULARS,startDay,build,get G(){return G},serve,openQuiz,save:()=>save,setMode:m=>{mode=m},openShop,openArcade,openLab,endDay,get pourState(){return pourState},setCode:v=>{classCode=v},genOrders,pickTwist,cfgFor,openIntro,forceTwist:t=>{pendingTwist=t}};
 })();
 </script>
+<style id="zoffee-theme">
+/* ===== Zoffee café theme for Barista Rush ===== */
+:root{--ink:#3B2314;--cream:#FFF4E2;--paper:#FFFBF3;--latte:#F2DFC4;--caramel:#C77B30;--org:#F07A2E;--tq:#2BB5AA;--yel:#FFCC33;--blu:#2F6BFF;--pnk:#E8417A;--grn:#9BD248}
+html,body{background:#2A170D;color:var(--ink)}
+#wrap{background:#2A170D radial-gradient(circle,rgba(255,204,51,.10) 2px,transparent 3px) 0 0/34px 34px}
+#stage{background:var(--cream);box-shadow:0 0 0 6px var(--ink),0 0 0 12px var(--yel),0 0 0 15px var(--ink),0 30px 60px rgba(0,0,0,.55)}
+
+/* --- café-wall backgrounds: awning on top, dotted wall, wooden floor --- */
+#title,#daySel,#shop,#arcade,#lab,#dayIntro,#dayEnd{
+  --aw:var(--org);
+  background:
+    repeating-linear-gradient(90deg,var(--aw) 0 30px,#FFF4E2 30px 60px) 0 0/100% 40px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) 0 40px/100% 3px no-repeat,
+    radial-gradient(circle at 15px 40px,var(--aw) 0 12.5px,var(--ink) 13px 15.5px,transparent 16px) 0 0/60px 58px repeat-x,
+    radial-gradient(circle at 45px 40px,#FFF4E2 0 12.5px,var(--ink) 13px 15.5px,transparent 16px) 0 0/60px 58px repeat-x,
+    repeating-linear-gradient(90deg,#B9783F 0 96px,#AA6B35 96px 100px,#B9783F 100px 192px) 0 100%/100% 64px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 64px)/100% 4px no-repeat,
+    radial-gradient(circle,#EAD3B4 2px,transparent 2.6px) 0 0/30px 30px,
+    var(--cream)}
+#shop,#arcade,#lab{background-size:100% 40px,100% 3px,60px 58px,60px 58px,0 0,0 0,30px 30px,auto}
+#daySel{--aw:var(--tq)}#shop{--aw:var(--pnk)}#arcade{--aw:var(--blu)}#lab{--aw:#5BBF3A}#dayIntro{--aw:var(--yel)}#dayEnd{--aw:var(--caramel)}
+
+/* --- title --- */
+#title .rays{background:repeating-conic-gradient(rgba(240,122,46,.10) 0 10deg,transparent 10deg 20deg)}
+#logo{top:58px}
+#logo h1{font-weight:700;font-size:112px;letter-spacing:1px;color:var(--yel);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 9px 0 var(--ink),0 16px 0 rgba(59,35,20,.25)}
+#logo p{display:inline-block;margin-top:14px;background:var(--ink);color:var(--cream);font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;padding:6px 22px;border-radius:999px;text-shadow:none;box-shadow:0 5px 0 var(--org)}
+#titleCup{filter:drop-shadow(0 10px 0 rgba(59,35,20,.22))}
+#titleMenu{top:478px}
+#titleFoot{color:var(--cream);bottom:20px;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+
+/* --- headings on menu screens --- */
+#daySel h2,#shop h2,#arcade h2,#lab h2{color:var(--yel);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);font-weight:700}
+#daySel h2{margin-top:56px}#shop h2,#arcade h2,#lab h2{margin-top:44px;font-size:42px}
+.topBar{top:58px!important}
+#daySel .sub,#shop .sub,#arcade .sub,#lab .sub{color:var(--ink);font-weight:800}
+#dsTop{top:60px}
+.bank{color:var(--ink);background:var(--paper);border:3.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+
+/* --- sticker buttons --- */
+.btn{box-shadow:inset 0 0 0 3px var(--ink),0 6px 0 var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:active:not(:disabled){box-shadow:inset 0 0 0 3px var(--ink),0 2px 0 var(--ink)}
+.btn.orange,.btn.blue,.btn.purple,.btn.teal{box-shadow:inset 0 0 0 3px var(--ink),0 6px 0 var(--ink)}
+.btn.purple{background:linear-gradient(180deg,#8E6BFF,#6B45EA)}
+.modeToggle{background:var(--paper);border:3.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.modeToggle button{color:var(--ink)}
+.modeToggle button.on{background:var(--yel);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+#dsBottom{bottom:84px}
+
+/* --- day cards --- */
+#dayGrid{margin-top:8px}
+.dayCard{background:var(--paper);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);height:178px}
+.dayCard:hover:not(:disabled){transform:translateY(-5px) rotate(-1.2deg);box-shadow:0 11px 0 var(--ink)}
+.dayCard:disabled{filter:none;opacity:1;background:repeating-linear-gradient(135deg,#EFE2CF 0 14px,#E8D8C2 14px 28px);box-shadow:0 5px 0 rgba(59,35,20,.45);border-color:rgba(59,35,20,.55)}
+.dayCard:disabled>*{opacity:.55}.dayCard:disabled .lock{opacity:1}
+.dayCard .num{border:2.5px solid var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.dayCard .stars{color:var(--caramel);top:14px;bottom:auto;right:16px;font-size:24px}
+.dayCard:disabled .stars{display:none}
+
+/* --- in-game HUD --- */
+#hud{background:var(--ink);box-shadow:0 4px 0 var(--yel),0 8px 0 var(--ink)}
+.pill{background:rgba(255,244,226,.14);border:2px solid rgba(255,244,226,.25)}
+
+/* --- cards, panels, overlays --- */
+.overlay{background:rgba(42,23,13,.70)}
+.card{border-color:var(--ink);box-shadow:0 12px 0 var(--ink);background:var(--paper)}
+.panel{border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+#ticket{box-shadow:0 8px 0 var(--ink)}
+.shopCol{background:var(--paper);box-shadow:0 8px 0 var(--ink);overflow:auto}
+#shop .item{padding:5px 10px;margin-bottom:6px}
+.item{background:#fff;border-color:var(--latte)}
+.arcCard{background:var(--paper);box-shadow:0 10px 0 var(--ink)}
+.stat{background:#FFF0CC;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.stat b{color:var(--org)}
+#endReport .box{border:2.5px solid var(--ink)}
+
+/* --- save badge --- */
+#resumeCard{position:absolute;left:50%;top:566px;transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:12px;background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:10px 14px 10px 18px;font:700 19px 'Fredoka',sans-serif;white-space:nowrap}
+#resumeCard.on{display:flex}
+#resumeCard small{display:block;font:800 13px Nunito,sans-serif;opacity:.75}
+#resumeCard .x{background:none;font-size:22px;padding:4px 8px;color:var(--ink)}
+.dayCard .paused{position:absolute;left:0;right:0;bottom:0;background:var(--tq);color:#fff;font:700 15px 'Fredoka',sans-serif;padding:4px 0 5px;text-align:center;border-top:3px solid var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.codeIn{border:3.5px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink);background:var(--paper)!important;color:var(--ink)!important}
+.codeIn::placeholder{color:rgba(59,35,20,.55)}
+</style>
 </body>
 </html>
