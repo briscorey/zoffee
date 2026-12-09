@@ -6,12 +6,20 @@
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-wave.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/hook.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-wave.svg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/green-beans.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/ground-coffee.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/roasted-beans.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/hook.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/history.html</loc>
@@ -21,6 +29,10 @@
     <image:image><image:loc>https://zoffee.org/assets/img/coffee-farm.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/yemen.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/history.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/bean.html</loc>
@@ -39,10 +51,18 @@
     <image:image><image:loc>https://zoffee.org/assets/img/unroasted.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/bean.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/science.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/bloom.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/science.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/types.html</loc>
@@ -56,6 +76,10 @@
     <image:image><image:loc>https://zoffee.org/assets/img/turkish.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/types.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/why.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+e[0]+'.jpg</image:loc></image:image>
@@ -64,9 +88,17 @@
     <image:image><image:loc>https://zoffee.org/assets/img/pour-over.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/why.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/filter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/filter.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/lab.html</loc>
@@ -75,9 +107,17 @@
     <image:image><image:loc>https://zoffee.org/assets/img/pour-over.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/lab.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/chromatography.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-think.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/chromatography.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/evaporation.html</loc>
@@ -85,9 +125,17 @@
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/evaporation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/distill.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-think.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/distill.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/quiz.html</loc>
@@ -96,9 +144,17 @@
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-cheer.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/quiz.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/glossary.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/glossary.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/games.html</loc>
@@ -113,9 +169,17 @@
     <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/games.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/passport.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-cheer.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/passport.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/challenge.html</loc>
@@ -124,7 +188,15 @@
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/zh/challenge.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://zoffee.org/board.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/board.html</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
@@ -132,6 +204,10 @@
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+k+'.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-wave.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/credits.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://zoffee.org/games/barista-rush/</loc>

@@ -502,3 +502,12 @@
   window.zBoard = B;
   if (B.joined()) setTimeout(function () { B.sync(false).catch(function () {}); }, 1500);
 })();
+
+/* ===== v5 · remember the chosen language ===== */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".lang-sw");
+  if (a) {
+    try { localStorage.setItem("zoffee-lang", a.getAttribute("data-lang")); } catch (x) {}
+    if (location.search || location.hash) { e.preventDefault(); location.href = a.getAttribute("href") + location.search + location.hash; }
+  }
+});

@@ -402,3 +402,11 @@ body.ch-chroma .dd-btn,body.ch-distill .dd-btn{color:#fff}
 body.ch-challenge{--ch:var(--orange);--ch-l:var(--orange-l);--ch-d:var(--orange-d)}
 body.ch-board{--ch:var(--pink);--ch-l:var(--pink-l);--ch-d:var(--pink-d)}
 body.ch-board .dd-btn{color:#fff}
+/* v5 · language switch + Chinese pages */
+.lang-sw{order:9;margin-left:6px;font:800 .9rem var(--body);text-decoration:none;color:var(--brown);background:linear-gradient(135deg,#FFCC33,#F07A2E);border:2.5px solid var(--brown);border-radius:999px;padding:5px 12px;box-shadow:0 3px 0 var(--brown);white-space:nowrap}
+.lang-sw:hover{transform:translateY(-1px)}
+html[lang="zh-CN"] body{font-family:"Figtree","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] .num{font-family:"Caprasimo","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",serif;letter-spacing:.02em}
+html[lang="zh-CN"] p,html[lang="zh-CN"] li{line-height:1.75}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] .num,html[lang="zh-CN"] .bt{font-weight:900}
+html[lang="zh-CN"] h1{letter-spacing:.04em}

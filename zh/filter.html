@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<link rel="alternate" hreflang="en" href="https://zoffee.org/filter.html">
+<link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/filter.html">
+<link rel="alternate" hreflang="x-default" href="https://zoffee.org/filter.html">
+<script>(function(){try{var p=localStorage.getItem("zoffee-lang"),zh=document.documentElement.lang!=="en",f=location.pathname.split("/").pop()||"index.html",q=location.search+location.hash;if(p==="zh"&&!zh)location.replace("zh/"+f+q);else if(p==="en"&&zh)location.replace("../"+f+q)}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>过滤实验室：给孩子的过滤模拟器 | Zoffee</title>
+<meta name="description" content="把咖啡、沙子、泥水和盐水倒进纸、布和金属滤网过滤器。一个能显示滤渣、滤液和孔大小的免费过滤模拟器。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://zoffee.org/zh/filter.html">
+<meta name="author" content="Mr. Zocchi">
+<meta name="theme-color" content="#33B5AE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zoffee · The Science of the Cup">
+<meta property="og:title" content="过滤实验室：给孩子的过滤模拟器 | Zoffee">
+<meta property="og:description" content="把咖啡、沙子、泥水和盐水倒进纸、布和金属滤网过滤器。一个能显示滤渣、滤液和孔大小的免费过滤模拟器。">
+<meta property="og:url" content="https://zoffee.org/zh/filter.html">
+<meta property="og:image" content="https://zoffee.org/assets/og/filter.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zoffee：什么能穿过过滤器？">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="过滤实验室：给孩子的过滤模拟器 | Zoffee">
+<meta name="twitter:description" content="把咖啡、沙子、泥水和盐水倒进纸、布和金属滤网过滤器。一个能显示滤渣、滤液和孔大小的免费过滤模拟器。">
+<meta name="twitter:image" content="https://zoffee.org/assets/og/filter.jpg">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'> <circle cx='60' cy='60' r='57' fill='%23FFCC33' stroke='%233B2314' stroke-width='5'/> <path d='M22 30 H98 L78 62 H42 Z' fill='%23F07A2E' stroke='%233B2314' stroke-width='5' stroke-linejoin='round'/> <path d='M18 30 H102' stroke='%233B2314' stroke-width='6' stroke-linecap='round'/> <path d='M46 38 H72 L50 54 H75' fill='none' stroke='%23FFF4E2' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/> <path d='M54 62 H66 V67 H54Z' fill='%233B2314'/> <path d='M60 70 q-4 6 0 9 q4 -3 0 -9z' fill='%236B3A1E' stroke='%233B2314' stroke-width='2'/> <path d='M34 82 H86 V90 a14 14 0 0 1 -14 14 H48 a14 14 0 0 1 -14 -14 Z' fill='%23fff' stroke='%233B2314' stroke-width='5' stroke-linejoin='round'/> <path d='M39 87 H81' stroke='%236B3A1E' stroke-width='5' stroke-linecap='round'/> <path d='M86 86 q10 0 10 7 q0 7 -11 8' fill='none' stroke='%233B2314' stroke-width='5' stroke-linecap='round'/> </svg>" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="../assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=38767693">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "6 · Filter Lab", "item": "https://zoffee.org/filter.html"}]}, {"@type": "LearningResource", "@id": "https://zoffee.org/filter.html#resource", "name": "Filter Lab: Filtration Simulator for Kids", "description": "Pour coffee, sand, mud and salt water through paper, cloth and mesh filters. A free filtration simulator that shows residue, filtrate and pore size.", "url": "https://zoffee.org/filter.html", "image": "https://zoffee.org/assets/og/filter.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Interactive lesson", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Filtration", "Residue and filtrate", "Pore size and particle size", "Limits of filtration", "Predict, observe, explain"]}]}</script>
+
+</head>
+<body class="ch-filter" data-page="filter" data-words="filter,filtration,filtrate,residue,funnel,filter paper,pore,dissolved,insoluble,suspension,cloudy,prediction,clog,evaporation">
+<a class="sr-only" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="57" fill="#FFCC33" stroke="#3B2314" stroke-width="5"/>
+<path d="M22 30 H98 L78 62 H42 Z" fill="#F07A2E" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
+<path d="M18 30 H102" stroke="#3B2314" stroke-width="6" stroke-linecap="round"/>
+<path d="M46 38 H72 L50 54 H75" fill="none" stroke="#FFF4E2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 62 H66 V67 H54Z" fill="#3B2314"/>
+<path d="M60 70 q-4 6 0 9 q4 -3 0 -9z" fill="#6B3A1E" stroke="#3B2314" stroke-width="2"/>
+<path d="M34 82 H86 V90 a14 14 0 0 1 -14 14 H48 a14 14 0 0 1 -14 -14 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
+<path d="M39 87 H81" stroke="#6B3A1E" stroke-width="5" stroke-linecap="round"/>
+<path d="M86 86 q10 0 10 7 q0 7 -11 8" fill="none" stroke="#3B2314" stroke-width="5" stroke-linecap="round"/>
+</svg><span>Zoffee</span></a>
+    <a class="lang-sw" href="../filter.html" hreflang="en" lang="en" data-lang="en" title="Switch to English">EN</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ 菜单</button>
+    <nav class="nav" id="nav" aria-label="章节"><div class="dd"><button class="dd-btn on" type="button" aria-expanded="false" aria-controls="ddp">📚 章节 <span aria-hidden="true">▾</span></button><div class="dd-panel" id="ddp"><div class="dd-head">你的学习路线 <span class="dd-count"></span></div><div class="dd-grid"><a href="hook.html" data-p="hook"><span class="dn" style="background:#F07A2E">1</span><span class="dt">👃 引入</span><span class="tick" aria-hidden="true">✓</span></a><a href="history.html" data-p="history"><span class="dn" style="background:#33B5AE">2</span><span class="dt">🐐 从山羊到咖啡杯</span><span class="tick" aria-hidden="true">✓</span></a><a href="bean.html" data-p="bean"><span class="dn" style="background:#FFCC33">★</span><span class="dt">🍒 从咖啡豆到咖啡杯</span><span class="tick" aria-hidden="true">✓</span></a><a href="science.html" data-p="science"><span class="dn" style="background:#1F5EFF">3</span><span class="dt">🔬 科学原理</span><span class="tick" aria-hidden="true">✓</span></a><a href="types.html" data-p="types"><span class="dn" style="background:#C8246F">4</span><span class="dt">🕵️ 分离小侦探</span><span class="tick" aria-hidden="true">✓</span></a><a href="why.html" data-p="why"><span class="dn" style="background:#B6E04C">5</span><span class="dt">🏆 为什么过滤最好</span><span class="tick" aria-hidden="true">✓</span></a><a href="filter.html" data-p="filter" class="on" aria-current="page"><span class="dn" style="background:#33B5AE">6</span><span class="dt">🫖 过滤实验室</span><span class="tick" aria-hidden="true">✓</span></a><a href="lab.html" data-p="lab"><span class="dn" style="background:#F07A2E">7</span><span class="dt">🧪 咖啡师实验室</span><span class="tick" aria-hidden="true">✓</span></a><a href="chromatography.html" data-p="chromatography"><span class="dn" style="background:#C8246F">8</span><span class="dt">🌈 色谱法</span><span class="tick" aria-hidden="true">✓</span></a><a href="evaporation.html" data-p="evaporation"><span class="dn" style="background:#FFCC33">9</span><span class="dt">💎 蒸发与结晶</span><span class="tick" aria-hidden="true">✓</span></a><a href="distill.html" data-p="distill"><span class="dn" style="background:#1F5EFF">10</span><span class="dt">💧 蒸馏与脱咖啡因</span><span class="tick" aria-hidden="true">✓</span></a><a href="quiz.html" data-p="quiz"><span class="dn" style="background:#C8246F">✓</span><span class="dt">🎓 测验与离场小卡</span><span class="tick" aria-hidden="true">✓</span></a></div><div class="dd-more"><a href="index.html">🏠 首页</a><a href="passport.html">🎫 护照</a><a href="challenge.html">🏆 每周挑战</a><a href="board.html">📊 班级排行榜</a><a href="glossary.html">词汇 Words</a></div></div></div><a class="tl" href="filter.html" class="on" aria-current="page">🫖 过滤实验室</a><a class="tl" href="games.html">🎮 游戏</a><a class="tl" href="passport.html">🎫 护照</a><a class="tl" href="challenge.html">🏆 挑战</a><a class="tl" href="glossary.html">词汇 Words</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<style>
+/* ---- simulator ---- */
+.sim{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:28px;align-items:start}
+.stage{position:relative;background:linear-gradient(#FFF8EC,#F5EAD8);border:3px solid var(--brown);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.stage .lab{position:absolute;font-weight:800;font-size:.78rem;background:var(--white);border:2px solid var(--brown);border-radius:999px;padding:1px 9px;pointer-events:none;white-space:nowrap}
+.step{background:var(--white);border:3px solid var(--brown);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-s);margin-bottom:14px}
+.step h3{font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.step h3 .sn{width:30px;height:30px;border-radius:50%;background:var(--teal);border:2.5px solid var(--brown);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.picks button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--cream);border:2.5px solid var(--brown);border-radius:14px;padding:8px 4px;font:800 .82rem/1.15 var(--body);color:var(--brown);cursor:pointer;text-align:center}
+.picks button .e{font-size:1.7rem;line-height:1.1}
+.picks button small{font-weight:600;font-size:.72rem;opacity:.8}
+.picks button.on{background:var(--teal);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);transform:translateY(-2px)}
+.picks button:hover{background:var(--teal-l)}
+.picks button.on:hover{background:var(--teal)}
+.pour-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.big{font-size:1.15rem;padding:12px 26px}
+.btn.ghost{background:var(--white);color:var(--brown)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.result{border:3px solid var(--brown);border-radius:20px;background:var(--teal-l);padding:16px 18px;box-shadow:var(--shadow-s);min-height:150px}
+.result .rr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:8px 0}
+.result .rr b{font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+.swatch{display:inline-block;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--brown);vertical-align:middle;margin-right:6px}
+.verdict{background:var(--white);border:2px solid var(--brown);border-radius:14px;padding:10px 12px;margin-top:8px}
+.pred-ok{color:var(--green-d);font-weight:800}.pred-no{color:var(--pink-d);font-weight:800}
+.log{width:100%;border-collapse:collapse;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;overflow:hidden;font-size:.92rem;margin-top:12px}
+.log th,.log td{border:1.5px solid var(--tan);padding:6px 8px;text-align:left}
+.log th{background:var(--brown);color:var(--cream)}
+.log-wrap{overflow-x:auto}
+@media (max-width:900px){.sim{grid-template-columns:1fr}.stage{max-width:460px;margin:0 auto;width:100%}}
+@media (max-width:480px){.picks{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- size ladder ---- */
+.ladder{background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.lad-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.lad-top input[type=range]{flex:1;min-width:220px;accent-color:var(--teal-d);height:28px}
+.pore-read{font-family:var(--body);font-weight:800;font-size:1.4rem;background:var(--teal);border:2.5px solid var(--brown);border-radius:14px;padding:2px 14px;min-width:180px;text-align:center}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.presets button{background:var(--cream);border:2px solid var(--brown);border-radius:999px;padding:3px 11px;font:800 .82rem var(--body);color:var(--brown);cursor:pointer}
+.presets button.on{background:var(--yellow)}
+.rows{position:relative;margin-top:30px}
+.lrow{display:grid;grid-template-columns:190px 1fr 118px;gap:12px;align-items:center;padding:5px 0;border-bottom:1.5px dashed var(--tan)}
+.lrow .nm{font-weight:800;font-size:.92rem;line-height:1.2}
+.lrow .nm small{display:block;font-weight:600;opacity:.75;font-size:.78rem}
+.lrow .track{position:relative;height:18px;background:var(--cream);border-radius:999px;border:2px solid var(--brown);overflow:hidden}
+.lrow .track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--c)}
+.lrow .st{font-weight:800;font-size:.82rem;border:2px solid var(--brown);border-radius:999px;padding:2px 8px;text-align:center;transition:background .2s}
+.lrow.pass .st{background:var(--green)}
+.lrow.stop .st{background:var(--pink);color:#fff}
+.lrow.stop .nm{opacity:.9}
+.poreline{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed var(--teal-d);pointer-events:none;z-index:2}
+.poreline span{position:absolute;top:-24px;transform:translateX(-50%);background:var(--teal-d);color:#fff;font-weight:800;font-size:.72rem;border-radius:999px;padding:1px 8px;white-space:nowrap}
+@media (max-width:640px){.lrow{grid-template-columns:1fr 92px}.lrow .track{grid-column:1/-1;order:3}}
+
+/* ---- label it ---- */
+.labelit{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:26px;align-items:start}
+.labelit svg{width:100%;height:auto;background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow)}
+.hs{cursor:pointer}
+.hs circle{fill:var(--yellow);stroke:var(--brown);stroke-width:3;transition:transform .15s}
+.hs:hover circle,.hs:focus circle{fill:var(--orange)}
+.hs text{font:800 15px var(--body);fill:var(--brown);pointer-events:none}
+.hs .tag{font:800 13px var(--body)}
+.hs.good circle{fill:var(--green)}.hs.bad circle{fill:var(--pink)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chiprow button{background:var(--white);border:2.5px solid var(--brown);border-radius:999px;padding:6px 14px;font:800 .95rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.chiprow button.sel{background:var(--teal);transform:translateY(-2px)}
+.chiprow button.used{opacity:.4}
+@media (max-width:820px){.labelit{grid-template-columns:1fr}.labelit svg{max-width:380px;margin:0 auto;display:block}}
+
+/* ---- filter it? ---- */
+.sorter{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mx{background:var(--white);border:3px solid var(--brown);border-radius:18px;padding:14px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:8px}
+.mx .e{font-size:2.4rem;line-height:1}
+.mx b{font-size:1.05rem}
+.mx .ab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.mx .ab button{border:2.5px solid var(--brown);border-radius:12px;padding:6px 4px;font:800 .82rem var(--body);color:var(--brown);cursor:pointer;background:var(--cream)}
+.mx .ab button:hover{background:var(--yellow-l)}
+.mx .why{display:none;font-size:.9rem;border-radius:12px;padding:8px 10px;border:2px solid var(--brown)}
+.mx.right{background:var(--green-l)}.mx.right .why{display:block;background:var(--white)}
+.mx.wrong{background:var(--pink-l)}.mx.wrong .why{display:block;background:var(--white)}
+.mx.done .ab{display:none}
+.score{display:inline-block;font-family:var(--head);font-size:1.4rem;background:var(--yellow);border:2.5px solid var(--brown);border-radius:14px;padding:2px 14px;box-shadow:var(--shadow-s)}
+</style>
+
+<section class="page-hero">
+  <span class="blob" style="width:420px;height:420px;right:-140px;bottom:-200px"></span><span class="confet" style="left:46%;top:18%;background:var(--yellow)"></span><span class="confet" style="left:52%;top:72%;background:var(--pink);animation-delay:1s;border-radius:50%"></span>
+  <div class="wrap">
+    <div>
+      <div class="num">6</div>
+      <div class="kicker">第 6 章 · 过滤实验室</div>
+      <h1>什么能穿过过滤器？</h1>
+      <p class="lead">把不同的混合物倒进不同的过滤器，观察每一个粒子。哪些会成为<span data-w="residue">滤渣</span>，哪些会进入<span data-w="filtrate">滤液</span>？</p>
+      <span class="sticker">🫖 动手模拟器</span>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 240 260" width="250">
+        <path d="M20 40 H220 L140 150 V200 H100 V150 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M38 52 H202 L130 146 H110 Z" fill="#F5EAD8" stroke="#3B2314" stroke-width="3" stroke-dasharray="5 4"/>
+        <path d="M62 70 H178 L126 136 H114 Z" fill="#6B3A1E"/>
+        <circle cx="96" cy="80" r="6" fill="#3B2314"/><circle cx="130" cy="96" r="7" fill="#3B2314"/><circle cx="110" cy="114" r="5" fill="#3B2314"/><circle cx="150" cy="76" r="5" fill="#3B2314"/>
+        <path d="M120 208 q-6 10 0 14 q6-4 0-14z" fill="#B3470C"/>
+        <rect x="60" y="226" width="120" height="30" rx="6" fill="#fff" stroke="#3B2314" stroke-width="4"/>
+        <rect x="64" y="236" width="112" height="16" rx="3" fill="#B3470C" opacity=".75"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="block drippy-sec"><div class="wrap"><div class="drippy-say rise"><img src="../assets/img/drippy/drippy-point.svg" width="96" height="120" alt="咖啡滤纸 Drippy" fetchpriority="high" decoding="async"><p class="bubble"><b class="who">Drippy 说</b>在模拟器里试试每一种过滤器。先做出预测，再看看哪些颗粒被我卡住了！</p></div></div></section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="goals rise">
+      <div class="gicon">🎯</div>
+      <div>
+        <h2 class="as-h3">学习目标 · Learning goals</h2>
+        <ul>
+          <li><label><input type="checkbox"> 我能解释过滤器会留住<b>比它的孔</b>（缝隙）更大的颗粒。</label></li>
+          <li><label><input type="checkbox"> 我能说出过滤混合物后的<b>滤渣 residue</b>和<b>滤液 filtrate</b>。</label></li>
+          <li><label><input type="checkbox"> 我能解释为什么过滤<b>不能</b>分开<span data-w="dissolved">溶解的</span>物质，比如水里的盐。</label></li>
+          <li><label><input type="checkbox"> 我能在更换过滤器时<b>预测</b>、<b>观察</b>并<b>解释</b>发生了什么。</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="simulator">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">模拟器</span><h2>过滤模拟器</h2><p class="intro">1. 选择一种混合物。2. 选择一种过滤器。3. 做出<span data-w="prediction">预测</span>。4. 按<b>倒入！</b>然后仔细观察。</p></div></div>
+    <div class="sim">
+      <div class="stage" id="stage">
+        <canvas id="fc" width="440" height="560" aria-label="动画：混合物被倒进漏斗里的过滤器，流进烧杯"></canvas>
+      </div>
+      <div>
+        <div class="step"><h3><span class="sn">1</span>混合物 Mixture</h3>
+          <div class="picks" id="pMix">
+            <button data-v="coffee" class="on"><span class="e">☕</span>咖啡<small>咖啡粉 + 水</small></button>
+            <button data-v="sand"><span class="e">🏖️</span>沙水<small>沙子 + 水</small></button>
+            <button data-v="mud"><span class="e">🟤</span>泥水<small>泥土 + 水</small></button>
+            <button data-v="salt"><span class="e">🧂</span>盐水<small>盐 + 水</small></button>
+          </div>
+        </div>
+        <div class="step"><h3><span class="sn">2</span>过滤器 Filter</h3>
+          <div class="picks" id="pFil">
+            <button data-v="none"><span class="e">🚫</span>不用过滤器<small>空漏斗</small></button>
+            <button data-v="mesh"><span class="e">🕸️</span>金属滤网<small>缝隙 150 µm</small></button>
+            <button data-v="cloth"><span class="e">🧦</span>布<small>缝隙 40 µm</small></button>
+            <button data-v="paper" class="on"><span class="e">📄</span>滤纸<small>缝隙 12 µm</small></button>
+          </div>
+        </div>
+        <div class="step"><h3><span class="sn">3</span>预测 Predict：滤液会是……</h3>
+          <div class="picks" id="pPred" style="grid-template-columns:repeat(3,1fr)">
+            <button data-v="clear"><span class="e">💧</span>清澈的<small>里面什么都没有</small></button>
+            <button data-v="col"><span class="e">🟫</span>清澈但有颜色 / 有咸味<small>有东西溶解了</small></button>
+            <button data-v="bits"><span class="e">🌫️</span>浑浊或有渣<small>有颗粒穿过去了</small></button>
+          </div>
+        </div>
+        <div class="pour-row"><button class="btn big" id="pour">🫗 倒入！</button><button class="btn ghost" id="reset">↺ 倒空</button><span id="hint" style="font-weight:700;font-size:.9rem"></span></div>
+        <div class="result" id="res" aria-live="polite" style="margin-top:14px"><b style="font-size:1.05rem">🔍 倒入后，结果会显示在这里。</b><p style="margin:6px 0 0">看看那些棕色的点：它们是不是太大，穿不过缝隙？</p></div>
+      </div>
+    </div>
+    <div class="log-wrap"><table class="log" id="log" hidden><caption class="sr-only">你的实验记录</caption><thead><tr><th>#</th><th>混合物</th><th>过滤器</th><th>滤渣 Residue</th><th>滤液 Filtrate</th><th>时间</th><th>预测</th></tr></thead><tbody></tbody></table></div>
+    <div class="callout think rise" style="margin-top:20px"><span class="ttl">公平测试挑战</span><p>保持<b>混合物</b>不变，只改变<b>过滤器</b>。哪个过滤器最快？哪个得到的滤液最清澈？你的实验记录会出现在上面的表格里，就像真正的结果表一样。</p></div>
+  </div>
+</section>
+
+<section class="block" id="sizes">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">探索</span><h2>大小阶梯 📏</h2><p class="intro">过滤器就像门口的保安：<b>足够小 → 放你过去</b>，太大 → 拦住你。拖动滑块，改变过滤器<span data-w="pore">孔</span>的大小。</p></div></div>
+    <div class="ladder rise">
+      <div class="lad-top"><label for="pore" style="font-weight:800">孔的大小：</label><input type="range" id="pore" min="-4" max="3.5" step="0.01" value="1.08" aria-describedby="poreRead"><span class="pore-read" id="poreRead">12 µm</span></div>
+      <div class="presets" id="presets">
+        <button data-v="3">🍝 意大利面滤水篮</button><button data-v="2.18">🕸️ 金属滤网</button><button data-v="1.6">🧦 布</button><button data-v="1.08" class="on">📄 滤纸</button><button data-v="-2.1">🫘 肾脏过滤器</button><button data-v="-3.7">💧 净水器（反渗透）</button>
+      </div>
+      <div class="rows" id="rows"></div>
+      <p style="margin:14px 0 0;font-size:.9rem">1 µm（微米）= 千分之一毫米。人的一根头发大约宽 70 µm。这些条形用的是<b>对数刻度</b>：每一格都大 10 倍。</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="label">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">练习</span><h2>给过滤装置贴标签 ✏️</h2><p class="intro">先点一个词，再点它应该在的那个数字。然后按<b>检查</b>。</p></div></div>
+    <div class="labelit">
+      <svg viewBox="0 0 360 420" role="img" aria-label="有 6 个编号部件的过滤装置示意图">
+        <path d="M70 150 q20 -60 80 -70" fill="none" stroke="#3B2314" stroke-width="3" stroke-dasharray="6 5"/>
+        <path d="M30 70 l60 -30 l18 30 l-58 32z" fill="#D6F1EE" stroke="#3B2314" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M90 40 l50 26 l-30 6z" fill="#6B3A1E" stroke="#3B2314" stroke-width="3"/>
+        <path d="M80 110 H280 L195 215 V280 H165 V215 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M98 120 H262 L190 208 H170 Z" fill="#F5EAD8" stroke="#3B2314" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M122 150 H238 L186 202 H174 Z" fill="#6B3A1E"/>
+        <circle cx="150" cy="165" r="6" fill="#3B2314"/><circle cx="185" cy="180" r="7" fill="#3B2314"/><circle cx="205" cy="160" r="5" fill="#3B2314"/><circle cx="172" cy="192" r="5" fill="#3B2314"/>
+        <path d="M180 292 q-6 10 0 14 q6-4 0-14z" fill="#B3470C"/>
+        <path d="M110 300 V398 q0 10 10 10 H240 q10 0 10 -10 V300" fill="#fff" stroke="#3B2314" stroke-width="5"/>
+        <rect x="114" y="345" width="132" height="59" fill="#B3470C" opacity=".7"/>
+        <g class="hs" data-k="mixture" tabindex="0" role="button" aria-label="部件 1"><circle cx="50" cy="40" r="17"/><text x="50" y="45" text-anchor="middle">1</text><text class="tag" x="50" y="18" text-anchor="middle"></text></g>
+        <g class="hs" data-k="paper" tabindex="0" role="button" aria-label="部件 2"><circle cx="302" cy="128" r="17"/><text x="302" y="133" text-anchor="middle">2</text><text class="tag" x="302" y="106" text-anchor="middle"></text></g>
+        <g class="hs" data-k="residue" tabindex="0" role="button" aria-label="部件 3"><circle cx="180" cy="170" r="17"/><text x="180" y="175" text-anchor="middle">3</text><text class="tag" x="180" y="232" text-anchor="middle"></text></g>
+        <g class="hs" data-k="funnel" tabindex="0" role="button" aria-label="部件 4"><circle cx="232" cy="252" r="17"/><text x="232" y="257" text-anchor="middle">4</text><text class="tag" x="292" y="257" text-anchor="middle"></text></g>
+        <g class="hs" data-k="filtrate" tabindex="0" role="button" aria-label="部件 5"><circle cx="180" cy="374" r="17"/><text x="180" y="379" text-anchor="middle">5</text><text class="tag" x="180" y="342" text-anchor="middle"></text></g>
+        <g class="hs" data-k="beaker" tabindex="0" role="button" aria-label="部件 6"><circle cx="282" cy="340" r="17"/><text x="282" y="345" text-anchor="middle">6</text><text class="tag" x="300" y="372" text-anchor="middle"></text></g>
+      </svg>
+      <div>
+        <div class="chiprow" id="chips">
+          <button data-k="mixture">混合物 Mixture</button><button data-k="paper">滤纸 Filter paper</button><button data-k="residue">滤渣 Residue</button>
+          <button data-k="funnel">漏斗 Funnel</button><button data-k="filtrate">滤液 Filtrate</button><button data-k="beaker">烧杯 Beaker</button>
+        </div>
+        <div class="pour-row"><button class="btn" id="lblCheck">✔ 检查</button><button class="btn ghost" id="lblReset">↺ 重新开始</button></div>
+        <p class="feedback" id="lblMsg" aria-live="polite"></p>
+        <div class="card cream" style="margin-top:12px"><b>记住：</b><b>滤渣 residue</b><i>留在</i>纸上。<b>滤液 filtrate</b><i>穿过</i>纸流进烧杯。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sort">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">判断</span><h2>过滤，还是不过滤？🤔</h2><p class="intro">过滤只适用于<span data-w="insoluble">不溶的</span>固体和液体的混合物。对每种混合物做出判断。得分：<span class="score" id="sortScore">0 / 9</span></p></div></div>
+    <div class="sorter" id="sorter"></div>
+  </div>
+</section>
+
+<section class="block" id="order">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="chip">方法</span><h2>怎样过滤：把步骤排好顺序 🔀</h2><p class="intro">用 ▲▼ 按钮排序，然后检查。这就是你在真正的实验室里要用的方法。</p></div></div>
+    <div class="grid g2" style="align-items:start">
+      <ul class="order-list" id="steps">
+        <li data-n="4"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">🫗</span>慢慢倒入混合物，液面要低于滤纸的上沿<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+        <li data-n="1"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">📄</span>把滤纸折成锥形<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+        <li data-n="6"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">🔍</span>观察留在纸上的滤渣<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+        <li data-n="2"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">⏬</span>把滤纸放进漏斗，漏斗放在烧杯上方<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+        <li data-n="5"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">⏳</span>等滤液滴下来<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+        <li data-n="3"><span class="pos tag"></span><span class="e" style="font-size:1.6rem">💧</span>把滤纸弄湿，让它贴紧漏斗<span class="arrows"><button data-d="up" aria-label="上移">▲</button><button data-d="down" aria-label="下移">▼</button></span></li>
+      </ul>
+      <div>
+        <button class="btn" id="stCheck">✔ 检查顺序</button>
+        <p class="feedback" id="stMsg"></p>
+        <div class="callout warn" style="margin-top:12px"><span class="ttl">安全</span><p>热咖啡会烫伤人。慢慢倒，烧杯放在实验台上，沸水要让大人来处理。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="check">
+  <div class="wrap">
+    <div class="cyu rise" data-title="检查你的理解 ✅ · 过滤实验室"><script type="application/json">[
+{"q":"咖啡渣会被滤纸留住。为什么？","o":["咖啡渣比纸上的缝隙大","纸有磁性","咖啡渣溶解在纸里"],"a":0,"e":"过滤器是按大小来分的：比孔大的颗粒被留住，成为滤渣。"},
+{"q":"泥水穿过布后还是浑浊的。最好的解释是什么？","o":["布的缝隙太大，挡不住微小的黏土颗粒","泥溶解在了水里","布让水有了颜色"],"a":0,"e":"黏土颗粒非常小（只有几 µm），所以能从布上 40 µm 的缝隙溜过去。滤纸的缝隙更小。"},
+{"q":"把盐水用滤纸过滤。滤液里有什么？","o":["纯水","盐水","只有盐晶体"],"a":1,"e":"溶解的盐分成了比任何孔都小得多的粒子，所以能穿过去。要取回盐，就用蒸发。"},
+{"q":"为什么滤纸过滤得比金属滤网慢？","o":["它的缝隙小得多，所以水穿过得更慢","它更重","它更冷"],"a":0,"e":"孔越小，滤液越干净，但水要花更长时间。滤渣还会堵住缝隙，让它变得更慢。"},
+{"q":"在过滤器的公平测试中，你应该改变什么？","o":["只改变过滤器的种类","过滤器和混合物都改变","所有东西一起改变"],"a":0,"e":"只改变一个自变量（过滤器），保持混合物、用量和温度不变。"}
+]</script></div>
+    <div class="takeaways rise" style="margin-top:30px">
+      <h2>🌟 本章要点 · Key takeaways</h2>
+      <ol>
+        <li>过滤器会留住<b>比它的孔更大</b>的颗粒，这些颗粒成为<b>滤渣 residue</b>。</li>
+        <li>所有更小的东西都会穿过去，进入<b>滤液 filtrate</b>。</li>
+        <li><b>溶解的</b>物质（盐、糖、咖啡的风味和颜色）总是会穿过去。要分离它们，就用<b>蒸发</b>。</li>
+        <li>孔越小，滤液越<b>清澈</b>，但过滤得<b>越慢</b>，还可能<b>堵塞</b>。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="pathnav"><div class="wrap"><div class="pn-top"><span class="pn-step">第 7 步（共 12 步）</span><div class="pdots" aria-label="学习路线"><a href="hook.html" data-p="hook" class="pd" style="--c:#F07A2E" title="引入"><span>1</span></a><a href="history.html" data-p="history" class="pd" style="--c:#33B5AE" title="从山羊到咖啡杯"><span>2</span></a><a href="bean.html" data-p="bean" class="pd" style="--c:#FFCC33" title="从咖啡豆到咖啡杯"><span>★</span></a><a href="science.html" data-p="science" class="pd" style="--c:#1F5EFF" title="科学原理"><span>3</span></a><a href="types.html" data-p="types" class="pd" style="--c:#C8246F" title="分离小侦探"><span>4</span></a><a href="why.html" data-p="why" class="pd" style="--c:#B6E04C" title="为什么过滤最好"><span>5</span></a><a href="filter.html" data-p="filter" class="pd here" style="--c:#33B5AE" title="过滤实验室"><span>6</span></a><a href="lab.html" data-p="lab" class="pd" style="--c:#F07A2E" title="咖啡师实验室"><span>7</span></a><a href="chromatography.html" data-p="chromatography" class="pd" style="--c:#C8246F" title="色谱法"><span>8</span></a><a href="evaporation.html" data-p="evaporation" class="pd" style="--c:#FFCC33" title="蒸发与结晶"><span>9</span></a><a href="distill.html" data-p="distill" class="pd" style="--c:#1F5EFF" title="蒸馏与脱咖啡因"><span>10</span></a><a href="quiz.html" data-p="quiz" class="pd" style="--c:#C8246F" title="测验与离场小卡"><span>✓</span></a></div></div><div class="pn-row"><a class="pn prev" href="why.html"><small>← 上一步</small><b>🏆 为什么过滤最好</b></a><a class="pn next" href="lab.html" style="--c:#F07A2E"><small>下一步 →</small><b>🧪 咖啡师实验室</b></a></div></div></section>
+<footer class="foot">
+  <div class="wrap">
+    <span>☕ Zoffee · <b>一杯咖啡里的科学</b> · 六年级科学：分离混合物 · Zocchi 老师</span>
+    <span><a href="credits.html">图片来源</a> · 图片来自维基共享资源（CC 许可）</span>
+  </div>
+  <nav class="wrap foot-links" aria-label="所有章节">
+    <a href="hook.html">扩散与混合物</a><a href="history.html">咖啡的历史</a><a href="bean.html">从咖啡果到咖啡杯</a><a href="science.html">溶剂、溶质与过滤</a><a href="types.html">咖啡的冲煮方法</a><a href="why.html">分离方法</a><a href="lab.html">过滤实验</a><a href="quiz.html">分离混合物测验</a><a href="filter.html">过滤实验室模拟器</a><a href="glossary.html">英汉科学词汇</a><a href="chromatography.html">纸色谱法</a><a href="evaporation.html">蒸发与结晶</a><a href="distill.html">蒸馏与脱咖啡因</a><a href="games.html">咖啡科学游戏</a><a href="passport.html">Zoffee 护照</a><a href="challenge.html">每周科学挑战</a>
+  </nav>
+</footer>
+<nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>首页</a><button type="button" class="tb-ch"><b>📚</b>章节</button><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a><a href="challenge.html"><b>🏆</b>挑战</a></nav>
+<script>window.ZPATH=[["hook", "1", "引入", "#F07A2E", "👃"], ["history", "2", "从山羊到咖啡杯", "#33B5AE", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFCC33", "🍒"], ["science", "3", "科学原理", "#1F5EFF", "🔬"], ["types", "4", "分离小侦探", "#C8246F", "🕵️"], ["why", "5", "为什么过滤最好", "#B6E04C", "🏆"], ["filter", "6", "过滤实验室", "#33B5AE", "🫖"], ["lab", "7", "咖啡师实验室", "#F07A2E", "🧪"], ["chromatography", "8", "色谱法", "#C8246F", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFCC33", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#1F5EFF", "💧"], ["quiz", "✓", "测验与离场小卡", "#C8246F", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"]];window.ZHAS_CHALLENGE=true;</script>
+<script src="../assets/app-zh.js?v=38767693"></script>
+
+<script>
+(function(){
+/* =================== FILTER SIMULATOR =================== */
+var cv=document.getElementById("fc"),cx=cv.getContext("2d"),W=440,Hh=560,dpr=Math.min(2,window.devicePixelRatio||1);
+cv.width=W*dpr;cv.height=Hh*dpr;cx.scale(dpr,dpr);
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var F={top:120,left:70,right:370,neckY:300,neckL:208,neckR:232,stemY:352},CX=220;
+var BK={x:120,y:390,w:200,h:150};
+var PORE={none:1e9,mesh:150,cloth:40,paper:12};
+var FLOW={none:3.1,mesh:2.25,cloth:1.5,paper:1.2};
+var FNAME={none:"不用过滤器",mesh:"金属滤网",cloth:"cloth",paper:"filter paper"};
+var MIX={
+ coffee:{name:"咖啡",liq:[120,72,38],alpha:.85,solCol:[122,74,34],solName:"咖啡的风味和颜色",parts:[{n:"咖啡渣",c:"#4a2a17",r:[5,7],um:[400,900],k:60},{n:"微小的咖啡细粉",c:"#2e180c",r:[2,2.6],um:[20,90],k:45,sus:1}]},
+ sand:{name:"沙水",liq:[150,190,215],alpha:.5,parts:[{n:"sand",c:"#d9a74a",r:[4,5.5],um:[200,600],k:70},{n:"细沙",c:"#c49233",r:[2.5,3],um:[70,140],k:35}]},
+ mud:{name:"泥水",liq:[140,105,70],alpha:.75,parts:[{n:"grit",c:"#7a5a3a",r:[3.5,5],um:[100,400],k:45},{n:"clay",c:"#a37a4c",r:[1.6,2],um:[0.5,8],k:80,sus:1,trapPaper:.85}]},
+ salt:{name:"盐水",liq:[175,215,240],alpha:.5,solCol:null,solName:"salt",salty:1,parts:[]}
+};
+var st={mix:"coffee",fil:"paper",pred:null},P=[],drops=[],vf=0,vb=0,pouring=0,t0=0,tEnd=0,running=false,trial=0,heap=[],sedi=0,tint=0,susp=0,bigIn=0,saltIn=0,done=true;
+function coneHalf(y){var f=(y-F.top)/(F.neckY-F.top);return (F.right-F.left)/2*(1-f)+(F.neckR-F.neckL)/2*f;}
+function resetHeap(){heap=[];for(var i=0;i<=60;i++){var x=F.left+i*(F.right-F.left)/60,dx=Math.abs(x-CX);
+ var y=F.neckY;if(dx>(F.neckR-F.neckL)/2){y=F.top+(F.neckY-F.top)*(1-(dx-(F.neckR-F.neckL)/2)/((F.right-F.left)/2-(F.neckR-F.neckL)/2));}
+ heap.push(y-3);}}
+function hb(x){return Math.max(0,Math.min(60,Math.round((x-F.left)/((F.right-F.left)/60))));}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function empty(){P=[];drops=[];vf=0;vb=0;pouring=0;running=false;sedi=0;tint=0;susp=0;bigIn=0;saltIn=0;resetHeap();done=true;draw();}
+function pour(){
+ if(running)return;empty();running=true;done=false;pouring=reduce?1:150;t0=performance.now();tEnd=0;
+ var m=MIX[st.mix],pore=PORE[st.fil];
+ m.parts.forEach(function(pt){for(var i=0;i<pt.k;i++){var um=rnd(pt.um[0],pt.um[1]),r=rnd(pt.r[0],pt.r[1]);
+  var pass=um<pore;if(pt.trapPaper&&st.fil==="paper")pass=Math.random()>pt.trapPaper;
+  P.push({x:rnd(CX-55,CX+55),y:rnd(-200,40)-i*1.2*(pt.k>60?1:1.4),vy:rnd(1,2.2),vx:rnd(-1.1,1.1),r:r,c:pt.c,n:pt.n,sus:pt.sus,pass:pass,s:"fall",d:Math.random()*40});}});
+ if(m.solCol||m.salty)for(var i=0;i<40;i++)P.push({x:rnd(CX-34,CX+34),y:rnd(-150,40),vy:rnd(1.4,2.4),vx:0,r:1.3,c:m.salty?"#ffffff":"rgba(150,90,40,.9)",n:"dissolved",dis:1,pass:true,s:"fall",d:Math.random()*40});
+ document.getElementById("pour").disabled=true;document.getElementById("hint").textContent="正在倒入……";
+ if(reduce){vf=525;}
+ requestAnimationFrame(tick);
+}
+function tick(){
+ var m=MIX[st.mix];
+ if(pouring>0){pouring--;vf+=3.5;}
+ // drain
+ var clog=st.fil==="paper"?1/(1+heapCount()/320):1;
+ var rate=FLOW[st.fil]*clog*(reduce?6:1);
+ if(vf>0){var d=Math.min(vf,rate);vf-=d;vb+=d;if(vf<=0.01&&pouring<=0)tEnd=performance.now();if(Math.random()<.5)drops.push({x:CX+rnd(-2,2),y:F.stemY,vy:2});}
+ var moving=pouring>0||vf>0.01;
+ P.forEach(function(p){
+  if(p.s==="fall"){p.vy=Math.min(p.vy+.18,5);p.y+=p.vy*(reduce?4:1);p.x+=p.vx;
+   if(p.y>F.top-6){var h=coneHalf(Math.min(p.y,F.neckY));if(Math.abs(p.x-CX)>h-p.r){p.x=CX+Math.sign(p.x-CX)*(h-p.r);} }
+   var hy=heap[hb(p.x)];
+   if(p.y>=hy-p.r){ if(p.pass){p.s="thru";p.w=(st.fil==="none"?6:st.fil==="mesh"?18:st.fil==="cloth"?40:70)*(reduce?.1:1)+Math.random()*30;}
+     else{var b=hb(p.x);for(var g=0;g<40;g++){var L=b>0?heap[b-1]:-1e9,R=b<60?heap[b+1]:-1e9,cur=heap[b],dl=L-cur,dr=R-cur;
+        if(dl<p.r*.7&&dr<p.r*.7)break;b=(dl>dr||(dl===dr&&Math.random()<.5))?b-1:b+1;}
+       p.x=F.left+b*(F.right-F.left)/60;p.y=heap[b]-p.r;p.s="rest";for(var j=-2;j<=2;j++){var k=b+j;if(k>=0&&k<=60)heap[k]=Math.min(heap[k],p.y-p.r*(j===0?1:.55));}} }
+   moving=true;}
+  else if(p.s==="thru"){p.w--;moving=true;if(p.w<=0){p.s="drip";p.x=CX+rnd(-3,3);p.y=F.stemY;p.vy=1.5;}}
+  else if(p.s==="drip"){p.vy+=.22;p.y+=p.vy*(reduce?4:1);moving=true;var lvl=BK.y+BK.h-bkH();
+   if(p.y>lvl){ if(p.dis){p.s="gone";if(MIX[st.mix].salty)saltIn++;else tint++;}
+     else if(p.sus){p.s="float";p.fx=rnd(BK.x+12,BK.x+BK.w-12);p.fy=rnd(lvl+8,BK.y+BK.h-8);susp++;}
+     else{p.s="sink";bigIn++;p.x=rnd(BK.x+14,BK.x+BK.w-14);} } }
+  else if(p.s==="sink"){var bot=BK.y+BK.h-6-sedi*.12;p.y+=2;moving=true;if(p.y>=bot){p.y=bot;p.s="bed";sedi++;}}
+  else if(p.s==="float"){p.x+=(p.fx-p.x)*.05;p.y+=(p.fy-p.y)*.05;p.fx+=rnd(-.6,.6);p.fy=Math.max(BK.y+BK.h-bkH()+6,Math.min(BK.y+BK.h-6,p.fy+rnd(-.5,.5)));}
+ });
+ drops.forEach(function(d){d.vy+=.25;d.y+=d.vy;});drops=drops.filter(function(d){return d.y<BK.y+BK.h-bkH();});
+ draw();
+ if(moving||drops.length){requestAnimationFrame(tick);}else{running=false;if(!tEnd||tEnd<t0)tEnd=performance.now();finish();idle();}
+}
+function idle(){if(running)return;var any=P.some(function(p){return p.s==="float"});if(!any)return;
+ P.forEach(function(p){if(p.s==="float"){p.fx=Math.max(BK.x+10,Math.min(BK.x+BK.w-10,p.fx+rnd(-1,1)));p.x+=(p.fx-p.x)*.04;p.y+=(p.fy-p.y)*.04;}});draw();if(!reduce)setTimeout(function(){requestAnimationFrame(idle)},60);}
+function heapCount(){var n=0;P.forEach(function(p){if(p.s==="rest")n++;});return n;}
+function bkH(){return Math.min(BK.h-8,vb*.26);}
+function liq(c,a){return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+function filtrateCol(){var m=MIX[st.mix],base=[190,225,245],a=.55;
+ if(m.solCol&&tint>0){var f=Math.min(1,tint/30);base=[Math.round(190+(m.solCol[0]-190)*f),Math.round(225+(m.solCol[1]-225)*f),Math.round(245+(m.solCol[2]-245)*f)];a=.55+.3*f;}
+ if(susp>0){var g=Math.min(.6,susp/90);var mc=m.liq;base=[Math.round(base[0]*(1-g)+mc[0]*g),Math.round(base[1]*(1-g)+mc[1]*g),Math.round(base[2]*(1-g)+mc[2]*g)];a=Math.min(.95,a+g*.5);}
+ return [base,a];}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function draw(){
+ var m=MIX[st.mix];cx.clearRect(0,0,W,Hh);
+ // stand
+ cx.fillStyle="#DDD1BF";cx.fillRect(18,40,10,Hh-60);cx.fillRect(18,Hh-22,180,10);cx.fillRect(18,318,F.left-10,8);
+ // kettle while pouring
+ if(pouring>0){cx.save();cx.translate(CX+70,18);cx.rotate(-.5);cx.fillStyle="#fff";cx.strokeStyle="#3B2314";cx.lineWidth=4;rr(-30,-10,70,50,12);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(-30,10);cx.lineTo(-62,0);cx.lineTo(-30,26);cx.fill();cx.stroke();cx.restore();
+  cx.strokeStyle=liq(m.liq,.85);cx.lineWidth=6;cx.beginPath();cx.moveTo(CX+8,40);cx.quadraticCurveTo(CX,70,CX,F.top+30);cx.stroke();}
+ // funnel liquid
+ if(vf>0.5){var lvl=Math.max(F.top+8,F.neckY-6-Math.sqrt(vf)*9.5),h=coneHalf(lvl);
+  cx.fillStyle=liq(m.liq,m.alpha*.85);cx.beginPath();cx.moveTo(CX-h+6,lvl);cx.lineTo(CX+h-6,lvl);cx.lineTo(F.neckR-4,F.neckY-2);cx.lineTo(F.neckL+4,F.neckY-2);cx.closePath();cx.fill();}
+ // filter paper / mesh / cloth inside cone
+ if(st.fil!=="none"){cx.save();cx.lineWidth=st.fil==="paper"?4:3;
+  cx.strokeStyle=st.fil==="paper"?"#bfb3a0":st.fil==="cloth"?"#C8246F":"#6b7a86";
+  if(st.fil==="mesh")cx.setLineDash([3,4]);if(st.fil==="cloth")cx.setLineDash([7,3]);
+  cx.beginPath();cx.moveTo(F.left+16,F.top+4);cx.lineTo(CX-4,F.neckY-6);cx.lineTo(CX+4,F.neckY-6);cx.lineTo(F.right-16,F.top+4);cx.stroke();cx.restore();}
+ // funnel glass
+ cx.strokeStyle="#3B2314";cx.lineWidth=5;cx.lineJoin="round";cx.beginPath();cx.moveTo(F.left,F.top);cx.lineTo(F.neckL,F.neckY);cx.lineTo(F.neckL,F.stemY);cx.moveTo(F.right,F.top);cx.lineTo(F.neckR,F.neckY);cx.lineTo(F.neckR,F.stemY);cx.stroke();
+ cx.beginPath();cx.ellipse(CX,F.top,(F.right-F.left)/2,7,0,0,Math.PI*2);cx.stroke();
+ // beaker liquid
+ var bh=bkH();if(bh>0){var fc=filtrateCol();cx.fillStyle=liq(fc[0],fc[1]);cx.fillRect(BK.x+4,BK.y+BK.h-bh,BK.w-8,bh-3);}
+ // particles
+ P.forEach(function(p){if(p.s==="gone"||p.s==="thru")return;
+  if(p.dis){if(p.s==="fall"||p.s==="drip"){cx.fillStyle=MIX[st.mix].salty?"#fff":"rgba(122,74,34,.8)";cx.strokeStyle="rgba(59,35,20,.5)";cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();cx.stroke();}return;}
+  cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
+ drops.forEach(function(d){cx.fillStyle=liq(filtrateCol()[0],.9);cx.beginPath();cx.arc(d.x,d.y,2.6,0,7);cx.fill();});
+ // beaker glass
+ cx.strokeStyle="#3B2314";cx.lineWidth=5;cx.beginPath();cx.moveTo(BK.x-6,BK.y);cx.lineTo(BK.x,BK.y+6);cx.lineTo(BK.x,BK.y+BK.h-10);cx.quadraticCurveTo(BK.x,BK.y+BK.h,BK.x+10,BK.y+BK.h);cx.lineTo(BK.x+BK.w-10,BK.y+BK.h);cx.quadraticCurveTo(BK.x+BK.w,BK.y+BK.h,BK.x+BK.w,BK.y+BK.h-10);cx.lineTo(BK.x+BK.w,BK.y+6);cx.lineTo(BK.x+BK.w+6,BK.y);cx.stroke();
+ cx.lineWidth=2;for(var i=1;i<5;i++){cx.beginPath();cx.moveTo(BK.x+BK.w-26,BK.y+BK.h-i*28);cx.lineTo(BK.x+BK.w-8,BK.y+BK.h-i*28);cx.stroke();}
+ // labels
+ cx.font="800 13px Figtree, sans-serif";cx.textAlign="left";
+ tag(F.right-58,F.top-22,"漏斗 Funnel","#fff");
+ tag(F.left-52,F.top+64,st.fil==="none"?"没有过滤器！":FNAME[st.fil],st.fil==="none"?"#FBDDEA":"#D6F1EE");
+ if(heapCount()>0)tag(CX-58,F.top+72,"滤渣 Residue","#FFCC33");
+ if(bkH()>20)tag(BK.x+BK.w+10,BK.y+BK.h-34,"滤液","#B6E04C"),tag(BK.x+BK.w+10,BK.y+BK.h-12,"滤液","#B6E04C");
+}
+function tag(x,y,t,bg){var w=cx.measureText(t).width+16;cx.fillStyle=bg;cx.strokeStyle="#3B2314";cx.lineWidth=2;rr(x,y-14,w,22,11);cx.fill();cx.stroke();cx.fillStyle="#3B2314";cx.fillText(t,x+8,y+2);}
+function finish(){
+ var m=MIX[st.mix],secs=((tEnd-t0)/1000).toFixed(1);
+ var res={};P.forEach(function(p){if(p.s==="rest")res[p.n]=(res[p.n]||0)+1;});
+ var resTxt=Object.keys(res).length?Object.keys(res).map(function(k){return k}).join(" + "):"什么都没有！😮";
+ var look,kind;
+ if(bigIn>8){look="有渣：很多颗粒穿过去了";kind="bits";}
+ else if(susp>12){look="浑浊：细小的颗粒穿过去了";kind="bits";}
+ else if(m.salty){look="清澈……但还是咸的！🧂";kind="col";}
+ else if(m.solCol){look="清澈的棕色：咖啡是溶解的";kind="col";}
+ else {look="清澈 💧";kind="clear";}
+ var fc=filtrateCol(),sw="rgb("+fc[0].join(",")+")";
+ var why=explain(kind,res);
+ var pr="";if(st.pred){pr=st.pred===kind?'<span class="pred-ok">✅ 你的预测是对的！</span>':'<span class="pred-no">❌ 和你的预测不一样。你认为为什么会这样？</span>';}
+ document.getElementById("res").innerHTML='<b style="font-size:1.1rem">🔍 '+m.name+' through '+FNAME[st.fil]+'</b><div class="rr"><b>滤渣 Residue</b><span>'+resTxt+'</span><b>滤液 Filtrate</b><span><i class="swatch" style="background:'+sw+'"></i>'+look+'</span><b>时间</b><span>'+secs+' s'+(st.fil==="paper"?" （最慢：孔很小）":"")+'</span></div><div class="verdict">'+why+'</div>'+(pr?'<p style="margin:8px 0 0">'+pr+'</p>':'');
+ if(st.pred===kind){var r=document.getElementById("res").getBoundingClientRect();zConfetti(r.left+r.width/2,r.top+20,26);}
+ document.getElementById("pour").disabled=false;document.getElementById("hint").textContent="改变一样东西，再倒一次！";
+ trial++;var tb=document.querySelector("#log tbody"),tr=document.createElement("tr");
+ tr.innerHTML="<td>"+trial+"</td><td>"+m.name+"</td><td>"+FNAME[st.fil]+"</td><td>"+resTxt+"</td><td><i class='swatch' style='background:"+sw+";width:18px;height:18px'></i>"+look+"</td><td>"+secs+" s</td><td>"+(st.pred?(st.pred===kind?"✅":"❌"):"–")+"</td>";
+ tb.appendChild(tr);document.getElementById("log").hidden=false;
+ try{zStore("zoffee-filter-trials",String(trial));}catch(e){}
+}
+function explain(kind,res){
+ var m=st.mix,f=st.fil;
+ if(m==="salt")return '🧂 <b>盐是<span data-w="dissolved">溶解</span>的</b>：它分解成了比任何过滤器的孔都小得多的粒子，所以会和水一起直接穿过去。过滤<b>不能</b>分离溶液。要取回盐，就用<b>蒸发</b>。';
+ if(f==="none")return '🚫 <b>没有过滤器</b>，就没有东西能挡住固体颗粒，所以所有东西都倒进了烧杯。你得到的还是一种<span data-w="mixture">混合物</span>！';
+ if(kind==="bits"&&m==="coffee")return '🕸️ 大颗的咖啡渣被留住了，但微小的<b>咖啡细粉</b>比 '+(f==="mesh"?"150":"40")+' µm 的缝隙还小，所以溜了过去。这就是为什么法压壶咖啡底部会有“渣泥”！';
+ if(kind==="bits"&&m==="mud")return '🧦 粗颗粒被留住了，但<b>黏土</b>颗粒只有几 µm 大，比下面这种过滤器的缝隙还小： '+FNAME[f]+'。它们漂在滤液里，让滤液变得 <span data-w="cloudy">浑浊</span>。试试滤纸。';
+ if(kind==="bits")return '🕸️ 一些小颗粒比缝隙还小，所以穿了过去。试试孔更小的过滤器。';
+ if(m==="coffee")return '📄 完美的滤泡咖啡！<b>咖啡渣</b>太大，穿不过纸上 12 µm 的孔，所以成为滤渣。<b>风味和棕色是溶解的</b>，所以它们穿过去进入了滤液：这就是你的咖啡！';
+ if(m==="mud")return '📄 滤纸上微小的孔留住了粗颗粒<b>和</b>大部分黏土，所以滤液几乎是清澈的。它花的时间更长，因为小孔让水流得很慢，而且滤渣开始<span data-w="clog">堵塞</span>滤纸。';
+ return '✅ 所有固体颗粒都比孔大，所以作为滤渣被留住了。水作为清澈的滤液穿了过去。';
+}
+zSeg(document.getElementById("pMix"),function(v){if(running)return;st.mix=v;empty();});
+zSeg(document.getElementById("pFil"),function(v){if(running)return;st.fil=v;empty();});
+zSeg(document.getElementById("pPred"),function(v){st.pred=v;});
+document.getElementById("pour").addEventListener("click",pour);
+document.getElementById("reset").addEventListener("click",function(){if(!running)empty();});
+resetHeap();draw();
+
+/* =================== SIZE LADDER =================== */
+var ITEMS=[
+ ["🍚","一粒米","约 2 mm",2000,"#FFF0BF"],["☕","咖啡渣","400–900 µm",700,"#6B3A1E"],["🏖️","一粒沙子","200–600 µm",400,"#FFCC33"],
+ ["💇","人的头发（宽度）","约 70 µm",70,"#3B2314"],["🟫","咖啡细粉","20–90 µm",50,"#B3470C"],["🩸","红细胞","约 8 µm",8,"#C8246F"],
+ ["🟤","黏土颗粒","1–8 µm",2,"#A37A4C"],["🦠","细菌","约 1–2 µm",1.5,"#B6E04C"],["🧬","病毒","约 0.1 µm",.1,"#1F5EFF"],
+ ["🍬","糖（溶解的）","约 0.001 µm",.001,"#F07A2E"],["🧂","盐（溶解的）","约 0.0003 µm",.0003,"#33B5AE"]
+];
+var rows=document.getElementById("rows"),line=document.createElement("div");line.className="poreline";line.innerHTML="<span>孔</span>";
+var MINL=-4,MAXL=3.5;
+ITEMS.forEach(function(it){var d=document.createElement("div");d.className="lrow";
+ var pct=(Math.log10(it[3])-MINL)/(MAXL-MINL)*100;
+ d.innerHTML='<div class="nm">'+it[0]+' '+it[1]+'<small>'+it[2]+'</small></div><div class="track"><i style="width:'+pct.toFixed(1)+'%;--c:'+it[4]+'"></i></div><div class="st"></div>';d._s=it[3];rows.appendChild(d);});
+rows.appendChild(line);
+var pore=document.getElementById("pore"),pread=document.getElementById("poreRead");
+function fmt(u){if(u>=1000)return (u/1000).toFixed(u>=10000?0:1)+" mm";if(u>=1)return Math.round(u)+" µm";if(u>=.01)return u.toFixed(2)+" µm";return (u>=.001?u.toFixed(3):u.toFixed(4))+" µm";}
+function upd(){var l=+pore.value,u=Math.pow(10,l);pread.textContent=fmt(u);
+ var any=rows.querySelector(".track");if(any){var rb=rows.getBoundingClientRect(),tb=any.getBoundingClientRect();line.style.left=(tb.left-rb.left+(l-MINL)/(MAXL-MINL)*tb.width)+"px";line.style.top=(tb.top-rb.top-4)+"px";line.style.height="0";line.style.borderLeft="0";
+  line.style.top="0";line.style.bottom="0";line.style.height="auto";line.style.borderLeft="3px dashed var(--teal-d)";}
+ rows.querySelectorAll(".lrow").forEach(function(r){var p=r._s<u;r.classList.toggle("pass",p);r.classList.toggle("stop",!p);r.querySelector(".st").textContent=p?"✓ 通过":"✋ 被拦住";});}
+pore.addEventListener("input",function(){document.querySelectorAll("#presets button").forEach(function(b){b.classList.remove("on")});upd();});
+document.getElementById("presets").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#presets button").forEach(function(x){x.classList.toggle("on",x===b)});pore.value=b.dataset.v;upd();});
+window.addEventListener("resize",upd);upd();
+
+/* =================== LABEL IT =================== */
+var sel=null,placed={},NAMES={mixture:"混合物",paper:"滤纸",residue:"滤渣",funnel:"漏斗",filtrate:"滤液",beaker:"烧杯"};
+var chips=document.getElementById("chips");
+chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=b.dataset.k;chips.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});});
+function place(g){if(!sel){document.getElementById("lblMsg").textContent="👆 先点一个词。";return;}
+ Object.keys(placed).forEach(function(k){if(placed[k]===sel){delete placed[k];document.querySelector('.hs[data-k="'+k+'"] .tag').textContent="";}});
+ placed[g.dataset.k]=sel;g.querySelector(".tag").textContent=NAMES[sel];g.classList.remove("good","bad");
+ chips.querySelectorAll("button").forEach(function(x){x.classList.toggle("used",Object.values(placed).indexOf(x.dataset.k)>=0);x.classList.remove("sel")});sel=null;document.getElementById("lblMsg").textContent="";}
+document.querySelectorAll(".hs").forEach(function(g){g.addEventListener("click",function(){place(g)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();place(g);}});});
+document.getElementById("lblCheck").addEventListener("click",function(e){var ok=0;document.querySelectorAll(".hs").forEach(function(g){var r=placed[g.dataset.k]===g.dataset.k;if(placed[g.dataset.k]){g.classList.toggle("good",r);g.classList.toggle("bad",!r);}if(r)ok++;});
+ var m=document.getElementById("lblMsg");m.textContent=ok===6?"🎉 6 / 6。你是过滤专家！":"你答对了 "+ok+" / 6。改正粉红色的，再检查一次。";if(ok===6){var r=e.target.getBoundingClientRect();zConfetti(r.left+40,r.top,30);}});
+document.getElementById("lblReset").addEventListener("click",function(){placed={};sel=null;document.querySelectorAll(".hs").forEach(function(g){g.classList.remove("good","bad");g.querySelector(".tag").textContent="";});chips.querySelectorAll("button").forEach(function(x){x.classList.remove("used","sel")});document.getElementById("lblMsg").textContent="";});
+
+/* =================== FILTER IT OR NOT =================== */
+var MX=[
+ ["🏖️","沙子和水",1,"沙子不溶，而且颗粒大，所以滤纸能留住它。"],
+ ["🧂","溶解在水里的盐",0,"盐是溶解的，所以会穿过去。要取回盐，就用蒸发。"],
+ ["🍵","茶水里的茶叶",1,"茶叶不溶，所以滤茶网（一种过滤器）能留住它们。"],
+ ["🍬","咖啡里的糖",0,"糖会溶解，所以过滤器去不掉它。蒸发会把糖留下来。"],
+ ["🟤","浑浊的池塘水",1,"泥土颗粒不溶。滤纸能留住大部分（自来水厂也用过滤器）。"],
+ ["🧲","铁屑和沙子",0,"两种都是固体，没有液体。用磁铁：铁有磁性，沙子没有。"],
+ ["🍝","煮好的意大利面和水",1,"意大利面比滤水篮的孔大得多，所以作为“滤渣”留了下来。"],
+ ["🫒","油和水",0,"两种都是液体。它们会分层漂浮，所以我们用倾析（把上面一层倒出来）来分开。"],
+ ["☕","咖啡渣和热水",1,"咖啡渣不溶，而且比纸上的孔大。溶解的咖啡穿过去：那就是你的饮品！"]
+];
+var sorter=document.getElementById("sorter"),score=0,answered=0;
+MX.forEach(function(m){var d=document.createElement("div");d.className="mx";
+ d.innerHTML='<div class="e">'+m[0]+'</div><b>'+m[1]+'</b><div class="ab"><button data-a="1">✅ 过滤它</button><button data-a="0">❌ 用别的方法</button></div><div class="why"></div>';
+ d.querySelector(".ab").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var ok=+b.dataset.a===m[2];
+  d.classList.add(ok?"right":"wrong","done");d.querySelector(".why").innerHTML=(ok?"✅ <b>对！</b> ":"❌ <b>不太对。</b> ")+m[3];answered++;if(ok)score++;
+  document.getElementById("sortScore").textContent=score+" / "+MX.length;
+  if(answered===MX.length){var r=d.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,score>6?40:16);}});
+ sorter.appendChild(d);});
+
+/* =================== ORDER =================== */
+zOrder(document.getElementById("steps"),document.getElementById("stCheck"),document.getElementById("stMsg"));
+})();
+</script>
+
+</body>
+</html>
