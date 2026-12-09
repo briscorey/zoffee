@@ -390,3 +390,9 @@ body.ch-games .seg button.on,body.ch-science .seg button.on,body.ch-types .seg b
 @media (prefers-reduced-motion:reduce){.drippy-hero img{animation:none}}
 @media (max-width:860px){.drippy-hero{left:auto;right:-6px;bottom:-26px}.drippy-hero img{width:104px}.drippy-hero .say{display:none}}
 @media (max-width:560px){.drippy-say img{width:72px}.drippy-say .bubble{font-size:.98rem}}
+body.ch-chroma{--ch:var(--pink);--ch-l:var(--pink-l);--ch-d:var(--pink-d)}
+body.ch-evap{--ch:var(--yellow);--ch-l:var(--yellow-l);--ch-d:var(--yellow-d)}
+body.ch-distill{--ch:var(--blue);--ch-l:var(--blue-l);--ch-d:var(--blue-d)}
+body.ch-passport{--ch:var(--teal);--ch-l:var(--teal-l);--ch-d:var(--teal-d)}
+body.ch-chroma .dd-btn,body.ch-distill .dd-btn{color:#fff}
+.nav .tl .pts{display:inline-block;margin-left:6px;background:var(--yellow);border:2px solid var(--brown);border-radius:999px;padding:0 7px;font-size:.75rem;line-height:1.5}

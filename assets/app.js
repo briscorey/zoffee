@@ -103,7 +103,21 @@
     beaker: ["beaker","烧杯","A glass container with straight sides, used to hold and measure liquids in the lab."],
     pore: ["pore (gap)","孔隙","A tiny hole in a filter. Particles smaller than the pores pass through; bigger ones are trapped."],
     prediction: ["prediction","预测","What you think will happen, and why, before you do the experiment."],
-    cloudy: ["cloudy","浑浊","Not clear: tiny undissolved bits are floating in the liquid, so light can't pass straight through."]
+    cloudy: ["cloudy","浑浊","Not clear: tiny undissolved bits are floating in the liquid, so light can't pass straight through."],
+    dye: ["dye","染料","A coloured substance that dissolves. Inks and food colourings are made of dyes."],
+    pigment: ["pigment","色素","A substance that gives something its colour."],
+    baseline: ["baseline","起始线","The pencil line where you put the ink dot before chromatography."],
+    "solvent front": ["solvent front","溶剂前沿","How far the solvent has climbed up the chromatography paper."],
+    chromatogram: ["chromatogram","色谱图","The paper with separated colours after chromatography. Like a fingerprint for an ink."],
+    crystallisation: ["crystallisation","结晶","Forming solid crystals as a solvent evaporates from a solution."],
+    crystal: ["crystal","晶体","A solid whose particles are arranged in a neat, repeating pattern, like salt or sugar grains."],
+    saturated: ["saturated","饱和","A solution that cannot dissolve any more solute."],
+    condenser: ["condenser","冷凝器","A cooled tube that turns vapour back into liquid during distillation."],
+    condense: ["condense","冷凝","To change from a gas into a liquid when cooled."],
+    distillate: ["distillate","馏出液","The pure liquid collected at the end of distillation."],
+    "boiling point": ["boiling point","沸点","The temperature at which a liquid boils. Pure water boils at 100 °C."],
+    decaffeinated: ["decaffeinated (decaf)","脱咖啡因","Coffee with almost all of its caffeine removed (at least 97%)."],
+    magnet: ["magnet","磁铁","An object that attracts iron and steel. Used to separate magnetic materials."]
   };
   window.ZOFFEE_WORDS = W;
 
@@ -419,4 +433,45 @@
       secs.forEach(function (s) { io.observe(s); });
     }
   }
+})();
+
+/* ===== v4 · Zoffee passport: stamps, points and levels (shared by the passport page, the menu badge and the leaderboard) ===== */
+(function () {
+  function S(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var LEVELS = [[0, "Green Bean", "🌱"], [80, "Little Roaster", "🔥"], [180, "Brewer", "☕"], [300, "Barista", "⭐"], [450, "Coffee Scientist", "🔬"], [620, "Zoffee Master", "🏆"]];
+  function isoWeek(d) { d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); var day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day); var y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)); return d.getUTCFullYear() + "-W" + String(Math.ceil(((d - y0) / 864e5 + 1) / 7)).padStart(2, "0"); }
+  function compute() {
+    var out = [], P = window.ZPATH || [], G = window.ZGAMES || [];
+    P.forEach(function (p) {
+      if (p[0] === "quiz") return;
+      var seen = S("zoffee-visited-" + p[0]) === "1", c = (S("zoffee-cyu-" + p[0]) || "").split("/"), gold = c.length === 2 && +c[1] > 0 && +c[0] === +c[1];
+      out.push({ id: "ch-" + p[0], group: "Chapters", icon: p[4], label: p[1] + " · " + p[2], color: p[3], href: p[0] + ".html", got: seen, gold: gold, pts: (seen ? 10 : 0) + (gold ? 15 : 0), how: gold ? "" : seen ? "Get a perfect score in this chapter's quiz for a gold stamp" : "Visit this chapter" });
+    });
+    var qr = {}; try { qr = JSON.parse(S("zoffee-quiz-results") || "{}") || {}; } catch (e) {}
+    var quizOK = Object.keys(qr).some(function (k) { var v = qr[k]; return v && v[1] && v[0] / v[1] >= 0.8; });
+    out.push({ id: "quiz", group: "Labs & challenges", icon: "🎓", label: "Quiz champion", color: "#C8246F", href: "quiz.html", got: quizOK, pts: quizOK ? 30 : 0, how: "Score 80% or more in any round of the big quiz" });
+    var labs = [
+      ["filter", "🫖", "Filter scientist", "#33B5AE", "filter.html", (+S("zoffee-filter-trials") || 0) >= 3, 20, "Run 3 pours in the Filter Lab simulator"],
+      ["mystery", "🕵️", "Ink detective", "#C8246F", "chromatography.html#mystery", S("zoffee-chroma-mystery") === "1", 20, "Solve “Who wrote the note?”"],
+      ["evap", "💎", "Crystal grower", "#FFCC33", "evaporation.html#puzzle", S("zoffee-evap-puzzle") === "1", 20, "Solve the iron, sand and salt puzzle"],
+      ["decaf", "😴", "Decaf expert", "#6B3A1E", "distill.html#decaf", S("zoffee-decaf-done") === "1", 10, "Follow the decaf story to the end"],
+      ["methods", "🛠️", "Method master", "#1F5EFF", "distill.html#match", S("zoffee-methods-done") === "1", 20, "Choose the right method for all 6 mixtures"]
+    ];
+    labs.forEach(function (l) { out.push({ id: "lab-" + l[0], group: "Labs & challenges", icon: l[1], label: l[2], color: l[3], href: l[4], got: l[5], pts: l[5] ? l[6] : 0, how: l[7] }); });
+    var wk = isoWeek(new Date()), wDone = S("zoffee-weekly-" + wk);
+    if (window.ZHAS_CHALLENGE) out.push({ id: "weekly", group: "Labs & challenges", icon: "🏆", label: "This week's challenge", color: "#F07A2E", href: "challenge.html", got: !!wDone, pts: wDone ? 25 : 0, how: "Complete this week's challenge" });
+    G.forEach(function (g) { var got = S("zoffee-visited-game-" + g[0]) === "1"; out.push({ id: "game-" + g[0], group: "Games", icon: g[2], label: g[1], color: g[3], href: "games/" + g[0] + "/", got: got, pts: got ? 15 : 0, how: "Play " + g[1] }); });
+    var missions = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("zoffee-mission-") === 0 && localStorage.getItem(k) === "1") missions++; } } catch (e) {}
+    var pts = out.reduce(function (a, s) { return a + s.pts; }, 0) + missions * 5;
+    var lv = 0; LEVELS.forEach(function (L, i) { if (pts >= L[0]) lv = i; });
+    var next = LEVELS[lv + 1];
+    return { stamps: out, missions: missions, points: pts, level: { n: lv + 1, name: LEVELS[lv][1], icon: LEVELS[lv][2], from: LEVELS[lv][0], to: next ? next[0] : null, nextName: next ? next[1] : null }, got: out.filter(function (s) { return s.got; }).length, total: out.length, week: wk };
+  }
+  window.zPassport = compute;
+  window.zIsoWeek = isoWeek;
+  /* points badge on the Passport link in the menu */
+  try {
+    var p = compute(), a = document.querySelector('.nav .tl[href="passport.html"]');
+    if (a && p.points > 0) { var b = document.createElement("span"); b.className = "pts"; b.textContent = p.points; b.setAttribute("aria-label", p.points + " points"); a.appendChild(b); }
+  } catch (e) {}
 })();

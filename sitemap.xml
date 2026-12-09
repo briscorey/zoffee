@@ -75,6 +75,21 @@
     <image:image><image:loc>https://zoffee.org/assets/img/pour-over.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zoffee.org/chromatography.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-think.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/evaporation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/distill.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-think.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zoffee.org/quiz.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/'+s[0]+'.jpg</image:loc></image:image>
@@ -96,6 +111,11 @@
     <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/passport.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-cheer.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/credits.html</loc>
