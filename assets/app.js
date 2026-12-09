@@ -475,3 +475,30 @@
     if (a && p.points > 0) { var b = document.createElement("span"); b.className = "pts"; b.textContent = p.points; b.setAttribute("aria-label", p.points + " points"); a.appendChild(b); }
   } catch (e) {}
 })();
+
+/* ===== v5 · class board: join a class, sync passport points, weekly scores ===== */
+(function () {
+  var API = window.ZAPI || (function () { try { return localStorage.getItem("zoffee-api"); } catch (e) { return null; } })() || "https://api.zoffee.org";
+  function S(k, v) { return window.zStore ? zStore(k, v) : null; }
+  function call(method, path, body) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(API + path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(to); return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Error " + r.status); return j; }); });
+  }
+  var B = {
+    api: API, call: call,
+    joined: function () { return !!(S("zoffee-class") && S("zoffee-nick")); },
+    sync: function (force) {
+      if (!B.joined() || !window.zPassport) return Promise.resolve(false);
+      var p = zPassport(), sig = p.points + "|" + p.got + "|" + S("zoffee-nick") + "|" + S("zoffee-class"), last = S("zoffee-sync") || "";
+      var lastT = +S("zoffee-sync-t") || 0;
+      if (!force && sig === last && Date.now() - lastT < 6 * 3600e3) return Promise.resolve(false);
+      return call("POST", "/score", { class: S("zoffee-class"), nick: S("zoffee-nick"), points: p.points, level: p.level.icon + " " + p.level.name, stamps: p.got })
+        .then(function () { S("zoffee-sync", sig); S("zoffee-sync-t", String(Date.now())); return true; });
+    },
+    weekly: function (week, score, ms) { return call("POST", "/weekly", { class: S("zoffee-class"), nick: S("zoffee-nick"), week: week, score: score, time_ms: ms }); }
+  };
+  window.zBoard = B;
+  if (B.joined()) setTimeout(function () { B.sync(false).catch(function () {}); }, 1500);
+})();
