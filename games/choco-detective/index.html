@@ -13,110 +13,159 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lexend-500.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Choco Detective", "url": "https://zoffee.org/games/choco-detective/", "description": "Choco Detective: a free Grade 6 mystery game. Use chromatography, magnets, filtering and evaporation to catch the chocolate thief.", "genre": "Science mystery", "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": ["en", "zh"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "image": "https://zoffee.org/assets/img/games/choco-detective.jpg", "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}}</script>
 <style>
-@font-face{font-family:"Caprasimo";src:url(/assets/fonts/caprasimo.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Figtree";src:url(/assets/fonts/figtree-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Figtree";src:url(/assets/fonts/figtree-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/fredoka-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--ink:#2B1D14;--soft:#6B5446;--cream:#FFF4E0;--mint:#4FB3A3;--sun:#FFD166;--rose:#F7A1B5;--tom:#E8553B;--game:#8A4B22;--barh:60px;
+ --head:"Fredoka","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+ --body:"Lexend","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#3B2314;font-family:Figtree,system-ui,sans-serif;color:#3B2314}
-.bar{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:linear-gradient(100deg,#8A4B22 0%,#8A4B22 45%,#FFD23F 170%);border-bottom:3px solid #3B2314;position:relative}
-.bar:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:5px;background:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%);z-index:2}
-.bar a,.bar button{display:inline-flex;align-items:center;gap:6px;font:800 .9rem Figtree,system-ui,sans-serif;color:#3B2314;text-decoration:none;background:#fff;border:2.5px solid #3B2314;border-radius:999px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 #3B2314;white-space:nowrap}
-.bar a:hover,.bar button:hover{background:#FFF0BF}
-.bar .t{font-family:Caprasimo,Georgia,serif;font-size:1.35rem;color:#fff;text-shadow:0 2px 0 #3B2314,2px 0 0 #3B2314,-2px 0 0 #3B2314,0 -2px 0 #3B2314;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .t i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #3B2314;margin-right:8px;vertical-align:1px}
-.bar .fs{background:#FFD23F}
-.bar .me{background:#3B2314;color:#fff;border-color:#3B2314;box-shadow:2px 2px 0 #fff}
-.bar .me:hover{background:#5a3520}
-.bar .fb{background:#fff}
-dialog input[type=text]{width:100%;font:800 1.1rem Figtree,system-ui,sans-serif;border:2.5px solid #3B2314;border-radius:12px;padding:9px 12px;color:#3B2314;background:#fff}
-dialog label{display:block;font-weight:800;margin:10px 0 4px}
-dialog .fbt{height:130px;font:600 1rem/1.4 Figtree,system-ui,sans-serif;word-break:normal}
-dialog .ideas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-dialog .ideas button{font-size:.82rem;padding:4px 10px;background:#FFF0BF;box-shadow:2px 2px 0 #3B2314}
-.chip{font:800 .82rem Figtree,system-ui,sans-serif;background:#E4F6DA;border:2px solid #3B2314;border-radius:999px;padding:4px 10px;white-space:nowrap;transition:background .3s}
-.chip.flash{background:#B6E04C}
-.chip.warn{background:#FBDDEA}
-:focus-visible{outline:3px solid #1F5EFF;outline-offset:2px}
-iframe{display:block;width:100%;height:calc(100vh - 52px);height:calc(100dvh - 52px);border:0;background:#fff}
-dialog{max-width:560px;width:calc(100% - 28px);border:3px solid #3B2314;border-radius:22px;box-shadow:8px 8px 0 #3B2314;background:#FFFBF3;color:#3B2314;padding:22px 24px;font:600 1rem/1.5 Figtree,system-ui,sans-serif}
-dialog::backdrop{background:rgba(42,23,13,.6)}
-dialog h2{font:400 1.7rem Caprasimo,Georgia,serif;margin:0 0 8px}
-dialog h3{font:800 1.02rem Figtree,system-ui,sans-serif;margin:16px 0 4px}
-dialog .ok{background:#E4F6DA;border:2px solid #3B2314;border-radius:14px;padding:8px 12px;margin:0}
-dialog .sum{font-weight:800;margin:8px 0 0}
-dialog ol{margin:4px 0 10px;padding-left:22px}
-dialog textarea{width:100%;height:68px;border:2.5px solid #3B2314;border-radius:12px;padding:8px;font:600 .8rem/1.3 ui-monospace,Menlo,monospace;resize:vertical;background:#fff;color:#3B2314;word-break:break-all}
-dialog .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-dialog button{font:800 .95rem Figtree,system-ui,sans-serif;color:#3B2314;background:#FFCC33;border:2.5px solid #3B2314;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:3px 3px 0 #3B2314}
-dialog button.ghost{background:#fff}
-dialog button.red{background:#FBDDEA}
-dialog .msg{font-weight:800;min-height:1.4em;margin:6px 0 0}
-dialog .x{position:absolute;right:14px;top:12px;box-shadow:none;padding:3px 11px}
-dialog details{margin-top:14px;border-top:2px dotted #D9C4A3;padding-top:8px;font-size:.92rem}
-dialog summary{cursor:pointer;font-weight:800}
-@media (max-width:1100px){.bar .nt{display:none}}
-@media (max-width:760px){.bar .t{font-size:1rem}.bar .nt,.chip,.bar .fb{display:none}.bar a,.bar button{padding:5px 9px;font-size:.8rem}}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--ink);font-family:var(--body);color:var(--ink);overflow:hidden}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:var(--barh);display:flex;align-items:center;gap:8px;padding:0 14px;background:#fff;border-bottom:3px solid var(--ink);position:relative;z-index:5}
+.logo{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font:600 1.45rem/1 var(--head);flex:none;padding:4px 6px 4px 2px;border-radius:14px}
+.logo svg{width:30px;height:35px}
+.logo:hover{color:var(--tom)}
+.crumb{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;margin:0 6px 0 4px;font:500 .95rem var(--body);color:var(--soft);white-space:nowrap}
+.crumb a{color:var(--soft);text-decoration:none;border-radius:8px;padding:6px 4px;flex:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.crumb .sep{color:#B49A86;flex:none}
+.crumb .t{display:flex;align-items:center;gap:8px;min-width:0;font:600 1.2rem var(--head);color:var(--ink);margin:0}
+.crumb .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb .t i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--game);border:2.5px solid var(--ink)}
+.bar .pill,.more-pop>a,.more-pop>button{display:inline-flex;align-items:center;gap:7px;min-height:42px;font:600 1rem/1 var(--head);color:var(--ink);text-decoration:none;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:0 15px;cursor:pointer;box-shadow:0 3px 0 var(--ink);white-space:nowrap;flex:none;transition:transform .12s,box-shadow .12s,background .12s}
+.bar .pill:hover{background:var(--cream);transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+.bar .pill:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.bar .me{background:var(--rose)}.bar .me:hover{background:#F9B7C6}
+.bar .fb{background:var(--sun)}.bar .fb:hover{background:#FFDC85}
+.bar .fs{background:var(--mint)}.bar .fs:hover{background:#6CC2B4}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 .85rem var(--body);color:var(--soft);background:#EAF6E1;border:2px solid #A9D68C;border-radius:999px;padding:5px 11px 5px 8px;white-space:nowrap;flex:none;transition:background .3s,border-color .3s;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.chip svg.ic{width:17px;height:17px;color:#3A7A2C}
+.chip.flash{background:#CFE8B8;border-color:#6FAE52}
+.chip.warn{background:#FDE3EA;border-color:#E07A93;color:var(--ink)}
+.chip.warn svg.ic{color:#C24430}
+.more{position:relative;display:flex;gap:8px;flex:none}
+.bar .more-btn{display:none}
+.more-pop{display:contents}
+:focus-visible{outline:3px solid #3F8CC8;outline-offset:2px}
+iframe{display:block;width:100%;height:calc(100vh - var(--barh));height:calc(100dvh - var(--barh));border:0;background:#fff}
+dialog{max-width:560px;width:calc(100% - 28px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);background:#fff;color:var(--ink);padding:24px 26px 22px;font:400 1.05rem/1.6 var(--body)}
+dialog::backdrop{background:rgba(43,29,20,.55)}
+dialog h2{display:flex;align-items:center;gap:12px;font:600 1.75rem/1.15 var(--head);margin:0 52px 12px 0}
+dialog h2 .hi{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink)}
+dialog h2 .hi svg.ic{width:24px;height:24px}
+dialog h3{font:600 1.15rem var(--head);margin:18px 0 4px}
+dialog p{margin:0}
+dialog b{font-weight:500}
+dialog input[type=text]{width:100%;min-height:50px;font:500 1.15rem var(--body);border:2.5px solid var(--ink);border-radius:14px;padding:9px 14px;color:var(--ink);background:#fff}
+dialog input[type=text]:focus,dialog textarea:focus{outline:3px solid var(--mint);outline-offset:1px}
+dialog label{display:block;font:600 1.05rem var(--head);margin:14px 0 5px}
+dialog .fbt{height:130px;font:400 1.05rem/1.5 var(--body);word-break:normal;margin-top:4px}
+dialog .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+dialog .ideas button{font:500 .92rem var(--body);min-height:40px;padding:0 14px;background:var(--cream);border-width:2px;box-shadow:0 2px 0 var(--ink)}
+dialog .ideas button:hover{background:var(--sun)}
+dialog .ok{display:flex;gap:10px;align-items:flex-start;background:#EAF6E1;border:2px solid #A9D68C;border-radius:16px;padding:10px 14px;margin:0}
+dialog .ok svg.ic{color:#3A7A2C;margin-top:3px}
+dialog .sum{font-weight:500;margin:10px 0 0}
+dialog ol{margin:4px 0 10px;padding-left:24px}
+dialog textarea{width:100%;height:70px;border:2.5px solid var(--ink);border-radius:14px;padding:9px 11px;font:500 .82rem/1.35 ui-monospace,Menlo,monospace;resize:vertical;background:#fff;color:var(--ink);word-break:break-all}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+dialog button{display:inline-flex;align-items:center;gap:8px;min-height:48px;font:600 1.08rem/1 var(--head);color:var(--ink);background:var(--mint);border:2.5px solid var(--ink);border-radius:999px;padding:0 22px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+dialog button:hover{background:#6CC2B4;transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+dialog button:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+dialog button.ghost{background:#fff}dialog button.ghost:hover{background:var(--cream)}
+dialog button.red{background:var(--rose)}dialog button.red:hover{background:#F9B7C6}
+dialog .msg{font-weight:500;min-height:1.6em;margin:8px 0 0}
+dialog .x{position:absolute;right:16px;top:16px;width:44px;height:44px;min-height:0;padding:0;justify-content:center;box-shadow:0 3px 0 var(--ink)}
+dialog .x svg.ic{stroke-width:2.6}
+dialog details{margin-top:16px;border-top:2px dashed #E3CFB0;padding-top:10px;font-size:.95rem}
+dialog summary{cursor:pointer;font:600 1.02rem var(--head);padding:4px 0}
+dialog details button{margin-top:8px}
+@media (max-width:1359px){
+ .bar .more-btn{display:inline-flex}
+ .more-pop{display:none;position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:10px;min-width:210px;z-index:20}
+ .more.open .more-pop{display:flex}
+ .more-pop>a,.more-pop>button{box-shadow:none;border-width:2px;justify-content:flex-start;min-height:46px}
+ .bar .more-pop>a:hover,.bar .more-pop>button:hover{box-shadow:none;transform:none}
+}
+@media (max-width:1180px){.crumb .lv{display:none}}
+@media (max-width:1100px){.chip{display:none}.bar .fb .lb{display:none}.bar .fb{padding:0 11px}}
+@media (max-width:900px){.logo span{display:none}}
+@media (max-width:760px){.bar{gap:6px;padding:0 8px}.crumb .t{font-size:1rem}.crumb>a,.crumb .sep{display:none}.bar .pill{padding:0 10px;font-size:.9rem}.bar .fs .lb,.bar .more-btn .lb{display:none}}
+@media (max-width:480px){.bar .me .lb{max-width:72px;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="bar">
-  <a href="/games.html" aria-label="Back to all games">← Games</a>
-  <span class="t"><i></i>Choco Detective</span>
-  <span class="chip" id="chip" role="status" aria-live="polite">💾 Saves automatically</span>
-  <button type="button" class="me" id="meBtn">🏆 Play as…</button>
-  <button type="button" class="fb" id="fbBtn">💬 Feedback</button>
-  <button type="button" id="svBtn">💾 Save code</button>
-  <a class="nt" href="game.html" target="_blank" rel="noopener">↗ New tab</a>
-  <button class="fs" type="button" id="fs">⛶ Full screen</button>
+  <a class="logo" href="/index.html" aria-label="Zoffee Town home"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M6 10h36l-9 26H15z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="3.5" stroke-linejoin="round"/><path d="M3 10h42" stroke="#2B1D14" stroke-width="4" stroke-linecap="round"/><circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/><path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/><path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a class="lv" href="/index.html">Zoffee Town</a><span class="sep lv" aria-hidden="true">›</span>
+    <a href="/games.html" aria-label="Arcade: back to all games">Arcade</a><span class="sep" aria-hidden="true">›</span>
+    <h1 class="t" aria-current="page"><i aria-hidden="true"></i><span>Choco Detective</span></h1>
+  </nav>
+  <span class="chip" id="chip" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="chipL">Saves automatically</span></span>
+  <button type="button" class="pill me" id="meBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span class="lb" id="meL">Play as…</span></button>
+  <button type="button" class="pill fb" id="fbBtn" aria-label="Feedback"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4"/></svg><span class="lb">Feedback</span></button>
+  <div class="more" id="more">
+    <button type="button" class="pill more-btn" id="moreBtn" aria-expanded="false" aria-controls="morePop" aria-label="More options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg><span class="lb">More</span></button>
+    <div class="more-pop" id="morePop">
+      <button type="button" class="pill" id="svBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span class="lb">Save code</span></button>
+      <a class="pill nt" href="game.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lb">New tab</span></a>
+    </div>
+  </div>
+  <button class="pill fs" type="button" id="fs" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="lb">Full screen</span></button>
 </div>
 <iframe id="g" src="game.html" title="Choco Detective game" allow="fullscreen; autoplay"></iframe>
 
 <dialog id="meD" aria-labelledby="meT">
-  <button class="x ghost" type="button" data-close aria-label="Close">✕</button>
-  <h2 id="meT">🏆 Who's playing?</h2>
+  <button class="x ghost" type="button" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="meT"><span class="hi" style="background:#F7A1B5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg></span>Who's playing?</h2>
   <p style="margin:0">Type your <b>first name</b> and the <b>class code</b> from your teacher. Your best score goes to your teacher. Only you and your teacher can see it.</p>
   <label for="meN">First name</label><input type="text" id="meN" maxlength="16" autocomplete="given-name" placeholder="e.g. Leo">
   <label for="meC">Class code</label><input type="text" id="meC" maxlength="8" autocomplete="off" placeholder="e.g. ABC123" style="text-transform:uppercase;letter-spacing:.15em">
-  <div class="row" style="margin-top:12px"><button type="button" id="meGo">✔ Save</button><button type="button" class="ghost" id="meOut" hidden>Change player</button></div>
+  <div class="row" style="margin-top:12px"><button type="button" id="meGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Save</button><button type="button" class="ghost" id="meOut" hidden>Change player</button></div>
   <p class="msg" id="meM" role="status" aria-live="polite"></p>
 </dialog>
 
 <dialog id="fbD" aria-labelledby="fbT">
-  <button class="x ghost" type="button" data-close aria-label="Close">✕</button>
-  <h2 id="fbT">💬 Make this game better!</h2>
+  <button class="x ghost" type="button" data-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="fbT"><span class="hi" style="background:#FFD166"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4"/></svg></span>Make this game better!</h2>
   <p style="margin:0">What would you change or add? Your idea goes to your teacher. <b>Don't write your name.</b></p>
   <div class="ideas" aria-label="Idea starters"><button type="button">I wish I could…</button><button type="button">It was too hard when…</button><button type="button">Add a…</button><button type="button">My favourite part is…</button></div>
   <textarea class="fbt" id="fbX" maxlength="800" aria-label="Your idea" placeholder="Write your idea here…"></textarea>
-  <div class="row"><button type="button" id="fbGo">📨 Send my idea</button></div>
+  <div class="row"><button type="button" id="fbGo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>Send my idea</button></div>
   <p class="msg" id="fbM" role="status" aria-live="polite"></p>
 </dialog>
 
 <dialog id="sv" aria-labelledby="svT">
-  <button class="x ghost" type="button" id="svX" aria-label="Close">✕</button>
-  <h2 id="svT">💾 Your progress</h2>
-  <p class="ok">✅ Your game <b>saves automatically</b> on this computer. Just come back to this page and carry on. No download needed!</p>
+  <button class="x ghost" type="button" id="svX" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="svT"><span class="hi" style="background:#4FB3A3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></span>Your progress</h2>
+  <p class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your game <b>saves automatically</b> on this computer. Just come back to this page and carry on. No download needed!</span></p>
   <p class="sum" id="svSum"></p>
   <h3>Playing on a different computer?</h3>
-  <ol><li>Press <b>Copy my save code</b>.</li><li>Keep the code somewhere safe (a note, or send it to yourself).</li><li>On the other computer, open this game, press <b>💾 Save code</b> and paste it in the box below.</li></ol>
-  <div class="row"><button type="button" id="cp">📋 Copy my save code</button></div>
+  <ol><li>Press <b>Copy my save code</b>.</li><li>Keep the code somewhere safe (a note, or send it to yourself).</li><li>On the other computer, open this game, press <b>Save code</b> (under <b>More</b> on smaller screens) and paste it in the box below.</li></ol>
+  <div class="row"><button type="button" id="cp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy my save code</button></div>
   <textarea id="code" readonly aria-label="Your save code" placeholder="Your code will appear here"></textarea>
   <h3>Load a save code</h3>
   <textarea id="inp" aria-label="Paste a save code" placeholder="Paste your save code here"></textarea>
-  <div class="row"><button type="button" id="ld" class="ghost">⬆ Load this code</button></div>
+  <div class="row"><button type="button" id="ld" class="ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Load this code</button></div>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  <details><summary>Start the game again from the beginning</summary><p style="margin:6px 0">This deletes your progress in this game on this computer. Copy your save code first if you might want it back.</p><button type="button" id="wipe" class="red">🗑 Delete my progress</button></details>
+  <details><summary>Start the game again from the beginning</summary><p style="margin:6px 0">This deletes your progress in this game on this computer. Copy your save code first if you might want it back.</p><button type="button" id="wipe" class="red">Delete my progress</button></details>
 </dialog>
 <script>
 (function(){
-var SLUG="choco-detective",BASE=["zoffeeChocoDetective1"],f=document.getElementById("g"),chip=document.getElementById("chip"),last=0,ok=true;
+var SLUG="choco-detective",BASE=["zoffeeChocoDetective1"],f=document.getElementById("g"),chip=document.getElementById("chip"),chipL=document.getElementById("chipL"),last=0,ok=true;
 function LS(){try{return window.localStorage}catch(e){return null}}
 var ls=LS();
 try{ls.setItem("zoffee-visited-game-"+SLUG,"1");last=+ls.getItem("zoffee-saved-"+SLUG)||0}catch(e){ok=false}
 function ago(t){var s=Math.round((Date.now()-t)/1000);if(s<10)return"just now";if(s<60)return s+" s ago";var m=Math.round(s/60);if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+" h ago";return Math.round(h/24)+" days ago";}
-function paint(){if(!ok){chip.textContent="⚠️ This browser can't save. Use 💾 Save code";chip.classList.add("warn");return}chip.textContent=last?"💾 Saved "+ago(last):"💾 Saves automatically";}
+function paint(){if(!ok){chipL.textContent="This browser can't save. Use Save code";chip.classList.add("warn");return}chipL.textContent=last?"Saved "+ago(last):"Saves automatically";}
 paint();setInterval(paint,15000);
 addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||e.data.game!==SLUG)return;
   if(e.data.zoffee==="saved"){last=e.data.t;paint();chip.classList.add("flash");setTimeout(function(){chip.classList.remove("flash")},700)}
@@ -140,14 +189,14 @@ async function readCode(c){c=c.replace(/\s+/g,"");var p=c.split(".");if(p.length
   var u=unb64(p[2]);if(p[0]==="ZOF1"){if(!window.DecompressionStream)throw new Error("This browser is too old to open that code.");u=await pipe(u,DecompressionStream)}
   var o=JSON.parse(new TextDecoder().decode(u));if(!o||o.g!==SLUG||typeof o.d!=="object")throw new Error("That code is damaged. Try copying it again.");return o.d}
 var dlg=document.getElementById("sv"),msg=document.getElementById("msg"),code=document.getElementById("code");
-function sum(){try{var s=JSON.parse(ls.getItem("zoffee-summary-"+SLUG)||"null");document.getElementById("svSum").textContent=s&&s.line?"📊 Your progress: "+s.line:"📊 No progress saved yet. Start playing!"}catch(e){}}
+function sum(){try{var s=JSON.parse(ls.getItem("zoffee-summary-"+SLUG)||"null");document.getElementById("svSum").textContent=s&&s.line?"Your progress: "+s.line:"No progress saved yet. Start playing!"}catch(e){}}
 document.getElementById("svBtn").addEventListener("click",function(){msg.textContent="";code.value="";sum();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 document.getElementById("svX").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open");try{f.contentWindow.focus()}catch(e){}});
 document.getElementById("cp").addEventListener("click",async function(){try{var c=await makeCode();if(!c){msg.textContent="Nothing to copy yet. Play a bit first!";return}code.value=c;code.select();
-  try{await navigator.clipboard.writeText(c);msg.textContent="✅ Copied! Keep it somewhere safe."}catch(e){msg.textContent="✅ Here is your code. Select it and copy it (Ctrl+C / ⌘C)."}}catch(e){msg.textContent="⚠️ Couldn't make a code: "+e.message}});
-document.getElementById("ld").addEventListener("click",async function(){var v=document.getElementById("inp").value.trim();if(!v){msg.textContent="👆 Paste a code into the box first.";return}
+  try{await navigator.clipboard.writeText(c);msg.textContent="Copied! Keep it somewhere safe."}catch(e){msg.textContent="Here is your code. Select it and copy it (Ctrl+C / ⌘C)."}}catch(e){msg.textContent="Couldn't make a code: "+e.message}});
+document.getElementById("ld").addEventListener("click",async function(){var v=document.getElementById("inp").value.trim();if(!v){msg.textContent="Paste a code into the box first.";return}
   try{var d=await readCode(v);keys().forEach(function(k){if(k.indexOf("zoffee-keys")!==0)ls.removeItem(k)});Object.keys(d).forEach(function(k){ls.setItem(k,d[k])});
-  last=+(d["zoffee-saved-"+SLUG]||Date.now());paint();sum();f.src="game.html?r="+Date.now();msg.textContent="✅ Progress loaded! The game has restarted with your save."}catch(e){msg.textContent="⚠️ "+e.message}});
+  last=+(d["zoffee-saved-"+SLUG]||Date.now());paint();sum();f.src="game.html?r="+Date.now();msg.textContent="Progress loaded! The game has restarted with your save."}catch(e){msg.textContent=e.message}});
 
 /* ---- player, private best score, feedback ---- */
 var API=(function(){try{return ls.getItem("zoffee-api")}catch(e){return null}})()||"https://api.zoffee.org";
@@ -162,10 +211,10 @@ var SC={
  "bubble-tea-stand":function(){var s=J("zoffeeBubbleTea1");if(!s)return null;var st=sumv(s.stars),m=Math.round(+s.money||0);return{score:st*100+Math.max(0,m),detail:"⭐ "+st+"/15 · $"+m}},
  "choco-detective":function(){var s=J("zoffeeChocoDetective1");if(!s)return null;var n=+s.solved||0;return{score:n*300,detail:n+" cases solved"}}
 };
-var meB=document.getElementById("meBtn"),sent=+(ls&&ls.getItem("zoffee-gsent-"+SLUG))||0,best=+(ls&&ls.getItem("zoffee-gbest-"+SLUG))||0,tmr=null;
+var meB=document.getElementById("meBtn"),meL=document.getElementById("meL"),sent=+(ls&&ls.getItem("zoffee-gsent-"+SLUG))||0,best=+(ls&&ls.getItem("zoffee-gbest-"+SLUG))||0,tmr=null;
 function who(){try{return{c:ls.getItem("zoffee-class"),n:ls.getItem("zoffee-nick"),cn:ls.getItem("zoffee-class-name")}}catch(e){return{}}}
 function fmt(n){return Number(n).toLocaleString("en")}
-function chipMe(){var w=who();meB.textContent=w.c&&w.n?"🏆 "+w.n+(best?" · best "+fmt(best):""):"🏆 Play as…"}
+function chipMe(){var w=who();meL.textContent=w.c&&w.n?w.n+(best?" · best "+fmt(best):""):"Play as…"}
 function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Error");return j})})}
 function push(force){var w=who(),f=SC[SLUG];if(!w.c||!w.n||!f)return;var r=f();if(!r||r.score<=0)return;if(!force&&r.score<=sent)return;
   post("/gscore",{class:w.c,name:w.n,game:SLUG,score:r.score,detail:r.detail}).then(function(j){sent=r.score;best=j.best||r.score;try{ls.setItem("zoffee-gsent-"+SLUG,String(sent));ls.setItem("zoffee-gbest-"+SLUG,String(best))}catch(e){}chipMe()}).catch(function(){})}
@@ -175,23 +224,29 @@ function openD(d){if(d.showModal)d.showModal();else d.setAttribute("open","")}
 document.querySelectorAll("dialog [data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");d.close?d.close():d.removeAttribute("open");try{f.contentWindow.focus()}catch(e){}})});
 var meD=document.getElementById("meD"),meM=document.getElementById("meM");
 meB.addEventListener("click",function(){var w=who();document.getElementById("meN").value=w.n||"";document.getElementById("meC").value=w.c||"";document.getElementById("meOut").hidden=!(w.c&&w.n);
-  meM.textContent=w.c&&w.n?("✅ Playing as "+w.n+(w.cn?" in "+w.cn:"")+(best?". Your best here: "+fmt(best)+".":".")):"";openD(meD)});
+  meM.textContent=w.c&&w.n?("Playing as "+w.n+(w.cn?" in "+w.cn:"")+(best?". Your best here: "+fmt(best)+".":".")):"";openD(meD)});
 document.getElementById("meOut").addEventListener("click",function(){try{["zoffee-nick","zoffee-class","zoffee-class-name","zoffee-gsent-"+SLUG,"zoffee-gbest-"+SLUG].forEach(function(k){ls.removeItem(k)})}catch(e){}sent=0;best=0;chipMe();document.getElementById("meN").value="";document.getElementById("meC").value="";meM.textContent="Type the new player's name and class code.";this.hidden=true});
 document.getElementById("meGo").addEventListener("click",function(){var n=document.getElementById("meN").value.trim().replace(/\s+/g," "),c=document.getElementById("meC").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-  if(!/^[A-Za-z\u00C0-\u024F\u4e00-\u9fff][A-Za-z\u00C0-\u024F\u4e00-\u9fff' -]{0,15}$/.test(n)){meM.textContent="✏️ Please type your first name (letters only).";return}
-  n=n.charAt(0).toUpperCase()+n.slice(1);if(!c){meM.textContent="✏️ Please type the class code.";return}
+  if(!/^[A-Za-z\u00C0-\u024F\u4e00-\u9fff][A-Za-z\u00C0-\u024F\u4e00-\u9fff' -]{0,15}$/.test(n)){meM.textContent="Please type your first name (letters only).";return}
+  n=n.charAt(0).toUpperCase()+n.slice(1);if(!c){meM.textContent="Please type the class code.";return}
   meM.textContent="Checking…";
   fetch(API+"/class/"+c).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Error");return j})}).then(function(j){
     try{if(ls.getItem("zoffee-nick")!==n||ls.getItem("zoffee-class")!==j.code){ls.setItem("zoffee-gsent-"+SLUG,"0");sent=0;best=0}ls.setItem("zoffee-nick",n);ls.setItem("zoffee-class",j.code);ls.setItem("zoffee-class-name",j.name)}catch(e){}
-    meM.textContent="✅ Great, "+n+"! Your best score now goes to your teacher ("+j.name+").";chipMe();push(true);setTimeout(function(){meD.close&&meD.close()},1400)})
-  .catch(function(e){meM.textContent=/fetch|abort/i.test(e.message)?"📴 Can't connect right now. Try again later.":"😕 "+e.message})});
+    meM.textContent="Great, "+n+"! Your best score now goes to your teacher ("+j.name+").";chipMe();push(true);setTimeout(function(){meD.close&&meD.close()},1400)})
+  .catch(function(e){meM.textContent=/fetch|abort/i.test(e.message)?"Can't connect right now. Try again later.":e.message})});
 var fbD=document.getElementById("fbD"),fbX=document.getElementById("fbX"),fbM=document.getElementById("fbM");
 document.getElementById("fbBtn").addEventListener("click",function(){fbM.textContent="";openD(fbD);fbX.focus()});
 fbD.querySelectorAll(".ideas button").forEach(function(b){b.addEventListener("click",function(){fbX.value=(fbX.value?fbX.value.replace(/\s*$/," "):"")+b.textContent.replace("…"," ");fbX.focus()})});
-document.getElementById("fbGo").addEventListener("click",function(){var t=fbX.value.trim();if(t.length<3){fbM.textContent="✏️ Write your idea first!";return}
-  fbM.textContent="Sending…";post("/feedback",{game:SLUG,text:t,class:who().c||""}).then(function(){fbX.value="";fbM.textContent="🎉 Thank you! Your idea was sent to your teacher."}).catch(function(e){fbM.textContent=/fetch/i.test(e.message)?"📴 Can't connect right now. Try again later.":"😕 "+e.message})});
+document.getElementById("fbGo").addEventListener("click",function(){var t=fbX.value.trim();if(t.length<3){fbM.textContent="Write your idea first!";return}
+  fbM.textContent="Sending…";post("/feedback",{game:SLUG,text:t,class:who().c||""}).then(function(){fbX.value="";fbM.textContent="Thank you! Your idea was sent to your teacher."}).catch(function(e){fbM.textContent=/fetch/i.test(e.message)?"Can't connect right now. Try again later.":e.message})});
 var w=document.getElementById("wipe");w.addEventListener("click",function(){if(!w.dataset.sure){w.dataset.sure=1;w.textContent="Tap again to delete for good";return}
-  keys().forEach(function(k){ls.removeItem(k)});last=0;paint();sum();f.src="game.html?r="+Date.now();w.textContent="🗑 Delete my progress";delete w.dataset.sure;msg.textContent="Progress deleted. The game starts fresh."});
+  keys().forEach(function(k){ls.removeItem(k)});last=0;paint();sum();f.src="game.html?r="+Date.now();w.textContent="Delete my progress";delete w.dataset.sure;msg.textContent="Progress deleted. The game starts fresh."});
+var more=document.getElementById("more"),moreBtn=document.getElementById("moreBtn");
+function moreSet(o){more.classList.toggle("open",o);moreBtn.setAttribute("aria-expanded",o?"true":"false")}
+moreBtn.addEventListener("click",function(e){e.stopPropagation();moreSet(!more.classList.contains("open"))});
+document.getElementById("morePop").addEventListener("click",function(e){if(e.target.closest("a,button"))moreSet(false)});
+document.addEventListener("click",function(e){if(!more.contains(e.target))moreSet(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&more.classList.contains("open")){moreSet(false);moreBtn.focus()}});
 })();
 </script>
 </body>

@@ -271,7 +271,7 @@
   }, { passive: true });
 
   /* confetti: zConfetti(x, y) in viewport px (defaults to centre) */
-  var COLS = ["#F07A2E", "#33B5AE", "#FFCC33", "#1F5EFF", "#C8246F", "#B6E04C", "#7B4BD6"];
+  var COLS = ["#E8553B", "#4FB3A3", "#FFD166", "#5AA9E6", "#F7A1B5", "#A9D68C", "#9B8AE0"];
   window.zConfetti = function (x, y, n) {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     x = x == null ? innerWidth / 2 : x; y = y == null ? innerHeight / 2 : y; n = n || 36;
@@ -461,7 +461,7 @@
     labs.push(["explorer", "🏅", "Game explorer", "#8BD346", "games.html", allG, 20, "Play all 7 games"]);
     labs.forEach(function (l) { out.push({ id: "lab-" + l[0], group: "Labs & challenges", icon: l[1], label: l[2], color: l[3], href: l[4], got: l[5], pts: l[5] ? l[6] : 0, how: l[7] }); });
     var wk = isoWeek(new Date()), wDone = S("zoffee-weekly-" + wk);
-    if (window.ZHAS_CHALLENGE) out.push({ id: "weekly", group: "Labs & challenges", icon: "🏆", label: "This week's challenge", color: "#F07A2E", href: "challenge.html", got: !!wDone, pts: wDone ? 25 : 0, how: "Complete this week's challenge" });
+    if (window.ZHAS_CHALLENGE) out.push({ id: "weekly", group: "Labs & challenges", icon: "🏆", label: "This week's challenge", color: "#F7A1B5", href: "challenge.html", got: !!wDone, pts: wDone ? 25 : 0, how: "Complete this week's challenge" });
     G.forEach(function (g) { var got = S("zoffee-visited-game-" + g[0]) === "1"; out.push({ id: "game-" + g[0], group: "Games", icon: g[2], label: g[1], color: g[3], href: "games/" + g[0] + "/", got: got, pts: got ? 15 : 0, how: "Play " + g[1] }); });
     var missions = 0; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("zoffee-mission-") === 0 && localStorage.getItem(k) === "1") missions++; } } catch (e) {}
     var pts = out.reduce(function (a, s) { return a + s.pts; }, 0) + missions * 5;

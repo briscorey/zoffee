@@ -29,12 +29,12 @@
 <meta name="twitter:description" content="把咖啡、沙子、泥水和盐水倒进纸、布和金属滤网过滤器。一个能显示滤渣、滤液和孔大小的免费过滤模拟器。">
 <meta name="twitter:image" content="https://zoffee.org/assets/og/filter.jpg">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'> <circle cx='60' cy='60' r='57' fill='%23FFCC33' stroke='%233B2314' stroke-width='5'/> <path d='M22 30 H98 L78 62 H42 Z' fill='%23F07A2E' stroke='%233B2314' stroke-width='5' stroke-linejoin='round'/> <path d='M18 30 H102' stroke='%233B2314' stroke-width='6' stroke-linecap='round'/> <path d='M46 38 H72 L50 54 H75' fill='none' stroke='%23FFF4E2' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/> <path d='M54 62 H66 V67 H54Z' fill='%233B2314'/> <path d='M60 70 q-4 6 0 9 q4 -3 0 -9z' fill='%236B3A1E' stroke='%233B2314' stroke-width='2'/> <path d='M34 82 H86 V90 a14 14 0 0 1 -14 14 H48 a14 14 0 0 1 -14 -14 Z' fill='%23fff' stroke='%233B2314' stroke-width='5' stroke-linejoin='round'/> <path d='M39 87 H81' stroke='%236B3A1E' stroke-width='5' stroke-linecap='round'/> <path d='M86 86 q10 0 10 7 q0 7 -11 8' fill='none' stroke='%233B2314' stroke-width='5' stroke-linecap='round'/> </svg>" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 48 56' xmlns='http://www.w3.org/2000/svg'> <path d='M6 10h36l-9 26H15z' fill='%23FFF4E0' stroke='%232B1D14' stroke-width='3.5' stroke-linejoin='round'/> <path d='M3 10h42' stroke='%232B1D14' stroke-width='4' stroke-linecap='round'/> <circle cx='19' cy='20' r='2.6' fill='%232B1D14'/><circle cx='29' cy='20' r='2.6' fill='%232B1D14'/> <path d='M19 26q5 4 10 0' fill='none' stroke='%232B1D14' stroke-width='2.6' stroke-linecap='round'/> <path d='M24 40q-4 6 0 9q4-3 0-9z' fill='%237A4A2E'/></svg>" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="../assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=6fa5ba82">
+<link rel="preload" href="../assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=c10cd950">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "6 · Filter Lab", "item": "https://zoffee.org/filter.html"}]}, {"@type": "LearningResource", "@id": "https://zoffee.org/filter.html#resource", "name": "Filter Lab: Filtration Simulator for Kids", "description": "Pour coffee, sand, mud and salt water through paper, cloth and mesh filters. A free filtration simulator that shows residue, filtrate and pore size.", "url": "https://zoffee.org/filter.html", "image": "https://zoffee.org/assets/og/filter.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Interactive lesson", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Filtration", "Residue and filtrate", "Pore size and particle size", "Limits of filtration", "Predict, observe, explain"]}]}</script>
 
 </head>
@@ -42,77 +42,86 @@
 <a class="sr-only" href="#main">跳到正文</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true">
-<circle cx="60" cy="60" r="57" fill="#FFCC33" stroke="#3B2314" stroke-width="5"/>
-<path d="M22 30 H98 L78 62 H42 Z" fill="#F07A2E" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
-<path d="M18 30 H102" stroke="#3B2314" stroke-width="6" stroke-linecap="round"/>
-<path d="M46 38 H72 L50 54 H75" fill="none" stroke="#FFF4E2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M54 62 H66 V67 H54Z" fill="#3B2314"/>
-<path d="M60 70 q-4 6 0 9 q4 -3 0 -9z" fill="#6B3A1E" stroke="#3B2314" stroke-width="2"/>
-<path d="M34 82 H86 V90 a14 14 0 0 1 -14 14 H48 a14 14 0 0 1 -14 -14 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
-<path d="M39 87 H81" stroke="#6B3A1E" stroke-width="5" stroke-linecap="round"/>
-<path d="M86 86 q10 0 10 7 q0 7 -11 8" fill="none" stroke="#3B2314" stroke-width="5" stroke-linecap="round"/>
-</svg><span>Zoffee</span></a>
-    <a class="lang-sw" href="../filter.html" hreflang="en" lang="en" data-lang="en" title="Switch to English">EN</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">☰ 菜单</button>
-    <nav class="nav" id="nav" aria-label="章节"><div class="dd"><button class="dd-btn on" type="button" aria-expanded="false" aria-controls="ddp">📚 章节 <span aria-hidden="true">▾</span></button><div class="dd-panel" id="ddp"><div class="dd-head">你的学习路线 <span class="dd-count"></span></div><div class="dd-grid"><a href="hook.html" data-p="hook"><span class="dn" style="background:#F07A2E">1</span><span class="dt">👃 引入</span><span class="tick" aria-hidden="true">✓</span></a><a href="history.html" data-p="history"><span class="dn" style="background:#33B5AE">2</span><span class="dt">🐐 从山羊到咖啡杯</span><span class="tick" aria-hidden="true">✓</span></a><a href="bean.html" data-p="bean"><span class="dn" style="background:#FFCC33">★</span><span class="dt">🍒 从咖啡豆到咖啡杯</span><span class="tick" aria-hidden="true">✓</span></a><a href="science.html" data-p="science"><span class="dn" style="background:#1F5EFF">3</span><span class="dt">🔬 科学原理</span><span class="tick" aria-hidden="true">✓</span></a><a href="types.html" data-p="types"><span class="dn" style="background:#C8246F">4</span><span class="dt">🕵️ 分离小侦探</span><span class="tick" aria-hidden="true">✓</span></a><a href="why.html" data-p="why"><span class="dn" style="background:#B6E04C">5</span><span class="dt">🏆 为什么过滤最好</span><span class="tick" aria-hidden="true">✓</span></a><a href="filter.html" data-p="filter" class="on" aria-current="page"><span class="dn" style="background:#33B5AE">6</span><span class="dt">🫖 过滤实验室</span><span class="tick" aria-hidden="true">✓</span></a><a href="lab.html" data-p="lab"><span class="dn" style="background:#F07A2E">7</span><span class="dt">🧪 咖啡师实验室</span><span class="tick" aria-hidden="true">✓</span></a><a href="chromatography.html" data-p="chromatography"><span class="dn" style="background:#C8246F">8</span><span class="dt">🌈 色谱法</span><span class="tick" aria-hidden="true">✓</span></a><a href="evaporation.html" data-p="evaporation"><span class="dn" style="background:#FFCC33">9</span><span class="dt">💎 蒸发与结晶</span><span class="tick" aria-hidden="true">✓</span></a><a href="distill.html" data-p="distill"><span class="dn" style="background:#1F5EFF">10</span><span class="dt">💧 蒸馏与脱咖啡因</span><span class="tick" aria-hidden="true">✓</span></a><a href="quiz.html" data-p="quiz"><span class="dn" style="background:#C8246F">✓</span><span class="dt">🎓 测验与离场小卡</span><span class="tick" aria-hidden="true">✓</span></a></div><div class="dd-more"><a href="index.html">🏠 首页</a><a href="passport.html">🎫 护照</a><a href="challenge.html">🏆 每周挑战</a><a href="board.html">📊 我的班级</a><a href="glossary.html">词汇 Words</a></div></div></div><a class="tl" href="filter.html" class="on" aria-current="page">🫖 过滤实验室</a><a class="tl" href="games.html">🎮 游戏</a><a class="tl" href="passport.html">🎫 护照</a><a class="tl" href="challenge.html">🏆 挑战</a><a class="tl" href="glossary.html">词汇 Words</a></nav>
+    <a class="logo" href="index.html" aria-label="Zoffee 小镇首页"><svg class="drippy-logo" viewBox="0 0 48 56" aria-hidden="true">
+<path d="M6 10h36l-9 26H15z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M3 10h42" stroke="#2B1D14" stroke-width="4" stroke-linecap="round"/>
+<circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/>
+<path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>菜单</button>
+    <nav class="nav" id="nav" aria-label="Zoffee 小镇"><a class="bp bp-learn" href="learn.html" title="咖啡馆"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg><span>学习</span></a><a class="bp bp-lab" href="labs.html" aria-current="page" title="实验室"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>实验</span></a><a class="bp bp-play" href="games.html" title="游戏厅"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg><span>游戏</span></a><a class="bp bp-tea" href="tea.html" title="茶馆"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3q2 2 0 4M12 3q2 2 0 4"/></svg><span>茶</span></a><a class="bp bp-words" href="glossary.html" title="图书馆"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H3z"/><path d="M21 5a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h7z"/></svg><span>词汇</span></a></nav>
+    <div class="top-r"><a class="bp bp-post" href="passport.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span>我的护照</span></a><span class="lang-pair"><b aria-hidden="true">中文</b><a class="lang-sw" href="../filter.html" hreflang="en" lang="en" data-lang="en" title="Switch to English">EN</a></span></div>
   </div>
 </header>
+<div class="crumbs b-lab"><div class="wrap"><nav aria-label="导航路径"><a href="index.html">Zoffee 小镇</a><span class="sep" aria-hidden="true">›</span><a href="labs.html">实验室</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">6 · 过滤实验室</span></nav><a class="back-town" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>返回小镇</a></div></div>
 <main id="main">
 
 <style>
-/* ---- simulator ---- */
-.sim{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:28px;align-items:start}
-.stage{position:relative;background:linear-gradient(#FFF8EC,#F5EAD8);border:3px solid var(--brown);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.stage canvas{display:block;width:100%;height:auto;touch-action:manipulation}
-.stage .lab{position:absolute;font-weight:800;font-size:.78rem;background:var(--white);border:2px solid var(--brown);border-radius:999px;padding:1px 9px;pointer-events:none;white-space:nowrap}
-.step{background:var(--white);border:3px solid var(--brown);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-s);margin-bottom:14px}
-.step h3{font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}
-.step h3 .sn{width:30px;height:30px;border-radius:50%;background:var(--teal);border:2.5px solid var(--brown);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
-.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.picks button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--cream);border:2.5px solid var(--brown);border-radius:14px;padding:8px 4px;font:800 .82rem/1.15 var(--body);color:var(--brown);cursor:pointer;text-align:center}
-.picks button .e{font-size:1.7rem;line-height:1.1}
-.picks button small{font-weight:600;font-size:.72rem;opacity:.8}
-.picks button.on{background:var(--teal);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);transform:translateY(-2px)}
-.picks button:hover{background:var(--teal-l)}
-.picks button.on:hover{background:var(--teal)}
-.pour-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn.big{font-size:1.15rem;padding:12px 26px}
-.btn.ghost{background:var(--white);color:var(--brown)}
+/* ---- simulator (Zoffee Town lab bench: stage card + control panel) ---- */
+.sim{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;padding:10px}
+.stage .stage-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px 0}
+.stage .stage-h b{font-family:var(--head);font-weight:600;font-size:1.35rem}
+.stage .stage-h span{font-family:var(--head);font-weight:600;font-size:.95rem;background:var(--ground);border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.stage canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:440/560;max-height:calc(100vh - 260px);min-height:360px;object-fit:contain;margin:0 auto;touch-action:manipulation;background:var(--ground);border-radius:16px}
+.stage .lab{position:absolute;font-weight:600;font-size:.85rem;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;pointer-events:none;white-space:nowrap}
+.ctrl-panel{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:16px 20px 18px;min-width:0}
+.ctrl-panel .step{padding:0 0 10px;margin:0 0 10px;border-bottom:2.5px dashed var(--tan)}
+.step h3{font-size:1.2rem;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.step h3 .sn{width:34px;height:34px;border-radius:50%;background:var(--ch);color:var(--ink);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:1.1rem;flex-shrink:0}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.picks button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:6px 6px;font:600 1rem/1.15 var(--head);color:var(--ink);cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.picks button .e{font-size:1.45rem;line-height:1.1}
+.picks button small{font:500 .78rem/1.2 var(--body);color:var(--ink-soft)}
+.picks button:hover{background:var(--ground);transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.picks button.on{background:var(--orange-l);border-color:var(--ink);box-shadow:0 0 0 3px var(--ch),0 4px 0 var(--ink)}
+.picks button.on:after{content:"";position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:var(--ch) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/16px no-repeat}
+.picks button.on:hover{background:var(--orange-l)}
+.pour-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn.big{min-height:60px;font-size:1.5rem;padding:0 34px;flex:1 1 200px}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.btn.ghost:hover{color:var(--ink)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.result{border:3px solid var(--brown);border-radius:20px;background:var(--teal-l);padding:16px 18px;box-shadow:var(--shadow-s);min-height:150px}
+#hint{flex-basis:100%;font-weight:600;font-size:.95rem;color:var(--ink-soft)}
+#hint:empty{display:none}
+.sim-left{display:grid;gap:16px;min-width:0}
+.result{border:3px solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:var(--shadow-s);padding:12px 16px;min-height:90px}
 .result .rr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin:8px 0}
-.result .rr b{font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
-.swatch{display:inline-block;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--brown);vertical-align:middle;margin-right:6px}
-.verdict{background:var(--white);border:2px solid var(--brown);border-radius:14px;padding:10px 12px;margin-top:8px}
-.pred-ok{color:var(--green-d);font-weight:800}.pred-no{color:var(--pink-d);font-weight:800}
-.log{width:100%;border-collapse:collapse;background:var(--white);border:2.5px solid var(--brown);border-radius:14px;overflow:hidden;font-size:.92rem;margin-top:12px}
-.log th,.log td{border:1.5px solid var(--tan);padding:6px 8px;text-align:left}
-.log th{background:var(--brown);color:var(--cream)}
+.result .rr b{font-family:var(--head);font-weight:600;font-size:.95rem}
+.swatch{display:inline-block;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--ink);vertical-align:middle;margin-right:6px}
+.verdict{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;margin-top:8px}
+.pred-ok,.pred-no{display:inline-block;color:var(--ink);font-weight:600;border:2px solid var(--ink);border-radius:12px;padding:3px 10px}
+.pred-ok{background:var(--teal-l)}.pred-no{background:var(--pink-l)}
+.log{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:3px solid var(--ink);border-radius:18px;overflow:hidden;font-size:.95rem;margin-top:20px;box-shadow:var(--shadow-s)}
+.log th,.log td{border-top:1.5px solid var(--tan);padding:8px 10px;text-align:left}
+.log th{background:var(--ink);color:var(--ground);border-top:0;font-family:var(--head);font-weight:600}
 .log-wrap{overflow-x:auto}
-@media (max-width:900px){.sim{grid-template-columns:1fr}.stage{max-width:460px;margin:0 auto;width:100%}}
-@media (max-width:480px){.picks{grid-template-columns:repeat(2,1fr)}}
+.callout.warn{background:var(--pink-l);color:var(--ink)}.callout.warn .ttl,.callout.warn p{color:var(--ink)}.callout.warn:before{background-color:var(--rose);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B1D14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3L2 20h20z'/%3E%3Cpath d='M12 10v4M12 17h.01'/%3E%3C/svg%3E")}
+@media (max-width:1100px){.picks{grid-template-columns:repeat(2,1fr)}#pPred{grid-template-columns:1fr!important}}
+@media (max-width:900px){.sim{grid-template-columns:1fr}.sim-left{max-width:460px;margin:0 auto;width:100%}.stage canvas{max-height:none;min-height:0}}
+@media (max-width:480px){.picks button{min-height:64px}.ctrl-panel{padding:14px}.stage .stage-h span{display:none}}
 
 /* ---- size ladder ---- */
 .ladder{background:var(--white);border:3px solid var(--brown);border-radius:22px;box-shadow:var(--shadow);padding:18px}
 .lad-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
-.lad-top input[type=range]{flex:1;min-width:220px;accent-color:var(--teal-d);height:28px}
-.pore-read{font-family:var(--body);font-weight:800;font-size:1.4rem;background:var(--teal);border:2.5px solid var(--brown);border-radius:14px;padding:2px 14px;min-width:180px;text-align:center}
+.lad-top input[type=range]{flex:1;min-width:220px;accent-color:var(--ch);height:32px}
+.pore-read{font-family:var(--head);font-weight:600;font-size:1.4rem;background:var(--orange-l);border:2.5px solid var(--brown);border-radius:14px;padding:2px 14px;min-width:180px;text-align:center}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.presets button{background:var(--cream);border:2px solid var(--brown);border-radius:999px;padding:3px 11px;font:800 .82rem var(--body);color:var(--brown);cursor:pointer}
-.presets button.on{background:var(--yellow)}
+.presets button{min-height:44px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font:600 .95rem var(--head);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.presets button:hover{background:var(--ground)}
+.presets button.on{background:var(--ch);color:var(--ink);font-size:1.05rem}
 .rows{position:relative;margin-top:30px}
 .lrow{display:grid;grid-template-columns:190px 1fr 118px;gap:12px;align-items:center;padding:5px 0;border-bottom:1.5px dashed var(--tan)}
-.lrow .nm{font-weight:800;font-size:.92rem;line-height:1.2}
+.lrow .nm{font-weight:600;font-size:.98rem;line-height:1.2}
 .lrow .nm small{display:block;font-weight:600;opacity:.75;font-size:.78rem}
 .lrow .track{position:relative;height:18px;background:var(--cream);border-radius:999px;border:2px solid var(--brown);overflow:hidden}
 .lrow .track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--c)}
-.lrow .st{font-weight:800;font-size:.82rem;border:2px solid var(--brown);border-radius:999px;padding:2px 8px;text-align:center;transition:background .2s}
-.lrow.pass .st{background:var(--green)}
-.lrow.stop .st{background:var(--pink);color:#fff}
+.lrow .st{font-weight:600;font-size:.88rem;border:2px solid var(--brown);border-radius:999px;padding:2px 8px;text-align:center;transition:background .2s}
+.lrow.pass .st{background:var(--mint)}
+.lrow.stop .st{background:var(--rose);color:var(--ink)}
 .lrow.stop .nm{opacity:.9}
-.poreline{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed var(--teal-d);pointer-events:none;z-index:2}
-.poreline span{position:absolute;top:-24px;transform:translateX(-50%);background:var(--teal-d);color:#fff;font-weight:800;font-size:.72rem;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.poreline{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed var(--ink);pointer-events:none;z-index:2}
+.poreline span{position:absolute;top:-26px;transform:translateX(-50%);background:var(--ch);color:var(--ink);font-weight:600;font-size:.85rem;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap}
 @media (max-width:640px){.lrow{grid-template-columns:1fr 92px}.lrow .track{grid-column:1/-1;order:3}}
 
 /* ---- label it ---- */
@@ -121,12 +130,12 @@
 .hs{cursor:pointer}
 .hs circle{fill:var(--yellow);stroke:var(--brown);stroke-width:3;transition:transform .15s}
 .hs:hover circle,.hs:focus circle{fill:var(--orange)}
-.hs text{font:800 15px var(--body);fill:var(--brown);pointer-events:none}
-.hs .tag{font:800 13px var(--body)}
-.hs.good circle{fill:var(--green)}.hs.bad circle{fill:var(--pink)}
+.hs text{font:600 16px var(--head);fill:var(--brown);pointer-events:none}
+.hs .tag{font:600 14px var(--body)}
+.hs.good circle{fill:var(--mint)}.hs.bad circle{fill:var(--rose)}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chiprow button{background:var(--white);border:2.5px solid var(--brown);border-radius:999px;padding:6px 14px;font:800 .95rem var(--body);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
-.chiprow button.sel{background:var(--teal);transform:translateY(-2px)}
+.chiprow button{min-height:44px;background:var(--white);border:2.5px solid var(--brown);border-radius:999px;padding:6px 16px;font:600 1.05rem var(--head);color:var(--brown);cursor:pointer;box-shadow:var(--shadow-s)}
+.chiprow button.sel{background:var(--ch);color:var(--ink);transform:translateY(-2px)}
 .chiprow button.used{opacity:.4}
 @media (max-width:820px){.labelit{grid-template-columns:1fr}.labelit svg{max-width:380px;margin:0 auto;display:block}}
 
@@ -134,12 +143,12 @@
 .sorter{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .mx{background:var(--white);border:3px solid var(--brown);border-radius:18px;padding:14px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:8px}
 .mx .e{font-size:2.4rem;line-height:1}
-.mx b{font-size:1.05rem}
+.mx b{font-family:var(--head);font-weight:600;font-size:1.15rem}
 .mx .ab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
-.mx .ab button{border:2.5px solid var(--brown);border-radius:12px;padding:6px 4px;font:800 .82rem var(--body);color:var(--brown);cursor:pointer;background:var(--cream)}
-.mx .ab button:hover{background:var(--yellow-l)}
+.mx .ab button{min-height:44px;border:2.5px solid var(--brown);border-radius:12px;padding:6px 4px;font:600 .95rem var(--head);color:var(--brown);cursor:pointer;background:var(--cream)}
+.mx .ab button:hover{background:var(--orange-l)}
 .mx .why{display:none;font-size:.9rem;border-radius:12px;padding:8px 10px;border:2px solid var(--brown)}
-.mx.right{background:var(--green-l)}.mx.right .why{display:block;background:var(--white)}
+.mx.right{background:var(--teal-l)}.mx.right .why{display:block;background:var(--white)}
 .mx.wrong{background:var(--pink-l)}.mx.wrong .why{display:block;background:var(--white)}
 .mx.done .ab{display:none}
 .score{display:inline-block;font-family:var(--head);font-size:1.4rem;background:var(--yellow);border:2.5px solid var(--brown);border-radius:14px;padding:2px 14px;box-shadow:var(--shadow-s)}
@@ -157,13 +166,13 @@
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 240 260" width="250">
-        <path d="M20 40 H220 L140 150 V200 H100 V150 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M38 52 H202 L130 146 H110 Z" fill="#F5EAD8" stroke="#3B2314" stroke-width="3" stroke-dasharray="5 4"/>
-        <path d="M62 70 H178 L126 136 H114 Z" fill="#6B3A1E"/>
-        <circle cx="96" cy="80" r="6" fill="#3B2314"/><circle cx="130" cy="96" r="7" fill="#3B2314"/><circle cx="110" cy="114" r="5" fill="#3B2314"/><circle cx="150" cy="76" r="5" fill="#3B2314"/>
-        <path d="M120 208 q-6 10 0 14 q6-4 0-14z" fill="#B3470C"/>
-        <rect x="60" y="226" width="120" height="30" rx="6" fill="#fff" stroke="#3B2314" stroke-width="4"/>
-        <rect x="64" y="236" width="112" height="16" rx="3" fill="#B3470C" opacity=".75"/>
+        <path d="M20 40 H220 L140 150 V200 H100 V150 Z" fill="#fff" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M38 52 H202 L130 146 H110 Z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="3" stroke-dasharray="5 4"/>
+        <path d="M62 70 H178 L126 136 H114 Z" fill="#7A4A2E"/>
+        <circle cx="96" cy="80" r="6" fill="#2B1D14"/><circle cx="130" cy="96" r="7" fill="#2B1D14"/><circle cx="110" cy="114" r="5" fill="#2B1D14"/><circle cx="150" cy="76" r="5" fill="#2B1D14"/>
+        <path d="M120 208 q-6 10 0 14 q6-4 0-14z" fill="#7A4A2E"/>
+        <rect x="60" y="226" width="120" height="30" rx="6" fill="#fff" stroke="#2B1D14" stroke-width="4"/>
+        <rect x="64" y="236" width="112" height="16" rx="3" fill="#7A4A2E" />
       </svg>
     </div>
   </div>
@@ -191,10 +200,14 @@
   <div class="wrap">
     <div class="sec-head"><div><span class="chip">模拟器</span><h2>过滤模拟器</h2><p class="intro">1. 选择一种混合物。2. 选择一种过滤器。3. 做出<span data-w="prediction">预测</span>。4. 按<b>倒入！</b>然后仔细观察。</p></div></div>
     <div class="sim">
+      <div class="sim-left">
       <div class="stage" id="stage">
+        <div class="stage-h"><b>实验台</b><span>观察颗粒</span></div>
         <canvas id="fc" width="440" height="560" aria-label="动画：混合物被倒进漏斗里的过滤器，流进烧杯"></canvas>
       </div>
-      <div>
+        <div class="result" id="res" aria-live="polite"><b style="font-size:1.05rem">🔍 倒入后，结果会显示在这里。</b><p style="margin:6px 0 0">看看那些棕色的点：它们是不是太大，穿不过缝隙？</p></div>
+      </div>
+      <div class="ctrl-panel">
         <div class="step"><h3><span class="sn">1</span>混合物 Mixture</h3>
           <div class="picks" id="pMix">
             <button data-v="coffee" class="on"><span class="e">☕</span>咖啡<small>咖啡粉 + 水</small></button>
@@ -218,8 +231,8 @@
             <button data-v="bits"><span class="e">🌫️</span>浑浊或有渣<small>有颗粒穿过去了</small></button>
           </div>
         </div>
-        <div class="pour-row"><button class="btn big" id="pour">🫗 倒入！</button><button class="btn ghost" id="reset">↺ 倒空</button><span id="hint" style="font-weight:700;font-size:.9rem"></span></div>
-        <div class="result" id="res" aria-live="polite" style="margin-top:14px"><b style="font-size:1.05rem">🔍 倒入后，结果会显示在这里。</b><p style="margin:6px 0 0">看看那些棕色的点：它们是不是太大，穿不过缝隙？</p></div>
+        <div class="pour-row"><button class="btn ch big" id="pour">🫗 倒入！</button><button class="btn ghost" id="reset">↺ 倒空</button><span id="hint" style="font-weight:700;font-size:.9rem"></span></div>
+        
       </div>
     </div>
     <div class="log-wrap"><table class="log" id="log" hidden><caption class="sr-only">你的实验记录</caption><thead><tr><th>#</th><th>混合物</th><th>过滤器</th><th>滤渣 Residue</th><th>滤液 Filtrate</th><th>时间</th><th>预测</th></tr></thead><tbody></tbody></table></div>
@@ -246,16 +259,16 @@
     <div class="sec-head"><div><span class="chip">练习</span><h2>给过滤装置贴标签 ✏️</h2><p class="intro">先点一个词，再点它应该在的那个数字。然后按<b>检查</b>。</p></div></div>
     <div class="labelit">
       <svg viewBox="0 0 360 420" role="img" aria-label="有 6 个编号部件的过滤装置示意图">
-        <path d="M70 150 q20 -60 80 -70" fill="none" stroke="#3B2314" stroke-width="3" stroke-dasharray="6 5"/>
-        <path d="M30 70 l60 -30 l18 30 l-58 32z" fill="#D6F1EE" stroke="#3B2314" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M90 40 l50 26 l-30 6z" fill="#6B3A1E" stroke="#3B2314" stroke-width="3"/>
-        <path d="M80 110 H280 L195 215 V280 H165 V215 Z" fill="#fff" stroke="#3B2314" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M98 120 H262 L190 208 H170 Z" fill="#F5EAD8" stroke="#3B2314" stroke-width="3" stroke-dasharray="6 4"/>
-        <path d="M122 150 H238 L186 202 H174 Z" fill="#6B3A1E"/>
-        <circle cx="150" cy="165" r="6" fill="#3B2314"/><circle cx="185" cy="180" r="7" fill="#3B2314"/><circle cx="205" cy="160" r="5" fill="#3B2314"/><circle cx="172" cy="192" r="5" fill="#3B2314"/>
-        <path d="M180 292 q-6 10 0 14 q6-4 0-14z" fill="#B3470C"/>
-        <path d="M110 300 V398 q0 10 10 10 H240 q10 0 10 -10 V300" fill="#fff" stroke="#3B2314" stroke-width="5"/>
-        <rect x="114" y="345" width="132" height="59" fill="#B3470C" opacity=".7"/>
+        <path d="M70 150 q20 -60 80 -70" fill="none" stroke="#2B1D14" stroke-width="3" stroke-dasharray="6 5"/>
+        <path d="M30 70 l60 -30 l18 30 l-58 32z" fill="#DBF1EC" stroke="#2B1D14" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M90 40 l50 26 l-30 6z" fill="#7A4A2E" stroke="#2B1D14" stroke-width="3"/>
+        <path d="M80 110 H280 L195 215 V280 H165 V215 Z" fill="#fff" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M98 120 H262 L190 208 H170 Z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M122 150 H238 L186 202 H174 Z" fill="#7A4A2E"/>
+        <circle cx="150" cy="165" r="6" fill="#2B1D14"/><circle cx="185" cy="180" r="7" fill="#2B1D14"/><circle cx="205" cy="160" r="5" fill="#2B1D14"/><circle cx="172" cy="192" r="5" fill="#2B1D14"/>
+        <path d="M180 292 q-6 10 0 14 q6-4 0-14z" fill="#7A4A2E"/>
+        <path d="M110 300 V398 q0 10 10 10 H240 q10 0 10 -10 V300" fill="#fff" stroke="#2B1D14" stroke-width="5"/>
+        <rect x="114" y="345" width="132" height="59" fill="#9C6B4A" opacity=".7"/>
         <g class="hs" data-k="mixture" tabindex="0" role="button" aria-label="部件 1"><circle cx="50" cy="40" r="17"/><text x="50" y="45" text-anchor="middle">1</text><text class="tag" x="50" y="18" text-anchor="middle"></text></g>
         <g class="hs" data-k="paper" tabindex="0" role="button" aria-label="部件 2"><circle cx="302" cy="128" r="17"/><text x="302" y="133" text-anchor="middle">2</text><text class="tag" x="302" y="106" text-anchor="middle"></text></g>
         <g class="hs" data-k="residue" tabindex="0" role="button" aria-label="部件 3"><circle cx="180" cy="170" r="17"/><text x="180" y="175" text-anchor="middle">3</text><text class="tag" x="180" y="232" text-anchor="middle"></text></g>
@@ -326,19 +339,25 @@
 </section>
 
 </main>
-<section class="pathnav"><div class="wrap"><div class="pn-top"><span class="pn-step">第 7 步（共 12 步）</span><div class="pdots" aria-label="学习路线"><a href="hook.html" data-p="hook" class="pd" style="--c:#F07A2E" title="引入"><span>1</span></a><a href="history.html" data-p="history" class="pd" style="--c:#33B5AE" title="从山羊到咖啡杯"><span>2</span></a><a href="bean.html" data-p="bean" class="pd" style="--c:#FFCC33" title="从咖啡豆到咖啡杯"><span>★</span></a><a href="science.html" data-p="science" class="pd" style="--c:#1F5EFF" title="科学原理"><span>3</span></a><a href="types.html" data-p="types" class="pd" style="--c:#C8246F" title="分离小侦探"><span>4</span></a><a href="why.html" data-p="why" class="pd" style="--c:#B6E04C" title="为什么过滤最好"><span>5</span></a><a href="filter.html" data-p="filter" class="pd here" style="--c:#33B5AE" title="过滤实验室"><span>6</span></a><a href="lab.html" data-p="lab" class="pd" style="--c:#F07A2E" title="咖啡师实验室"><span>7</span></a><a href="chromatography.html" data-p="chromatography" class="pd" style="--c:#C8246F" title="色谱法"><span>8</span></a><a href="evaporation.html" data-p="evaporation" class="pd" style="--c:#FFCC33" title="蒸发与结晶"><span>9</span></a><a href="distill.html" data-p="distill" class="pd" style="--c:#1F5EFF" title="蒸馏与脱咖啡因"><span>10</span></a><a href="quiz.html" data-p="quiz" class="pd" style="--c:#C8246F" title="测验与离场小卡"><span>✓</span></a></div></div><div class="pn-row"><a class="pn prev" href="why.html"><small>← 上一步</small><b>🏆 为什么过滤最好</b></a><a class="pn next" href="lab.html" style="--c:#F07A2E"><small>下一步 →</small><b>🧪 咖啡师实验室</b></a></div></div></section>
+<section class="pathnav"><div class="wrap"><div class="pn-top"><span class="pn-step">第 7 步（共 12 步）</span><div class="pdots" aria-label="学习路线"><a href="hook.html" data-p="hook" class="pd" style="--c:#FFD166" title="引入"><span>1</span></a><a href="history.html" data-p="history" class="pd" style="--c:#4FB3A3" title="从山羊到咖啡杯"><span>2</span></a><a href="bean.html" data-p="bean" class="pd" style="--c:#FFD166" title="从咖啡豆到咖啡杯"><span>★</span></a><a href="science.html" data-p="science" class="pd" style="--c:#5AA9E6" title="科学原理"><span>3</span></a><a href="types.html" data-p="types" class="pd" style="--c:#F7A1B5" title="分离小侦探"><span>4</span></a><a href="why.html" data-p="why" class="pd" style="--c:#A9D68C" title="为什么过滤最好"><span>5</span></a><a href="filter.html" data-p="filter" class="pd here" style="--c:#E8553B" title="过滤实验室"><span>6</span></a><a href="lab.html" data-p="lab" class="pd" style="--c:#E8553B" title="咖啡师实验室"><span>7</span></a><a href="chromatography.html" data-p="chromatography" class="pd" style="--c:#9B8AE0" title="色谱法"><span>8</span></a><a href="evaporation.html" data-p="evaporation" class="pd" style="--c:#FFD166" title="蒸发与结晶"><span>9</span></a><a href="distill.html" data-p="distill" class="pd" style="--c:#5AA9E6" title="蒸馏与脱咖啡因"><span>10</span></a><a href="quiz.html" data-p="quiz" class="pd" style="--c:#F7A1B5" title="测验与离场小卡"><span>✓</span></a></div></div><div class="pn-row"><a class="pn prev" href="why.html"><small>← 上一步</small><b>🏆 为什么过滤最好</b></a><a class="pn next" href="lab.html" style="--c:#E8553B"><small>下一步 →</small><b>🧪 咖啡师实验室</b></a></div></div></section>
 <footer class="foot">
   <div class="wrap">
-    <span>☕ Zoffee · <b>一杯咖啡里的科学</b> · 六年级科学：分离混合物 · Zocchi 老师</span>
-    <span><a href="credits.html">图片来源</a> · 图片来自维基共享资源（CC 许可）</span>
+    <a class="foot-logo" href="index.html"><svg class="drippy-logo" viewBox="0 0 48 56" aria-hidden="true">
+<path d="M6 10h36l-9 26H15z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M3 10h42" stroke="#2B1D14" stroke-width="4" stroke-linecap="round"/>
+<circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/>
+<path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
+    <span>Mr Zocchi 的六年级科学 · 分离混合物</span>
+    <span class="foot-quick"><a href="glossary.html">词汇</a><a href="teacher.html">老师专区</a><a href="credits.html">图片来源</a></span>
   </div>
   <nav class="wrap foot-links" aria-label="所有章节">
     <a href="hook.html">扩散与混合物</a><a href="history.html">咖啡的历史</a><a href="bean.html">从咖啡果到咖啡杯</a><a href="science.html">溶剂、溶质与过滤</a><a href="types.html">咖啡的冲煮方法</a><a href="why.html">分离方法</a><a href="lab.html">过滤实验</a><a href="quiz.html">分离混合物测验</a><a href="filter.html">过滤实验室模拟器</a><a href="glossary.html">英汉科学词汇</a><a href="chromatography.html">纸色谱法</a><a href="evaporation.html">蒸发与结晶</a><a href="distill.html">蒸馏与脱咖啡因</a><a href="games.html">咖啡科学游戏</a><a href="passport.html">Zoffee 护照</a><a href="challenge.html">每周科学挑战</a>
   </nav>
 </footer>
-<nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>首页</a><button type="button" class="tb-ch"><b>📚</b>章节</button><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a><a href="challenge.html"><b>🏆</b>挑战</a></nav>
-<script>window.ZPATH=[["hook", "1", "引入", "#F07A2E", "👃"], ["history", "2", "从山羊到咖啡杯", "#33B5AE", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFCC33", "🍒"], ["science", "3", "科学原理", "#1F5EFF", "🔬"], ["types", "4", "分离小侦探", "#C8246F", "🕵️"], ["why", "5", "为什么过滤最好", "#B6E04C", "🏆"], ["filter", "6", "过滤实验室", "#33B5AE", "🫖"], ["lab", "7", "咖啡师实验室", "#F07A2E", "🧪"], ["chromatography", "8", "色谱法", "#C8246F", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFCC33", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#1F5EFF", "💧"], ["quiz", "✓", "测验与离场小卡", "#C8246F", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="../assets/app-zh.js?v=6fa5ba82"></script>
+<nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>小镇</a><a href="learn.html"><b>☕</b>学习</a><a href="labs.html"><b>🧪</b>实验</a><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a></nav>
+<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"]];window.ZHAS_CHALLENGE=true;</script>
+<script src="../assets/app-zh.js?v=c10cd950"></script>
 
 <script>
 (function(){
@@ -352,10 +371,10 @@ var PORE={none:1e9,mesh:150,cloth:40,paper:12};
 var FLOW={none:3.1,mesh:2.25,cloth:1.5,paper:1.2};
 var FNAME={none:"不用过滤器",mesh:"金属滤网",cloth:"cloth",paper:"filter paper"};
 var MIX={
- coffee:{name:"咖啡",liq:[120,72,38],alpha:.85,solCol:[122,74,34],solName:"咖啡的风味和颜色",parts:[{n:"咖啡渣",c:"#4a2a17",r:[5,7],um:[400,900],k:60},{n:"微小的咖啡细粉",c:"#2e180c",r:[2,2.6],um:[20,90],k:45,sus:1}]},
- sand:{name:"沙水",liq:[150,190,215],alpha:.5,parts:[{n:"sand",c:"#d9a74a",r:[4,5.5],um:[200,600],k:70},{n:"细沙",c:"#c49233",r:[2.5,3],um:[70,140],k:35}]},
- mud:{name:"泥水",liq:[140,105,70],alpha:.75,parts:[{n:"grit",c:"#7a5a3a",r:[3.5,5],um:[100,400],k:45},{n:"clay",c:"#a37a4c",r:[1.6,2],um:[0.5,8],k:80,sus:1,trapPaper:.85}]},
- salt:{name:"盐水",liq:[175,215,240],alpha:.5,solCol:null,solName:"salt",salty:1,parts:[]}
+ coffee:{name:"咖啡",liq:[120,72,38],alpha:.85,solCol:[122,74,34],solName:"咖啡的风味和颜色",parts:[{n:"咖啡渣",c:"#7A4A2E",r:[5,7],um:[400,900],k:60},{n:"微小的咖啡细粉",c:"#2e180c",r:[2,2.6],um:[20,90],k:45,sus:1}]},
+ sand:{name:"沙水",liq:[90,169,230],alpha:.45,parts:[{n:"sand",c:"#E0B24A",r:[4,5.5],um:[200,600],k:70},{n:"细沙",c:"#c49233",r:[2.5,3],um:[70,140],k:35}]},
+ mud:{name:"泥水",liq:[140,105,70],alpha:.75,parts:[{n:"grit",c:"#6B5446",r:[3.5,5],um:[100,400],k:45},{n:"clay",c:"#a37a4c",r:[1.6,2],um:[0.5,8],k:80,sus:1,trapPaper:.85}]},
+ salt:{name:"盐水",liq:[90,169,230],alpha:.4,solCol:null,solName:"salt",salty:1,parts:[]}
 };
 var st={mix:"coffee",fil:"paper",pred:null},P=[],drops=[],vf=0,vb=0,pouring=0,t0=0,tEnd=0,running=false,trial=0,heap=[],sedi=0,tint=0,susp=0,bigIn=0,saltIn=0,done=true;
 function coneHalf(y){var f=(y-F.top)/(F.neckY-F.top);return (F.right-F.left)/2*(1-f)+(F.neckR-F.neckL)/2*f;}
@@ -371,7 +390,7 @@ function pour(){
  m.parts.forEach(function(pt){for(var i=0;i<pt.k;i++){var um=rnd(pt.um[0],pt.um[1]),r=rnd(pt.r[0],pt.r[1]);
   var pass=um<pore;if(pt.trapPaper&&st.fil==="paper")pass=Math.random()>pt.trapPaper;
   P.push({x:rnd(CX-55,CX+55),y:rnd(-200,40)-i*1.2*(pt.k>60?1:1.4),vy:rnd(1,2.2),vx:rnd(-1.1,1.1),r:r,c:pt.c,n:pt.n,sus:pt.sus,pass:pass,s:"fall",d:Math.random()*40});}});
- if(m.solCol||m.salty)for(var i=0;i<40;i++)P.push({x:rnd(CX-34,CX+34),y:rnd(-150,40),vy:rnd(1.4,2.4),vx:0,r:1.3,c:m.salty?"#ffffff":"rgba(150,90,40,.9)",n:"dissolved",dis:1,pass:true,s:"fall",d:Math.random()*40});
+ if(m.solCol||m.salty)for(var i=0;i<40;i++)P.push({x:rnd(CX-34,CX+34),y:rnd(-150,40),vy:rnd(1.4,2.4),vx:0,r:1.3,c:"#E8553B",n:"dissolved",dis:1,pass:true,s:"fall",d:Math.random()*40});
  document.getElementById("pour").disabled=true;document.getElementById("hint").textContent="正在倒入……";
  if(reduce){vf=525;}
  requestAnimationFrame(tick);
@@ -418,39 +437,39 @@ function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r)
 function draw(){
  var m=MIX[st.mix];cx.clearRect(0,0,W,Hh);
  // stand
- cx.fillStyle="#DDD1BF";cx.fillRect(18,40,10,Hh-60);cx.fillRect(18,Hh-22,180,10);cx.fillRect(18,318,F.left-10,8);
+ cx.fillStyle="#E9D6B4";cx.fillRect(18,40,10,Hh-60);cx.fillRect(18,Hh-22,180,10);cx.fillRect(18,318,F.left-10,8);
  // kettle while pouring
- if(pouring>0){cx.save();cx.translate(CX+70,18);cx.rotate(-.5);cx.fillStyle="#fff";cx.strokeStyle="#3B2314";cx.lineWidth=4;rr(-30,-10,70,50,12);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(-30,10);cx.lineTo(-62,0);cx.lineTo(-30,26);cx.fill();cx.stroke();cx.restore();
+ if(pouring>0){cx.save();cx.translate(CX+70,18);cx.rotate(-.5);cx.fillStyle="#fff";cx.strokeStyle="#2B1D14";cx.lineWidth=4;rr(-30,-10,70,50,12);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(-30,10);cx.lineTo(-62,0);cx.lineTo(-30,26);cx.fill();cx.stroke();cx.restore();
   cx.strokeStyle=liq(m.liq,.85);cx.lineWidth=6;cx.beginPath();cx.moveTo(CX+8,40);cx.quadraticCurveTo(CX,70,CX,F.top+30);cx.stroke();}
  // funnel liquid
  if(vf>0.5){var lvl=Math.max(F.top+8,F.neckY-6-Math.sqrt(vf)*9.5),h=coneHalf(lvl);
   cx.fillStyle=liq(m.liq,m.alpha*.85);cx.beginPath();cx.moveTo(CX-h+6,lvl);cx.lineTo(CX+h-6,lvl);cx.lineTo(F.neckR-4,F.neckY-2);cx.lineTo(F.neckL+4,F.neckY-2);cx.closePath();cx.fill();}
  // filter paper / mesh / cloth inside cone
  if(st.fil!=="none"){cx.save();cx.lineWidth=st.fil==="paper"?4:3;
-  cx.strokeStyle=st.fil==="paper"?"#bfb3a0":st.fil==="cloth"?"#C8246F":"#6b7a86";
+  cx.strokeStyle=st.fil==="paper"?"#bfb3a0":st.fil==="cloth"?"#E07A93":"#6B5446";
   if(st.fil==="mesh")cx.setLineDash([3,4]);if(st.fil==="cloth")cx.setLineDash([7,3]);
   cx.beginPath();cx.moveTo(F.left+16,F.top+4);cx.lineTo(CX-4,F.neckY-6);cx.lineTo(CX+4,F.neckY-6);cx.lineTo(F.right-16,F.top+4);cx.stroke();cx.restore();}
  // funnel glass
- cx.strokeStyle="#3B2314";cx.lineWidth=5;cx.lineJoin="round";cx.beginPath();cx.moveTo(F.left,F.top);cx.lineTo(F.neckL,F.neckY);cx.lineTo(F.neckL,F.stemY);cx.moveTo(F.right,F.top);cx.lineTo(F.neckR,F.neckY);cx.lineTo(F.neckR,F.stemY);cx.stroke();
+ cx.strokeStyle="#2B1D14";cx.lineWidth=5;cx.lineJoin="round";cx.beginPath();cx.moveTo(F.left,F.top);cx.lineTo(F.neckL,F.neckY);cx.lineTo(F.neckL,F.stemY);cx.moveTo(F.right,F.top);cx.lineTo(F.neckR,F.neckY);cx.lineTo(F.neckR,F.stemY);cx.stroke();
  cx.beginPath();cx.ellipse(CX,F.top,(F.right-F.left)/2,7,0,0,Math.PI*2);cx.stroke();
  // beaker liquid
  var bh=bkH();if(bh>0){var fc=filtrateCol();cx.fillStyle=liq(fc[0],fc[1]);cx.fillRect(BK.x+4,BK.y+BK.h-bh,BK.w-8,bh-3);}
  // particles
  P.forEach(function(p){if(p.s==="gone"||p.s==="thru")return;
-  if(p.dis){if(p.s==="fall"||p.s==="drip"){cx.fillStyle=MIX[st.mix].salty?"#fff":"rgba(122,74,34,.8)";cx.strokeStyle="rgba(59,35,20,.5)";cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();cx.stroke();}return;}
+  if(p.dis){if(p.s==="fall"||p.s==="drip"){cx.fillStyle="#E8553B";cx.strokeStyle="rgba(43,29,20,.5)";cx.lineWidth=1;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();cx.stroke();}return;}
   cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();});
  drops.forEach(function(d){cx.fillStyle=liq(filtrateCol()[0],.9);cx.beginPath();cx.arc(d.x,d.y,2.6,0,7);cx.fill();});
  // beaker glass
- cx.strokeStyle="#3B2314";cx.lineWidth=5;cx.beginPath();cx.moveTo(BK.x-6,BK.y);cx.lineTo(BK.x,BK.y+6);cx.lineTo(BK.x,BK.y+BK.h-10);cx.quadraticCurveTo(BK.x,BK.y+BK.h,BK.x+10,BK.y+BK.h);cx.lineTo(BK.x+BK.w-10,BK.y+BK.h);cx.quadraticCurveTo(BK.x+BK.w,BK.y+BK.h,BK.x+BK.w,BK.y+BK.h-10);cx.lineTo(BK.x+BK.w,BK.y+6);cx.lineTo(BK.x+BK.w+6,BK.y);cx.stroke();
+ cx.strokeStyle="#2B1D14";cx.lineWidth=5;cx.beginPath();cx.moveTo(BK.x-6,BK.y);cx.lineTo(BK.x,BK.y+6);cx.lineTo(BK.x,BK.y+BK.h-10);cx.quadraticCurveTo(BK.x,BK.y+BK.h,BK.x+10,BK.y+BK.h);cx.lineTo(BK.x+BK.w-10,BK.y+BK.h);cx.quadraticCurveTo(BK.x+BK.w,BK.y+BK.h,BK.x+BK.w,BK.y+BK.h-10);cx.lineTo(BK.x+BK.w,BK.y+6);cx.lineTo(BK.x+BK.w+6,BK.y);cx.stroke();
  cx.lineWidth=2;for(var i=1;i<5;i++){cx.beginPath();cx.moveTo(BK.x+BK.w-26,BK.y+BK.h-i*28);cx.lineTo(BK.x+BK.w-8,BK.y+BK.h-i*28);cx.stroke();}
  // labels
- cx.font="800 13px Figtree, sans-serif";cx.textAlign="left";
+ cx.font="600 14px Lexend, sans-serif";cx.textAlign="left";
  tag(F.right-58,F.top-22,"漏斗 Funnel","#fff");
- tag(F.left-52,F.top+64,st.fil==="none"?"没有过滤器！":FNAME[st.fil],st.fil==="none"?"#FBDDEA":"#D6F1EE");
- if(heapCount()>0)tag(CX-58,F.top+72,"滤渣 Residue","#FFCC33");
- if(bkH()>20)tag(BK.x+BK.w+10,BK.y+BK.h-34,"滤液","#B6E04C"),tag(BK.x+BK.w+10,BK.y+BK.h-12,"滤液","#B6E04C");
+ tag(F.left-52,F.top+64,st.fil==="none"?"没有过滤器！":FNAME[st.fil],st.fil==="none"?"#FDE3EA":"#DBF1EC");
+ if(heapCount()>0)tag(CX-58,F.top+72,"滤渣 Residue","#FFD166");
+ if(bkH()>20)tag(BK.x+BK.w+10,BK.y+BK.h-34,"滤液","#BFE6F0"),tag(BK.x+BK.w+10,BK.y+BK.h-12,"滤液","#BFE6F0");
 }
-function tag(x,y,t,bg){var w=cx.measureText(t).width+16;cx.fillStyle=bg;cx.strokeStyle="#3B2314";cx.lineWidth=2;rr(x,y-14,w,22,11);cx.fill();cx.stroke();cx.fillStyle="#3B2314";cx.fillText(t,x+8,y+2);}
+function tag(x,y,t,bg){var w=cx.measureText(t).width+16;cx.fillStyle=bg;cx.strokeStyle="#2B1D14";cx.lineWidth=2;rr(x,y-14,w,22,11);cx.fill();cx.stroke();cx.fillStyle="#2B1D14";cx.fillText(t,x+8,y+2);}
 function finish(){
  var m=MIX[st.mix],secs=((tEnd-t0)/1000).toFixed(1);
  var res={};P.forEach(function(p){if(p.s==="rest")res[p.n]=(res[p.n]||0)+1;});
@@ -492,10 +511,10 @@ resetHeap();draw();
 
 /* =================== SIZE LADDER =================== */
 var ITEMS=[
- ["🍚","一粒米","约 2 mm",2000,"#FFF0BF"],["☕","咖啡渣","400–900 µm",700,"#6B3A1E"],["🏖️","一粒沙子","200–600 µm",400,"#FFCC33"],
- ["💇","人的头发（宽度）","约 70 µm",70,"#3B2314"],["🟫","咖啡细粉","20–90 µm",50,"#B3470C"],["🩸","红细胞","约 8 µm",8,"#C8246F"],
- ["🟤","黏土颗粒","1–8 µm",2,"#A37A4C"],["🦠","细菌","约 1–2 µm",1.5,"#B6E04C"],["🧬","病毒","约 0.1 µm",.1,"#1F5EFF"],
- ["🍬","糖（溶解的）","约 0.001 µm",.001,"#F07A2E"],["🧂","盐（溶解的）","约 0.0003 µm",.0003,"#33B5AE"]
+ ["🍚","一粒米","约 2 mm",2000,"#FFF0BF"],["☕","咖啡渣","400–900 µm",700,"#7A4A2E"],["🏖️","一粒沙子","200–600 µm",400,"#FFD166"],
+ ["💇","人的头发（宽度）","约 70 µm",70,"#2B1D14"],["🟫","咖啡细粉","20–90 µm",50,"#9C6B4A"],["🩸","红细胞","约 8 µm",8,"#E07A93"],
+ ["🟤","黏土颗粒","1–8 µm",2,"#A37A4C"],["🦠","细菌","约 1–2 µm",1.5,"#4FB3A3"],["🧬","病毒","约 0.1 µm",.1,"#9B8AE0"],
+ ["🍬","糖（溶解的）","约 0.001 µm",.001,"#E8553B"],["🧂","盐（溶解的）","约 0.0003 µm",.0003,"#5AA9E6"]
 ];
 var rows=document.getElementById("rows"),line=document.createElement("div");line.className="poreline";line.innerHTML="<span>孔</span>";
 var MINL=-4,MAXL=3.5;
@@ -507,7 +526,7 @@ var pore=document.getElementById("pore"),pread=document.getElementById("poreRead
 function fmt(u){if(u>=1000)return (u/1000).toFixed(u>=10000?0:1)+" mm";if(u>=1)return Math.round(u)+" µm";if(u>=.01)return u.toFixed(2)+" µm";return (u>=.001?u.toFixed(3):u.toFixed(4))+" µm";}
 function upd(){var l=+pore.value,u=Math.pow(10,l);pread.textContent=fmt(u);
  var any=rows.querySelector(".track");if(any){var rb=rows.getBoundingClientRect(),tb=any.getBoundingClientRect();line.style.left=(tb.left-rb.left+(l-MINL)/(MAXL-MINL)*tb.width)+"px";line.style.top=(tb.top-rb.top-4)+"px";line.style.height="0";line.style.borderLeft="0";
-  line.style.top="0";line.style.bottom="0";line.style.height="auto";line.style.borderLeft="3px dashed var(--teal-d)";}
+  line.style.top="0";line.style.bottom="0";line.style.height="auto";line.style.borderLeft="3px dashed var(--ink)";}
  rows.querySelectorAll(".lrow").forEach(function(r){var p=r._s<u;r.classList.toggle("pass",p);r.classList.toggle("stop",!p);r.querySelector(".st").textContent=p?"✓ 通过":"✋ 被拦住";});}
 pore.addEventListener("input",function(){document.querySelectorAll("#presets button").forEach(function(b){b.classList.remove("on")});upd();});
 document.getElementById("presets").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#presets button").forEach(function(x){x.classList.toggle("on",x===b)});pore.value=b.dataset.v;upd();});

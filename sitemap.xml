@@ -3,10 +3,38 @@
   <url>
     <loc>https://zoffee.org/</loc>
     <lastmod>2026-12-11</lastmod>
-    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-wave.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/zh/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://zoffee.org/learn.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-wave.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/learn.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://zoffee.org/labs.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-point.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/labs.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://zoffee.org/tea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/drippy/drippy-think.svg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/bubble-tea-stand.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/zh/tea.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
