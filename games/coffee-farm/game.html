@@ -78,6 +78,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .plot .hb{position:absolute;left:6px;right:6px;bottom:18px;height:7px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
 .plot .hb i{display:block;height:100%;background:#14b8a6}
 .plot .tl{position:absolute;top:4px;left:6px;font-size:18px}.plot .tr{position:absolute;top:2px;right:4px;font-size:22px}
+.plot .rst{position:absolute;bottom:16px;left:5px;font-size:16px;animation:pulse 1s infinite alternate}@keyframes pulse{to{transform:scale(1.25)}}
 .plot .drn{position:absolute;bottom:16px;right:5px;font-size:15px}
 .plot .tag{position:absolute;top:5px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:8px;font:800 10.5px Nunito;padding:0 5px;white-space:nowrap}
 .plot.empty .pl{opacity:.55;font-size:30px}
@@ -169,7 +170,7 @@ const rainy=m=>m>=4&&m<=9;
 const WX={sun:{i:'☀️',n:'Hot & sunny',evap:32,rain:0,hot:1},mild:{i:'🌤️',n:'Mild',evap:18,rain:0},rain:{i:'🌧️',n:'Rainy',evap:6,rain:38},storm:{i:'⛈️',n:'Storm',evap:0,rain:55,storm:1}};
 const wxPick=m=>{const r=Math.random();return rainy(m)?(r<.5?'rain':r<.65?'storm':r<.95?'mild':'sun'):(r<.55?'sun':r<.95?'mild':'rain')};
 const FIELDS={low:{n:'Home field',i:'🏡',n2:6,cost:0},east:{n:'East field',i:'🌄',n2:3,cost:60},high:{n:'Mountain field',i:'🏔️',n2:6,cost:150,hi:1}};
-const TOOLS=[['plant','🌱','Plant','$5'],['water','💧','Water','⚡1'],['fert','🧪','Fertilise','$2 ⚡1'],['bug','🐛','Remove pests','⚡1'],['pick','✋','Pick ripe','⚡1'],['drain','🕳️','Dig a drain','⚡1'],['shade','🌳','Shade tree','$8'],['clear','🪓','Clear','⚡1']];
+const TOOLS=[['plant','🌱','Plant','$5'],['water','💧','Water','⚡1'],['fert','🧪','Fertilise','$2 ⚡1'],['bug','🐛','Pests & rust','⚡1'],['pick','✋','Pick ripe','⚡1'],['drain','🕳️','Dig a drain','⚡1'],['shade','🌳','Shade tree','$8'],['clear','🪓','Clear','⚡1']];
 const UPG=[
  {k:'w1',n:'Farm worker',i:'👩‍🌾',c:20,d:'+4 ⚡ energy every month. Wage: $15 a month.'},
  {k:'w2',n:'Second worker',i:'👨‍🌾',c:40,d:'+4 more ⚡ energy. Wage: $15 a month.',req:'w1'},
@@ -180,6 +181,7 @@ const UPG=[
  {k:'bees',n:'Beehive',i:'🐝',c:70,d:'Bees pollinate the flowers 🌸. Plants grow faster.'},
  {k:'skim',n:'Skimming net',i:'🥅',c:60,d:'In the float tank, skim ALL floaters in one go.'},
  {k:'solar',n:'Solar dryer',i:'🏠',c:90,d:'A clear roof. Rain cannot wet the beans. Dries a little faster.'},
+ {k:'resist',n:'Rust-resistant seedlings',i:'🧬',c:60,d:'New plants you plant can NOT get coffee leaf rust 🍂.'},
  {k:'big',n:'Bigger tank',i:'🛁',c:50,d:'Tip: process more cherries at once (no limit on batches).'}
 ];
 const GOALS=[
@@ -194,7 +196,11 @@ const GOALS=[
  {n:'Open the Mountain field 🏔️',r:100,ok:()=>S.fields.includes('high')},
  {n:'Farm for a whole year',r:80,ok:()=>S.month>=12},
  {n:'Cup score 88+ 🏆',r:150,ok:()=>S.best>=88},
- {n:'Earn $1,500 altogether',r:250,ok:()=>S.earned>=1500}
+ {n:'Earn $1,500 altogether',r:250,ok:()=>S.earned>=1500},
+ {n:'Finish a buyer contract 📜',r:60,ok:()=>(S.cts||0)>=1},
+ {n:'Answer 5 science questions 🧠',r:50,ok:()=>(S.qok||0)>=5},
+ {n:'Finish 5 buyer contracts 📜',r:200,ok:()=>(S.cts||0)>=5},
+ {n:'Stop coffee leaf rust 🍂',r:60,ok:()=>(S.rustCured||0)>=1}
 ];
 const WORDS=[
  ['seedling','🌱','A very young plant.','幼苗','묘목','plántula'],
@@ -204,6 +210,8 @@ const WORDS=[
  ['drainage','🕳️','Letting extra water flow away from the soil.','排水','배수','drenaje'],
  ['waterlogged','🌊','Soil so full of water that roots cannot get air.','积水','침수된','encharcado'],
  ['pest','🐛','A small animal that eats plants.','害虫','해충','plaga'],
+ ['fungus','🍂','A living thing like mould. It spreads with tiny spores.','真菌','곰팡이','hongo'],
+ ['supply and demand','📉','When there is a lot of something, the price goes down.','供求','수요와 공급','oferta y demanda'],
  ['pollinate','🐝','Bees move pollen so flowers make fruit.','授粉','수분하다','polinizar'],
  ['density','⚖️','How heavy something is for its size.','密度','밀도','densidad'],
  ['float','🛟','Stay on top of water. Less dense than water.','漂浮','뜨다','flotar'],
@@ -235,6 +243,34 @@ function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff',
 function say(t){try{const s=window.speechSynthesis;if(!s)return toast('🔇 Read aloud is not available here');s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}⬆⬇→]/gu,' '));u.lang='en-GB';u.rate=.8;s.speak(u)}catch(e){}}
 function checkGoals(){GOALS.forEach((g,i)=>{if(!S.goals[i]&&g.ok()){S.goals[i]=1;S.money+=g.r;toast(`🏅 Goal: ${g.n}  +${$m(g.r)}`);confetti()}});renderTop()}
 
+/* ---------- science questions + contracts ---------- */
+const QB=[
+ ['Why do bad cherries FLOAT in the tank?',['They are less dense than water','They are heavier','They are colder'],0,'Bad cherries have air inside. They are less dense than water, so they float.'],
+ ['Drying beans in the sun. What happens to the water?',['It melts','It evaporates into the air','It turns into coffee'],1,'Heat makes the water evaporate. It becomes water vapour (a gas).'],
+ ['Winnowing: why does the chaff fly far?',['It is light','It is heavy','It is wet'],0,'Chaff is light. A little wind blows it far. Heavy beans fall close.'],
+ ['A sieve has medium holes. Where do SMALL beans go?',['They stay on top','They fall through','They float'],1,'Bits smaller than the holes fall through. Bigger bits stay on top (the residue).'],
+ ['What do we call the bits that stay ON a sieve or filter?',['Filtrate','Residue','Solution'],1,'The residue stays on the sieve or filter paper.'],
+ ['Why does a shade tree help a coffee plant on a hot day?',['Less water evaporates','It adds sugar','It kills pests'],0,'Shade keeps the soil cooler, so less water evaporates.'],
+ ['Soil is full of rain water. Why is that bad for roots?',['Roots get too cold','Roots cannot get air (oxygen)','Roots get too much food'],1,'Water fills the air gaps in soil. Roots need oxygen, so they start to rot.'],
+ ['What do bees do for coffee flowers?',['Eat the leaves','Pollinate them','Water them'],1,'Bees move pollen between flowers. Pollinated flowers grow into cherries.'],
+ ['Coffee leaf rust is a fungus. How does it spread?',['By tiny spores in wind and rain','By bees','By the sun'],0,'Fungi make tiny spores. Wind and rain carry them to the next plant.'],
+ ['Which separation uses a MAGNET?',['Salt from water','Iron from sand','Sand from water'],1,'Iron is magnetic. Sand and salt are not.'],
+ ['How do you get salt back from salty water?',['Filter it','Evaporate the water','Use a magnet'],1,'Salt is dissolved. Filtering cannot catch it. Evaporate the water and the salt stays.'],
+ ['Beans are 30% water. You want 11%. What must you do?',['Add water','Dry them more','Sieve them'],1,'Drying lets more water evaporate, so the moisture goes down.'],
+ ['Why does a cover stop the beans getting wet?',['Rain cannot reach them','It makes them float','It makes them heavy'],0,'The cover is a barrier. But it also blocks some sun, so drying is slower.'],
+ ['Too much wind in winnowing. What happens?',['Only chaff flies','Beans blow away too','Nothing'],1,'Strong wind can move heavy things too. Choose the right power.'],
+ ['Everyone sells lots of coffee. What happens to the price?',['It goes up','It goes down','It stays the same'],1,'When there is a lot of something (supply), buyers pay less. This is supply and demand.'],
+ ['Which pair can you separate by FLOATING in water?',['Cork and stones','Salt and sugar','Sand and iron'],0,'Cork is less dense than water, so it floats. Stones sink.']
+];
+const CT={fancy:{i:'💎',n:'Fancy café',t:(c)=>`${c.n}+ AA beans (🟦 large holes), score ${c.sc}+`},shop:{i:'🏪',n:'Coffee shop',t:(c)=>`${c.n}+ beans, score ${c.sc}+`},bulk:{i:'🚚',n:'Supermarket',t:(c)=>`${c.n}+ beans, score ${c.sc}+`}};
+function newContract(){const b=pick(['fancy','shop','bulk']),k=S.fields.length,y=Math.floor(S.month/12);
+ const c=b==='fancy'?{n:20+10*k,sc:85,aa:1,r:70+20*k}:b==='shop'?{n:35+15*k,sc:80,r:55+15*k}:{n:70+30*k,sc:70,r:60+15*k};
+ c.b=b;c.due=S.month+4;c.r=Math.round(c.r*(1+y*.25));S.ct=c}
+function ctOk(m,beans,sc){const c=S.ct;return c&&beans>=c.n&&sc>=c.sc&&(!c.aa||m.sieve==='l')}
+function ctCard(){const c=S.ct;if(!c)return'';const B=CT[c.b];return `<div class="tipbox" style="background:#efe6ff"><div><b>📜 Contract: ${B.i} ${B.n}</b><div class="small">${B.t(c)} · before ${MON[c.due%12]} · <b>+${$m(c.r)}</b></div></div></div>`}
+function qCard(){if(S.qm===S.month)return S.qlast?`<div class="tipbox" style="background:${S.qlast.ok?'#c9f7d6':'#ffe0ea'}"><div><b>🧠 ${S.qlast.ok?'Correct! +$8 and +1 ⚡':'Not quite.'}</b><div class="small">${S.qlast.e} A new question comes next month.</div></div></div>`:'';
+ const Q=QB[(S.month*7+3)%QB.length];return `<div class="tipbox" style="background:#e0f2ff;display:block"><b>🧠 Science question (+$8)</b><div style="margin:4px 0">${Q[0]}</div><div style="display:flex;flex-direction:column;gap:4px">${[0,1,2].map(j=>(j+S.month)%3).map(i=>`<button class="btn" data-qa="${i}" style="padding:4px 8px;font-size:13px;text-align:left">${Q[1][i]}</button>`).join('')}</div></div>`}
+
 /* ---------- plants ---------- */
 function stage(p){if(!p.p)return p.dead?{i:'🥀',n:'Dead plant',k:'dead'}:{i:'🟫',n:'Empty soil',k:'empty'};
  if(p.g<20)return{i:'🌱',n:'Seedling',k:'seed'};if(p.g<45)return{i:'🌿',n:'Young plant',k:'young'};if(p.g<60)return{i:'🌿',n:'Flowers 🌸',k:'flower'};
@@ -245,8 +281,8 @@ function grow(p,W){
  p.w=clamp(p.w-W.evap*(p.shade?.7:1)+W.rain+(S.upg.drip&&p.w<60?25:0),0,100);
  if(p.drain||S.upg.ditch)p.w=Math.min(p.w,70);
  let f=p.w<20?0:p.w<40?.5:p.w>92?.6:1;
- if(p.bug)f*=.5;if(p.fert){f*=1.35;p.fert=0}if(p.f==='high')f*=.8;if(W.hot&&!p.shade)f*=.85;if(S.upg.bees&&p.g>=40&&p.g<70)f*=1.25;
- let dh=0;if(p.w<20)dh-=25;if(p.bug)dh-=12;if(W.hot&&!p.shade)dh-=8;if(p.w>92)dh-=10;if(W.storm&&!p.shade)dh-=10;if(!dh)dh=8;
+ if(p.bug)f*=.5;if(p.rust)f*=.6;if(p.fert){f*=1.35;p.fert=0}if(p.f==='high')f*=.8;if(W.hot&&!p.shade)f*=.85;if(S.upg.bees&&p.g>=40&&p.g<70)f*=1.25;
+ let dh=0;if(p.w<20)dh-=25;if(p.bug)dh-=12;if(p.rust)dh-=12;if(W.hot&&!p.shade)dh-=8;if(p.w>92)dh-=10;if(W.storm&&!p.shade)dh-=10;if(!dh)dh=8;
  const hw=p.h;p.h=clamp(p.h+dh,0,100);
  if(p.h<=0){p.p=false;p.dead=1;return'died'}
  if(p.w>92&&!ev)ev='soggy';if(p.h<35&&hw>=35)ev='weak';
@@ -261,10 +297,10 @@ function act(i){
  const p=S.plots[i],st=stage(p);sel=i;
  const needE=()=>{if(S.energy<1){toast('😴 No energy ⚡ left. Press Next month ▶');return false}return true};
  const needM=c=>{if(S.money<c){toast('💸 Not enough money!');return false}return true};
- if(tool==='plant'){if(p.p)return toast('🌿 There is already a plant here.');if(p.dead)return toast('🪓 Clear the dead plant first.');if(!needM(5)||!needE())return;S.money-=5;S.energy--;Object.assign(p,{p:true,g:0,w:60,h:100,bug:false,ripe:0});S.planted++;toast('🌱 Planted! It needs about 7 months to make cherries.')}
+ if(tool==='plant'){if(p.p)return toast('🌿 There is already a plant here.');if(p.dead)return toast('🪓 Clear the dead plant first.');if(!needM(5)||!needE())return;S.money-=5;S.energy--;Object.assign(p,{p:true,g:0,w:60,h:100,bug:false,rust:false,res:!!S.upg.resist,ripe:0});S.planted++;toast('🌱 Planted! It needs about 7 months to make cherries.')}
  else if(tool==='water'){if(!p.p)return toast('🌱 Plant something first.');if(S.upg.barrel&&S.barrel>0){S.barrel--;toast(`🛢️ Free water from the rain barrel! (${S.barrel} left)`)}else{if(!needE())return;S.energy--}p.w=Math.min(100,p.w+40);if(p.w>92)toast('🌊 Careful! Too much water is bad too.')}
  else if(tool==='fert'){if(!p.p)return toast('🌱 Plant something first.');if(p.fert)return toast('🧪 Already fertilised this month.');const free=S.compost>0;if(!free&&!needM(2))return;if(!needE())return;if(free){S.compost--;toast('♻️ Used free compost!')}else S.money-=2;S.energy--;p.fert=1}
- else if(tool==='bug'){if(!p.bug)return toast('🔍 No pests here.');if(!needE())return;S.energy--;p.bug=false;toast('🐛 Pests removed!')}
+ else if(tool==='bug'){if(!p.bug&&!p.rust)return toast('🔍 No pests or rust here.');if(!needE())return;S.energy--;if(p.rust){p.rust=false;S.rustCured=(S.rustCured||0)+1;toast('🍂 Rusty leaves cut off and sprayed! The fungus is gone.')}else toast('🐛 Pests removed!');p.bug=false}
  else if(tool==='pick'){
   if(!['ripe','over','green'].includes(st.k))return toast('⏳ Nothing to pick yet.');if(!needE())return;S.energy--;
   const n=Math.round((8+p.h/10)*(p.f==='high'?.9:1));
@@ -274,7 +310,7 @@ function act(i){
   p.g=50;p.ripe=0}
  else if(tool==='drain'){if(p.drain)return toast('🕳️ This plot already has a drain.');if(S.upg.ditch)return toast('🌊 Your drainage ditches already protect every plot.');if(!needE())return;S.energy--;p.drain=true;if(p.p)p.w=Math.min(p.w,70);toast('🕳️ Drain dug! Extra rain will flow away. Roots can breathe.')}
  else if(tool==='shade'){if(p.shade)return toast('🌳 This plot already has shade.');if(!needM(8))return;S.money-=8;p.shade=true;toast('🌳 Shade tree planted! Less sun, less water loss, and it protects from storms ⛈️.')}
- else if(tool==='clear'){if(!p.p&&!p.dead)return;if(p.p&&act.clr!==i){act.clr=i;show('farm');return toast('🪓 This plant is alive! Click it again to cut it down.')}act.clr=-1;if(!needE())return;S.energy--;Object.assign(p,{p:false,dead:0,g:0,bug:false,ripe:0})}
+ else if(tool==='clear'){if(!p.p&&!p.dead)return;if(p.p&&act.clr!==i){act.clr=i;show('farm');return toast('🪓 This plant is alive! Click it again to cut it down.')}act.clr=-1;if(!needE())return;S.energy--;Object.assign(p,{p:false,dead:0,g:0,bug:false,rust:false,ripe:0})}
  save();checkGoals();show('farm');
 }
 function stripPick(){
@@ -288,10 +324,15 @@ function nextMonth(){
  const W=WX[S.wx],ev={died:0,bug:0,fell:0,flowers:0,soggy:0,weak:0};
  if(S.upg.barrel&&W.rain)S.barrel=Math.min(10,(S.barrel||0)+(W.storm?5:3));
  S.plots.forEach(p=>{const e=grow(p,W);if(e)ev[e]=(ev[e]||0)+1});
+ if(S.month>=11){const wet=!!W.rain,nw=[];S.plots.forEach((p,i)=>{if(!p.p||p.res||p.rust)return;const nb=[S.plots[i-1],S.plots[i+1]].some(q=>q&&q.f===p.f&&q.p&&q.rust);if(Math.random()<(nb?(wet?.35:.2):(wet?.04:.02)))nw.push(p)});
+  nw.forEach(p=>p.rust=true);if(nw.length){ev.rust=nw.length;if(!S.rustSeen){S.rustSeen=1;setTimeout(()=>toast('🍂 Coffee leaf rust! It is a fungus. Its spores spread to the next plant, more in the rain. Treat it with 🐛 Pests & rust.'),2600)}}}
+ S.sold=0;
  const wage=(S.upg.w1?15:0)+(S.upg.w2?15:0);S.money-=wage;
  S.month++;S.wx=S.next;S.next=wxPick((S.month+1)%12);S.energy=maxE();S.mkt=+clamp(S.mkt*rnd(.88,1.12),.7,1.4).toFixed(2);
- const lines=[];if(ev.bug)lines.push(`🐛 Pests on ${ev.bug} plant${ev.bug>1?'s':''}!`);if(ev.died)lines.push(`🥀 ${ev.died} plant${ev.died>1?'s':''} died.`);if(ev.fell)lines.push(`🟤 Cherries fell on ${ev.fell} plant${ev.fell>1?'s':''}. Pick on time!`);if(ev.flowers)lines.push('⛈️ The storm knocked off flowers. Shade trees 🌳 protect them.');if(ev.soggy)lines.push(`🌊 ${ev.soggy} plant${ev.soggy>1?'s are':' is'} waterlogged! Dig a drain 🕳️.`);if(ev.weak)lines.push(`❤️ ${ev.weak} plant${ev.weak>1?'s are':' is'} getting weak! Help them now.`);
+ const lines=[];if(ev.bug)lines.push(`🐛 Pests on ${ev.bug} plant${ev.bug>1?'s':''}!`);if(ev.rust)lines.push(`🍂 Leaf rust on ${ev.rust} plant${ev.rust>1?'s':''}! Treat it before it spreads.`);if(ev.died)lines.push(`🥀 ${ev.died} plant${ev.died>1?'s':''} died.`);if(ev.fell)lines.push(`🟤 Cherries fell on ${ev.fell} plant${ev.fell>1?'s':''}. Pick on time!`);if(ev.flowers)lines.push('⛈️ The storm knocked off flowers. Shade trees 🌳 protect them.');if(ev.soggy)lines.push(`🌊 ${ev.soggy} plant${ev.soggy>1?'s are':' is'} waterlogged! Dig a drain 🕳️.`);if(ev.weak)lines.push(`❤️ ${ev.weak} plant${ev.weak>1?'s are':' is'} getting weak! Help them now.`);
  if(rainy((S.month+1)%12)&&!rainy(S.month%12))lines.unshift('🌧️ Rainy season starts next month! Dig drains 🕳️ and plant shade trees 🌳.');
+ if(S.ct&&S.month>S.ct.due){lines.push(`📜 The ${CT[S.ct.b].n} contract ran out. A new one is ready.`);S.ct=null}
+ if(!S.ct&&S.month>=2)newContract();
  if(wage)lines.push(S.money<0?`👩‍🌾 Wages: you could only pay ${$m(Math.max(0,S.money+wage))}. Sell coffee to earn more!`:`👩‍🌾 Wages: -${$m(wage)}`);
  if(S.money<0){S.money=0}
  if(S.money<5&&!S.mill&&!S.plots.some(p=>p.p)&&S.cher.ripe+S.cher.unripe+S.cher.over<10){S.money+=10;lines.push('🤝 The farmers’ co-op gives you $10 to plant new seedlings. Try again! 🌱')}
@@ -308,7 +349,8 @@ function renderNav(){const vis=NAV.filter(n=>n[4]());vis.forEach(n=>{if(!S.seen.
 function helpText(){
  if(tab==='farm'){const n=S.plots.filter(p=>p.p).length;
   if(!n)return['🌱','Choose 🌱 Plant. Then click the brown soil.'];
-  if(S.plots.some(p=>p.bug))return['🐛','Pests! Choose 🐛 Remove pests and click the plant.'];
+  if(S.plots.some(p=>p.rust))return['🍂','Leaf rust! Choose 🐛 Pests & rust and click the plant with 🍂. Do it before it spreads!'];
+  if(S.plots.some(p=>p.bug))return['🐛','Pests! Choose 🐛 Pests & rust and click the plant.'];
   if(S.plots.some(p=>p.p&&p.w>92))return['🌊','Too much rain! Roots need air. Choose 🕳️ Dig a drain, then click the wet plant.'];
   if(S.plots.some(p=>p.p&&p.h<35))return['❤️','A plant is weak! Fix its problem: water, pests, drains or shade.'];
   if(rainy(S.month%12)&&S.plots.some(p=>p.p&&!p.drain)&&!S.upg.ditch)return['🌧️','Rainy season! Dig drains 🕳️ before the soil gets too wet.'];
@@ -329,7 +371,7 @@ const V={},I={};
 
 /* ---------- FARM view ---------- */
 function plotHTML(p,i){const st=stage(p);return `<button class="plot ${p.f==='high'?'hi':''} ${!p.p?'empty':''} ${sel===i?'sel':''}" data-p="${i}" aria-label="${st.n}">
- <span class="pl">${st.i}</span>${p.p?`<span class="ch">${chIcons(st.k)}</span>`:''}${p.bug?'<span class="tl">🐛</span>':''}${p.shade?'<span class="tr">🌳</span>':''}
+ <span class="pl">${st.i}</span>${p.p?`<span class="ch">${chIcons(st.k)}</span>`:''}${p.bug?'<span class="tl">🐛</span>':''}${p.rust?'<span class="rst">🍂</span>':''}${p.shade?'<span class="tr">🌳</span>':''}
  ${p.p?`<span class="tag">${st.k==='ripe'?'🍒 RIPE':st.k==='over'?'🟤 Pick now!':p.h<35?'⚠️ Weak!':p.w>92?'🌊 Too wet!':Math.round(p.g)+'%'}</span>${p.drain&&!S.upg.ditch?'<span class="drn">🕳️</span>':''}<span class="hb"><i style="width:${p.h}%"></i></span><span class="wb"><i style="width:${p.w}%;background:${p.w<25?'#ff4f8b':p.w>92?'#8b5cf6':'#3a86ff'}"></i></span>`:''}</button>`}
 V.farm=()=>{const p=S.plots[sel];return `<div class="farm">
  <section class="card tools"><h3>🧰 Tools</h3>${TOOLS.map(([k,i,n,c])=>`<button class="tool ${tool===k?'on':''}" data-tool="${k}"><b>${i}</b>${n}<em>${c}</em></button>`).join('')}
@@ -343,8 +385,8 @@ V.farm=()=>{const p=S.plots[sel];return `<div class="farm">
    <div class="mrow"><span>💧 Water</span><div class="track"><div style="width:${p.w}%;background:#3a86ff"></div></div><b>${Math.round(p.w)}</b></div>
    <div class="mrow"><span>❤️ Health</span><div class="track"><div style="width:${p.h}%;background:#14b8a6"></div></div><b>${Math.round(p.h)}</b></div>
    <div class="mrow"><span>📈 Growth</span><div class="track"><div style="width:${p.g}%;background:#8bd346"></div></div><b>${Math.round(p.g)}</b></div>
-   <div class="small">${p.shade?'🌳 Shade: less water lost, no sunburn, storm shelter.':'☀️ No shade tree.'} ${p.drain||S.upg.ditch?'🕳️ Drained: never too wet.':''} ${p.bug?'🐛 Pests!':''} ${p.fert?'🧪 Fertilised.':''}</div>`:'<h3>👆 Click a plot</h3><p class="small">See its water, health and growth.</p>'}
-  <div class="tipbox"><div><b>${tipFarm().t}</b><div class="small">🔬 ${tipFarm().s}</div></div><button class="say sm" id="tsay" aria-label="Read aloud">🔊</button></div>
+   <div class="small">${p.shade?'🌳 Shade: less water lost, no sunburn, storm shelter.':'☀️ No shade tree.'} ${p.drain||S.upg.ditch?'🕳️ Drained: never too wet.':''} ${p.bug?'🐛 Pests!':''} ${p.rust?'🍂 Leaf rust!':''} ${p.res?'🧬 Rust-resistant.':''} ${p.fert?'🧪 Fertilised.':''}</div>`:'<h3>👆 Click a plot</h3><p class="small">See its water, health and growth.</p>'}
+  ${ctCard()}${qCard()}<div class="tipbox"><div><b>${tipFarm().t}</b><div class="small">🔬 ${tipFarm().s}</div></div><button class="say sm" id="tsay" aria-label="Read aloud">🔊</button></div>
   <h3 style="margin-top:4px">🧺 Picked cherries</h3>
   <div class="store"><span>🍒 ${S.cher.ripe}</span><span>🟢 ${S.cher.unripe}</span><span>🟤 ${S.cher.over}</span>${S.compost?`<span>♻️ ${S.compost}</span>`:''}</div>
   ${S.cher.ripe+S.cher.unripe+S.cher.over>=10?'<button class="btn" data-go="mill" style="background:var(--blue);color:#fff">🏭 Take to the Mill ▶</button>':'<p class="small">Pick 10+ cherries, then make coffee in the 🏭 Mill.</p>'}
@@ -358,6 +400,7 @@ I.farm=()=>{
  $('#strip').onclick=stripPick;
  $('#main').querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{const F=FIELDS[b.dataset.field];if(S.money<F.cost)return toast('💸 Not enough money!');S.money-=F.cost;S.fields.push(b.dataset.field);S.plots=S.plots.concat(mkPlots(b.dataset.field));toast(`${F.i} ${F.n} is yours!`);confetti();save();checkGoals();show('farm')});
  const T=tipFarm();$('#tsay').onclick=()=>say(T.t+' '+T.s);
+ $('#main').querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{if(S.qm===S.month)return;const Q=QB[(S.month*7+3)%QB.length],ok=+b.dataset.qa===Q[2];S.qm=S.month;S.qlast={ok,e:Q[3]};if(ok){S.qok=(S.qok||0)+1;S.money+=8;S.energy=Math.min(maxE()+1,S.energy+1);confetti()}save();checkGoals();show('farm')});
 };
 
 /* ---------- MILL ---------- */
@@ -423,11 +466,11 @@ function cup(){const m=S.mill,bl=Math.round(m.badLeft*(m.sieve==='l'?.1:m.sieve=
  if(m.hi)notes.push(['good','⛰️ Mountain beans add flavour!']);
  return{sc:Math.round(clamp(sc,40,95)),notes}}
 function mSell(){const m=S.mill,{sc,notes}=cup(),beans=Math.max(0,m.good+m.badLeft-m.lost),lab=sc>=85?['🏆','Excellent specialty coffee!','#14b8a6']:sc>=80?['⭐','Specialty coffee!','#14b8a6']:sc>=70?['🙂','Good everyday coffee','#ffd23f']:['😕','Low-grade coffee','#ff4f8b'];
- const per=S.mkt*((m.buyer==='bulk')?(sc>=70?1.8:.7):(sc>=85?2.4:sc>=80?1.8:sc>=70?1.2:.7)),B=BUY[m.buyer||'shop'],ts=m.sz?topShare(m,m.sieve||'s'):1,top=Math.round(beans*ts),low=beans-top,tm=B.top[m.sieve||'s'],inc=+(per*(top*tm+low*B.low)).toFixed(2);m.inc=inc;m.sc=sc;
+ const sat=Math.max(.6,1-(S.sold||0)/400),per=sat*S.mkt*((m.buyer==='bulk')?(sc>=70?1.8:.7):(sc>=85?2.4:sc>=80?1.8:sc>=70?1.2:.7)),B=BUY[m.buyer||'shop'],ts=m.sz?topShare(m,m.sieve||'s'):1,top=Math.round(beans*ts),low=beans-top,tm=B.top[m.sieve||'s'],inc=+(per*(top*tm+low*B.low)).toFixed(2);m.inc=inc;m.sc=sc;m.beans=beans;
  return `<div class="stage"><div class="card" style="text-align:center"><h3 style="font-size:22px">☕ Cupping (taste test)</h3><div class="ring" style="background:conic-gradient(${lab[2]} ${sc*3.6}deg,#eee 0)"><div>${sc}</div></div><h3 style="font-size:24px">${lab[0]} ${lab[1]}</h3>
   <div style="text-align:left;margin-top:8px">${notes.map(([k,t])=>`<div class="fb ${k}">${t}</div>`).join('')}</div></div>
-  <div class="card"><h3>💰 Sell your beans</h3><div class="rk" style="grid-template-columns:1fr 1fr"><div style="background:#fff1b8">🫘 Beans<b>${beans}</b></div><div style="background:#d6e6ff">📈 Market<b>×${S.mkt}</b></div><div style="background:#e9dcff">${B.i} On top: ${top}<b>×${tm}</b></div><div style="background:#ffe0ea">⬇️ Fell through: ${low}<b>×${B.low}</b></div><div style="background:#c9f7d6;grid-column:1/-1">💰 You get<b>${$m(inc)}</b></div></div>
-  <button class="btn" id="sell" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">💰 SELL</button><p class="small" style="margin-top:6px">80+ = Specialty coffee. Specialty sells for much more!</p></div></div>`}
+  <div class="card"><h3>💰 Sell your beans</h3><div class="rk" style="grid-template-columns:1fr 1fr"><div style="background:#fff1b8">🫘 Beans<b>${beans}</b></div><div style="background:#d6e6ff">📈 Market<b>×${(+(S.mkt*sat).toFixed(2))}</b></div><div style="background:#e9dcff">${B.i} On top: ${top}<b>×${tm}</b></div><div style="background:#ffe0ea">⬇️ Fell through: ${low}<b>×${B.low}</b></div><div style="background:#c9f7d6;grid-column:1/-1">💰 You get<b>${$m(inc)}</b></div></div>
+  <button class="btn" id="sell" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">💰 SELL</button>${sat<1?`<p class="small" style="margin:6px 0 0;color:#c0392b">📉 You already sold ${S.sold} beans this month. Buyers have lots of coffee, so they pay less. Sell more next month!</p>`:''}${S.ct?(ctOk(m,beans,sc)?`<p class="small" style="margin:6px 0 0;background:#c9f7d6;padding:4px;border-radius:8px">📜 This batch finishes your ${CT[S.ct.b].n} contract! <b>+${$m(S.ct.r)}</b></p>`:`<p class="small" style="margin:6px 0 0">📜 Contract needs: ${CT[S.ct.b].t(S.ct)}</p>`):''}<p class="small" style="margin-top:6px">80+ = Specialty coffee. Specialty sells for much more!</p></div></div>`}
 function finishFloat(){const m=S.mill;const left=$$('#tank .cb.fl:not(.gone)').length,shown=$$('#tank .cb.fl').length;m.badLeft=shown?Math.round(m.bad*left/shown):0;if(!left&&m.bad)S.perfectFloat++;m.step=1;save();checkGoals();show('mill')}
 I.mill=()=>{const m=S.mill,M=$('#main');
  if(!m){const g=$('#go');if(g)g.onclick=startBatch;return}
@@ -462,7 +505,7 @@ I.mill=()=>{const m=S.mill,M=$('#main');
    beans.forEach((e,i)=>{const through=thr.includes(e.dataset.s)&&!(h==='l'&&e.dataset.s==='m'&&false);setTimeout(()=>{e.style.top=through?rnd(70,88)+'%':rnd(22,34)+'%'},i*30);if(!through)top++});
    m.sieve=h==='s'?'s':h==='m'?'m':'l';
    setTimeout(()=>{toast(h==='l'?`💎 Only the BIG AA beans stayed on top (${top} of 28). Small and bad beans fell through.`:h==='m'?`🔷 Big and medium beans stayed on top (${top} of 28). Many bad beans fell through.`:'🔹 Almost all beans stayed on top. The bad beans stayed in too.');if(S.mill===m){m.step=5;save()}show(tab)},2200)};return}
- if(m.step===5){$('#sell').onclick=()=>{S.money+=m.inc;S.earned+=m.inc;S.batches++;S.best=Math.max(S.best,m.sc);if(m.sc>=80)confetti();toast(`💰 Sold for ${$m(m.inc)}!`);S.mill=null;save();checkGoals();show('mill')};}
+ if(m.step===5){$('#sell').onclick=()=>{if(S.ct&&ctOk(m,m.beans||0,m.sc)){S.money+=S.ct.r;S.earned+=S.ct.r;S.cts=(S.cts||0)+1;toast(`📜 Contract done for the ${CT[S.ct.b].n}! +${$m(S.ct.r)}`);S.ct=null}S.sold=(S.sold||0)+(m.beans||0);S.money+=m.inc;S.earned+=m.inc;S.batches++;S.best=Math.max(S.best,m.sc);if(m.sc>=80)confetti();toast(`💰 Sold for ${$m(m.inc)}!`);S.mill=null;save();checkGoals();show('mill')};}
 };
 
 /* ---------- SHOP ---------- */

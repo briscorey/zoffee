@@ -454,8 +454,30 @@ const GOALS=[
  {n:'Do 3 fair tests in the 📓 Notebook',r:150,ok:()=>Object.keys(S.nb.done).length>=3},
  {n:'Fill a regular\'s loyalty card 🎫',r:150,ok:()=>Object.values(S.reg).some(x=>x.cards>0)},
  {n:'Make a cold brew with score 80+ 🫙',r:120,ok:()=>(S.coldBest||0)>=80},
- {n:'Buy beans from 3 countries 🌍',r:200,ok:()=>S.orig.length>=3}
+ {n:'Buy beans from 3 countries 🌍',r:200,ok:()=>S.orig.length>=3},
+ {n:'Answer 5 science questions 🧠',r:80,ok:()=>(S.qok||0)>=5},
+ {n:'Answer 20 science questions 🧠',r:300,ok:()=>(S.qok||0)>=20}
 ];
+const QC=[
+ ['Hotter water makes coffee…',['Stronger: more dissolves','Weaker','Colder'],0,'Hot water particles move faster, so more coffee dissolves (extracts).'],
+ ['Fine coffee powder dissolves faster. Why?',['It has more surface area','It is heavier','It is darker'],0,'Small pieces have more surface touching the water, so they dissolve faster.'],
+ ['In a filter, what do we call the liquid that goes through?',['Residue','Filtrate','Solute'],1,'The filtrate goes through. The residue (coffee grounds) stays in the filter.'],
+ ['The coffee grounds left in the paper filter are the…',['Filtrate','Residue','Solvent'],1,'The residue is what stays on the filter.'],
+ ['Coffee is too BITTER. What can you change?',['Cooler water or less time','Hotter water','More time'],0,'Too much dissolved. Cooler water or a shorter time means less dissolves.'],
+ ['Coffee is too SOUR. What can you change?',['Hotter water or more time','Less time','Colder water'],0,'Not enough dissolved. Hotter water or more time dissolves more.'],
+ ['Which filter lets oils and tiny bits through?',['Paper (small holes)','Metal (big holes)','No difference'],1,'Metal filters have bigger holes. Oils and tiny bits pass, so the coffee is cloudy.'],
+ ['Cold brew takes hours. Why?',['Cold water dissolves coffee slowly','Cold water is heavy','Ice is bitter'],0,'Particles in cold water move slowly, so dissolving takes much longer.'],
+ ['In sweet coffee, sugar is the solute. What is the solvent?',['Sugar','Water','The cup'],1,'The solvent (water) dissolves the solute (sugar). Together they make a solution.'],
+ ['Tea colour spreads through still water. This is…',['Diffusion','Evaporation','Melting'],0,'Diffusion: particles spread from where there are many to where there are few.'],
+ ['A FAIR test: you test water temperature. What do you keep the same?',['Everything else','Only the cup','Nothing'],0,'Change ONE thing (temperature). Keep everything else the same.'],
+ ['Strong coffee has more coffee dissolved in it. It has a higher…',['Concentration','Temperature','Volume'],0,'Concentration = how much solute is in the solution.'],
+ ['Sugar dissolves faster in hot milk than cold milk. Why?',['Particles move faster','Hot milk is sweeter','Sugar melts'],0,'Hotter particles move faster and bump into the sugar more.'],
+ ['You leave a coffee out. The water slowly disappears. This is…',['Evaporation','Condensation','Filtering'],0,'Water evaporates into the air as water vapour.'],
+ ['Steam hits a cold window and makes drops. This is…',['Condensation','Evaporation','Dissolving'],0,'Water vapour cools down and turns back into liquid water.'],
+ ['Why can a filter NOT take the sugar out of sweet coffee?',['Sugar is dissolved','Sugar is too big','Filters love sugar'],0,'Dissolved sugar particles are tiny. They pass through the filter with the water.']
+];
+function qCafe(){if(S.qd===S.day)return S.qlast?`<div class="card rivalbar" style="background:${S.qlast.ok?'#c9f7d6':'#ffe0e0'}"><span style="font-size:30px">🧠</span><div><b>${S.qlast.ok?'Correct! 🔥 More customers today!':'Not quite.'}</b><div class="small">${S.qlast.e} New question tomorrow.</div></div></div>`:'';
+ const Q=QC[(S.day*5+2)%QC.length];return `<div class="card rivalbar" style="background:#e0f2ff;flex-wrap:wrap"><span style="font-size:30px">🧠</span><div style="flex:1;min-width:240px"><b>Science question of the day</b> <span class="small">· right answer = 🔥 more customers today</span><div style="margin:4px 0">${Q[0]}</div><div class="row" style="flex-wrap:wrap">${[0,1,2].map(j=>(j+S.day)%3).map(i=>`<button class="btn" data-qa="${i}">${Q[1][i]}</button>`).join('')}</div></div></div>`}
 const TIPS={
  'Too bitter!':'😣 Too much dissolved. Use cooler water 🌡️⬇️ (90–96°C) or less time ⏱️⬇️.',
  'Too sour!':'😖 Not enough dissolved. Use hotter water 🌡️⬆️ or more time ⏱️⬆️.',
@@ -875,7 +897,7 @@ function drinkCard(r,onMenu){const A=an(r);return `<div class="card tile" style=
 V.menu=()=>{const book=S.recipes.filter(r=>!S.menu.includes(r.id));let cards='';
  for(let i=0;i<6;i++){const r=rec(S.menu[i]);if(r)cards+=drinkCard(r,true);else if(i<S.slots)cards+=`<div class="card tile empty"><div><div class="big">➕</div><h3>Empty</h3><p class="small">Make a new coffee.</p><button class="btn" data-go="lab">🧪 Make</button></div></div>`;else if(i===S.slots)cards+=`<div class="card tile empty" style="opacity:.55"><div><div class="big">🔒</div><h3>Locked</h3><p class="small">Buy a bigger menu in 🛠️ Tools.</p></div></div>`}
  return `<div class="vh"><h2>📋 Menu</h2><p>💲⬇️ cheap = more customers &nbsp;·&nbsp; 💲⬆️ expensive = more money per cup</p></div>
- ${S.dis?`<div class="card rivalbar" style="background:#ffe0e0"><span style="font-size:30px">${DIS[S.dis].i}</span><div style="flex:1"><b>${DIS[S.dis].n}!</b><div class="small">${DIS[S.dis].d}</div></div>${S.dis==='power'?`<button class="btn" data-gen="1">🔋 Rent a generator · ${$m(genCost())}</button>`:''}</div>`:''}${EVENTS[S.e]?`<div class="card rivalbar"><span style="font-size:30px">${EVENTS[S.e].i}</span><div><b>Today: ${EVENTS[S.e].n}!</b><div class="small">${EVENTS[S.e].d}</div></div></div>`:''}${orderCard()}${rivalBar()}
+ ${S.dis?`<div class="card rivalbar" style="background:#ffe0e0"><span style="font-size:30px">${DIS[S.dis].i}</span><div style="flex:1"><b>${DIS[S.dis].n}!</b><div class="small">${DIS[S.dis].d}</div></div>${S.dis==='power'?`<button class="btn" data-gen="1">🔋 Rent a generator · ${$m(genCost())}</button>`:''}</div>`:''}${EVENTS[S.e]?`<div class="card rivalbar"><span style="font-size:30px">${EVENTS[S.e].i}</span><div><b>Today: ${EVENTS[S.e].n}!</b><div class="small">${EVENTS[S.e].d}</div></div></div>`:''}${qCafe()}${orderCard()}${rivalBar()}
  <div class="grid">${cards}</div>
  ${book.length?`<div class="book"><h3>📗 Saved coffees</h3>${book.map(r=>{const A=an(r);return `<div class="bookrow"><span style="font-size:24px">${r.icon}</span><b>${esc(r.name)}</b><span class="badge">Score ${A.q}</span><span style="margin-left:auto" class="row"><button class="btn" data-add="${r.id}">➕ Add to menu</button><button class="btn" data-ed="${r.id}">✏️</button><button class="btn" data-del="${r.id}" aria-label="Delete">🗑️</button></span></div>`}).join('')}</div>`:''}`};
 
@@ -1002,6 +1024,7 @@ $('#main').addEventListener('click',e=>{
  if(d.loc){const L=LOCS[d.loc];if(S.money<L.cost)return toast('💸 Not enough money!');S.money-=L.cost;S.locs.push(d.loc);toast(`${L.i} ${L.n} is open!`);confetti();save();checkGoals();show('exp')}
  if(b.id==='wipe')startModal(true);
  if(d.dec){const [k,s]=d.dec.split('.'),ix=SLOTS.findIndex(x=>x[0]===s),own=k==='basic'||S.dec.own[d.dec];if(!own){const p=dPrice(k,ix);if(S.money<p)return toast('💸 Not enough money!');S.money-=p;S.dec.own[d.dec]=1;toast('🎨 New decor: '+dItem(k,s).i+' '+dItem(k,s).n)}S.dec.eq[s]=k;if(s==='plant'&&!own)S.dec.water=100;save();renderTop();checkGoals();show('dec');if(fullSet()===k&&!own)confetti()}
+ if(d.qa!=null){if(S.qd===S.day)return;const Q=QC[(S.day*5+2)%QC.length],ok=+d.qa===Q[2];S.qd=S.day;S.qlast={ok,e:Q[3]};if(ok){S.qok=(S.qok||0)+1;S.buzz=1;confetti()}save();checkGoals();renderTop();show('menu');return}
  if(d.gen){if(S.dis!=='power')return;const c=genCost();if(S.money<c)return toast('💸 Not enough money!');S.money-=c;S.dis=null;toast('🔋 Generator on! You have hot water today.');save();renderTop();show('menu')}
  if(d.water){if(S.money<1)return toast('💸 Not enough money!');S.money-=1;S.dec.water=100;save();renderTop();show('dec');toast('💧 Ahh! Your plant is happy.')}
  if(d.seas){const k=d.seas,key='s.'+k;if(!S.dec.own[key]){const c=SEAS[k].c;if(S.money<c)return toast('💸 Not enough money!');S.money-=c;S.dec.own[key]=1}S.dec.season=S.dec.season===k?'':k;save();renderTop();show('dec')}
