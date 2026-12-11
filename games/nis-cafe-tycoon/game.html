@@ -1235,27 +1235,69 @@ renderTop();show('lab');startModal(false);
 }
 </script>
 <style id="zoffee-theme">
-/* ===== Zoffee sticker-book theme shared by the café-sim family of games ===== */
-body{background:#FFE07A radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 3.5px) 0 0/30px 30px}
+/* ===== Zoffee game theme v2: one colourful world per game (tuned for MacBook Air 1440×~800) =====
+   Each game file sets --g1 (main), --g1d (dark), --g2 (accent), --g3 (light tint) and --scene (backdrop). */
+:root{--g1:#FF8A3D;--g1d:#C85A12;--g2:#FFD23F;--g3:#FFF1D6;--gtx:#fff;
+  --scene:radial-gradient(circle at 10% 15%,rgba(255,255,255,.5) 0 60px,transparent 61px),linear-gradient(135deg,#FFD9A8,#FFB3C7)}
+body{background:var(--scene)!important;background-attachment:fixed!important}
 body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50;background:linear-gradient(90deg,#F07A2E 0 16.6%,#33B5AE 16.6% 33.3%,#FFCC33 33.3% 50%,#1F5EFF 50% 66.6%,#C8246F 66.6% 83.3%,#B6E04C 83.3% 100%)}
 #app{padding-top:14px}
-.card{box-shadow:0 5px 0 var(--ink)}
-#top{background:#FFFBF3}
-.logo .cupmark{box-shadow:0 3px 0 var(--ink)}
-.logo h1{font-weight:700;letter-spacing:.2px}
-.stat{box-shadow:0 3px 0 var(--ink)}
-#open{border-radius:16px;box-shadow:0 5px 0 var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.2)}
-#help{border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);background:#FFF3A6}
-#nav button{transition:transform .12s}
-#nav button:hover{transform:translateX(3px)}
-#nav button.on{transform:translateX(8px);outline:none;box-shadow:0 5px 0 var(--ink),-6px 0 0 #fff inset}
-#main{background:#FFFBF3 radial-gradient(circle,#F3E4CC 1.5px,transparent 2px) 0 0/22px 22px}
 
-.ov{background:rgba(42,23,13,.58)!important;backdrop-filter:blur(2px)}
-.modal{box-shadow:0 10px 0 var(--ink)!important;border-radius:24px!important}
-.modal h2{font-weight:700}
-.btn:hover:not([disabled]){transform:translateY(-1px)}
-#toast{box-shadow:0 5px 0 rgba(0,0,0,.25)}
+/* top bar: bold gradient banner */
+#top{background:linear-gradient(115deg,var(--g1) 0%,var(--g1) 38%,var(--g2) 140%)!important;border-radius:22px!important;box-shadow:0 6px 0 var(--ink)!important;position:relative;overflow:hidden}
+#top:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% -30%,rgba(255,255,255,.35) 0 90px,transparent 91px),radial-gradient(circle at 72% 140%,rgba(255,255,255,.18) 0 70px,transparent 71px);pointer-events:none}
+#top>*{position:relative;z-index:1}
+.logo h1{color:var(--gtx);text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink),2px 2px 0 var(--ink);font-weight:700;letter-spacing:.3px}
+.logo small{color:var(--gtx);opacity:.95!important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.logo .mk,.logo .cupmark{background:#fff!important;box-shadow:0 3px 0 var(--ink);transform:rotate(-6deg)}
+.stat{background:#fff!important;box-shadow:0 3px 0 var(--ink)}
+#top .btn:not(.stat),#endm,#open{box-shadow:0 5px 0 var(--ink)!important;border-radius:16px!important;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+
+/* help bar: speech bubble */
+#help{background:#fff!important;border:3px solid var(--ink)!important;border-radius:18px!important;box-shadow:0 4px 0 var(--ink)!important;border-left:12px solid var(--g1)!important;position:relative}
+#help .hi{background:var(--g3);border:2.5px solid var(--ink);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:24px;flex:none}
+
+/* side tabs */
+#nav button{background:#fff!important;transition:transform .12s,background .15s}
+#nav button span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--g3);border:2.5px solid var(--ink)}
+#nav button:hover{transform:translateX(3px) rotate(-1deg)}
+#nav button.on{background:var(--g1)!important;color:var(--gtx);text-shadow:0 1px 0 rgba(0,0,0,.3);transform:translateX(8px);outline:none!important;box-shadow:0 5px 0 var(--ink),inset 0 -5px 0 rgba(0,0,0,.15)!important}
+#nav button.on span{background:#fff;transform:scale(1.08)}
+
+/* main board: frosted panel over the scene */
+#main{background:rgba(255,252,246,.88)!important;backdrop-filter:blur(6px);border-radius:22px!important}
+#main .card{box-shadow:0 5px 0 var(--ink)}
+#main .card h3:first-child,#main .card>h3,#main .card .ph{color:var(--g1d)}
+.vh h2{color:var(--g1d);text-shadow:0 2px 0 #fff}
+
+/* buttons */
+.btn{transition:transform .1s,filter .1s}
+.btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.04)}
+.btn:active:not([disabled]){transform:translateY(3px)}
+#go,#run,#brew,.big-go{background:var(--g1)!important;color:var(--gtx)!important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.badge{background:var(--g2)}
+
+/* welcome / modal */
+.ov{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.15),transparent 60%),rgba(42,23,13,.55)!important;backdrop-filter:blur(4px)}
+.modal{box-shadow:0 10px 0 var(--ink)!important;border-radius:28px!important;border-width:4px!important;padding-top:0!important;overflow:auto}
+.modal>h2:first-child{margin:0 -18px 12px!important;padding:26px 22px 22px!important;background:linear-gradient(115deg,var(--g1),var(--g2))!important;color:var(--gtx);font-size:34px!important;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink);border-bottom:4px solid var(--ink);position:relative}
+.modal>h2:first-child:after{content:"";position:absolute;right:20px;top:14px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:-60px 30px 0 -20px rgba(255,255,255,.2)}
+.stp>div{border:3px solid var(--ink)!important;border-radius:18px!important;box-shadow:0 4px 0 var(--ink);transition:transform .15s;font-size:15px!important;padding-top:12px!important;padding-bottom:12px!important}
+.stp>div:nth-child(odd){transform:rotate(-1.5deg)}.stp>div:nth-child(even){transform:rotate(1.5deg)}
+.stp>div:hover{transform:translateY(-3px) rotate(0)}
+.stp>div span{font-size:40px!important;display:block;filter:drop-shadow(0 3px 0 rgba(59,31,20,.25))}
+.modal input{border-width:3px!important;font-size:18px!important;padding:10px 14px!important;border-radius:14px!important}
+.modal .btn{font-size:20px!important;padding:12px 22px!important;border-radius:16px!important}
+#toast{box-shadow:0 5px 0 rgba(0,0,0,.25);border-radius:999px!important}
+
+/* MacBook Air: use the width, keep everything inside one screen */
+@media (min-width:1300px) and (max-height:900px){
+  #help{font-size:19px!important;min-height:0}
+  #nav button{max-height:104px}
+}
+/* v2 palette: café wallpaper */
+:root{--g1:#FF4F8B;--g1d:#C21E5C;--g2:#FFB03B;--g3:#FFE0EC;
+--scene:radial-gradient(circle at 25% 30%,rgba(255,255,255,.55) 0 5px,transparent 6px) 0 0/48px 48px,radial-gradient(circle at 75% 75%,rgba(255,255,255,.4) 0 4px,transparent 5px) 0 0/48px 48px,repeating-linear-gradient(90deg,#FFB6CF 0 36px,#FFC9DB 36px 72px)}
 /* ===== NIS Café Tycoon: street scene ===== */
 /* ---- shop street scene ---- */
 .scene{background-blend-mode:normal}
