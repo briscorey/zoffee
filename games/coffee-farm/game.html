@@ -400,22 +400,33 @@ function mWin(){const m=S.mill;return `<div class="stage"><div class="card"><div
   <div class="gl"><span>🍃 Gentle</span><span>💨 Super strong</span></div>
   <button class="btn" id="blow" style="margin-top:10px;width:100%;background:var(--blue);color:#fff;font:700 22px Fredoka">🌬️ BLOW!</button></div>
   <div class="card sci"><h3>🌬️ Winnowing</h3><p>First the huller cracks off the dry skin (<b>chaff</b> 🍂).</p><p>🍂 Chaff is <b>light</b>. A little wind blows it far away.</p><p>🫘 Beans are <b>heavy</b>. They fall close.</p><p class="small">Too much wind blows away your beans too! You get ONE try.</p></div></div>`}
-function mSieve(){const m=S.mill;return `<div class="stage"><div class="card"><div class="sieve" id="sv"><div class="mesh" id="mesh"></div></div>
+const BUY={fancy:{i:'💎',n:'Fancy café',d:'Pays a LOT for big AA beans. Pays little for the rest.',top:{s:1,m:1.3,l:2.4},low:.4},
+ shop:{i:'🏪',n:'Coffee shop',d:'Likes even, medium-to-big beans. Pays more for tasty coffee.',top:{s:1,m:1.35,l:1.8},low:.45},
+ bulk:{i:'🚚',n:'Supermarket',d:'Buys a BIG load of any size. Pays the same for all coffee that scores 70+.',top:{s:1.2,m:1.2,l:1.25},low:.7}};
+function sieveSetup(m){if(m.sz&&m.buyer)return;const N=Math.max(1,m.good+m.badLeft),hr=m.good?m.hi/m.good:0,br=m.badLeft/N;
+ let l=.22+.33*hr+rnd(-.06,.06),sm=.2+.3*br-.1*hr+rnd(-.05,.05);l=clamp(l,.08,.7);sm=clamp(sm,.05,.5);
+ m.sz={l:+l.toFixed(2),s:+sm.toFixed(2),m:+(1-l-sm).toFixed(2)};m.buyer=pick(['fancy','shop','bulk']);save()}
+const topShare=(m,h)=>h==='s'?1:h==='m'?m.sz.l+m.sz.m:m.sz.l;
+function mSieve(){const m=S.mill;sieveSetup(m);const B=BUY[m.buyer],pc=v=>Math.round(v*100)+'%';return `<div class="stage"><div class="card">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="badge" style="font-size:15px;background:#fff1b8">🫘 Your beans: 🟤 big ${pc(m.sz.l)} · medium ${pc(m.sz.m)} · small ${pc(m.sz.s)}</span><span class="badge" style="font-size:15px;background:#e9dcff">${B.i} Buyer: <b>${B.n}</b></span></div>
+  <p class="small" style="margin:0 0 8px">${B.i} ${B.d}</p>
+  <div class="sieve" id="sv"><div class="mesh" id="mesh"></div></div>
   <p class="f" style="font-size:17px;margin:8px 0 4px">Choose the hole size:</p><div class="seg" id="holes"><button data-h="s">🔹 Small holes</button><button data-h="m">🔷 Medium holes</button><button data-h="l">🟦 Large holes</button></div>
   <button class="btn" id="shake" style="margin-top:10px;width:100%;background:var(--org);color:#fff;font:700 20px Fredoka" disabled>🫨 Shake the sieve</button></div>
-  <div class="card sci"><h3>🕳️ Sieving</h3><p>Beans <b>bigger</b> than the holes stay ON TOP (residue).</p><p>Beans <b>smaller</b> than the holes FALL THROUGH.</p><p>💎 Big beans (grade <b>AA</b>) sell for more money. Sort them out!</p></div></div>`}
-function cup(){const m=S.mill,beans=m.good+m.badLeft,dr=beans?m.badLeft/beans:0;let sc=86-dr*70-(m.chaffLeft||0)*18+(m.good?m.hi/m.good*6:0),notes=[];
+  <div class="card sci"><h3>🕳️ Sieving</h3><p>Beans <b>bigger</b> than the holes stay ON TOP (residue).</p><p>Beans <b>smaller</b> than the holes FALL THROUGH.</p><p>💎 <b>Large holes:</b> only big AA beans stay. Top price, but the rest sell cheap. Removes most bad beans.</p><p>🔷 <b>Medium holes:</b> big + medium stay. Good price. Removes most bad beans.</p><p>🔹 <b>Small holes:</b> almost everything stays. Lots of beans, but sour bad beans stay in.</p><p class="small">🤔 Look at your beans and your buyer. Mountain ⛰️ beans grow bigger!</p></div></div>`}
+function cup(){const m=S.mill,bl=Math.round(m.badLeft*(m.sieve==='l'?.1:m.sieve==='m'?.25:1)),beans=m.good+bl,dr=beans?bl/beans:0;let sc=86-dr*70-(m.chaffLeft||0)*18+(m.good?m.hi/m.good*6:0),notes=[];
  const d=m.moist;let dp=0;if(d>13){dp=16;notes.push(['bad',`🍄 Beans too wet (${d}%): mould!`])}else if(d<8){dp=8;notes.push(['bad',`😬 Beans too dry (${d}%): they broke.`])}else if(d<10){dp=3;notes.push(['bad',`Beans a little dry (${d}%).`])}else notes.push(['good',`🎯 Perfect drying: ${d}% moisture.`]);sc-=dp;
- notes.unshift(dr<.02?['good','🌊 Almost no bad cherries left. Great floating!']:['bad',`🌊 ${m.badLeft} bad beans left in (${Math.round(dr*100)}%). They taste sour.`]);
+ notes.unshift(dr<.02?['good','🌊 Almost no bad cherries left. Great floating!']:['bad',`🌊 ${bl} bad beans left in (${Math.round(dr*100)}%). They taste sour.`]);
+ if(m.badLeft&&m.sieve!=='s')notes.push(['good',`🕳️ The sieve took out ${m.badLeft-bl} small, broken bad beans.`]);
  notes.push((m.chaffLeft||0)<.1?['good','🌬️ Chaff removed. Clean beans!']:['bad',`🌬️ ${Math.round(m.chaffLeft*100)}% chaff left. Use more wind.`]);
  if(m.lost)notes.push(['bad',`💨 ${m.lost} beans blew away. Too much wind!`]);
  if(m.hi)notes.push(['good','⛰️ Mountain beans add flavour!']);
  return{sc:Math.round(clamp(sc,40,95)),notes}}
 function mSell(){const m=S.mill,{sc,notes}=cup(),beans=Math.max(0,m.good+m.badLeft-m.lost),lab=sc>=85?['🏆','Excellent specialty coffee!','#14b8a6']:sc>=80?['⭐','Specialty coffee!','#14b8a6']:sc>=70?['🙂','Good everyday coffee','#ffd23f']:['😕','Low-grade coffee','#ff4f8b'];
- const per=S.mkt*(sc>=85?2.4:sc>=80?1.8:sc>=70?1.2:.7),grade=m.sieve==='l'?1.25:m.sieve==='m'?1.1:1,inc=+(beans*per*grade).toFixed(2);m.inc=inc;m.sc=sc;
+ const per=S.mkt*((m.buyer==='bulk')?(sc>=70?1.8:.7):(sc>=85?2.4:sc>=80?1.8:sc>=70?1.2:.7)),B=BUY[m.buyer||'shop'],ts=m.sz?topShare(m,m.sieve||'s'):1,top=Math.round(beans*ts),low=beans-top,tm=B.top[m.sieve||'s'],inc=+(per*(top*tm+low*B.low)).toFixed(2);m.inc=inc;m.sc=sc;
  return `<div class="stage"><div class="card" style="text-align:center"><h3 style="font-size:22px">☕ Cupping (taste test)</h3><div class="ring" style="background:conic-gradient(${lab[2]} ${sc*3.6}deg,#eee 0)"><div>${sc}</div></div><h3 style="font-size:24px">${lab[0]} ${lab[1]}</h3>
   <div style="text-align:left;margin-top:8px">${notes.map(([k,t])=>`<div class="fb ${k}">${t}</div>`).join('')}</div></div>
-  <div class="card"><h3>💰 Sell your beans</h3><div class="rk" style="grid-template-columns:1fr 1fr"><div style="background:#fff1b8">🫘 Beans<b>${beans}</b></div><div style="background:#d6e6ff">📈 Market<b>×${S.mkt}</b></div><div style="background:#e9dcff">💎 Sorting<b>×${grade}</b></div><div style="background:#c9f7d6">💰 You get<b>${$m(inc)}</b></div></div>
+  <div class="card"><h3>💰 Sell your beans</h3><div class="rk" style="grid-template-columns:1fr 1fr"><div style="background:#fff1b8">🫘 Beans<b>${beans}</b></div><div style="background:#d6e6ff">📈 Market<b>×${S.mkt}</b></div><div style="background:#e9dcff">${B.i} On top: ${top}<b>×${tm}</b></div><div style="background:#ffe0ea">⬇️ Fell through: ${low}<b>×${B.low}</b></div><div style="background:#c9f7d6;grid-column:1/-1">💰 You get<b>${$m(inc)}</b></div></div>
   <button class="btn" id="sell" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">💰 SELL</button><p class="small" style="margin-top:6px">80+ = Specialty coffee. Specialty sells for much more!</p></div></div>`}
 function finishFloat(){const m=S.mill;const left=$$('#tank .cb.fl:not(.gone)').length,shown=$$('#tank .cb.fl').length;m.badLeft=shown?Math.round(m.bad*left/shown):0;if(!left&&m.bad)S.perfectFloat++;m.step=1;save();checkGoals();show('mill')}
 I.mill=()=>{const m=S.mill,M=$('#main');
@@ -445,12 +456,12 @@ I.mill=()=>{const m=S.mill,M=$('#main');
    const beans=m.good+m.badLeft;m.chaffLeft=+(1-chaffGone).toFixed(2);m.lost=Math.round(beans*lostF);
    setTimeout(()=>{toast(p<3?'🍂 Too gentle! The chaff stayed.':p>=8?'💨 Too strong! Beans blew away too.':'🎯 Great! The light chaff flew away.');if(S.mill===m){m.step=4;save()}show(tab)},2600)};return}
  if(m.step===4){let h=null,shook=0;const mesh=$('#mesh'),sv=$('#sv');
-  const beans=[];for(let i=0;i<28;i++){const sz=i<9?'l':i<23?'m':'s';const e=document.createElement('span');e.className='bn';e.textContent='🫘';e.dataset.s=sz;e.style.setProperty('--s',{l:'28px',m:'20px',s:'14px'}[sz]);e.style.left=rnd(10,86)+'%';e.style.top=rnd(8,30)+'%';sv.appendChild(e);beans.push(e)}
+  const nl=Math.round(28*m.sz.l),nm=Math.round(28*m.sz.m),beans=[];for(let i=0;i<28;i++){const sz=i<nl?'l':i<nl+nm?'m':'s';const e=document.createElement('span');e.className='bn';e.textContent='🫘';e.dataset.s=sz;e.style.setProperty('--s',{l:'28px',m:'20px',s:'14px'}[sz]);e.style.left=rnd(10,86)+'%';e.style.top=rnd(8,30)+'%';sv.appendChild(e);beans.push(e)}
   $('#holes').onclick=e=>{const b=e.target.closest('button');if(!b||h&&$('#shake').disabled&&shook)return;h=b.dataset.h;$$('#holes button').forEach(x=>x.classList.toggle('on',x===b));mesh.style.setProperty('--h',{s:'6px',m:'11px',l:'16px'}[h]);$('#shake').disabled=false};
   $('#shake').onclick=()=>{if(shook)return;shook=1;$('#shake').disabled=true;const thr={s:['s'],m:['s','m'],l:['s','m']}[h];let top=0;
    beans.forEach((e,i)=>{const through=thr.includes(e.dataset.s)&&!(h==='l'&&e.dataset.s==='m'&&false);setTimeout(()=>{e.style.top=through?rnd(70,88)+'%':rnd(22,34)+'%'},i*30);if(!through)top++});
    m.sieve=h==='s'?'s':h==='m'?'m':'l';
-   setTimeout(()=>{toast(h==='l'?'💎 Only the BIG AA beans stayed on top! Top price.':h==='m'?'🔷 Big and medium beans stayed on top. Better price.':'🔹 Almost all beans stayed on top. No sorting.');if(S.mill===m){m.step=5;save()}show(tab)},2200)};return}
+   setTimeout(()=>{toast(h==='l'?`💎 Only the BIG AA beans stayed on top (${top} of 28). Small and bad beans fell through.`:h==='m'?`🔷 Big and medium beans stayed on top (${top} of 28). Many bad beans fell through.`:'🔹 Almost all beans stayed on top. The bad beans stayed in too.');if(S.mill===m){m.step=5;save()}show(tab)},2200)};return}
  if(m.step===5){$('#sell').onclick=()=>{S.money+=m.inc;S.earned+=m.inc;S.batches++;S.best=Math.max(S.best,m.sc);if(m.sc>=80)confetti();toast(`💰 Sold for ${$m(m.inc)}!`);S.mill=null;save();checkGoals();show('mill')};}
 };
 
