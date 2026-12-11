@@ -457,6 +457,8 @@
       ["decaf", "😴", "Decaf expert", "#6B3A1E", "distill.html#decaf", S("zoffee-decaf-done") === "1", 10, "Follow the decaf story to the end"],
       ["methods", "🛠️", "Method master", "#1F5EFF", "distill.html#match", S("zoffee-methods-done") === "1", 20, "Choose the right method for all 6 mixtures"]
     ];
+    var allG = G.length && G.every(function (g) { return S("zoffee-visited-game-" + g[0]) === "1"; });
+    labs.push(["explorer", "🏅", "Game explorer", "#8BD346", "games.html", allG, 20, "Play all 7 games"]);
     labs.forEach(function (l) { out.push({ id: "lab-" + l[0], group: "Labs & challenges", icon: l[1], label: l[2], color: l[3], href: l[4], got: l[5], pts: l[5] ? l[6] : 0, how: l[7] }); });
     var wk = isoWeek(new Date()), wDone = S("zoffee-weekly-" + wk);
     if (window.ZHAS_CHALLENGE) out.push({ id: "weekly", group: "Labs & challenges", icon: "🏆", label: "This week's challenge", color: "#F07A2E", href: "challenge.html", got: !!wDone, pts: wDone ? 25 : 0, how: "Complete this week's challenge" });
