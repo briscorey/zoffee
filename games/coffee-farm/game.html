@@ -274,16 +274,17 @@ function act(i){
   p.g=50;p.ripe=0}
  else if(tool==='drain'){if(p.drain)return toast('🕳️ This plot already has a drain.');if(S.upg.ditch)return toast('🌊 Your drainage ditches already protect every plot.');if(!needE())return;S.energy--;p.drain=true;if(p.p)p.w=Math.min(p.w,70);toast('🕳️ Drain dug! Extra rain will flow away. Roots can breathe.')}
  else if(tool==='shade'){if(p.shade)return toast('🌳 This plot already has shade.');if(!needM(8))return;S.money-=8;p.shade=true;toast('🌳 Shade tree planted! Less sun, less water loss, and it protects from storms ⛈️.')}
- else if(tool==='clear'){if(!p.p&&!p.dead)return;if(!needE())return;S.energy--;Object.assign(p,{p:false,dead:0,g:0,bug:false,ripe:0})}
+ else if(tool==='clear'){if(!p.p&&!p.dead)return;if(p.p&&act.clr!==i){act.clr=i;show('farm');return toast('🪓 This plant is alive! Click it again to cut it down.')}act.clr=-1;if(!needE())return;S.energy--;Object.assign(p,{p:false,dead:0,g:0,bug:false,ripe:0})}
  save();checkGoals();show('farm');
 }
 function stripPick(){
  if(S.energy<2)return toast('😴 You need 2 ⚡ energy.');let r=0,u=0;
- S.plots.forEach(p=>{const k=stage(p).k;const n=Math.round((8+p.h/10)*(p.f==='high'?.9:1));if(k==='ripe'){r+=n;if(p.f==='high')S.cher.hi+=n}else if(k==='over'){S.cher.over+=n}else if(k==='green'){u+=Math.round(n*.7)}else return;p.g=50;p.ripe=0});
- if(!r&&!u)return toast('⏳ No cherries to pick.');S.energy-=2;S.cher.ripe+=r;S.cher.unripe+=u;S.picked+=r;toast(`🧺 Strip-picked: ${r} ripe 🍒 + ${u} unripe 🟢`);save();checkGoals();show('farm');
+ if(!S.plots.some(p=>['ripe','over','green'].includes(stage(p).k)))return toast('⏳ No cherries to pick.');let o=0;
+ S.plots.forEach(p=>{const k=stage(p).k;const n=Math.round((8+p.h/10)*(p.f==='high'?.9:1));if(k==='ripe'){r+=n;if(p.f==='high')S.cher.hi+=n}else if(k==='over'){o+=n}else if(k==='green'){u+=Math.round(n*.7)}else return;p.g=50;p.ripe=0});
+ S.energy-=2;S.cher.ripe+=r;S.cher.unripe+=u;S.cher.over+=o;S.picked+=r;toast(`🧺 Strip-picked: ${r} ripe 🍒 + ${u} unripe 🟢${o?` + ${o} over-ripe 🟤`:''}`);save();checkGoals();show('farm');
 }
 function nextMonth(){
- if(S.mill&&S.mill.step===2&&!S.mill.bagged){}
+ if($('#ovl .ov'))return;
  const W=WX[S.wx],ev={died:0,bug:0,fell:0,flowers:0,soggy:0,weak:0};
  if(S.upg.barrel&&W.rain)S.barrel=Math.min(10,(S.barrel||0)+(W.storm?5:3));
  S.plots.forEach(p=>{const e=grow(p,W);if(e)ev[e]=(ev[e]||0)+1});
@@ -291,8 +292,9 @@ function nextMonth(){
  S.month++;S.wx=S.next;S.next=wxPick((S.month+1)%12);S.energy=maxE();S.mkt=+clamp(S.mkt*rnd(.88,1.12),.7,1.4).toFixed(2);
  const lines=[];if(ev.bug)lines.push(`🐛 Pests on ${ev.bug} plant${ev.bug>1?'s':''}!`);if(ev.died)lines.push(`🥀 ${ev.died} plant${ev.died>1?'s':''} died.`);if(ev.fell)lines.push(`🟤 Cherries fell on ${ev.fell} plant${ev.fell>1?'s':''}. Pick on time!`);if(ev.flowers)lines.push('⛈️ The storm knocked off flowers. Shade trees 🌳 protect them.');if(ev.soggy)lines.push(`🌊 ${ev.soggy} plant${ev.soggy>1?'s are':' is'} waterlogged! Dig a drain 🕳️.`);if(ev.weak)lines.push(`❤️ ${ev.weak} plant${ev.weak>1?'s are':' is'} getting weak! Help them now.`);
  if(rainy((S.month+1)%12)&&!rainy(S.month%12))lines.unshift('🌧️ Rainy season starts next month! Dig drains 🕳️ and plant shade trees 🌳.');
- if(wage)lines.push(`👩‍🌾 Wages: -${$m(wage)}`);
+ if(wage)lines.push(S.money<0?`👩‍🌾 Wages: you could only pay ${$m(Math.max(0,S.money+wage))}. Sell coffee to earn more!`:`👩‍🌾 Wages: -${$m(wage)}`);
  if(S.money<0){S.money=0}
+ if(S.money<5&&!S.mill&&!S.plots.some(p=>p.p)&&S.cher.ripe+S.cher.unripe+S.cher.over<10){S.money+=10;lines.push('🤝 The farmers’ co-op gives you $10 to plant new seedlings. Try again! 🌱')}
  save();checkGoals();show(tab);
  $('#endm').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:400});
  toast(`📅 ${MON[S.month%12]} · ${WX[S.wx].i} ${WX[S.wx].n}`);lines.forEach(l=>setTimeout(()=>toast(l),100));
@@ -386,11 +388,11 @@ function mPulp(){const m=S.mill;return `<div class="stage"><div class="card" sty
 function dryW(){const r=Math.random(),rn=rainy(S.month%12);return rn?(r<.28?'rain':r<.62?'mild':'sun'):(r<.1?'rain':r<.45?'mild':'sun')}
 function mDry(){const m=S.mill;if(!m.dryTomorrow)m.dryTomorrow=dryW();const f=m.dryTomorrow,show=Math.random()<.8?f:dryW();m.fc=m.fc||show;
  const L=clamp((m.moist-5)/55*100,0,100);
- return `<div class="stage"><div class="card"><div class="bed" id="bed">${'🫘'.repeat(Math.min(60,m.good+m.bad))}${m.cover&&!S.upg.solar?'<div class="tent">🏕️ Covered</div>':''}</div>
+ return `<div class="stage"><div class="card"><div class="bed" id="bed">${'🫘'.repeat(Math.min(60,m.good+m.bad))}${m.cover?'<div class="tent">🏕️ Covered</div>':''}</div>
   <div class="mrow" style="grid-template-columns:120px 1fr 60px;margin-top:8px"><span class="f" style="font-size:17px">💧 Moisture</span><div></div><b class="f" style="font-size:22px">${m.moist}%</b></div>
   <div class="gauge"><div class="mk" style="left:${L}%"></div></div><div class="gl"><span>😬 Too dry</span><span>🎯 10–12%</span><span>🍄 Wet = mould</span></div>
   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><span class="badge" style="font-size:16px;background:#e7f6ff">📅 Day ${m.day} · Tomorrow: ${WX[m.fc].i} ${WX[m.fc].n}</span>
-  ${S.upg.solar?'<span class="badge" style="background:#c9f7d6">🏠 Solar dryer</span>':`<button class="btn" id="cover" style="background:${m.cover?'#cfe8ff':'#fff'}">${m.cover?'🏕️ Uncover':'🏕️ Cover beans'}</button>`}
+  ${S.upg.solar?'<span class="badge" style="background:#c9f7d6">🏠 Solar dryer</span>':''}<button class="btn" id="cover" style="background:${m.cover?'#cfe8ff':'#fff'}">${m.cover?'🏕️ Uncover':'🏕️ Cover beans'}</button>
   <button class="btn" id="dday" style="background:var(--org);color:#fff">☀️ Next day ▶</button><button class="btn" id="bag" style="background:var(--tq);color:#fff;margin-left:auto">🧺 Finish drying ✓</button></div></div>
   <div class="card sci"><h3>☀️ Drying = evaporation</h3><p>The sun heats the water in the beans. The water <b>EVAPORATES</b> into the air 💧→☁️.</p><p>🌧️ Rain makes the beans wet again. <b>Cover them!</b> (But the cover also blocks the sun.)</p><p>🎯 Stop at <b>10–12%</b>. Too wet = mould 🍄. Too dry = beans break.</p></div></div>`}
 function mWin(){const m=S.mill;return `<div class="stage"><div class="card"><div class="lane" id="lane"><span class="fan">🌀</span><div class="zone" style="left:22%;width:30%;background:rgba(139,211,70,.35)">🧺 Beans land here</div><div class="zone" style="left:52%;width:48%;background:rgba(255,159,28,.25)">🍂 Chaff flies here</div></div>
@@ -427,10 +429,10 @@ I.mill=()=>{const m=S.mill,M=$('#main');
   const upd=()=>{const n=$$('#tank .cb.fl:not(.gone)').length;$('#fleft').textContent=n?`🛟 Floaters left: ${n}`:'✅ All floaters skimmed!'};upd();
   if($('#skimall'))$('#skimall').onclick=()=>{$$('#tank .cb.fl').forEach(e=>e.classList.add('gone'));upd()};
   $('#fdone').onclick=finishFloat;return}
- if(m.step===1){$('#crank').onclick=()=>{if(m.crank>=5){S.compost+=1;toast('♻️ +1 compost: free fertiliser for a plant!');m.step=2;save();show('mill');return}m.crank++;const c=$('#crankic');c.style.transform=`rotate(${m.crank*120}deg)`;setTimeout(()=>show('mill'),250)};return}
+ if(m.step===1){$('#crank').onclick=()=>{if(m.crank>=5){S.compost+=1;toast('♻️ +1 compost: free fertiliser for a plant!');m.step=2;save();show('mill');return}m.crank++;save();const c=$('#crankic');c.style.transform=`rotate(${m.crank*120}deg)`;setTimeout(()=>{if(tab==='mill')show('mill')},250)};return}
  if(m.step===2){
   if($('#cover'))$('#cover').onclick=()=>{m.cover=!m.cover;save();show('mill')};
-  $('#dday').onclick=()=>{const w=m.dryTomorrow;let d=0;if(S.upg.solar)d=w==='sun'?-10:w==='mild'?-6:-3;else if(w==='sun')d=m.cover?-3:-10;else if(w==='mild')d=m.cover?-2:-6;else d=m.cover?0:7;
+  $('#dday').onclick=()=>{const w=m.dryTomorrow;let d=0;if(S.upg.solar&&!m.cover)d=w==='sun'?-11:w==='mild'?-7:-3;else if(w==='sun')d=m.cover?-3:-10;else if(w==='mild')d=m.cover?-2:-6;else d=m.cover?0:7;
    m.moist=clamp(m.moist+d,4,60);m.day++;m.dryTomorrow=dryW();m.fc=Math.random()<.8?m.dryTomorrow:dryW();
    toast(`${WX[w].i} ${d<0?'Water evaporated: '+d+'%':d>0?'Rain! Beans got wetter +'+d+'%':'Covered: no change'}`);save();show('mill')};
   $('#bag').onclick=()=>{if(m.moist>=10&&m.moist<=12){S.perfectDry++;confetti()}m.step=3;save();checkGoals();show('mill')};return}
@@ -441,14 +443,14 @@ I.mill=()=>{const m=S.mill,M=$('#main');
     const dist=ch?(p<3?rnd(.1,.3):rnd(.4,.95)):(p>=8&&Math.random()<lostF+.2?rnd(.55,.9):rnd(.2,.45));
     setTimeout(()=>{e.style.left=(80+dist*(W-110))+'px';e.style.top=rnd(150,172)+'px'},40+i*45)}
    const beans=m.good+m.badLeft;m.chaffLeft=+(1-chaffGone).toFixed(2);m.lost=Math.round(beans*lostF);
-   setTimeout(()=>{toast(p<3?'🍂 Too gentle! The chaff stayed.':p>=8?'💨 Too strong! Beans blew away too.':'🎯 Great! The light chaff flew away.');m.step=4;save();show('mill')},2600)};return}
- if(m.step===4){let h=null;const mesh=$('#mesh'),sv=$('#sv');
+   setTimeout(()=>{toast(p<3?'🍂 Too gentle! The chaff stayed.':p>=8?'💨 Too strong! Beans blew away too.':'🎯 Great! The light chaff flew away.');if(S.mill===m){m.step=4;save()}show(tab)},2600)};return}
+ if(m.step===4){let h=null,shook=0;const mesh=$('#mesh'),sv=$('#sv');
   const beans=[];for(let i=0;i<28;i++){const sz=i<9?'l':i<23?'m':'s';const e=document.createElement('span');e.className='bn';e.textContent='🫘';e.dataset.s=sz;e.style.setProperty('--s',{l:'28px',m:'20px',s:'14px'}[sz]);e.style.left=rnd(10,86)+'%';e.style.top=rnd(8,30)+'%';sv.appendChild(e);beans.push(e)}
-  $('#holes').onclick=e=>{const b=e.target.closest('button');if(!b)return;h=b.dataset.h;$$('#holes button').forEach(x=>x.classList.toggle('on',x===b));mesh.style.setProperty('--h',{s:'6px',m:'11px',l:'16px'}[h]);$('#shake').disabled=false};
-  $('#shake').onclick=()=>{$('#shake').disabled=true;const thr={s:['s'],m:['s','m'],l:['s','m']}[h];let top=0;
+  $('#holes').onclick=e=>{const b=e.target.closest('button');if(!b||h&&$('#shake').disabled&&shook)return;h=b.dataset.h;$$('#holes button').forEach(x=>x.classList.toggle('on',x===b));mesh.style.setProperty('--h',{s:'6px',m:'11px',l:'16px'}[h]);$('#shake').disabled=false};
+  $('#shake').onclick=()=>{if(shook)return;shook=1;$('#shake').disabled=true;const thr={s:['s'],m:['s','m'],l:['s','m']}[h];let top=0;
    beans.forEach((e,i)=>{const through=thr.includes(e.dataset.s)&&!(h==='l'&&e.dataset.s==='m'&&false);setTimeout(()=>{e.style.top=through?rnd(70,88)+'%':rnd(22,34)+'%'},i*30);if(!through)top++});
    m.sieve=h==='s'?'s':h==='m'?'m':'l';
-   setTimeout(()=>{toast(h==='l'?'💎 Only the BIG AA beans stayed on top! Top price.':h==='m'?'🔷 Big and medium beans stayed on top. Better price.':'🔹 Almost all beans stayed on top. No sorting.');m.step=5;save();show('mill')},2200)};return}
+   setTimeout(()=>{toast(h==='l'?'💎 Only the BIG AA beans stayed on top! Top price.':h==='m'?'🔷 Big and medium beans stayed on top. Better price.':'🔹 Almost all beans stayed on top. No sorting.');if(S.mill===m){m.step=5;save()}show(tab)},2200)};return}
  if(m.step===5){$('#sell').onclick=()=>{S.money+=m.inc;S.earned+=m.inc;S.batches++;S.best=Math.max(S.best,m.sc);if(m.sc>=80)confetti();toast(`💰 Sold for ${$m(m.inc)}!`);S.mill=null;save();checkGoals();show('mill')};}
 };
 

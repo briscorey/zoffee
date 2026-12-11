@@ -465,7 +465,7 @@ const TIPS={
  'Sold out!':'📦 You need more supplies. Go to the 📦 Shop tab.',
  'I wanted it black':'🤓 Coffee experts want black coffee. No milk, no sugar.',
  'The other café is better!':'🏪 The rival café makes better coffee. Make your score 🎯 higher!',
- 'No hot water!':'🔌 Power cut! Make a 🫙 cold brew. It does not need hot water.',
+ 'No hot water!':'🔌 Power cut! Make a 🫙 cold brew. It does not need hot water. Or rent a 🔋 generator.',
  'Grinder broken!':'⚙️ Grinder broken! Change your coffees to COARSE grind today.',
  'Not my style':'🧑‍🤝‍🧑 People like different drinks. Make a sweet one, a strong one and an iced one.'
 };
@@ -479,6 +479,7 @@ const ORIG={brazil:{n:'🦜 Brazil',d:'Nutty and smooth. The cheapest beans.',co
  vietnam:{n:'🛵 Vietnam',d:'Very strong and a little bitter. 👩‍🏫 Teachers love it.',cost:150,str:1.15,bit:8,cm:1.1,like:{teacher:10,coach:4},x:490,y:122}};
 const ARTS={none:{n:'None',i:''},heart:{n:'❤️',i:'❤️'},leaf:{n:'🍃',i:'🍃'},star:{n:'⭐',i:'⭐'},bear:{n:'🐻',i:'🐻'}};
 const SEGS={roast:ROAST,grind:GRIND,filter:FILT,kind:KIND,method:METHOD,tea:TEA,origin:ORIG,art:ARTS};
+const genCost=()=>10+5*S.lv;
 const DRAFT0={kind:'coffee',method:'pour',hours:12,origin:'brazil',tea:'black',art:'none',cara:false};
 function isLock(k,v,o){if(k==='origin')return v!=='brazil'&&!(S.orig||[]).includes(v);if(k==='art')return v!=='none'&&!S.upg.jug;return !!(o&&o.need&&!S.upg[o.need])}
 const isCold=r=>!!r.ice||((r.kind||'coffee')==='coffee'&&r.method==='cold');
@@ -533,7 +534,7 @@ const QUIZ=[
  ['Cocoa powder floats in milk as tiny bits. This is a…',['Suspension','Solution','Solvent']],
  ['Smaller coffee pieces dissolve faster because they have more…',['Surface area','Colour','Weight']]];
 const REGS=[{k:'lee',n:'Mr Lee',i:'👨‍🏫',t:'teacher',fav:'strong',from:2},{k:'kim',n:'Ms Kim',i:'👩',t:'parent',fav:'milk',from:3},{k:'diaz',n:'Coach Diaz',i:'⛹️',t:'coach',fav:'ice',from:4},{k:'mia',n:'Mia',i:'👧',t:'student',fav:'sweet',from:5},{k:'rosa',n:'Grandma Rosa',i:'👵',t:'parent',fav:'smooth',from:6},{k:'bean',n:'Professor Bean',i:'🧐',t:'nerd',fav:'q80',from:8}];
-const DIS={power:{i:'🔌',n:'Power cut',d:'No hot water until 12:00! Only 🫙 cold brew sells in the morning.',why:'No hot water!'},
+const DIS={power:{i:'🔌',n:'Power cut',d:'No hot water until 12:00! Only 🫙 cold brew sells in the morning. Or rent a 🔋 generator in 📋 Menu.',why:'No hot water!'},
  filter:{i:'🧻',n:'Wet filters',d:'The paper filters got wet. You lost half of them!'},
  late:{i:'🚚',n:'Late delivery',d:'Supplies cost DOUBLE today.'},
  grinder:{i:'⚙️',n:'Broken grinder',d:'Only COARSE coffee today. Change your coffee recipes!',why:'Grinder broken!'}};
@@ -645,7 +646,7 @@ let D=newDraft();
 const KEY='nisCafeTycoon1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  try{localStorage.setItem('zoffee-summary-nis-cafe-tycoon',JSON.stringify({t:Date.now(),line:`${S.shop} · Day ${S.day} · 💰 $${(+S.money||0).toFixed(2)} · ☕ ${(S.recipes||[]).length} recipe${(S.recipes||[]).length===1?'':'s'} · 🏪 ${(S.locs||[]).length||1} place${((S.locs||[]).length||1)>1?'s':''}`}))}catch(e){}}
-function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const d=DEF(),o=JSON.parse(j),s=Object.assign(d,o);s.stock={...DEF().stock,...(o.stock||{})};s.dec={...DEF().dec,...(o.dec||{})};s.nb={...DEF().nb,...(o.nb||{})};s.recipes=(s.recipes||[]).map(r=>({...newDraft(),...r}));return s}catch(e){return null}}
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const d=DEF(),o=JSON.parse(j),s=Object.assign(d,o);s.stock={...DEF().stock,...(o.stock||{})};s.dec={...DEF().dec,...(o.dec||{})};s.nb={...DEF().nb,...(o.nb||{})};s.recipes=(s.recipes||[]).map(r=>({...newDraft(),...r}));['money','earned','bestDay','best','rep','day'].forEach(k=>{if(!isFinite(+s[k])||s[k]===null)s[k]=d[k]});s.rep=clamp(+s.rep,1,5);s.day=Math.max(1,Math.floor(s.day));for(const k in s.stock)if(!isFinite(+s.stock[k])||s.stock[k]<0)s.stock[k]=0;if(!Array.isArray(s.locs)||!s.locs.length)s.locs=['caf'];if(!Array.isArray(s.menu))s.menu=[];s.menu=s.menu.filter(id=>s.recipes.some(r=>r.id===id));return s}catch(e){return null}}
 const rec=id=>S.recipes.find(r=>r.id===id);
 
 const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)nextToast()}
@@ -785,7 +786,7 @@ function initLab(){
 }
 function changed(){brewed=false;updLab(false)}
 function updLab(){
- const A=an(D);
+ if(!$('#rig'))return;const A=an(D);
  document.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',D[sg.dataset.k]===b.dataset.v)));
  document.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on',!!D[b.dataset.x]));
  document.querySelectorAll('#icons button').forEach(b=>b.classList.toggle('on',b.dataset.i===D.icon));
@@ -842,17 +843,18 @@ function tip1(r,A){
  return{t:'🎯 Great taste! Now give your drink a name ✏️.',s:'Just the right amount dissolved.'};
 }
 function brew(){
- const rig=$('#rig'),A=an(D);if(rig.classList.contains('brewing'))return;
+ const rig=$('#rig'),A=an(D),snap=JSON.stringify(D);if(rig.classList.contains('brewing'))return;
  $('#liq').style.transition='none';$('#liq').style.transform='translateY(100px)';void rig.getBoundingClientRect();
- $('#liq').style.transition='';rig.classList.add('brewing');$('#verdict').textContent='💧 Brewing… hot water dissolves the coffee.';
+ $('#liq').style.transition='';rig.classList.add('brewing');{const k=D.kind||'coffee';$('#verdict').textContent=k==='cocoa'?'🥄 Mixing… the cocoa spreads into the hot liquid.':k==='tea'?'💧 Brewing… hot water dissolves the tea.':D.method==='cold'?'❄️ Brewing… cold water dissolves the coffee slowly.':'💧 Brewing… hot water dissolves the coffee.'}
  requestAnimationFrame(()=>{$('#liq').style.transform='translateY(0)'});
- setTimeout(()=>{rig.classList.remove('brewing');brewed=true;S.best=Math.max(S.best,A.q);updLab();
-  $('#verdict').textContent=`${qWord(A.q)}  Score: ${A.q}/100`;if(A.q>=95)confetti();if((D.kind||'coffee')==='coffee'&&D.method==='cold')S.coldBest=Math.max(S.coldBest||0,A.q);if(S.mis)setTimeout(checkMission,600);checkGoals();save()},2500);
+ setTimeout(()=>{rig.classList.remove('brewing');const here=$('#rig')===rig&&JSON.stringify(D)===snap;if(here)brewed=true;S.best=Math.max(S.best,A.q);if(here){updLab();
+  $('#verdict').textContent=`${qWord(A.q)}  Score: ${A.q}/100`}else if($('#rig'))updLab();if(A.q>=95)confetti();{const B=JSON.parse(snap);if((B.kind||'coffee')==='coffee'&&B.method==='cold')S.coldBest=Math.max(S.coldBest||0,A.q)}if(S.mis&&here)setTimeout(checkMission,600);checkGoals();save()},2500);
 }
 function saveRecipe(){
  const nm=D.name.trim();if(!nm){toast('✏️ Type a name for your coffee');$('#nm').focus();return}
  D.name=nm;
- if(D.id){const i=S.recipes.findIndex(r=>r.id===D.id);S.recipes[i]={...D};toast('💾 Updated "'+nm+'"')}
+ const ix=D.id?S.recipes.findIndex(r=>r.id===D.id):-1;
+ if(ix>=0){S.recipes[ix]={...D};toast('💾 Updated "'+nm+'"')}
  else{D.id=S.nid++;D.price=Math.max(1.5,Math.round((an(D).cost*2.6+1)*4)/4);S.recipes.push({...D});
   if(S.menu.length<S.slots){S.menu.push(D.id);toast(`📋 "${nm}" is on the menu!`)}else toast(`📗 "${nm}" is in Saved coffees. The menu is full.`)}
  D=newDraft();brewed=false;save();checkGoals();show('menu');
@@ -873,7 +875,7 @@ function drinkCard(r,onMenu){const A=an(r);return `<div class="card tile" style=
 V.menu=()=>{const book=S.recipes.filter(r=>!S.menu.includes(r.id));let cards='';
  for(let i=0;i<6;i++){const r=rec(S.menu[i]);if(r)cards+=drinkCard(r,true);else if(i<S.slots)cards+=`<div class="card tile empty"><div><div class="big">➕</div><h3>Empty</h3><p class="small">Make a new coffee.</p><button class="btn" data-go="lab">🧪 Make</button></div></div>`;else if(i===S.slots)cards+=`<div class="card tile empty" style="opacity:.55"><div><div class="big">🔒</div><h3>Locked</h3><p class="small">Buy a bigger menu in 🛠️ Tools.</p></div></div>`}
  return `<div class="vh"><h2>📋 Menu</h2><p>💲⬇️ cheap = more customers &nbsp;·&nbsp; 💲⬆️ expensive = more money per cup</p></div>
- ${S.dis?`<div class="card rivalbar" style="background:#ffe0e0"><span style="font-size:30px">${DIS[S.dis].i}</span><div><b>${DIS[S.dis].n}!</b><div class="small">${DIS[S.dis].d}</div></div></div>`:''}${orderCard()}${rivalBar()}
+ ${S.dis?`<div class="card rivalbar" style="background:#ffe0e0"><span style="font-size:30px">${DIS[S.dis].i}</span><div style="flex:1"><b>${DIS[S.dis].n}!</b><div class="small">${DIS[S.dis].d}</div></div>${S.dis==='power'?`<button class="btn" data-gen="1">🔋 Rent a generator · ${$m(genCost())}</button>`:''}</div>`:''}${EVENTS[S.e]?`<div class="card rivalbar"><span style="font-size:30px">${EVENTS[S.e].i}</span><div><b>Today: ${EVENTS[S.e].n}!</b><div class="small">${EVENTS[S.e].d}</div></div></div>`:''}${orderCard()}${rivalBar()}
  <div class="grid">${cards}</div>
  ${book.length?`<div class="book"><h3>📗 Saved coffees</h3>${book.map(r=>{const A=an(r);return `<div class="bookrow"><span style="font-size:24px">${r.icon}</span><b>${esc(r.name)}</b><span class="badge">Score ${A.q}</span><span style="margin-left:auto" class="row"><button class="btn" data-add="${r.id}">➕ Add to menu</button><button class="btn" data-ed="${r.id}">✏️</button><button class="btn" data-del="${r.id}" aria-label="Delete">🗑️</button></span></div>`}).join('')}</div>`:''}`};
 
@@ -1000,6 +1002,7 @@ $('#main').addEventListener('click',e=>{
  if(d.loc){const L=LOCS[d.loc];if(S.money<L.cost)return toast('💸 Not enough money!');S.money-=L.cost;S.locs.push(d.loc);toast(`${L.i} ${L.n} is open!`);confetti();save();checkGoals();show('exp')}
  if(b.id==='wipe')startModal(true);
  if(d.dec){const [k,s]=d.dec.split('.'),ix=SLOTS.findIndex(x=>x[0]===s),own=k==='basic'||S.dec.own[d.dec];if(!own){const p=dPrice(k,ix);if(S.money<p)return toast('💸 Not enough money!');S.money-=p;S.dec.own[d.dec]=1;toast('🎨 New decor: '+dItem(k,s).i+' '+dItem(k,s).n)}S.dec.eq[s]=k;if(s==='plant'&&!own)S.dec.water=100;save();renderTop();checkGoals();show('dec');if(fullSet()===k&&!own)confetti()}
+ if(d.gen){if(S.dis!=='power')return;const c=genCost();if(S.money<c)return toast('💸 Not enough money!');S.money-=c;S.dis=null;toast('🔋 Generator on! You have hot water today.');save();renderTop();show('menu')}
  if(d.water){if(S.money<1)return toast('💸 Not enough money!');S.money-=1;S.dec.water=100;save();renderTop();show('dec');toast('💧 Ahh! Your plant is happy.')}
  if(d.seas){const k=d.seas,key='s.'+k;if(!S.dec.own[key]){const c=SEAS[k].c;if(S.money<c)return toast('💸 Not enough money!');S.money-=c;S.dec.own[key]=1}S.dec.season=S.dec.season===k?'':k;save();renderTop();show('dec')}
  if(d.orig){const o=ORIG[d.orig];if(S.money<o.cost)return toast('💸 Not enough money!');S.money-=o.cost;S.orig.push(d.orig);toast(`🌍 ${o.n} beans! Choose them in 🧪 Make.`);save();renderTop();checkGoals();show('sup')}
@@ -1011,7 +1014,8 @@ $('#main').addEventListener('click',e=>{
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!sim)show(b.dataset.t)});
 
 /* ---------- SIMULATION ---------- */
-function needs(r){const k=r.kind||'coffee';if(S.dis==='power'&&sim&&sim.t<sim.D/2&&!(k==='coffee'&&r.method==='cold'))return false;if(S.dis==='grinder'&&k==='coffee'&&r.grind!=='coarse')return false;
+function needs(r){const k=r.kind||'coffee';if(S.dis==='power'&&sim&&sim.t<sim.D/2&&!(k==='coffee'&&r.method==='cold'))return false;if(S.dis==='grinder'&&k==='coffee'&&r.grind!=='coarse')return false;return hasStock(r)}
+function hasStock(r){const k=r.kind||'coffee';
  const base=k==='tea'?S.stock.tea>=r.dose/4:k==='cocoa'?S.stock.cocoa>=r.dose:S.stock.beans>=r.dose;
  return base&&S.stock.cups>=1&&(r.filter!=='paper'||S.stock.paper>=1)&&(!r.milk||S.stock.milk>=150)}
 function baseAppeal(type,r){
@@ -1153,7 +1157,7 @@ function frame(ts){
   if(!c.el){c.el=document.createElement('div');c.el.className='cu';c.el.style.bottom=(4+c.lane*6)+'%';c.el.innerHTML=`${c.em}<span class="tag" style="background:${LOCS[c.loc].c}"></span>${c.reg?`<span class="nm">${REGS.find(g=>g.k===c.reg).n}</span>`:c.sp?'<span class="nm sp">❗</span>':''}`;sc.appendChild(c.el)}
   let x;if(rel<1.6)x=-6+(c.stop+6)*(rel/1.6);else if(rel<2.9)x=c.stop;else x=c.stop+(112-c.stop)*((rel-2.9)/1.6);
   c.el.style.left=x+'%';
-  if(rel>=1.6&&!c.res){if(c.sp){if(!c.asked){c.asked=1;openTicket(c)}}else{decide(c);bubble(c,sc)}}
+  if(rel>=1.6&&!c.res){if(c.sp){if(!c.asked&&!sim.tk&&!sim.mg){c.asked=1;openTicket(c)}}else{decide(c);bubble(c,sc)}}
   if(rel>=2.9&&c.el.querySelector('.bub'))c.el.querySelector('.bub').remove();
   if(rel>4.5){c.el.remove();c.gone=true}}
  const p=clamp(sim.t/sim.D,0,1),mins=7*60+p*9*60;
@@ -1168,7 +1172,7 @@ function frame(ts){
 }
 function renderTopMoney(){$('#sMoney').textContent='💰 '+$m(S.money)}
 function endDay(){
- const s=sim;sim=null;
+ const s=sim;sim=null;S.ended=S.day;
  const rent=Math.min(Math.max(0,S.money),S.locs.reduce((a,k)=>a+LOCS[k].rent,0));S.money-=rent;
  const tot=s.served+s.lost,ds=s.sat.length?s.sat.reduce((a,b)=>a+b,0)/s.sat.length:2;
  S.rep=clamp(S.rep*.6+ds*.4-(tot?s.lost/tot*.5:0),1,5);S.earned+=s.rev;S.bestDay=Math.max(S.bestDay,s.rev);
@@ -1190,6 +1194,7 @@ function endDay(){
  <h3 style="margin-top:10px">💬 Customers said</h3><div style="display:flex;flex-wrap:wrap;gap:0 14px">${s.rv.slice(0,4).map(r=>`<div class="rev"><span>${r.e}</span><p style="background:${r.bad?'#ffe0e0':'#e1ffe8'}">${esc(r.t)}</p></div>`).join('')||'<p class="small">No comments today.</p>'}</div>
  ${ordTxt}${insTxt}${xTxt}${top?`<div class="tip" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>💡 Top problem: ${esc(top[0])}</b> (${top[1]} people)<br><span style="font-size:16px">${TIPS[top[0]]||''}</span></div><button class="say" id="rsay" aria-label="Read aloud">🔊</button></div>`:'<div class="tip"><b>🌟 Everyone bought coffee today. Amazing!</b></div>'}
  <button class="btn" id="next" style="width:100%;background:var(--tq);color:#fff;font:700 22px Fredoka">Next day ▶</button></div></div>`;
+ save();
  $('#next').addEventListener('click',nextDay);
  if($('#rsay'))$('#rsay').addEventListener('click',()=>say('Top problem: '+top[0]+' '+(TIPS[top[0]]||'')));
 }
@@ -1203,8 +1208,9 @@ function nextDay(){
  S.dis=null;if(S.day>=3&&Math.random()<.12+S.lv*.02){S.dis=pick(Object.keys(DIS));if(S.dis==='filter')S.stock.paper=Math.floor(S.stock.paper/2);setTimeout(()=>toast(`${DIS[S.dis].i} ${DIS[S.dis].n}! ${DIS[S.dis].d}`),3200)}
  {const sn=seasonNow();if(sn&&(S.day-1)%7===0)setTimeout(()=>toast(`${SEAS[sn].i} ${SEAS[sn].n} week! ${SEAS[sn].n} decor gives a big bonus.`),3800)}
  if(S.buzz)setTimeout(()=>toast('🔥 Your café is famous today! More customers!'),4400);
- if(S.upg.auto){let spent=0;SUP.forEach(s=>{if((!s.need||S.upg[s.need])&&S.stock[s.k]<s.pack*.6&&S.money>=sc(s)*1.1){S.money-=sc(s)*1.1;S.stock[s.k]+=s.pack;spent+=sc(s)*1.1}});if(spent)setTimeout(()=>toast('📦 Supply manager restocked: '+$m(spent)),400)}
- if(S.menu.length&&!S.menu.some(id=>{const r=rec(id);return r&&needs(r)})&&S.money<30){S.money+=40;setTimeout(()=>toast('🏫 The school helps you: +$40. Buy supplies in 📦 Shop!'),2000)}
+ if(S.upg.auto&&S.dis==='late')setTimeout(()=>toast('📦 Late delivery: your helper waits. Prices are double today.'),400);
+ else if(S.upg.auto){let spent=0;SUP.forEach(s=>{if((!s.need||S.upg[s.need])&&S.stock[s.k]<s.pack*.6&&S.money>=sc(s)*1.1){S.money-=sc(s)*1.1;S.stock[s.k]+=s.pack;spent+=sc(s)*1.1}});if(spent)setTimeout(()=>toast('📦 Supply manager restocked: '+$m(spent)),400)}
+ if(S.menu.length&&!S.menu.some(id=>{const r=rec(id);return r&&hasStock(r)})&&S.money<30){S.money+=40;setTimeout(()=>toast('🏫 The school helps you: +$40. Buy supplies in 📦 Shop!'),2000)}
  save();renderTop();checkGoals();show('menu');if(up)setTimeout(()=>lvModal(nl),350);
  const low=SUP.filter(s=>S.stock[s.k]<avgUse()[s.k]*15);if(low.length&&!S.upg.auto)setTimeout(()=>toast('⚠️ Running low: '+low.map(s=>s.n).join(', ')),900);
 }
@@ -1222,7 +1228,7 @@ function startModal(fresh){
  <div class="row" style="margin-top:10px">${saved&&!fresh?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue Day ${saved.day}</button>`:''}<button class="btn" id="go" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new café'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div></div></div>`;
  $('#ovl').querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sign=b.dataset.c;$('#ovl').querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b))});
  const nm=()=>($('#sn').value.trim()||'NIS Café');
- if($('#cont'))$('#cont').addEventListener('click',()=>{S=saved;S.lv=Math.max(S.lv||1,lvOf(S.earned||0));S.shop=nm();S.sign=sign;close()});
+ if($('#cont'))$('#cont').addEventListener('click',()=>{S=saved;S.lv=Math.max(S.lv||1,lvOf(S.earned||0));S.shop=nm();S.sign=sign;{const m=S.mis&&MIS.find(x=>x.k===S.mis.k);if(m)D=misBase(m);else S.mis=null}close();if(S.ended===S.day)nextDay()});
  $('#go').addEventListener('click',()=>{if(fresh===1){S.shop=nm();S.sign=sign}else{S=DEF();S.shop=nm();S.sign=sign;D=newDraft();brewed=false}close()});
  if($('#cx'))$('#cx').addEventListener('click',()=>$('#ovl').innerHTML='');
  function close(){$('#ovl').innerHTML='';save();renderTop();show(S.recipes.length?'menu':'lab');if(!S.recipes.length)setTimeout(()=>toast('🧪 Start here: make your first coffee!'),500)}

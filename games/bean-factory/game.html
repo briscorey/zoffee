@@ -150,7 +150,7 @@ const MC={
  fan:{n:'Wind fan',i:'🌬️',c:50,col:'#a9dcff',lv:1,take:{chaff:.95,dust:.6},oops:.01,why:'Chaff and dust are LIGHT. Wind blows them away. Beans are heavier, so they stay.'},
  big:{n:'Big-hole sieve',i:'🥅',c:45,col:'#ffe27a',lv:2,take:{stone:.92,stick:.95},oops:.02,why:'Beans are SMALLER than the holes, so they fall through. Big stones and sticks stay on top.'},
  stoner:{n:'Shaking table',i:'⚖️',c:60,col:'#d9d2c5',lv:2,take:{stone:.95,iron:.3},oops:.03,why:'Stones are more DENSE (heavier) than beans. Shaking separates them.'},
- water:{n:'Water tank',i:'🌊',c:70,col:'#7cc6ff',lv:3,take:{bad:.92,chaff:.9,stick:.9,salt:1,dust:.5},wets:1,why:'Bad beans, chaff and sticks FLOAT. Good beans SINK. Salt DISSOLVES. But the beans get WET!'},
+ water:{n:'Water tank',i:'🌊',c:70,col:'#7cc6ff',lv:3,take:{bad:.92,chaff:.9,stick:.9,salt:1,dust:.5},wets:1,why:'Bad beans, chaff and sticks FLOAT. Good beans SINK. Salt DISSOLVES. Some dust washes away. But the beans get WET!'},
  dry:{n:'Dryer',i:'♨️',c:55,col:'#ffb37a',lv:3,dries:1,why:'Heat makes the water EVAPORATE. Wet beans become dry again.'},
  small:{n:'Small-hole sieve',i:'🕳️',c:45,col:'#ffc9a0',lv:4,take:{dust:.95,salt:.6},why:'Dust and salt are TINY. They fall through the small holes. Beans are too big, so they stay on top.'},
  eye:{n:'Colour sorter',i:'👁️',c:120,col:'#d6c8ff',lv:6,take:{bad:.95},oops:.03,why:'A camera sees DARK beans. A puff of air pushes them out.'},
@@ -164,7 +164,7 @@ const LV=[
  {n:'Dusty warehouse',mix:{bean:64,dust:16,iron:10,chaff:10},slots:4,tgt:96,col:'#b88a5a',story:'The sacks sat in a dusty, sandy warehouse.'},
  {n:'Sea salt spray',mix:{bean:66,salt:12,stick:10,bad:12},slots:4,tgt:96,col:'#8b5cf6',story:'The ship was hit by salty waves. Sticks fell in too.'},
  {n:'The big mix',mix:{bean:58,iron:7,chaff:7,stone:7,bad:7,dust:7,stick:7},slots:6,tgt:96,col:'#ff9f1c',story:'EVERYTHING is in this sack. Plan your line!'},
- {n:'Roastery order',mix:{bean:60,iron:7,chaff:7,stone:7,bad:7,dust:6,stick:6},slots:7,tgt:97,roast:1,col:'#c8246f',story:'A café wants ROASTED beans. End your line with a 🔥 Roaster.'}
+ {n:'Roastery order',mix:{bean:60,iron:7,chaff:7,stone:7,bad:7,dust:6,stick:6},slots:7,tgt:97,roast:1,col:'#c8246f',story:'A café wants ROASTED beans. End your line with a 🔥 Roaster. ⚠️ Take out ALL nails and stones first: each one in the roaster = 💥 −$15!'}
 ];
 const FREE={n:'Free factory',slots:7,tgt:95,col:'#8bd346',story:'A new random sack every shift. Earn money!'};
 const WORDS=[
@@ -191,7 +191,7 @@ let S=DEF(),tab='levels',cur=null,selM=null,run=null,spd=1;
 const KEY='zoffeeFactory1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  try{localStorage.setItem('zoffee-summary-bean-factory',JSON.stringify({t:Date.now(),line:`${S.name} · ⭐ ${Object.values(S.stars||{}).reduce((a,b)=>a+b,0)}/24 · 💰 $${(+S.money||0).toFixed(2)} · 🫘 ${S.clean||0} clean beans`}))}catch(e){}};
-function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const o=Object.assign(DEF(),JSON.parse(j));['own','up','stars','best','lay'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});['money','shifts','clean'].forEach(k=>{o[k]=+o[k];if(!isFinite(o[k]))o[k]=k==='money'?100:0});return o}catch(e){return null}}
 const TQ=[];function toast(t){if(TQ.includes(t))return;TQ.push(t);if(TQ.length===1)nt()}
 function nt(){const el=$('#toast');if(!TQ.length)return;el.textContent=TQ[0];el.classList.add('show');setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{TQ.shift();nt()},320)},2400)}
 function confetti(){const cs=['#ff4f8b','#ff9f1c','#ffd23f','#14b8a6','#3a86ff','#8bd346'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.animationDelay=rnd(0,.6)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
@@ -375,7 +375,7 @@ function startModal(fresh){const saved=!fresh&&load();
  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${saved?`<button class="btn" id="cont" style="background:var(--tq);color:#fff;font:700 18px Fredoka">▶ Continue (⭐ ${Object.values(saved.stars).reduce((a,b)=>a+b,0)})</button>`:''}<button class="btn" id="new" style="background:var(--pink);color:#fff;font:700 18px Fredoka">${fresh===1?'💾 Save name':'✨ Start a new factory'}</button>${fresh?'<button class="btn" id="cx">Cancel</button>':''}</div></div></div>`;
  const nm=()=>$('#fn').value.trim()||'Bean Factory';
  if($('#cont'))$('#cont').onclick=()=>{S=saved;S.name=nm();close()};
- $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{S=DEF();S.name=nm();cur=null}close()};
+ $('#new').onclick=e=>{if(fresh===1)S.name=nm();else{if((saved||fresh)&&!e.currentTarget.dataset.sure){e.currentTarget.dataset.sure=1;e.currentTarget.textContent='⚠️ Delete ALL stars and money? Click again';return}S=DEF();S.name=nm();cur=null}close()};
  if($('#cx'))$('#cx').onclick=()=>$('#ovl').innerHTML='';
  function close(){$('#ovl').innerHTML='';save();show('levels')}
 }

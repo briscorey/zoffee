@@ -170,9 +170,13 @@ let S=DEF(),tab='case',cs={sample:null,base:'pencil',level:'low',run:null},mud=n
 const KEY='zoffeeChocoDetective1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  try{localStorage.setItem('zoffee-summary-choco-detective',JSON.stringify({t:Date.now(),line:`${S.name} · 🏅 ${S.solved||0} case${S.solved===1?'':'s'} solved${S.C?' · 🔍 case in progress':''}`}))}catch(e){}};
-function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const o=Object.assign(DEF(),JSON.parse(j));
+ o.solved=Math.max(0,Math.floor(+o.solved||0));o.stars=Math.max(0,Math.floor(+o.stars||0));o.name=String(o.name||'Choco Detective').slice(0,24);if(typeof o.lang!=='string')o.lang='';
+ const c=o.C;if(c&&!(Array.isArray(c.sus)&&c.sus.length===5&&Array.isArray(c.inks)&&Array.isArray(c.sw)&&Array.isArray(c.places)&&c.mud in PLACES))o.C=null;
+ if(o.C){o.C.strips=Array.isArray(o.C.strips)?o.C.strips:[];o.C.clue=o.C.clue||{};o.C.out=o.C.out||{};o.C.mist=+o.C.mist||0;o.C.tries=+o.C.tries||0}
+ return o}catch(e){return null}}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-function newCase(){
+function newCase(noSave){
  const ids=shuf([0,1,2,3,4]),c=ids[0],[d1,d2,d3,o]=ids.slice(1);
  const dk=Object.keys(DYES),inks=[],sw=[];
  const combo=(n,used)=>{let k;do{k=shuf(dk).slice(0,n).sort().join(',')}while(used.includes(k));used.push(k);return k.split(',')};
@@ -183,7 +187,7 @@ function newCase(){
  const pm=shuf([0,1,2]),sm=shuf([0,1,2]),lm=shuf([0,1,2]);
  const sus=PEOPLE.map((p,i)=>({...p,pen:pm[pen[i]],sw:sm[swt[i]],pl:places[lm[pl[i]]]}));
  S.C={culprit:c,sus,inks,sw,places,note:pm[0],sweet:sm[0],mud:places[lm[0]],strips:[],clue:{},out:{},mist:0,tries:0};
- cs={sample:null,base:'pencil',level:'low',run:null};mud=null;save()}
+ cs={sample:null,base:'pencil',level:'low',run:null};mud=null;if(!noSave)save()}
 const C=()=>S.C;
 function renderTop(){$('#brand').textContent=S.name;$('#sC').textContent=`🔍 Clues ${C()?Object.keys(C().clue).length:0}/3`;$('#sS').textContent=`🏅 Cases solved: ${S.solved}`}
 const NAV=[['case','📁','Case','#ffcf7a'],['ink','🖊️','Ink test','#9fd0ff'],['sweet','🍬','Sweet test','#ffb3d9'],['mud','👟','Mud test','#c8f7a8'],['accuse','🕵️','Accuse','#ffd0a8'],['words','📖','Words','#e9dcff']];
@@ -263,7 +267,7 @@ I.ink=()=>chromInit('ink');I.sweet=()=>chromInit('sweet');
 /* ---------- MUD ---------- */
 function newMud(){const mix=PLACES[C().mud].mix;mud={mix,wet:false,filtered:false,evap:false,magnet:false,look:false,found:[],log:[]}}
 V.mud=()=>{const c=C();if(!mud)newMud();const m=mud;
- const res=m.filtered?m.mix.filter(x=>x==='sand'||x==='cocoa'):[],sol=m.mix.filter(x=>x==='salt'||x==='sugar');
+ const res=m.filtered?m.mix.filter(x=>x==='sand'||x==='cocoa'||(x==='iron'&&!m.magnet)):[],sol=m.mix.filter(x=>x==='salt'||x==='sugar');
  return `<div class="vh"><h2>👟 Mud test: separate the mixture</h2><p>What is in the mud from the footprint?</p></div>
  <div class="mud"><div><div class="bench">
   <div class="vessel"><div class="v">${m.wet?'🥣':'🫙'}</div>${m.wet?(m.filtered?'Beaker (empty)':'Muddy water'):'Dry mud sample'}</div>
@@ -280,9 +284,9 @@ I.mud=()=>{const c=C();
   if(t==='reset'){newMud();return show('mud')}
   if(t==='magnet'){if(m.wet){L('tip','💡 Use the magnet on the DRY sample first. It is easier!')}m.magnet=true;if(m.mix.includes('iron')){add('iron');L('good','🧲 Iron filings stick to the magnet. Iron is MAGNETIC!')}else L('tip','🧲 Nothing sticks. No iron in this mud.')}
   if(t==='water'){if(m.wet)L('tip','💧 Already added.');else{m.wet=true;L('good','💧 Water added and stirred. Soluble things DISSOLVE. Insoluble things do not.')}}
-  if(t==='filter'){if(!m.wet){c.mist++;L('bad','❌ Dry powder just sits in the filter. Add water first!')}else if(m.filtered)L('tip','🧻 Already filtered.');else{m.filtered=true;const res=m.mix.filter(x=>x==='sand'||x==='cocoa');L('good',res.length?'🧻 Something stayed in the filter paper (residue). Look at it with 🔍!':'🧻 Nothing stayed in the filter.')}}
-  if(t==='look'){if(!m.filtered){c.mist++;L('bad','❌ Filter first to get the residue.')}else{m.look=true;m.mix.filter(x=>x==='sand'||x==='cocoa').forEach(x=>{add(x);L('good',x==='sand'?'🔍 Tiny rocky grains: SAND. Sand is insoluble.':'🔍 Fine brown powder that smells of chocolate: COCOA. It does not dissolve.')})}}
-  if(t==='evap'){if(!m.filtered){c.mist++;L('bad','❌ Filter first! The solids are still mixed in.')}else{m.evap=true;if(m.mix.includes('salt')){add('salt');L('good','🔥 The water EVAPORATED. White cube CRYSTALS are left: SALT!')}else if(m.mix.includes('sugar')){add('sugar');L('good','🔥 The water evaporated. The sugar melted into brown CARAMEL: SUGAR!')}else L('tip','🔥 Nothing was dissolved in the water.')}}
+  if(t==='filter'){if(!m.wet){c.mist++;L('bad','❌ Dry powder just sits in the filter. Add water first!')}else if(m.filtered)L('tip','🧻 Already filtered.');else{m.filtered=true;const res=m.mix.filter(x=>x==='sand'||x==='cocoa'||(x==='iron'&&!m.magnet));L('good',res.length?'🧻 Something stayed in the filter paper (residue). Look at it with 🔍!':'🧻 Nothing stayed in the filter.')}}
+  if(t==='look'){if(!m.filtered){c.mist++;L('bad','❌ Filter first to get the residue.')}else{m.look=true;if(m.mix.includes('iron')&&!m.magnet)L('tip','🔍 Grey metal bits: maybe IRON? Test with the 🧲 magnet!');else if(!m.mix.some(x=>x==='sand'||x==='cocoa'))L('tip','🔍 The filter paper is empty. No residue.');m.mix.filter(x=>x==='sand'||x==='cocoa').forEach(x=>{add(x);L('good',x==='sand'?'🔍 Tiny rocky grains: SAND. Sand is insoluble.':'🔍 Fine brown powder that smells of chocolate: COCOA. It does not dissolve.')})}}
+  if(t==='evap'){if(!m.filtered){c.mist++;L('bad','❌ Filter first! The solids are still mixed in.')}else{m.evap=true;if(m.mix.includes('salt')){add('salt');L('good','🔥 The water EVAPORATED. White cube CRYSTALS are left: SALT!')}else if(m.mix.includes('sugar')){add('sugar');L('good','🔥 The water evaporated. Sticky SUGAR is left. More heat turns it into brown caramel: SUGAR!')}else L('tip','🔥 Nothing was dissolved in the water.')}}
   save();show('mud')});
  if($('#plc'))$('#plc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=mud;
   if(m.found.length<2)return toast('🔍 Find what is in the mud first! (Find 2 things.)');
@@ -295,7 +299,7 @@ V.accuse=()=>{const c=C(),n=Object.keys(c.clue).length;return `<div class="vh"><
  ${n<3?'<div class="fb tip" style="font-size:16px">💡 Find all 3 clues first. Only the thief matches ALL of them.</div>':''}
  <div class="sus">${c.sus.map((s,i)=>{const mk=[c.clue.ink?(s.pen===c.note?'✅':'❌'):'❓',c.clue.sweet?(s.sw===c.sweet?'✅':'❌'):'❓',c.clue.mud?(s.pl===c.mud?'✅':'❌'):'❓'];return `<div class="card su"><div class="em">${s.i}</div><h3>${s.n}</h3><div class="at">🖊️ ${PENS[s.pen]} ${mk[0]}</div><div class="at">🍬 ${SWEETS[s.sw]} ${mk[1]}</div><div class="at">📍 ${PLACES[s.pl].i} ${PLACES[s.pl].n} ${mk[2]}</div><button class="btn" data-acc="${i}" style="background:var(--pink);color:#fff">👉 It was ${s.n}!</button></div>`}).join('')}</div>`};
 I.accuse=()=>$$('[data-acc]').forEach(b=>b.onclick=()=>{const c=C(),i=+b.dataset.acc,s=c.sus[i];c.tries++;
- if(i===c.culprit){const st=Math.max(1,3-Math.floor(c.mist/2)-(c.tries-1));S.solved++;S.stars+=st;save();confetti();
+ if(i===c.culprit){const st=Math.max(1,3-Math.floor(c.mist/2)-(c.tries-1));S.solved++;S.stars+=st;S.C=null;save();confetti();
   modal(`<h2>🎉 Case closed!</h2><div style="text-align:center;font-size:60px">${s.i}🍫</div><p class="f" style="font-size:20px;text-align:center"><b>${s.n}</b> stole the Golden Chocolate Bar!</p><div style="font-size:42px;color:#e6a700;text-align:center">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
   <div class="fb good">🌈 <b>Chromatography</b> showed the ink was ${PENS[c.note]} and the sweets were ${SWEETS[c.sweet]}.</div><div class="fb good">🧲💧🧻🔥 <b>Magnet, dissolving, filtering and evaporating</b> showed the mud came from the ${PLACES[c.mud].n}.</div><div class="fb tip">Mistakes: ${c.mist} · Wrong accusations: ${c.tries-1}</div>
   <button class="btn" id="nc" style="width:100%;background:var(--tq);color:#fff;font:700 20px Fredoka">🔍 New case (new thief!)</button>`);$('#nc').onclick=()=>{closeModal();newCase();show('case')}}
@@ -315,7 +319,7 @@ function start(fresh){const saved=!fresh&&load();
  $('#new').onclick=()=>{if(fresh===1)S.name=nm();else{const s=saved||S;S=DEF();S.name=nm();S.solved=s.solved||0;S.stars=s.stars||0;newCase()}done()};
  if($('#cx'))$('#cx').onclick=closeModal;
  function done(){closeModal();if(!S.C)newCase();save();show('case')}}
-fitZoom();if(!S.C)newCase();show('case');start(false);
+fitZoom();if(!S.C)newCase(1);show('case');start(false);
 }
 </script>
 <style id="zoffee-theme">

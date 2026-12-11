@@ -156,10 +156,10 @@ const DAYS=[
  {n:'Opening day',new:'🫖 Brew & strain tea, 🫧 cook & sieve pearls, 🍯 dissolve sugar into syrup.',tgt:22,gap:11,pat:40,menu:{green:0,milk:.5,sug:[1],ice:0}},
  {n:'Green tea day',new:'🟢 Green tea and 3 sweetness levels (0, 1 or 2 pumps).',tgt:32,gap:10,pat:38,menu:{green:.5,milk:.5,sug:[0,1,2],ice:0}},
  {n:'Hot afternoon',new:'🧊 Ice! Some customers want cold drinks.',tgt:42,gap:9,pat:36,menu:{green:.5,milk:.5,sug:[0,1,2],ice:.5}},
- {n:'School fair',new:'👫 More customers! Be fast.',tgt:52,gap:7.5,pat:34,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.5}},
- {n:'Bubble tea festival',new:'🎉 The busiest day! Use every station.',tgt:62,gap:6.5,pat:32,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}}
+ {n:'School fair',new:'👫 More customers! Be fast.',tgt:46,gap:7.5,pat:34,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.5}},
+ {n:'Bubble tea festival',new:'🎉 The busiest day! Use every station.',tgt:50,gap:6.5,pat:32,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}}
 ];
-const FREE={n:'Endless stand',new:'♾️ Customers never stop coming faster…',tgt:70,gap:6,pat:30,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}};
+const FREE={n:'Endless stand',new:'♾️ Extra practice! Lots of fast customers. No stars to win.',tgt:70,gap:6,pat:30,menu:{green:.5,milk:.6,sug:[0,1,2],ice:.6}};
 const UPG=[
  {k:'pot2',n:'Second tea pot',i:'🫖',c:40,d:'Brew two teas at the same time.'},
  {k:'stove',n:'Fast stove',i:'🔥',c:50,d:'Tea and pearls cook 30% faster.'},
@@ -197,10 +197,12 @@ let S=DEF(),tab='home',R=null,raf=0,lastT=0;
 const KEY='zoffeeBubbleTea1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  try{localStorage.setItem('zoffee-summary-bubble-tea-stand',JSON.stringify({t:Date.now(),line:`${S.name} · 📅 Day ${Math.min(S.day,DAYS.length)+1} · ⭐ ${Object.values(S.stars||{}).reduce((a,b)=>a+b,0)}/15 · 💰 $${(+S.money||0).toFixed(2)}`}))}catch(e){}};
-function load(){try{const j=localStorage.getItem(KEY);return j?Object.assign(DEF(),JSON.parse(j)):null}catch(e){return null}}
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return null;const o=Object.assign(DEF(),JSON.parse(j));const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ o.stars=ob(o.stars);o.upg=ob(o.upg);o.seen=ob(o.seen);for(const k in o.stars)o.stars[k]=clamp(Math.floor(+o.stars[k]||0),0,3);o.money=Number.isFinite(+o.money)?Math.max(0,+o.money):20;o.day=clamp(Math.floor(+o.day||0),0,DAYS.length);o.served=Math.max(0,Math.floor(+o.served||0));o.name=String(o.name||'Bubble Tea Stand').slice(0,24);return o}catch(e){return null}}
 const DY=i=>i>=DAYS.length?FREE:DAYS[i];
 const fast=()=>S.upg.stove?.7:1;
 const BREW=4.5,PEARL=7,SYR_HOT=3,SYR_COLD=12;
+const brewT=p=>BREW*fast()*(p.type==='green'?.85:1);
 const once=(k,t)=>{if(!S.seen[k]){S.seen[k]=1;save();setTimeout(()=>toast(t),300)}};
 const totStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
 
@@ -230,10 +232,10 @@ V.home=()=>`<div class="vh"><h2>🧋 ${esc(S.name)}</h2><p>Make bubble tea with 
   <div class="dc ${S.day>=DAYS.length?'':'lock'}"><div style="font-size:30px">${S.day>=DAYS.length?'♾️':'🔒'}</div><b class="f" style="font-size:17px">Endless</b><div class="small">Finish day 5</div>${S.day>=DAYS.length?'<button class="btn" data-day="5" style="margin-top:4px">▶ Play</button>':''}</div></div>
  <div class="card sci"><h3>🔬 Bubble tea science</h3><p>🫖 <b>Infusing</b>: hot water dissolves flavour out of tea leaves.</p><p>🧺 <b>Straining</b>: the strainer keeps the leaves (residue). Tea goes through (filtrate).</p><p>🍯 <b>Dissolving</b>: sugar dissolves faster in HOT water.</p><p>🕳️ <b>Sieving</b>: pearls are insoluble and big, so they stay in the sieve.</p></div>`;
 I.home=()=>$$('[data-day]').forEach(b=>b.onclick=()=>brief(+b.dataset.day));
-function brief(d){const D=DY(d);modal(`<h2>📅 Day ${d+1}: ${D.n}</h2><div class="fb tip" style="font-size:17px">✨ ${D.new}</div><p class="f" style="font-size:18px">🎯 Earn <b>${$m(D.tgt)}</b> for ⭐ · ${$m(D.tgt*1.4)} for ⭐⭐ · ${$m(D.tgt*1.8)} for ⭐⭐⭐</p><p class="small">⏱️ The day lasts 2 minutes. Customers wait. Watch their 😊 bar!</p><button class="btn" id="go" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">▶ Open the stand</button>`);$('#go').onclick=()=>{closeModal();startDay(d)}}
+function brief(d){const D=DY(d);modal(`<h2>${d<DAYS.length?`📅 Day ${d+1}`:'♾️'}: ${D.n}</h2><div class="fb tip" style="font-size:17px">✨ ${D.new}</div><p class="f" style="font-size:18px">🎯 Earn <b>${$m(D.tgt)}</b> for ⭐ · ${$m(D.tgt*1.4)} for ⭐⭐ · ${$m(D.tgt*1.8)} for ⭐⭐⭐</p><p class="small">⏱️ The day lasts 2 minutes. Customers wait. Watch their 😊 bar!</p><button class="btn" id="go" style="width:100%;background:var(--pink);color:#fff;font:700 22px Fredoka">▶ Open the stand</button><button class="btn" id="bk" style="width:100%;margin-top:6px">⬅ Back</button>`);$('#go').onclick=()=>{closeModal();startDay(d)};$('#bk').onclick=closeModal}
 
 /* ---------- DAY ---------- */
-function startDay(d){R={d,D:DY(d),t:0,len:120,next:1,cust:[],pots:Array.from({length:S.upg.pot2?2:1},()=>({st:'empty',type:null,t:0})),pearl:{st:'empty',t:0},syr:{st:'empty',t:0,hot:false},jugs:{black:{n:0,b:0},green:{n:0,b:0}},pearls:0,mush:0,syrup:0,cup:null,earned:0,ok:0,bad:0,lost:0,nid:1};
+function startDay(d){if(R)return;cancelAnimationFrame(raf);R={d,D:DY(d),t:0,len:120,next:1,cust:[],pots:Array.from({length:S.upg.pot2?2:1},()=>({st:'empty',type:null,t:0})),pearl:{st:'empty',t:0},syr:{st:'empty',t:0,hot:false},jugs:{black:{n:0,b:0},green:{n:0,b:0}},pearls:0,mush:0,syrup:0,cup:null,earned:0,ok:0,bad:0,lost:0,nid:1};
  tab='play';renderTop();renderNav();$('#main').innerHTML=standHTML();bindStand();render();lastT=performance.now();raf=requestAnimationFrame(tick)}
 function newOrder(){const M=R.D.menu;return{tea:Math.random()<M.green?'green':'black',milk:Math.random()<M.milk,sug:pick(M.sug),pearl:Math.random()<.8,ice:Math.random()<M.ice}}
 const ordHTML=o=>`<span>${TEA[o.tea].i} ${o.tea==='green'?'Green':'Black'}</span>${o.milk?'<span>🥛 Milk</span>':''}<span>🍯 ${['0%','50%','100%'][o.sug]}</span>${o.pearl?'<span>🫧 Pearls</span>':''}${o.ice?'<span>🧊 Ice</span>':''}`;
@@ -245,7 +247,7 @@ function bindStand(){
  $('#q').onclick=e=>{const b=e.target.closest('[data-c]');if(b)serve(+b.dataset.c)};
  $('#sts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
   if(a==='brew'){const p=R.pots[i];p.st='brew';p.type=b.dataset.v;p.t=0;once('infuse','🫖 Infusing: hot water dissolves the flavour out of the leaves.')}
-  if(a==='strain'){const p=R.pots[i],bit=p.t>BREW*fast()+6;R.jugs[p.type].n+=4;if(bit)R.jugs[p.type].b+=4;p.st='empty';toast(bit?'😣 This tea was left too long. It is BITTER!':'🧺 Strained! Leaves = residue. Tea = filtrate.')}
+  if(a==='strain'){const p=R.pots[i],bit=p.t>brewT(p)+6;R.jugs[p.type].n+=4;if(bit)R.jugs[p.type].b+=4;p.st='empty';toast(bit?'😣 This tea was left too long. It is BITTER!':'🧺 Strained! Leaves = residue. Tea = filtrate.')}
   if(a==='cook'){R.pearl={st:'cook',t:0};once('pearl','🫧 Tapioca pearls are made of starch. They do NOT dissolve.')}
   if(a==='sieve'){const m=R.pearl.t>PEARL*fast()+8,n=S.upg.bigpot?8:5;R.pearls+=n;if(m)R.mush+=n;R.pearl={st:'empty',t:0};toast(m?'😖 Over-cooked pearls are mushy!':'🕳️ Sieved! The pearls stay in the sieve, the water drains away.')}
   if(a==='syr'){R.syr={st:'dis',t:0,hot:b.dataset.v==='hot'};toast(R.syr.hot?'♨️ Hot water: sugar dissolves FAST!':'🧊 Cold water: sugar dissolves slowly…')}
@@ -265,10 +267,10 @@ function render(){if(!R)return;
  const q=[];for(let i=0;i<4;i++){const c=R.cust[i];q.push(c?`<button class="cust ${R.cup&&R.cup.sealed?'ready':''}" data-c="${c.id}"><span class="em">${c.em}</span><div style="flex:1"><div class="ord">${ordHTML(c.o)}</div><div class="pt"><i id="pt${c.id}" style="width:${c.p*100}%;background:${c.p>.5?'#14b8a6':c.p>.25?'#ffd23f':'#ff4f8b'}"></i></div></div></button>`:'<div class="cust empty">🪑 …</div>')}
  q.push(`<div class="clockbox"><span class="small">⏱️ Time left</span><b id="clk"></b><span class="small">💰 <b id="earn" style="font-size:18px">${$m(R.earned)}</b> / ${$m(R.D.tgt)}</span></div>`);$('#q').innerHTML=q.join('');
  const st=[];
- R.pots.forEach((p,i)=>{const ready=BREW*fast(),bitter=p.st==='ready'&&p.t>ready+6;st.push(`<div class="card st ${p.st==='brew'?'hot':p.st==='ready'?(bitter?'bad':'done'):''}"><h3><span>🫖</span>Tea pot ${R.pots.length>1?i+1:''}</h3>
+ R.pots.forEach((p,i)=>{const bitter=p.st==='ready'&&p.t>brewT(p)+6;st.push(`<div class="card st ${p.st==='brew'?'hot':p.st==='ready'?(bitter?'bad':'done'):''}"><h3><span>🫖</span>Tea pot ${R.pots.length>1?i+1:''}</h3>
   ${p.st==='empty'?`<div class="big">🫖</div><div class="row"><button class="btn" data-a="brew" data-i="${i}" data-v="black">🟤 Black</button>${R.D.menu.green?`<button class="btn" data-a="brew" data-i="${i}" data-v="green">🟢 Green</button>`:''}</div>`
-  :`<div class="big">${TEA[p.type].i}🍃</div><div class="pb"><i id="pp${i}" style="width:0;background:${TEA[p.type].col}"></i></div><div class="small" id="pl${i}">${p.st==='brew'?'Infusing… flavour dissolves out':'✅ Ready!'}</div>${p.st==='ready'?`<button class="btn" data-a="strain" data-i="${i}" style="background:var(--tq);color:#fff">🧺 Strain</button>`:''}`}</div>`)});
- const P=R.pearl;st.push(`<div class="card st ${P.st==='cook'?'hot':P.st==='ready'?(P.t>PEARL*fast()+8?'bad':'done'):''}"><h3><span>🫧</span>Pearl pot</h3>${P.st==='empty'?'<div class="big">🍲</div><button class="btn" data-a="cook">🔥 Cook pearls</button>':`<div class="big">🍲🫧</div><div class="pb"><i id="pp9" style="width:0;background:#2b1a12"></i></div><div class="small" id="pl9">${P.st==='cook'?'Cooking in boiling water…':'✅ Cooked!'}</div>${P.st==='ready'?'<button class="btn" data-a="sieve" style="background:var(--tq);color:#fff">🕳️ Sieve</button>':''}`}</div>`);
+  :`<div class="big">${TEA[p.type].i}🍃</div><div class="pb"><i id="pp${i}" style="width:0;background:${TEA[p.type].col}"></i></div><div class="small" id="pl${i}">${p.st==='brew'?'Infusing… flavour dissolves out':bitter?'😣 Too long: BITTER!':'✅ Ready!'}</div>${p.st==='ready'?`<button class="btn" data-a="strain" data-i="${i}" style="background:var(--tq);color:#fff">🧺 Strain</button>`:''}`}</div>`)});
+ const P=R.pearl;st.push(`<div class="card st ${P.st==='cook'?'hot':P.st==='ready'?(P.t>PEARL*fast()+8?'bad':'done'):''}"><h3><span>🫧</span>Pearl pot</h3>${P.st==='empty'?'<div class="big">🍲</div><button class="btn" data-a="cook">🔥 Cook pearls</button>':`<div class="big">🍲🫧</div><div class="pb"><i id="pp9" style="width:0;background:#2b1a12"></i></div><div class="small" id="pl9">${P.st==='cook'?'Cooking in boiling water…':P.t>PEARL*fast()+8?'😖 Too long: MUSHY!':'✅ Cooked!'}</div>${P.st==='ready'?'<button class="btn" data-a="sieve" style="background:var(--tq);color:#fff">🕳️ Sieve</button>':''}`}</div>`);
  const Y=R.syr;st.push(`<div class="card st ${Y.st==='dis'?'hot':''}"><h3><span>🍯</span>Syrup jar</h3>${Y.st==='empty'?`<div class="big">🍬➕💧</div><div class="row">${S.upg.kettle?'<button class="btn" data-a="syr" data-v="hot">♨️ Hot water</button>':''}<button class="btn" data-a="syr" data-v="cold">🧊 Cold water</button></div>${S.upg.kettle?'':'<p class="small" style="margin:0">💡 Buy a ♨️ kettle: hot water dissolves sugar faster!</p>'}`:`<div class="big" id="sug">🍬🍬🍬</div><div class="pb"><i id="pp8" style="width:0;background:#ffb020"></i></div><div class="small">${Y.hot?'♨️ Hot':'🧊 Cold'} water: sugar is dissolving…</div>`}</div>`);
  st.push(`<div class="card st"><h3><span>📦</span>Ready to use</h3><div class="stock"><span>🟤 ${R.jugs.black.n}${R.jugs.black.b?' 😣':''}</span>${R.D.menu.green?`<span>🟢 ${R.jugs.green.n}${R.jugs.green.b?' 😣':''}</span>`:''}<span>🫧 ${R.pearls}</span><span>🍯 ${R.syrup}</span></div><p class="small" style="margin:0">Tea servings · pearl servings · syrup pumps</p></div>`);
  $('#sts').innerHTML=st.join('');
@@ -278,7 +280,7 @@ function render(){if(!R)return;
   <div class="abtn"><button class="btn ${c.pearl?'on':''}" data-a="pearl">🫧 Pearls</button><button class="btn" data-a="tea" data-v="black">🟤 Black tea</button>${R.D.menu.green?'<button class="btn" data-a="tea" data-v="green">🟢 Green tea</button>':''}<button class="btn" data-a="syrup">🍯 Syrup +1</button><button class="btn ${c.milk?'on':''}" data-a="milk">🥛 Milk</button>${R.D.menu.ice?`<button class="btn ${c.ice?'on':''}" data-a="ice">🧊 Ice</button>`:''}</div>
   <button class="btn" data-a="seal" style="background:var(--tq);color:#fff;font:700 18px Fredoka" ${c.sealed?'disabled':''}>✅ Seal the cup</button><button class="btn" data-a="bin" style="background:#ffe0e0;font-size:13px">🗑️ Throw away</button>`;
  renderTop();updHelp()}
-function serve(id){const c=R.cup;if(!c||!c.sealed)return toast('🥤 Make a drink and ✅ seal it first!');const i=R.cust.findIndex(x=>x.id===id),C=R.cust[i],o=C.o;
+function serve(id){const c=R.cup;if(!c||!c.sealed)return toast('🥤 Make a drink and ✅ seal it first!');const i=R.cust.findIndex(x=>x.id===id),C=R.cust[i];if(!C)return render();const o=C.o;
  const wrong=[];if(c.tea!==o.tea)wrong.push('tea');if(c.milk!==o.milk)wrong.push('milk');if(c.sug!==o.sug)wrong.push('sugar');if(c.pearl!==o.pearl)wrong.push('pearls');if(c.ice!==o.ice)wrong.push('ice');
  R.cup=null;R.cust.splice(i,1);
  if(wrong.length){R.bad++;toast(`😠 Wrong drink! (${wrong.join(', ')})`)}
@@ -286,8 +288,8 @@ function serve(id){const c=R.cup;if(!c||!c.sealed)return toast('🥤 Make a drin
   const tip=q===1?Math.round(C.p*2*(S.upg.jar?1.5:1)*4)/4:0,pay=+(price*q+tip).toFixed(2);R.earned+=pay;S.money+=pay;R.ok++;S.served++;toast(`${msg} +${$m(pay)}`)}
  render()}
 function tick(ts){if(!R)return;const dt=Math.min(.1,(ts-lastT)/1000);lastT=ts;R.t+=dt;let re=false;
- R.pots.forEach((p,i)=>{if(p.st==='empty')return;p.t+=dt;const rd=BREW*fast()*(p.type==='green'?.85:1);if(p.st==='brew'&&p.t>=rd){p.st='ready';re=true}
-  const el=$('#pp'+i);if(el){el.style.width=Math.min(100,p.t/rd*100)+'%';if(p.st==='ready'&&p.t>rd+6){el.style.background='#b5304a';const l=$('#pl'+i);if(l&&!l.dataset.b){l.dataset.b=1;l.textContent='😣 Too long: BITTER!';re=true}}}});
+ R.pots.forEach((p,i)=>{if(p.st==='empty')return;p.t+=dt;const rd=brewT(p);if(p.st==='brew'&&p.t>=rd){p.st='ready';re=true}
+  const el=$('#pp'+i);if(el){el.style.width=Math.min(100,p.t/rd*100)+'%';if(p.st==='ready'&&p.t>rd+6){el.style.background='#b5304a';if(!p.bt){p.bt=1;re=true}}}});
  const P=R.pearl;if(P.st!=='empty'){P.t+=dt;const rd=PEARL*fast();if(P.st==='cook'&&P.t>=rd){P.st='ready';re=true}const el=$('#pp9');if(el)el.style.width=Math.min(100,P.t/rd*100)+'%';if(P.st==='ready'&&P.t>rd+8&&!P.m){P.m=1;re=true}}
  const Y=R.syr;if(Y.st==='dis'){Y.t+=dt;const rd=Y.hot?SYR_HOT:SYR_COLD;const el=$('#pp8');if(el)el.style.width=Math.min(100,Y.t/rd*100)+'%';const sg=$('#sug');if(sg)sg.textContent='🍬'.repeat(Math.max(0,3-Math.floor(Y.t/rd*3)))+'💧';if(Y.t>=rd){R.syrup+=6;R.syr={st:'empty',t:0};toast('🍯 Sugar dissolved! Syrup is a SOLUTION. +6 pumps');re=true}}
  R.next-=dt;if(R.t<R.len-8&&R.next<=0&&R.cust.length<4){R.cust.push({id:R.nid++,em:pick(['🧒','👧','👦','🧑‍🎓','👩','👨','👵','🧔','👩‍🏫']),o:newOrder(),p:1});R.next=R.D.gap*rnd(.8,1.2);re=true}
