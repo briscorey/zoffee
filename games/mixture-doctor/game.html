@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/mixture-doctor/">
+<style id="zoffee-fonts">
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(/assets/fonts/games/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+</style>
+<link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zoffee.org/games/mixture-doctor/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixture Doctor</title>
+<style>
+:root{color-scheme:light;--bg:#FFF4E0;--ink:#2B1D14;--sun:#FFD166;--tom:#E8553B;--mint:#4FB3A3;--lav:#9B8AE0;--sky:#5AA9E6;--rose:#F7A1B5;--grass:#A9D68C;--ln:3px solid var(--ink);--sh:0 4px 0 var(--ink);--hf:"Fredoka","PingFang SC",system-ui,sans-serif;--bf:"Lexend","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:400 16px/1.35 var(--bf);color:var(--ink);background:var(--bg);overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 6% 10%,#FFE6B0 0 7%,transparent 7.5%),radial-gradient(circle at 96% 92%,#FFE0E8 0 9%,transparent 9.5%),radial-gradient(#F3DFBE 1.5px,transparent 2px) 0 0/26px 26px;opacity:.9}
+h1,h2,h3,h4,.hf{font-family:var(--hf);margin:0;line-height:1.1;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sky)!important;outline-offset:3px}
+.card{background:#fff;border:var(--ln);border-radius:20px;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;border:var(--ln);border-radius:14px;background:#fff;box-shadow:var(--sh);font:600 17px var(--hf);transition:transform .08s,box-shadow .08s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh)}
+.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:#fff}.btn.tom{background:var(--tom);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.lav{background:var(--lav);color:#fff}.btn.rose{background:var(--rose)}
+.btn.big{min-height:58px;font-size:22px;padding:8px 26px;border-radius:18px}
+.btn.sm{min-height:44px;font-size:15px;padding:4px 12px}
+.ico{width:22px;height:22px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;padding:2px 10px;font:600 15px var(--hf);background:#fff}
+.zh{font-family:"PingFang SC","Microsoft YaHei",var(--bf);color:#B23A22;font-size:.9em}
+.muted{opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:relative;width:calc(100vw / var(--z,1));height:calc(100vh / var(--z,1));zoom:var(--z,1);padding:10px;display:flex;flex-direction:column;gap:10px}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+/* top bar */
+.bar{display:flex;align-items:center;gap:10px;padding:6px 10px;min-height:58px}
+.bar h2{font-size:22px}
+.bar .grow{flex:1}
+.brand{display:flex;align-items:center;gap:8px}
+.brand svg{width:44px;height:44px}
+/* title */
+.title{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;min-height:0}
+.tleft{display:flex;flex-direction:column;gap:12px;padding:18px 22px;justify-content:center}
+.tleft h1{font-size:58px;letter-spacing:.5px}
+.tleft h1 span{color:var(--tom)}
+.tleft p{font-size:18px;margin:0;max-width:520px}
+.tright{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:linear-gradient(#FFF9EE,#FFEBC6)}
+.tright .dr{width:240px;height:240px}
+.tright .dr svg{width:100%;height:100%}
+.tclinic{border-radius:16px;overflow:hidden;border:var(--ln);width:100%;max-height:150px}
+.tclinic svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;font:600 16px var(--hf)}
+.field input{border:var(--ln);border-radius:12px;padding:8px 12px;min-height:44px;font:400 17px var(--bf);background:#FFFBF2;width:320px;max-width:100%}
+/* map */
+.map{flex:1;min-height:0;display:grid;grid-template-columns:1fr 270px;gap:10px}
+.bld{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:#FDE9C9}
+.roof{height:30px;margin:0 30px -12px;background:var(--tom);border:var(--ln);border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 17px var(--hf);flex:none}
+.floor{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh);padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:none}
+.floor.locked{background:#EFE8DC}
+.floor.locked .beds{filter:grayscale(1);opacity:.55}
+.fhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fhead h3{font-size:20px}
+.fnum{width:36px;height:36px;border-radius:50%;border:var(--ln);display:grid;place-items:center;font:700 18px var(--hf);background:var(--sun);flex:none}
+.ftools{display:flex;gap:2px}
+.ftools span{width:30px;height:30px;display:inline-block}
+.ftools svg{width:100%;height:100%}
+.beds{display:flex;gap:10px;flex-wrap:wrap}
+.bed{width:124px;min-height:150px;border:var(--ln);border-radius:16px;background:#F4FBF9;box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;padding:6px 4px 4px;gap:2px;transition:transform .1s;position:relative}
+.bed:hover:not([disabled]){transform:translateY(-3px)}
+.bed[disabled]{cursor:not-allowed}
+.bed .pt{width:64px;height:80px}
+.bed .pt svg{width:100%;height:100%}
+.bed .nm{font:600 14px var(--hf);text-align:center;line-height:1.1}
+.bed .st{height:20px;width:66px}
+.bed .st svg{width:100%;height:100%}
+.bed.done{background:#EAF6E1}
+.bed .blanket{position:absolute;left:6px;right:6px;bottom:30px;height:6px;border-radius:4px;background:var(--rose);opacity:.6}
+.lockmsg{display:flex;align-items:center;gap:8px;font:600 16px var(--hf);color:#7a5a3a}
+.side{display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto}
+.side .dr{width:120px;height:120px;align-self:center}
+.side .dr svg{width:100%;height:100%}
+.bubble{position:relative;background:#fff;border:var(--ln);border-radius:16px;padding:8px 12px;font-size:16px}
+.stat{display:flex;justify-content:space-between;align-items:center;font:600 17px var(--hf);border:2.5px solid var(--ink);border-radius:12px;padding:6px 10px;background:#FFFBF2}
+/* case */
+.cgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 292px;grid-template-rows:auto minmax(0,1fr);gap:10px}
+.top{grid-column:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:0}
+.pcard{display:flex;gap:10px;align-items:center;padding:6px 12px 6px 6px;min-height:0;background:linear-gradient(90deg,#FFF9EE,#fff)}
+.pfig{width:132px;height:165px;flex:none;position:relative}
+.pfig svg{width:100%;height:100%}
+.pfig.bounce{animation:hop .6s ease}
+@keyframes hop{30%{transform:translateY(-12px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.pinfo{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.pinfo h2{font-size:22px}
+.say{position:relative;background:#fff;border:var(--ln);border-radius:16px;padding:8px 12px;font-size:16px;max-width:520px}
+.say:before{content:"";position:absolute;left:-13px;top:18px;border:10px solid transparent;border-right-color:var(--ink)}
+.say:after{content:"";position:absolute;left:-8px;top:19px;border:9px solid transparent;border-right-color:#fff}
+.mixline{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.rx{padding:6px 10px 8px;display:flex;flex-direction:column;gap:4px;background:#FFFDF7}
+.rx h3{font-size:17px;display:flex;align-items:center;gap:6px}
+.jars{display:flex;gap:8px}
+.jar{width:96px;border:2.5px dashed #B79C7E;border-radius:14px;background:#fff;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s,background .15s}
+.jar svg{width:70px;height:90px}
+.jar .jl{font:600 13px/1.1 var(--hf);text-align:center}
+.jars.n5 .jar,.jars.n6 .jar{width:80px}.jars.n5 .jar svg,.jars.n6 .jar svg{width:56px;height:72px}.jars.n5 .jl,.jars.n6 .jl{font-size:12px}.jars.n6{gap:5px}
+.jar.ok{border:2.5px solid var(--ink);background:#EAF6E1}
+.jar.target{border-color:var(--mint);background:#E8F7F4;animation:pulse 1s infinite}
+.jar:hover:not(.ok){transform:translateY(-2px)}
+.jar.no{animation:shake .4s}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(79,179,163,.35)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bench{grid-column:1;grid-row:2;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;background:#FBF3E4}
+.bhead{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:var(--ln);background:#fff;border-radius:17px 17px 0 0}
+.bhead h3{font-size:18px}
+.conts{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;background:repeating-linear-gradient(90deg,#F6E5C8 0 2px,transparent 2px 60px),#FBF3E4}
+.cont{width:178px;background:#fff;border:var(--ln);border-radius:16px;box-shadow:var(--sh);padding:6px 8px 8px;display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;transition:transform .1s,box-shadow .1s;position:relative}
+.cont:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ink)}
+.cont.sel{background:#FFF3C8;box-shadow:0 0 0 4px var(--sun),0 7px 0 var(--ink);transform:translateY(-3px)}
+.cont.new{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.cont .lab{font:600 15px/1.15 var(--hf);min-height:34px}
+.cont .art{height:84px;display:flex;justify-content:center}
+.cont .art svg{height:84px;width:70px}
+.cont ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cont li{display:flex;align-items:center;gap:5px;font-size:14px;line-height:1.1}
+.cont li .mi{width:22px;height:22px;flex:none}
+.cont li .mi svg{width:100%;height:100%}
+.cont li b{margin-left:auto;font:600 14px var(--hf)}
+.form{font-size:12px;border-radius:6px;padding:0 4px;border:1.5px solid var(--ink);background:#F3F3F3;white-space:nowrap}
+.form.wet{background:#D7ECFB}.form.dis{background:#FDE0E8}.form.liq{background:#DDF1FF}.form.dry{background:#FFF1C9}.form.spot{background:#EDE7FF}
+.cont .tags{display:flex;gap:4px;flex-wrap:wrap}
+.purity{font:600 13px var(--hf);border:2px solid var(--ink);border-radius:999px;padding:0 6px;background:#fff}
+.bin{position:absolute;top:-12px;right:-12px;width:44px;height:44px;border-radius:50%;border:var(--ln);background:#fff;display:grid;place-items:center;box-shadow:0 2px 0 var(--ink);padding:0}
+.bin:hover{background:#FFE1D9}
+.bin svg{width:22px;height:22px}
+.log{border-top:var(--ln);background:#fff;padding:6px 10px;display:flex;gap:10px;align-items:flex-start;min-height:74px;max-height:124px;overflow:auto;border-radius:0 0 17px 17px}
+.log .dr{width:54px;height:54px;flex:none}
+.log .dr svg{width:100%;height:100%}
+.log .msg{flex:1;font-size:16px}
+.log .msg b{font-family:var(--hf);font-weight:600}
+.log .sci{font-size:14px;color:#5a4636;margin-top:2px}
+.log.good{background:#F0FAEC}.log.bad{background:#FFF1EC}
+.spk{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sun);display:grid;place-items:center;flex:none;padding:0}
+.spk svg{width:22px;height:22px}
+.kit{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.kit .bhead{justify-content:space-between}
+.tools{flex:1;min-height:0;overflow:auto;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tool{border:var(--ln);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink);padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:0;min-height:96px;transition:transform .1s,background .15s}
+.tool svg{width:52px;height:52px}
+.tool .tn{font:600 15px/1.05 var(--hf);text-align:center}
+.tool .tz{font-size:13px}
+.tool:hover:not([disabled]){transform:translateY(-2px);background:#FFF8E0}
+.tool.ready{background:#FFF8E0}
+.tool[disabled]{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+.kfoot{border-top:var(--ln);padding:8px;display:flex;flex-direction:column;gap:6px}
+.kfoot .tip{font-size:14px;line-height:1.25}
+.feet{display:flex;gap:3px;align-items:center}
+.feet svg{width:22px;height:22px}
+.pop{position:absolute;z-index:20;background:#fff;border:var(--ln);border-radius:16px;box-shadow:var(--sh);padding:10px;display:flex;flex-direction:column;gap:8px;width:250px}
+.pop h4{font-size:17px}
+/* fx */
+.fx{position:absolute;inset:0;z-index:15;display:grid;place-items:center;background:rgba(255,244,224,.78);cursor:pointer}
+.stage{position:relative;width:360px;height:240px;background:#fff;border:var(--ln);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.stage .big{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%)}
+.stage .big svg{width:100%;height:100%}
+.stage .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 16px var(--hf)}
+.stage .skip{position:absolute;right:8px;top:6px;font-size:13px;opacity:.7}
+.p{position:absolute;left:50%;top:50%;width:var(--s,8px);height:var(--s,8px);border-radius:50%;background:var(--c);border:1.5px solid rgba(43,29,20,.55);transform:translate(var(--x0),var(--y0));animation:fly var(--d,.9s) var(--dl,0s) cubic-bezier(.4,.1,.5,1) both}
+.p.sq{border-radius:2px}
+.p.puff{border:none;background:radial-gradient(circle,#fff 30%,rgba(220,230,240,.8) 70%,transparent 72%);animation-name:puff}
+@keyframes fly{0%{transform:translate(var(--x0),var(--y0));opacity:0}12%{opacity:1}100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r,0deg));opacity:var(--o1,1)}}
+@keyframes puff{0%{transform:translate(var(--x0),var(--y0)) scale(.4);opacity:0}20%{opacity:.95}100%{transform:translate(var(--x1),var(--y1)) scale(2.2);opacity:0}}
+.conf{position:fixed;top:-20px;width:12px;height:16px;border:2px solid var(--ink);border-radius:3px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rt));}}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(43,29,20,.45);display:grid;place-items:center;padding:16px}
+.modal{width:min(880px,96vw);max-height:calc(100vh / var(--z,1) - 32px);overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.res{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+.res .rp{display:flex;flex-direction:column;align-items:center;gap:8px}
+.res .rp .pf{width:160px;height:200px}
+.res .rp .pf svg{width:100%;height:100%}
+.res .stars{width:180px;height:60px}
+.res .stars svg{width:100%;height:100%}
+.notes{background:#FFFBEA;border:var(--ln);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.notes:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:13px 13px 0 0;background:repeating-linear-gradient(90deg,var(--tom) 0 14px,transparent 14px 22px);opacity:.5}
+.notes h3{font-size:20px;margin-top:6px}
+.notes ol{margin:0;padding-left:22px}
+.notes li{margin:2px 0}
+.chk{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.chk div{display:flex;gap:8px;align-items:center}
+.chk svg{width:22px;height:22px;flex:none}
+/* info screens */
+.info{flex:1;min-height:0;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-content:start}
+.icard{background:#fff;border:var(--ln);border-radius:18px;box-shadow:var(--sh);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.icard .ih{display:flex;gap:10px;align-items:center}
+.icard .ih svg{width:58px;height:58px;flex:none}
+.icard h3{font-size:20px}
+.icard p{margin:0;font-size:15px}
+.icard .lbl{font:600 13px var(--hf);text-transform:uppercase;letter-spacing:.5px;color:#8a6a4a}
+.words{flex:1;min-height:0;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;align-content:start}
+.wd{background:#fff;border:var(--ln);border-radius:16px;box-shadow:0 3px 0 var(--ink);padding:8px 10px;display:flex;gap:8px;align-items:flex-start}
+.wd h3{font-size:19px}
+.wd p{margin:2px 0 0;font-size:15px}
+.wd .w{flex:1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font:600 17px var(--hf);z-index:70;transition:transform .25s;max-width:80vw;text-align:center}
+.toast:not(.show){visibility:hidden;opacity:0;transform:translate(-50%,0)}.toast.show{transform:translate(-50%,0)}
+.sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="/assets/zsave.js" data-game="mixture-doctor"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="ovl"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script id="md-art">
+/* Mixture Doctor: art (window.MD_ART). Every function returns an inline SVG string. */
+(function () {
+  'use strict';
+  var INK = '#2B1D14';
+  var P = { cream: '#FFF4E0', sun: '#FFD166', tomato: '#E8553B', mint: '#4FB3A3', lav: '#9B8AE0', sky: '#5AA9E6', rose: '#F7A1B5', grass: '#A9D68C', coffee: '#7A4A2E' };
+  var FONT = "Fredoka, 'PingFang SC', 'Trebuchet MS', sans-serif";
+  var N = 0;
+  function uid(p) { N += 1; return 'md' + (p || '') + N + '_' + Math.floor(Math.random() * 1e6).toString(36); }
+
+  // ---------- utilities ----------
+  function hash(s) { s = String(s || ''); var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = seed >>> 0 || 1; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+  function rgb2hex(c) { return '#' + c.map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+  function mix(a, b, t) { var x = hex2rgb(a), y = hex2rgb(b); return rgb2hex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]); }
+  function svg(vb, body, extra) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"' + (extra || '') + '>' + body + '</svg>'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function sparkle(x, y, r, c, sw) {
+    var k = r * 0.28;
+    return '<path d="M' + f(x) + ' ' + f(y - r) + ' Q' + f(x + k) + ' ' + f(y - k) + ' ' + f(x + r) + ' ' + f(y) + ' Q' + f(x + k) + ' ' + f(y + k) + ' ' + f(x) + ' ' + f(y + r) + ' Q' + f(x - k) + ' ' + f(y + k) + ' ' + f(x - r) + ' ' + f(y) + ' Q' + f(x - k) + ' ' + f(y - k) + ' ' + f(x) + ' ' + f(y - r) + 'Z" fill="' + (c || P.sun) + '" stroke="' + INK + '" stroke-width="' + (sw || 1.5) + '" stroke-linejoin="round"/>';
+  }
+  function star5(cx, cy, R, fill, sw) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5; var r = i % 2 ? R * 0.48 : R; pts.push(f(cx + r * Math.cos(a)) + ',' + f(cy + r * Math.sin(a))); }
+    return '<polygon points="' + pts.join(' ') + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+  }
+
+  // ---------- materials ----------
+  var M = {
+    water: { name: 'water', base: '#A8D8F4', kind: 'liquid' },
+    oil: { name: 'oil', base: '#F7D560', kind: 'liquid' },
+    sand: { name: 'sand', base: '#E8C68F', k: 16, kind: 'solid' },
+    pebbles: { name: 'pebbles', base: '#D6D0C6', k: 150, kind: 'solid' },
+    rice: { name: 'rice', base: '#F1EBDB', k: 40, kind: 'solid' },
+    chalk: { name: 'chalk', base: '#F5F2EB', k: 9, kind: 'solid' },
+    iron: { name: 'iron', base: '#85858D', k: 14, kind: 'solid' },
+    sawdust: { name: 'sawdust', base: '#E9CB98', k: 26, kind: 'solid', floats: true },
+    grounds: { name: 'coffee', base: '#6E4329', k: 12, kind: 'solid' },
+    salt: { name: 'salt', base: '#EEF1F4', k: 22, kind: 'solid', soluble: true },
+    sugar: { name: 'sugar', base: '#FAF4E6', k: 22, kind: 'solid', soluble: true },
+    copper: { name: 'copper sulfate', short: 'copper', base: '#8DBFF0', k: 26, kind: 'solid', soluble: true },
+    dye_blue: { name: 'blue dye', base: '#3B6FD6', k: 12, kind: 'dye', soluble: true },
+    dye_red: { name: 'red dye', base: '#DC3F4C', k: 12, kind: 'dye', soluble: true },
+    dye_yellow: { name: 'yellow dye', base: '#F2C12E', k: 12, kind: 'dye', soluble: true }
+  };
+  function info(m) { return M[m] || { name: String(m || '?'), base: '#CCCCCC', k: 20, kind: 'solid' }; }
+  var DYE = { dye_blue: '#3B6FD6', dye_red: '#DC3F4C', dye_yellow: '#F2C12E' };
+  function dyeColour(set) {
+    var b = set.dye_blue, r = set.dye_red, y = set.dye_yellow;
+    if (b && r && y) return '#5B3A4C';
+    if (b && r) return '#7448A6';
+    if (b && y) return '#3F9A55';
+    if (r && y) return '#EA7E2E';
+    if (b) return DYE.dye_blue; if (r) return DYE.dye_red; if (y) return DYE.dye_yellow;
+    return null;
+  }
+
+  // one particle of a solid material, size scale s
+  function grain(m, x, y, s, R) {
+    var a = Math.floor(R() * 180), w;
+    switch (m) {
+      case 'iron':
+        w = 2.6 * s + R() * 2 * s;
+        return '<line x1="' + f(x - w) + '" y1="' + f(y) + '" x2="' + f(x + w) + '" y2="' + f(y) + '" stroke="' + (R() < 0.5 ? '#2F3036' : '#4A4B52') + '" stroke-width="' + f(1.3 * s) + '" stroke-linecap="round" transform="rotate(' + a + ' ' + f(x) + ' ' + f(y) + ')"/>';
+      case 'sand':
+        return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f((0.9 + R() * 0.8) * s) + '" fill="' + (R() < 0.5 ? '#C79457' : '#B7834A') + '"/>';
+      case 'pebbles':
+        var g = ['#9C9A97', '#B5AEA4', '#8A8E94', '#A8A39B'][Math.floor(R() * 4)];
+        return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f((4.4 + R() * 1.8) * s) + '" ry="' + f((3.2 + R()) * s) + '" fill="' + g + '" stroke="' + INK + '" stroke-width="' + f(0.9 * s) + '" transform="rotate(' + (a - 90) / 3 + ' ' + f(x) + ' ' + f(y) + ')"/>';
+      case 'rice':
+        return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(2.8 * s) + '" ry="' + f(1.25 * s) + '" fill="#FFFEF8" stroke="#BDB39C" stroke-width="' + f(0.55 * s) + '" transform="rotate(' + a + ' ' + f(x) + ' ' + f(y) + ')"/>';
+      case 'chalk':
+        return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(0.7 * s) + '" fill="' + (R() < 0.5 ? '#FFFFFF' : '#DCD6CA') + '"/>';
+      case 'sawdust':
+        w = (1.5 + R() * 1.4) * s;
+        return '<path d="M' + f(x - w) + ' ' + f(y) + ' L' + f(x) + ' ' + f(y - w * 0.6) + ' L' + f(x + w) + ' ' + f(y + w * 0.2) + ' L' + f(x - w * 0.2) + ' ' + f(y + w * 0.6) + 'Z" fill="' + (R() < 0.5 ? '#C48F55' : '#DDB27A') + '" transform="rotate(' + a + ' ' + f(x) + ' ' + f(y) + ')"/>';
+      case 'grounds':
+        return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f((0.8 + R() * 0.7) * s) + '" fill="' + (R() < 0.5 ? '#3B2213' : '#8E5A38') + '"/>';
+      case 'salt':
+      case 'sugar':
+        w = (1.5 + R() * 0.6) * s;
+        return '<rect x="' + f(x - w / 2) + '" y="' + f(y - w / 2) + '" width="' + f(w) + '" height="' + f(w) + '" fill="' + (m === 'salt' ? '#FFFFFF' : '#FFFBEF') + '" stroke="' + (m === 'salt' ? '#A9B4BF' : '#CDBB98') + '" stroke-width="' + f(0.45 * s) + '" transform="rotate(' + a / 4 + ' ' + f(x) + ' ' + f(y) + ')"/>';
+      case 'copper':
+        w = (1.5 + R() * 0.8) * s;
+        return '<path d="M' + f(x) + ' ' + f(y - w) + ' L' + f(x + w * 0.7) + ' ' + f(y) + ' L' + f(x) + ' ' + f(y + w) + ' L' + f(x - w * 0.7) + ' ' + f(y) + 'Z" fill="' + (R() < 0.5 ? '#2E7FD8' : '#4FA0EE') + '" stroke="#1B4E8E" stroke-width="' + f(0.45 * s) + '"/>';
+      default:
+        return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(1.1 * s) + '" fill="' + mix(info(m).base, INK, 0.25) + '"/>';
+    }
+  }
+
+  // normalise contents: [{m, amt, form}] -> forms filled in
+  function norm(list) {
+    var out = [], hasWater = false, i;
+    list = Array.isArray(list) ? list : [];
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].m === 'water' && (+list[i].amt || 0) > 0) hasWater = true;
+    for (i = 0; i < list.length; i++) {
+      var c = list[i]; if (!c || !c.m) continue;
+      var amt = +c.amt; if (!(amt > 0)) amt = c.amt === undefined ? 1 : 0; if (!amt) continue;
+      var I = info(c.m), form = c.form;
+      if (!form) form = I.kind === 'liquid' ? 'liquid' : I.kind === 'dye' ? 'dissolved' : (I.soluble && hasWater ? 'dissolved' : 'solid');
+      out.push({ m: c.m, amt: amt, form: form });
+    }
+    return out;
+  }
+
+  // Draw contents inside a region (should be clipped by caller). box: {x0,x1,top,bottom}; s: particle scale
+  function drawContents(list, box, s, seed, fill) {
+    var items = norm(list), R = rng(seed || 7), o = '';
+    if (!items.length) return '';
+    var solids = [], floaters = [], dissolved = [], water = 0, oil = 0, total = 0, i;
+    var anyLiquid = items.some(function (c) { return c.form === 'liquid' || c.form === 'dissolved'; });
+    for (i = 0; i < items.length; i++) {
+      var c = items[i];
+      if (c.form === 'liquid') { if (c.m === 'oil') oil += c.amt; else water += c.amt; }
+      else if (c.form === 'dissolved') dissolved.push(c);
+      else if (c.m === 'sawdust' && anyLiquid) floaters.push(c);
+      else solids.push(c);
+    }
+    var solidAmt = solids.reduce(function (a, c) { return a + c.amt; }, 0);
+    var dAmt = dissolved.reduce(function (a, c) { return a + c.amt; }, 0);
+    var floatAmt = floaters.reduce(function (a, c) { return a + c.amt; }, 0);
+    var waterVol = water + dAmt * 0.25; if (dAmt && !water) waterVol = dAmt;
+    total = solidAmt + waterVol + oil + floatAmt * 0.3;
+    var H = box.bottom - box.top, fillH = H * (fill || 0.78), minH = 5 * s;
+    function h(a) { return a > 0 ? Math.max(minH, fillH * a / total) : 0; }
+    var hs = h(solidAmt), hw = h(waterVol), ho = h(oil);
+    var sum = hs + hw + ho, k = sum > fillH ? fillH / sum : 1; hs *= k; hw *= k; ho *= k;
+    var W0 = box.x0 - 4, W = box.x1 - box.x0 + 8;
+    var ySolidTop = box.bottom - hs;
+    var yWaterTop = box.bottom - Math.max(hw, 0) - (hw > 0 && hw < hs ? 0 : 0);
+    // water occupies pores of the solids: water column from bottom; if water small, it sits just over solids
+    var waterTop = hw > 0 ? (hw <= hs * 0.5 ? ySolidTop - hw * 0.6 : box.bottom - hs * 0.4 - hw) : ySolidTop;
+    if (hw > 0 && hs === 0) waterTop = box.bottom - hw;
+    var liquidTop = waterTop, oilTop = (hw > 0 ? waterTop : ySolidTop) - ho;
+    // water colour
+    var set = {}, dyeAmt = 0, copperAmt = 0, whiteAmt = 0;
+    dissolved.forEach(function (c) { if (DYE[c.m]) { set[c.m] = 1; dyeAmt += c.amt; } else if (c.m === 'copper') copperAmt += c.amt; else whiteAmt += c.amt; });
+    var wc = M.water.base, dc = dyeColour(set), conc = Math.min(1, (dyeAmt + copperAmt) / Math.max(1, waterVol) * 3 + 0.35);
+    if (dc) wc = mix(wc, dc, Math.min(0.92, 0.55 + conc * 0.35));
+    else if (copperAmt) wc = mix(wc, '#2F86DD', Math.min(0.85, 0.45 + conc * 0.3));
+    else if (whiteAmt) wc = mix(wc, '#FFFFFF', 0.25);
+    if (hw > 0) {
+      o += '<rect x="' + f(W0) + '" y="' + f(waterTop) + '" width="' + f(W) + '" height="' + f(box.bottom - waterTop + 4) + '" fill="' + wc + '"/>';
+    }
+    // solids
+    if (hs > 0) {
+      var base = null, acc = 0;
+      solids.forEach(function (c) { acc += c.amt; base = base ? mix(base, c.m === 'pebbles' ? '#CFCAC2' : (DYE[c.m] ? mix(DYE[c.m], '#FFFFFF', 0.2) : info(c.m).base), c.amt / acc) : (DYE[c.m] ? mix(DYE[c.m], '#FFFFFF', 0.2) : info(c.m).base); });
+      if (hw > 0) base = mix(base, '#5C4A3C', 0.12); // wet = darker
+      var top = ySolidTop, wob = '';
+      // bumpy heap top
+      var n = 7, pts = 'M' + f(W0) + ' ' + f(box.bottom + 4) + ' L' + f(W0) + ' ' + f(top + 2 * s);
+      for (i = 1; i <= n; i++) { var xx = W0 + W * i / n; pts += ' Q' + f(xx - W / n / 2) + ' ' + f(top - (R() * 2.4 + 0.4) * s) + ' ' + f(xx) + ' ' + f(top + (R() * 1.5) * s); }
+      pts += ' L' + f(W0 + W) + ' ' + f(box.bottom + 4) + 'Z';
+      o += '<path d="' + pts + '" fill="' + base + '"/>';
+      var area = W * hs, parts = [];
+      var big = solids.filter(function (c) { return c.m === 'pebbles' || c.m === 'rice'; });
+      var small = solids.filter(function (c) { return !(c.m === 'pebbles' || c.m === 'rice'); });
+      [big, small].forEach(function (grp) {
+        var arr = [];
+        grp.forEach(function (c) {
+          var I = info(c.m), cnt = Math.min(260, Math.round(area * (c.amt / solidAmt) / ((I.k || 20) * s * s)));
+          if (c.m === 'pebbles') cnt = Math.max(cnt, 2);
+          cnt = Math.max(cnt, 3);
+          for (var j = 0; j < cnt; j++) arr.push(c.m);
+        });
+        for (var q = arr.length - 1; q > 0; q--) { var r = Math.floor(R() * (q + 1)), t = arr[q]; arr[q] = arr[r]; arr[r] = t; }
+        arr.forEach(function (m) {
+          var pad = m === 'pebbles' ? 3.5 * s : 1.2 * s;
+          var yy = top + pad + R() * Math.max(0.5, hs - pad);
+          parts.push(grain(m, box.x0 + R() * (box.x1 - box.x0), yy, s, R));
+        });
+      });
+      o += parts.join('');
+    }
+    // water surface + dissolved dots (in water above solids)
+    if (hw > 0) {
+      var dTop = waterTop + 2 * s, dBot = hs > 0 ? ySolidTop - 1 * s : box.bottom - 2 * s;
+      if (dissolved.length && dBot - dTop > 2 * s) {
+        var cnt2 = Math.min(90, Math.round((box.x1 - box.x0) * (dBot - dTop) / (26 * s * s)));
+        for (i = 0; i < cnt2; i++) {
+          var dm = dissolved[Math.floor(R() * dissolved.length)].m;
+          var col = DYE[dm] ? mix(DYE[dm], INK, 0.25) : dm === 'copper' ? '#1E5FA8' : '#FFFFFF';
+          o += '<circle cx="' + f(box.x0 + R() * (box.x1 - box.x0)) + '" cy="' + f(dTop + R() * (dBot - dTop)) + '" r="' + f(0.55 * s) + '" fill="' + col + '"' + (col === '#FFFFFF' ? ' stroke="#9FB6C8" stroke-width="' + f(0.25 * s) + '"' : '') + '/>';
+        }
+      }
+      o += '<line x1="' + f(W0) + '" y1="' + f(waterTop) + '" x2="' + f(W0 + W) + '" y2="' + f(waterTop) + '" stroke="' + mix(wc, '#1F5E95', 0.45) + '" stroke-width="' + f(1.2 * s) + '"/>';
+      o += '<line x1="' + f(box.x0 + 3 * s) + '" y1="' + f(waterTop + 2.2 * s) + '" x2="' + f(box.x0 + 9 * s) + '" y2="' + f(waterTop + 2.2 * s) + '" stroke="#FFFFFF" stroke-width="' + f(0.9 * s) + '" stroke-linecap="round" opacity=".8"/>';
+    }
+    if (ho > 0) {
+      var ob = hw > 0 ? waterTop : ySolidTop;
+      o += '<rect x="' + f(W0) + '" y="' + f(oilTop) + '" width="' + f(W) + '" height="' + f(ob - oilTop) + '" fill="' + M.oil.base + '"/>';
+      for (i = 0; i < 4; i++) o += '<circle cx="' + f(box.x0 + R() * (box.x1 - box.x0)) + '" cy="' + f(oilTop + R() * (ob - oilTop)) + '" r="' + f(0.9 * s) + '" fill="#FBE79A"/>';
+      o += '<line x1="' + f(W0) + '" y1="' + f(oilTop) + '" x2="' + f(W0 + W) + '" y2="' + f(oilTop) + '" stroke="#C99A1E" stroke-width="' + f(1.2 * s) + '"/>';
+      o += '<line x1="' + f(W0) + '" y1="' + f(ob) + '" x2="' + f(W0 + W) + '" y2="' + f(ob) + '" stroke="#D9B13A" stroke-width="' + f(0.7 * s) + '" stroke-dasharray="' + f(2 * s) + ' ' + f(1.5 * s) + '"/>';
+    }
+    if (floatAmt > 0) {
+      var surf = ho > 0 ? oilTop : (hw > 0 ? waterTop : ySolidTop);
+      var fc = Math.min(120, Math.round((box.x1 - box.x0) * (3 + floatAmt / Math.max(1, total) * 14) / (4 * s)));
+      for (i = 0; i < fc; i++) o += grain('sawdust', box.x0 + R() * (box.x1 - box.x0), surf - 1.2 * s + R() * 3 * s, s, R);
+    }
+    return o;
+  }
+
+  // ---------- patient ----------
+  var VESSELS = {
+    beaker: { inner: 'M32 42 H128 V176 Q128 190 114 190 H46 Q32 190 32 176 Z', rim: '<path d="M24 34 H136 Q140 34 140 38 Q140 42 136 42 H24 Q20 42 20 38 Q20 34 24 34Z"/>', box: { x0: 32, x1: 128, top: 112, bottom: 190 }, face: [80, 74], arms: [32, 128, 110], feet: [56, 104, 190], grads: [[110, 60], [110, 80], [110, 100], [110, 120]] },
+    flask: { inner: 'M64 26 H96 V74 L138 170 Q146 190 126 190 H34 Q14 190 22 170 L64 74 Z', rim: '<path d="M58 18 H102 Q106 18 106 22 Q106 26 102 26 H58 Q54 26 54 22 Q54 18 58 18Z"/>', box: { x0: 18, x1: 142, top: 132, bottom: 190 }, face: [80, 104], arms: [44, 116, 134], feet: [52, 108, 190], grads: [] },
+    round: { inner: 'M66 24 H94 V80 A56 56 0 1 1 66 80 Z', rim: '<path d="M60 16 H100 Q104 16 104 20 Q104 24 100 24 H60 Q56 24 56 20 Q56 16 60 16Z"/>', box: { x0: 24, x1: 136, top: 140, bottom: 190 }, face: [80, 108], arms: [27, 133, 128], feet: [58, 102, 186], grads: [] },
+    tube: { inner: 'M46 24 H114 V152 A34 34 0 0 1 46 152 Z', rim: '<path d="M38 16 H122 Q126 16 126 20 Q126 24 122 24 H38 Q34 24 34 20 Q34 16 38 16Z"/>', box: { x0: 46, x1: 114, top: 108, bottom: 186 }, face: [80, 66], arms: [46, 114, 100], feet: [64, 96, 186], grads: [[100, 110], [100, 130], [100, 150]] }
+  };
+  var VORDER = ['beaker', 'flask', 'round', 'tube'];
+
+  function eyeDot(x, y, s) { return '<circle cx="' + x + '" cy="' + y + '" r="' + 5 * s + '" fill="' + INK + '"/><circle cx="' + (x + 1.6 * s) + '" cy="' + (y - 1.8 * s) + '" r="' + 1.7 * s + '" fill="#fff"/>'; }
+  function face(cx, cy, type, mood, col) {
+    var o = '', L = cx - 17, Rr = cx + 17, sw = 3;
+    var st = ' fill="none" stroke="' + INK + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"';
+    var cheek = mood === 'sick' && type === 'sick' ? '#B9DE9A' : P.rose;
+    var cheeks = '<ellipse cx="' + (cx - 27) + '" cy="' + (cy + 11) + '" rx="7" ry="4.5" fill="' + cheek + '" opacity=".95"/><ellipse cx="' + (cx + 27) + '" cy="' + (cy + 11) + '" rx="7" ry="4.5" fill="' + cheek + '" opacity=".95"/>';
+    if (mood === 'cured') {
+      o += cheeks;
+      o += '<path d="M' + (L - 7) + ' ' + (cy + 2) + ' Q' + L + ' ' + (cy - 8) + ' ' + (L + 7) + ' ' + (cy + 2) + '"' + st + '/>';
+      o += '<path d="M' + (Rr - 7) + ' ' + (cy + 2) + ' Q' + Rr + ' ' + (cy - 8) + ' ' + (Rr + 7) + ' ' + (cy + 2) + '"' + st + '/>';
+      o += '<path d="M' + (cx - 14) + ' ' + (cy + 9) + ' Q' + cx + ' ' + (cy + 9) + ' ' + (cx + 14) + ' ' + (cy + 9) + ' Q' + (cx + 13) + ' ' + (cy + 27) + ' ' + cx + ' ' + (cy + 27) + ' Q' + (cx - 13) + ' ' + (cy + 27) + ' ' + (cx - 14) + ' ' + (cy + 9) + 'Z" fill="#9C2F2A" stroke="' + INK + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+      o += '<path d="M' + (cx - 7) + ' ' + (cy + 23.5) + ' Q' + cx + ' ' + (cy + 16) + ' ' + (cx + 7) + ' ' + (cy + 23.5) + ' Q' + cx + ' ' + (cy + 27) + ' ' + (cx - 7) + ' ' + (cy + 23.5) + 'Z" fill="' + P.rose + '"/>';
+      return o;
+    }
+    if (mood === 'better') {
+      o += cheeks + eyeDot(L, cy, 1) + eyeDot(Rr, cy, 1);
+      o += '<path d="M' + (cx - 10) + ' ' + (cy + 12) + ' Q' + cx + ' ' + (cy + 20) + ' ' + (cx + 10) + ' ' + (cy + 12) + '"' + st + '/>';
+      return o;
+    }
+    switch (type) {
+      case 'sick':
+        o += cheeks + eyeDot(L, cy + 2, 0.8) + eyeDot(Rr, cy + 2, 0.8);
+        o += '<path d="M' + (L - 7) + ' ' + (cy - 6) + ' Q' + L + ' ' + (cy - 1) + ' ' + (L + 7) + ' ' + (cy - 6) + '"' + st.replace('stroke-width="3"', 'stroke-width="2.2"') + '/>';
+        o += '<path d="M' + (Rr - 7) + ' ' + (cy - 6) + ' Q' + Rr + ' ' + (cy - 1) + ' ' + (Rr + 7) + ' ' + (cy - 6) + '"' + st.replace('stroke-width="3"', 'stroke-width="2.2"') + '/>';
+        o += '<path d="M' + (L - 6) + ' ' + (cy - 13) + ' L' + (L + 6) + ' ' + (cy - 16) + '"' + st + '/><path d="M' + (Rr + 6) + ' ' + (cy - 13) + ' L' + (Rr - 6) + ' ' + (cy - 16) + '"' + st + '/>';
+        o += '<path d="M' + (cx - 12) + ' ' + (cy + 17) + ' q3 -4 6 0 t6 0 t6 0 t6 0"' + st + '/>';
+        break;
+      case 'sneezy':
+        o += cheeks;
+        o += '<path d="M' + (L - 6) + ' ' + (cy - 5) + ' L' + (L + 5) + ' ' + cy + ' L' + (L - 6) + ' ' + (cy + 5) + '"' + st + '/>';
+        o += '<path d="M' + (Rr + 6) + ' ' + (cy - 5) + ' L' + (Rr - 5) + ' ' + cy + ' L' + (Rr + 6) + ' ' + (cy + 5) + '"' + st + '/>';
+        o += '<circle cx="' + cx + '" cy="' + (cy + 6) + '" r="5" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="2.4"/>';
+        o += '<ellipse cx="' + cx + '" cy="' + (cy + 21) + '" rx="7" ry="6" fill="#9C2F2A" stroke="' + INK + '" stroke-width="' + sw + '"/>';
+        break;
+      case 'sleepy':
+        o += cheeks;
+        o += '<path d="M' + (L - 7) + ' ' + cy + ' Q' + L + ' ' + (cy + 7) + ' ' + (L + 7) + ' ' + cy + '"' + st + '/>';
+        o += '<path d="M' + (Rr - 7) + ' ' + cy + ' Q' + Rr + ' ' + (cy + 7) + ' ' + (Rr + 7) + ' ' + cy + '"' + st + '/>';
+        o += '<ellipse cx="' + cx + '" cy="' + (cy + 17) + '" rx="4" ry="4.5" fill="#9C2F2A" stroke="' + INK + '" stroke-width="2.6"/>';
+        break;
+      case 'grumpy':
+        o += cheeks + eyeDot(L, cy + 2, 1) + eyeDot(Rr, cy + 2, 1);
+        o += '<path d="M' + (L - 9) + ' ' + (cy - 11) + ' L' + (L + 7) + ' ' + (cy - 6) + '"' + st + '/><path d="M' + (Rr + 9) + ' ' + (cy - 11) + ' L' + (Rr - 7) + ' ' + (cy - 6) + '"' + st + '/>';
+        o += '<path d="M' + (cx - 11) + ' ' + (cy + 21) + ' Q' + cx + ' ' + (cy + 11) + ' ' + (cx + 11) + ' ' + (cy + 21) + '"' + st + '/>';
+        break;
+      case 'dizzy':
+        o += cheeks;
+        [L, Rr].forEach(function (x) { o += '<path d="M' + x + ' ' + cy + ' m0 0 a1.5 1.5 0 0 1 3 0 a3 3 0 0 1 -6 0 a4.5 4.5 0 0 1 9 0 a6 6 0 0 1 -12 0"' + st.replace('stroke-width="3"', 'stroke-width="2.3"') + '/>'; });
+        o += '<path d="M' + (cx - 12) + ' ' + (cy + 17) + ' q3 -5 6 0 t6 0 t6 0 t6 0"' + st + '/>';
+        break;
+      default: // worried
+        o += cheeks;
+        o += '<ellipse cx="' + L + '" cy="' + (cy + 1) + '" rx="6.5" ry="7.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><circle cx="' + L + '" cy="' + (cy + 3) + '" r="3.4" fill="' + INK + '"/>';
+        o += '<ellipse cx="' + Rr + '" cy="' + (cy + 1) + '" rx="6.5" ry="7.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><circle cx="' + Rr + '" cy="' + (cy + 3) + '" r="3.4" fill="' + INK + '"/>';
+        o += '<path d="M' + (L - 7) + ' ' + (cy - 10) + ' L' + (L + 6) + ' ' + (cy - 15) + '"' + st + '/><path d="M' + (Rr + 7) + ' ' + (cy - 10) + ' L' + (Rr - 6) + ' ' + (cy - 15) + '"' + st + '/>';
+        o += '<path d="M' + (cx - 9) + ' ' + (cy + 19) + ' q3 -5 6 0 t6 0 t3 -1"' + st + '/>';
+    }
+    return o;
+  }
+
+  function patient(p) {
+    p = p || {};
+    var faceT = p.face || 'worried', mood = p.mood || 'sick', col = p.color || P.tomato;
+    var vk = p.vessel && VESSELS[p.vessel] ? p.vessel : VORDER[hash((p.name || '') + '|' + col + '|' + faceT + '|' + (p.mix || []).map(function (c) { return c && c.m; }).join(',')) % 4];
+    var V = VESSELS[vk], id = uid('p'), o = '', cx = V.face[0], cy = V.face[1];
+    var seed = hash(JSON.stringify(p.mix || []) + vk);
+    o += '<defs><clipPath id="' + id + '"><path d="' + V.inner + '"/></clipPath></defs>';
+    // shadow
+    o += '<ellipse cx="80" cy="196" rx="54" ry="4" fill="' + INK + '" opacity=".14"/>';
+    // feet
+    var fy = V.feet[2];
+    o += '<ellipse cx="' + V.feet[0] + '" cy="' + (fy + 1) + '" rx="13" ry="6" fill="' + col + '" stroke="' + INK + '" stroke-width="3"/><ellipse cx="' + V.feet[1] + '" cy="' + (fy + 1) + '" rx="13" ry="6" fill="' + col + '" stroke="' + INK + '" stroke-width="3"/>';
+    // arms
+    var ay = V.arms[2], up = mood === 'cured';
+    var la = up ? 'M' + (V.arms[0] + 4) + ' ' + ay + ' Q' + (V.arms[0] - 14) + ' ' + (ay - 10) + ' ' + (V.arms[0] - 16) + ' ' + (ay - 32) : 'M' + (V.arms[0] + 4) + ' ' + ay + ' Q' + (V.arms[0] - 14) + ' ' + (ay + 4) + ' ' + (V.arms[0] - 12) + ' ' + (ay + 22);
+    var ra = up ? 'M' + (V.arms[1] - 4) + ' ' + ay + ' Q' + (V.arms[1] + 14) + ' ' + (ay - 10) + ' ' + (V.arms[1] + 16) + ' ' + (ay - 32) : 'M' + (V.arms[1] - 4) + ' ' + ay + ' Q' + (V.arms[1] + 14) + ' ' + (ay + 4) + ' ' + (V.arms[1] + 12) + ' ' + (ay + 22);
+    if (faceT === 'worried' && mood === 'sick') ra = 'M' + (V.arms[1] - 4) + ' ' + ay + ' Q' + (V.arms[1] + 16) + ' ' + (ay - 4) + ' ' + (V.arms[1] + 10) + ' ' + (ay - 26);
+    [la, ra].forEach(function (d) {
+      o += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+    });
+    // glass
+    o += '<path d="' + V.inner + '" fill="#F4FBFE"/>';
+    o += '<path d="' + V.inner + '" fill="' + (mood === 'sick' && faceT === 'sick' ? '#9BD07A' : col) + '" opacity="' + (mood === 'sick' && faceT === 'sick' ? 0.35 : mood === 'sick' ? 0.16 : 0.1) + '"/>';
+    o += '<g clip-path="url(#' + id + ')">' + drawContents(p.mix || [], V.box, 1.6, seed, 0.96);
+    // shine
+    o += '<path d="M' + (V.box.x0 + 8) + ' ' + (V.box.top - 10) + ' V' + (V.box.bottom - 30) + '" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>';
+    o += '</g>';
+    V.grads.forEach(function (g) { o += '<line x1="' + (g[0] + 8) + '" y1="' + g[1] + '" x2="' + (g[0] + 18) + '" y2="' + g[1] + '" stroke="' + INK + '" stroke-width="2" stroke-linecap="round" opacity=".55"/>'; });
+    o += '<path d="' + V.inner + '" fill="none" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    o += '<g fill="' + col + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round">' + V.rim + '</g>';
+    if (vk === 'round') o += '<path d="M50 186 Q80 194 110 186" fill="none" stroke="' + INK + '" stroke-width="0"/>';
+    // face plate (soft white so the face reads over the mixture)
+    o += face(cx, cy, faceT, mood, col);
+    // extras
+    if (mood === 'sick') {
+      if (faceT === 'sick' || faceT === 'worried' || faceT === 'grumpy') {
+        if (faceT === 'sick') {
+          var tx = cx + 6, ty = cy + 18;
+          o += '<g transform="rotate(-24 ' + tx + ' ' + ty + ')"><rect x="' + tx + '" y="' + (ty - 3.5) + '" width="34" height="7" rx="3.5" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><rect x="' + (tx + 14) + '" y="' + (ty - 1.2) + '" width="18" height="2.4" fill="' + P.tomato + '"/><circle cx="' + (tx + 34) + '" cy="' + ty + '" r="5" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="2.5"/></g>';
+        }
+        if (faceT === 'worried') o += '<path d="M' + (cx + 36) + ' ' + (cy - 16) + ' q-6 9 0 12 q6 -3 0 -12Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round"/>';
+        if (faceT === 'grumpy') o += '<path d="M' + (cx + 34) + ' ' + (cy - 30) + ' q5 -6 0 -12 M' + (cx + 41) + ' ' + (cy - 26) + ' q5 -6 0 -12" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+      if (faceT === 'sleepy') o += '<text x="' + (cx + 30) + '" y="' + (cy - 14) + '" font-family="' + FONT + '" font-weight="700" font-size="18" fill="' + P.lav + '" stroke="' + INK + '" stroke-width="1.2">Z</text><text x="' + (cx + 44) + '" y="' + (cy - 28) + '" font-family="' + FONT + '" font-weight="700" font-size="13" fill="' + P.lav + '" stroke="' + INK + '" stroke-width="1">z</text>';
+      if (faceT === 'sneezy') o += '<g fill="' + P.sky + '" stroke="' + INK + '" stroke-width="1.5"><circle cx="' + (cx - 34) + '" cy="' + (cy + 24) + '" r="2.6"/><circle cx="' + (cx - 41) + '" cy="' + (cy + 16) + '" r="2"/><circle cx="' + (cx - 42) + '" cy="' + (cy + 29) + '" r="1.8"/></g><path d="M' + (cx + 34) + ' ' + (cy + 18) + ' l9 -3 M' + (cx + 35) + ' ' + (cy + 25) + ' l9 2" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>';
+      if (faceT === 'dizzy') { var top = V.box.top - (vk === 'beaker' ? 56 : vk === 'tube' ? 56 : 82); o += sparkle(cx - 26, cy - 34, 6, P.sun) + star5(cx + 2, cy - 42, 6.5, P.sun, 1.6) + sparkle(cx + 28, cy - 34, 5, P.rose); }
+    }
+    if (mood === 'better') {
+      o += '<g transform="rotate(-30 ' + (cx + 30) + ' ' + (cy - 20) + ')"><rect x="' + (cx + 18) + '" y="' + (cy - 25) + '" width="24" height="10" rx="4" fill="#F5D6B0" stroke="' + INK + '" stroke-width="2.2"/><rect x="' + (cx + 26) + '" y="' + (cy - 25) + '" width="8" height="10" fill="#E8BE8E"/></g>';
+    }
+    if (mood === 'cured') {
+      o += sparkle(cx - 46, cy - 40, 8, P.sun, 2) + sparkle(cx + 46, cy - 30, 6, P.sun, 2) + sparkle(cx + 40, cy + 50, 5, P.mint, 1.8) + sparkle(cx - 50, cy + 30, 4.5, P.rose, 1.6);
+    }
+    return svg('0 0 160 200', o);
+  }
+
+  // ---------- material swatch 48x48 ----------
+  function material(id) {
+    var I = info(id), R = rng(hash(id) + 3), o = '', i, s = 1.4;
+    if (id === 'water' || id === 'oil') {
+      var c = id === 'water' ? '#8CC8F0' : M.oil.base;
+      o += '<path d="M24 5 C30 15 38 22 38 31 A14 14 0 0 1 10 31 C10 22 18 15 24 5Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+      o += '<path d="M16 30 Q16 36 21 39" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+      return svg('0 0 48 48', o);
+    }
+    if (DYE[id]) {
+      o += '<rect x="7" y="5" width="34" height="38" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="2.4"/>';
+      o += '<path d="M24 12 C31 11 35 17 34 23 C33 30 27 33 21 31 C14 30 12 24 14 19 C15 15 19 12 24 12Z" fill="' + mix(DYE[id], '#fff', 0.35) + '"/>';
+      o += '<circle cx="24" cy="22" r="7" fill="' + DYE[id] + '"/>';
+      o += '<line x1="11" y1="37" x2="37" y2="37" stroke="#8A8A8A" stroke-width="1.6"/>';
+      return svg('0 0 48 48', o);
+    }
+    var id2 = uid('m');
+    var heap = 'M5 40 Q8 24 24 18 Q40 24 43 40 Z';
+    if (id === 'pebbles') {
+      o += '<ellipse cx="17" cy="33" rx="11" ry="8" fill="#A7A29A" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="32" cy="35" rx="9" ry="6.5" fill="#8E9298" stroke="' + INK + '" stroke-width="2.4"/><ellipse cx="25" cy="21" rx="9" ry="7" fill="#C2BBB1" stroke="' + INK + '" stroke-width="2.4"/>';
+      o += '<path d="M21 18 q3 -2 6 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      return svg('0 0 48 48', o);
+    }
+    if (id === 'chalk') {
+      o += '<g transform="rotate(-25 24 18)"><rect x="12" y="11" width="26" height="10" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="2.4"/></g>';
+    }
+    o += '<defs><clipPath id="' + id2 + '"><path d="' + heap + '"/></clipPath></defs>';
+    o += '<path d="' + heap + '" fill="' + (I.base) + '"/>';
+    o += '<g clip-path="url(#' + id2 + ')">';
+    var cnt = id === 'rice' ? 22 : id === 'iron' ? 40 : id === 'sand' || id === 'chalk' || id === 'grounds' ? 60 : 34;
+    for (i = 0; i < cnt; i++) o += grain(id, 6 + R() * 36, 20 + R() * 20, s, R);
+    o += '</g><path d="' + heap + '" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/>';
+    if (id === 'iron') o += '<path d="M14 12 q4 -5 8 0 M26 10 q4 -5 8 0" fill="none" stroke="#5A5B62" stroke-width="2" stroke-linecap="round"/>';
+    if (id === 'salt' || id === 'sugar' || id === 'copper') {
+      var cc = id === 'copper' ? '#2E7FD8' : '#fff';
+      o += '<rect x="30" y="8" width="10" height="10" rx="1.5" fill="' + cc + '" stroke="' + INK + '" stroke-width="2.2" transform="rotate(12 35 13)"/>';
+      if (id === 'sugar') o += sparkle(12, 12, 5, P.sun, 1.3);
+    }
+    if (id === 'sawdust') o += '<path d="M34 10 l6 -2 l-1 6 z" fill="#C48F55" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>';
+    if (id === 'grounds') o += '<path d="M10 14 q2 -6 6 -4 M15 9 q4 -4 8 0" fill="none" stroke="' + INK + '" stroke-width="0" />' + '<ellipse cx="36" cy="11" rx="5" ry="3.5" fill="#5A3520" stroke="' + INK + '" stroke-width="2" transform="rotate(-30 36 11)"/><path d="M33 13 q3 -1 5 -4" stroke="#C49A6C" stroke-width="1.2" fill="none"/>';
+    return svg('0 0 48 48', o);
+  }
+
+  // ---------- tools 64x64 ----------
+  var SW = 'stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+  function tool(id) {
+    var o = '', k = uid('t');
+    switch (id) {
+      case 'magnet':
+        o += '<path d="M10 10 H25 V34 A7 7 0 0 0 39 34 V10 H54 V34 A22 22 0 0 1 10 34 Z" fill="' + P.tomato + '" ' + SW + '/>';
+        o += '<rect x="10" y="10" width="15" height="9" fill="#DDE3E8" ' + SW + '/><rect x="39" y="10" width="15" height="9" fill="#DDE3E8" ' + SW + '/>';
+        o += '<path d="M14 6 q3.5 -4 7 0 M43 6 q3.5 -4 7 0" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>';
+        o += '<path d="M15 30 Q15 46 30 50" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>';
+        break;
+      case 'sieve':
+        o += '<defs><clipPath id="' + k + '"><path d="M8 24 A22 22 0 0 0 48 24 Z"/></clipPath></defs>';
+        o += '<path d="M48 22 L60 14" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M48 22 L60 14" stroke="' + P.mint + '" stroke-width="3" stroke-linecap="round"/>';
+        o += '<path d="M8 24 A20 20 0 0 0 48 24 Z" fill="#EEF3F6"/>';
+        o += '<g clip-path="url(#' + k + ')" stroke="#7E8B96" stroke-width="1.3">';
+        for (var i = 10; i <= 48; i += 5) o += '<line x1="' + i + '" y1="20" x2="' + i + '" y2="48"/>';
+        for (var j = 27; j <= 48; j += 5) o += '<line x1="6" y1="' + j + '" x2="50" y2="' + j + '"/>';
+        o += '</g><path d="M8 24 A20 20 0 0 0 48 24" fill="none" ' + SW + '/>';
+        o += '<ellipse cx="28" cy="24" rx="21" ry="4.5" fill="#C7D3DC" ' + SW + '/>';
+        o += '<ellipse cx="22" cy="23" rx="4" ry="3" fill="#A7A29A" stroke="' + INK + '" stroke-width="1.6"/><ellipse cx="32" cy="24" rx="4.5" ry="3" fill="#8E9298" stroke="' + INK + '" stroke-width="1.6"/>';
+        o += '<g fill="#C79457"><circle cx="22" cy="52" r="1.6"/><circle cx="28" cy="57" r="1.6"/><circle cx="33" cy="51" r="1.6"/><circle cx="26" cy="61" r="1.4"/></g>';
+        break;
+      case 'water':
+        o += '<path d="M14 18 H46 V54 Q46 58 42 58 H18 Q14 58 14 54 Z" fill="#F4FBFE" ' + SW + '/>';
+        o += '<path d="M15.3 34 H44.7 V54 Q44.7 56.7 42 56.7 H18 Q15.3 56.7 15.3 54 Z" fill="#9FD3F3"/>';
+        o += '<path d="M14 18 H46 V54 Q46 58 42 58 H18 Q14 58 14 54 Z" fill="none" ' + SW + '/>';
+        o += '<path d="M10 16 H50" ' + SW + '/>';
+        o += '<path d="M22 44 q4 -4 8 0 t8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+        o += '<line x1="40" y1="52" x2="54" y2="8" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/><line x1="40" y1="52" x2="54" y2="8" stroke="#E9F3F8" stroke-width="2.4" stroke-linecap="round"/>';
+        o += '<path d="M20 2 C23 7 27 10 27 14 A7 7 0 0 1 13 14 C13 10 17 7 20 2Z" fill="' + P.sky + '" ' + SW + '/>';
+        break;
+      case 'filter':
+        o += '<path d="M24 34 V44 L12 58 Q10 61 14 61 H50 Q54 61 52 58 L40 44 V34 Z" fill="#F4FBFE" ' + SW + '/>';
+        o += '<path d="M17 55 H47 L50 58.5 Q51 59.5 49 59.5 H15 Q13 59.5 14 58.5 Z" fill="#CDEBFA"/>';
+        o += '<path d="M6 8 H58 L36 32 V44 H28 V32 Z" fill="#EEF3F6" ' + SW + '/>';
+        o += '<path d="M11 8 H53 L32 31 Z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+        o += '<path d="M23 21 Q32 18 41 21 L32 31 Z" fill="#C79457"/><g fill="#7A4A2E"><circle cx="29" cy="23" r="1.3"/><circle cx="34" cy="25" r="1.3"/><circle cx="31" cy="27" r="1.2"/></g>';
+        o += '<path d="M11 8 H53" ' + SW + '/><path d="M32 8 L32 31" stroke="#C9C9C9" stroke-width="1.2"/>';
+        o += '<path d="M32 47 q-2.5 3 0 5 q2.5 -2 0 -5Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="1.4"/>';
+        break;
+      case 'decant':
+        o += '<path d="M36 40 H58 V58 Q58 61 55 61 H39 Q36 61 36 58 Z" fill="#F4FBFE" ' + SW + '/>';
+        o += '<path d="M37.3 50 H56.7 V58 Q56.7 59.7 55 59.7 H39 Q37.3 59.7 37.3 58 Z" fill="#9FD3F3"/>';
+        o += '<path d="M36 40 H58 V58 Q58 61 55 61 H39 Q36 61 36 58 Z" fill="none" ' + SW + '/>';
+        o += '<path d="M37 17 Q44 22 45 36 V52" fill="none" stroke="#7CC1EC" stroke-width="4" stroke-linecap="round"/>';
+        o += '<g transform="rotate(-50 22 24)"><defs><clipPath id="' + k + '"><path d="M8 10 H36 V40 Q36 44 32 44 H12 Q8 44 8 40 Z"/></clipPath></defs><path d="M8 10 H36 V40 Q36 44 32 44 H12 Q8 44 8 40 Z" fill="#F4FBFE"/>';
+        o += '<g clip-path="url(#' + k + ')"><rect x="27" y="0" width="20" height="50" fill="#9FD3F3" transform="rotate(50 22 24)"/><path d="M5 34 Q22 32 39 36 V48 H5Z" fill="#C79457"/><g fill="#8E5A38"><circle cx="14" cy="38" r="1.4"/><circle cx="22" cy="40" r="1.4"/><circle cx="29" cy="39" r="1.4"/></g></g>';
+        o += '<path d="M8 10 H36 V40 Q36 44 32 44 H12 Q8 44 8 40 Z" fill="none" ' + SW + '/><path d="M5 10 H39" ' + SW + '/></g>';
+        break;
+      case 'skim':
+        o += '<path d="M6 40 Q32 36 58 40 V58 Q58 61 55 61 H9 Q6 61 6 58 Z" fill="#9FD3F3" ' + SW + '/>';
+        o += '<g fill="#C48F55" stroke="' + INK + '" stroke-width="1"><path d="M10 40 l4 -2 l2 3 l-4 1z"/><path d="M44 39 l5 -1 l0 3 l-4 1z"/><path d="M52 40 l3 -2 l2 3 l-4 0z"/></g>';
+        o += '<line x1="34" y1="26" x2="58" y2="4" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><line x1="34" y1="26" x2="58" y2="4" stroke="' + P.lav + '" stroke-width="3" stroke-linecap="round"/>';
+        o += '<ellipse cx="25" cy="31" rx="15" ry="8.5" fill="#DDE3E8" ' + SW + ' transform="rotate(-14 25 31)"/>';
+        o += '<g stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="31" x2="22" y2="29"/><line x1="24" y1="34" x2="29" y2="32"/><line x1="25" y1="27" x2="30" y2="25"/></g>';
+        o += '<g fill="#C48F55" stroke="' + INK + '" stroke-width="1"><path d="M15 27 l4 -2 l1 3 l-4 1z"/><path d="M29 29 l4 -1 l0 3 l-4 1z"/></g>';
+        break;
+      case 'evaporate':
+        o += '<path d="M14 36 L8 62 M50 36 L56 62 M32 36 V62" ' + SW + ' fill="none"/>';
+        o += '<rect x="8" y="33" width="48" height="4" rx="2" fill="#9AA4AD" ' + SW + '/>';
+        o += '<path d="M14 22 H50 Q48 34 32 34 Q16 34 14 22Z" fill="#fff" ' + SW + '/>';
+        o += '<path d="M18 24 H46 Q44 31 32 31 Q20 31 18 24Z" fill="#CDEBFA"/>';
+        o += '<g fill="#fff" stroke="#9FB6C8" stroke-width=".8"><rect x="24" y="26" width="3" height="3"/><rect x="32" y="27" width="3" height="3"/><rect x="38" y="25.5" width="3" height="3"/></g>';
+        o += '<path d="M32 62 C22 58 24 50 28 44 C29 49 31 50 32 46 C34 50 36 48 36 44 C41 50 42 58 32 62Z" fill="' + P.tomato + '" ' + SW + '/><path d="M32 60 C28 58 29 54 31 51 C32 54 34 54 34 52 C36 55 35 59 32 60Z" fill="' + P.sun + '"/>';
+        o += '<path d="M22 16 q-3 -4 0 -7 t0 -7 M32 16 q-3 -4 0 -7 t0 -7 M42 16 q-3 -4 0 -7 t0 -7" fill="none" stroke="#8DB6D6" stroke-width="2.2" stroke-linecap="round"/>';
+        break;
+      case 'dry':
+        o += '<path d="M24 4 H40 L48 20 H16 Z" fill="' + P.sun + '" ' + SW + '/><line x1="32" y1="4" x2="32" y2="0" ' + SW + '/>';
+        o += '<path d="M24 20 A8 6 0 0 0 40 20" fill="#FFF0B8" ' + SW + '/>';
+        o += '<g stroke="#F0A93B" stroke-width="2.4" stroke-linecap="round"><line x1="20" y1="32" x2="16" y2="38"/><line x1="32" y1="32" x2="32" y2="39"/><line x1="44" y1="32" x2="48" y2="38"/></g>';
+        o += '<path d="M10 46 H54 Q52 58 32 58 Q12 58 10 46Z" fill="#fff" ' + SW + '/>';
+        o += '<path d="M16 48 Q32 42 48 48 Q46 55 32 55 Q18 55 16 48Z" fill="#E8C68F"/><g fill="#B7834A"><circle cx="24" cy="49" r="1.4"/><circle cx="30" cy="51" r="1.4"/><circle cx="37" cy="49" r="1.4"/><circle cx="42" cy="51" r="1.2"/></g>';
+        o += '<path d="M8 46 H56" ' + SW + '/>';
+        break;
+      case 'distil':
+        o += '<path d="M10 18 H18 V26 A11 11 0 1 1 10 26 Z" fill="#F4FBFE" ' + SW + '/>';
+        o += '<path d="M5 36 A9.5 9.5 0 0 0 23 36 Z" fill="#9FD3F3" transform="translate(0 0)"/>';
+        o += '<path d="M10 18 H18 V26 A11 11 0 1 1 10 26 Z" fill="none" ' + SW + '/>';
+        o += '<path d="M18 22 L54 44" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path d="M18 22 L54 44" stroke="#F4FBFE" stroke-width="1.6" stroke-linecap="round"/>';
+        o += '<path d="M26 22 L46 34 L42 41 L22 29 Z" fill="' + P.mint + '" ' + SW + '/><path d="M31 31 L37 35" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
+        o += '<path d="M44 48 H60 V60 Q60 62 58 62 H46 Q44 62 44 60 Z" fill="#F4FBFE" ' + SW + '/><path d="M45.3 55 H58.7 V60 Q58.7 60.7 58 60.7 H46 Q45.3 60.7 45.3 60Z" fill="#9FD3F3"/>';
+        o += '<path d="M54 47 q-1.6 2 0 3.4 q1.6 -1.4 0 -3.4Z" fill="' + P.sky + '"/>';
+        o += '<path d="M14 62 C9 60 10 56 12 53 C13 55 14 55 14 53 C17 55 18 60 14 62Z" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="1.8"/>';
+        break;
+      case 'funnel':
+        o += '<defs><clipPath id="' + k + '"><path d="M24 12 H40 V16 C52 22 52 34 36 46 H28 C12 34 12 22 24 16 Z"/></clipPath></defs>';
+        o += '<g clip-path="url(#' + k + ')"><rect x="0" y="0" width="64" height="64" fill="#F4FBFE"/><rect x="0" y="20" width="64" height="11" fill="' + M.oil.base + '"/><rect x="0" y="31" width="64" height="20" fill="#9FD3F3"/><line x1="0" y1="31" x2="64" y2="31" stroke="#C99A1E" stroke-width="1.6"/></g>';
+        o += '<path d="M24 12 H40 V16 C52 22 52 34 36 46 H28 C12 34 12 22 24 16 Z" fill="none" ' + SW + '/>';
+        o += '<rect x="26" y="5" width="12" height="7" rx="2" fill="' + P.lav + '" ' + SW + '/>';
+        o += '<path d="M29 46 H35 V60 H29 Z" fill="#F4FBFE" ' + SW + '/><rect x="22" y="49" width="20" height="5" rx="2.5" fill="' + P.tomato + '" ' + SW + '/>';
+        o += '<path d="M32 60 q-2 3 0 4.5 q2 -1.5 0 -4.5Z" fill="' + P.sky + '"/>';
+        break;
+      case 'chroma':
+        o += '<path d="M10 18 H50 V58 Q50 61 47 61 H13 Q10 61 10 58 Z" fill="#F4FBFE" ' + SW + '/>';
+        o += '<path d="M11.3 52 H48.7 V58 Q48.7 59.7 47 59.7 H13 Q11.3 59.7 11.3 58 Z" fill="#9FD3F3"/>';
+        o += '<line x1="4" y1="10" x2="56" y2="10" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><line x1="4" y1="10" x2="56" y2="10" stroke="' + P.sun + '" stroke-width="2" stroke-linecap="round"/>';
+        o += '<rect x="20" y="9" width="20" height="47" fill="#fff" ' + SW + '/>';
+        o += '<line x1="21.5" y1="48" x2="38.5" y2="48" stroke="#7B7B7B" stroke-width="1.6"/>';
+        o += '<circle cx="30" cy="20" r="3.4" fill="' + DYE.dye_blue + '"/><circle cx="30" cy="31" r="3.4" fill="' + DYE.dye_red + '"/><circle cx="30" cy="41" r="3.4" fill="' + DYE.dye_yellow + '"/>';
+        o += '<path d="M10 18 H50 V58 Q50 61 47 61 H13 Q10 61 10 58 Z" fill="none" ' + SW + '/>';
+        break;
+      default:
+        o += '<circle cx="32" cy="32" r="22" fill="' + P.sun + '" ' + SW + '/><text x="32" y="40" text-anchor="middle" font-family="' + FONT + '" font-size="22" font-weight="700" fill="' + INK + '">?</text>';
+    }
+    return svg('0 0 64 64', o);
+  }
+
+  // ---------- jar 70x90 ----------
+  function jar(o) {
+    o = o || {};
+    var m = o.material || 'sand', I = info(m), filled = !!o.filled, s = '', id = uid('j');
+    var body = 'M12 22 H58 Q62 22 62 26 V80 Q62 86 56 86 H14 Q8 86 8 80 V26 Q8 22 12 22Z';
+    var label = (I.short || I.name);
+    if (DYE[m]) label = I.name.replace(' dye', '');
+    if (!filled) {
+      s += '<path d="' + body + '" fill="#fff" fill-opacity=".55" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+      s += '<rect x="14" y="10" width="42" height="10" rx="3" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-dasharray="4 3" opacity=".7"/>';
+      s += '<g opacity=".4"><svg x="19" y="25" width="32" height="32" viewBox="0 0 48 48">' + material(m).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg></g>';
+    } else {
+      s += '<defs><clipPath id="' + id + '"><path d="' + body + '"/></clipPath></defs>';
+      s += '<path d="' + body + '" fill="#F4FBFE"/>';
+      var cont;
+      if (DYE[m]) {
+        s += '<g clip-path="url(#' + id + ')"><rect x="16" y="30" width="38" height="52" fill="#fff" stroke="#BBB" stroke-width="1"/><path d="M35 40 C42 40 45 46 44 51 C43 57 37 59 32 58 C26 57 24 52 26 47 C27 43 31 40 35 40Z" fill="' + mix(DYE[m], '#fff', 0.4) + '"/><circle cx="35" cy="49" r="6" fill="' + DYE[m] + '"/><line x1="18" y1="74" x2="52" y2="74" stroke="#888" stroke-width="1.4"/></g>';
+      } else {
+        cont = [{ m: m, amt: 10, form: I.kind === 'liquid' ? 'liquid' : 'solid' }];
+        s += '<g clip-path="url(#' + id + ')">' + drawContents(cont, { x0: 8, x1: 62, top: 24, bottom: 86 }, 1.1, hash(m), 0.86) + '</g>';
+      }
+      s += '<path d="M15 30 V70" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>';
+      s += '<path d="' + body + '" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+      s += '<rect x="12" y="10" width="46" height="12" rx="3.5" fill="' + P.sun + '" stroke="' + INK + '" stroke-width="2.6"/>';
+      s += '<line x1="20" y1="14" x2="20" y2="18" stroke="' + INK + '" stroke-width="1.6" opacity=".5"/><line x1="28" y1="14" x2="28" y2="18" stroke="' + INK + '" stroke-width="1.6" opacity=".5"/>';
+    }
+    // label
+    var fs = label.length > 9 ? 7.4 : label.length > 6 ? 9 : 10.5;
+    s += '<rect x="13" y="60" width="44" height="17" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="2"' + (filled ? '' : ' opacity=".9"') + '/>';
+    s += '<text x="35" y="' + (71.5 + (fs < 9 ? -0.5 : 0)) + '" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="' + fs + '" fill="' + INK + '">' + esc(label) + '</text>';
+    if (filled) {
+      s += '<circle cx="58" cy="14" r="10" fill="' + P.mint + '" stroke="' + INK + '" stroke-width="2.4"/><path d="M53 14.5 L57 18.5 L63.5 10.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (o.purity !== undefined && o.purity !== null && +o.purity < 0.999 && +o.purity > 0) {
+        var pct = Math.round((+o.purity > 1 ? +o.purity : +o.purity * 100)) + '%';
+        s += '<rect x="2" y="2" width="26" height="12" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/><text x="15" y="11" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="8" fill="' + INK + '">' + pct + '</text>';
+      }
+    }
+    return svg('0 0 70 90', s);
+  }
+
+  // ---------- container 80x96 ----------
+  function container(o) {
+    o = o || {};
+    var list = norm(o.contents || []), form = o.form || '', id = uid('c'), s = '', seed = hash(JSON.stringify(list) + form);
+    var R = rng(seed), i;
+    if (form === 'spot') {
+      s += '<rect x="22" y="6" width="36" height="84" rx="2" fill="#fff" stroke="' + INK + '" stroke-width="2.6"/>';
+      s += '<line x1="25" y1="78" x2="55" y2="78" stroke="#7B7B7B" stroke-width="1.8"/>';
+      var dyes = list.filter(function (c) { return DYE[c.m]; });
+      if (!dyes.length) dyes = list.slice(0, 3);
+      var ord = { dye_blue: 0, dye_red: 1, dye_yellow: 2 };
+      dyes.sort(function (a, b) { return (ord[a.m] || 0) - (ord[b.m] || 0); });
+      dyes.forEach(function (c, k) {
+        var col = DYE[c.m] || info(c.m).base, y = dyes.length === 1 ? 38 : 20 + k * 20;
+        s += '<ellipse cx="40" cy="' + (y + 5) + '" rx="6" ry="10" fill="' + mix(col, '#fff', 0.6) + '"/>';
+        s += '<ellipse cx="40" cy="' + y + '" rx="7" ry="6" fill="' + col + '"/>';
+      });
+      return svg('0 0 80 96', s);
+    }
+    if (form === 'residue') {
+      var wet = list.some(function (c) { return c.m === 'water' || c.form === 'liquid' || c.form === 'dissolved'; });
+      var solids = list.filter(function (c) { return c.form === 'solid'; });
+      if (!solids.length) solids = list;
+      s += '<path d="M8 22 H72 L44 58 V90 H36 V58 Z" fill="#EEF3F6" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<defs><clipPath id="' + id + '"><path d="M15 22 H65 L40 56 Z"/></clipPath></defs>';
+      s += '<path d="M15 22 H65 L40 56 Z" fill="#fff"/>';
+      s += '<g clip-path="url(#' + id + ')">' + drawContents(solids.map(function (c) { return { m: c.m, amt: c.amt, form: 'solid' }; }), { x0: 15, x1: 65, top: 22, bottom: 56 }, 1.15, seed, 0.62);
+      if (wet) s += '<rect x="0" y="0" width="80" height="96" fill="#3D6E99" opacity=".16"/>';
+      s += '</g>';
+      s += '<path d="M15 22 H65 L40 56 Z" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/><path d="M40 22 V56" stroke="#CFCFCF" stroke-width="1.2"/>';
+      s += '<path d="M6 22 H74" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      if (wet) {
+        s += '<path d="M40 76 q-3 4 0 6.5 q3 -2.5 0 -6.5Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="1.6"/>';
+        s += '<path d="M60 8 q-3.5 5 0 8 q3.5 -3 0 -8Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M68 13 q-2.5 3.5 0 5.5 q2.5 -2 0 -5.5Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="1.4"/>';
+      }
+      return svg('0 0 80 96', s);
+    }
+    if (form === 'crystals') {
+      s += '<path d="M6 50 H74 Q70 82 40 82 Q10 82 6 50Z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<defs><clipPath id="' + id + '"><path d="M9 52 H71 Q67 79 40 79 Q13 79 9 52Z"/></clipPath></defs>';
+      var set = {}, cols = [];
+      list.forEach(function (c) { if (DYE[c.m]) set[c.m] = 1; });
+      var dc = dyeColour(set);
+      s += '<g clip-path="url(#' + id + ')">';
+      var hasLiquid = list.some(function (c) { return c.form === 'liquid'; });
+      s += '<path d="M8 66 Q40 56 72 66 V84 H8Z" fill="' + (dc ? mix(dc, '#fff', 0.35) : (list.some(function (c) { return c.m === 'copper'; }) ? '#BFD9F3' : '#F1F3F5')) + '"/>';
+      if (hasLiquid) s += '<rect x="0" y="66" width="80" height="20" fill="' + (list.some(function (c) { return c.m === 'oil'; }) ? M.oil.base : M.water.base) + '" opacity=".75"/>';
+      var tot = list.reduce(function (a, c) { return a + c.amt; }, 0) || 1;
+      list.forEach(function (c) {
+        if (c.form === 'liquid') return;
+        var n = Math.max(4, Math.round(60 * c.amt / tot));
+        for (i = 0; i < n; i++) {
+          var x = 14 + R() * 52, y = 62 + R() * 13;
+          if (DYE[c.m]) s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(1.4 + R()) + '" fill="' + mix(dc || DYE[c.m], INK, 0.2) + '"/>';
+          else if (c.m === 'salt' || c.m === 'sugar' || c.m === 'copper') s += grain(c.m, x, y, 2, R);
+          else s += grain(c.m, x, y, 1.3, R);
+        }
+      });
+      s += '</g><path d="M6 50 H74 Q70 82 40 82 Q10 82 6 50Z" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M4 50 H76" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      s += sparkle(64, 38, 6, '#fff', 1.6) + sparkle(18, 40, 4, '#fff', 1.4);
+      return svg('0 0 80 96', s);
+    }
+    // default: beaker
+    var inner = 'M14 16 H66 V82 Q66 90 58 90 H22 Q14 90 14 82 Z';
+    s += '<defs><clipPath id="' + id + '"><path d="' + inner + '"/></clipPath></defs>';
+    s += '<path d="' + inner + '" fill="#F4FBFE"/>';
+    s += '<g clip-path="url(#' + id + ')">' + drawContents(list, { x0: 14, x1: 66, top: 18, bottom: 90 }, 1.15, seed, 0.8);
+    s += '<path d="M20 24 V78" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>';
+    s += '<g stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".5"><line x1="56" y1="32" x2="62" y2="32"/><line x1="58" y1="46" x2="62" y2="46"/><line x1="56" y1="60" x2="62" y2="60"/><line x1="58" y1="74" x2="62" y2="74"/></g>';
+    s += '<path d="M14 16 V82 Q14 90 22 90 H58 Q66 90 66 82 V16" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<path d="M8 12 Q10 16 14 16 M66 16 H71" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+    if (!list.length) s += '<text x="40" y="58" text-anchor="middle" font-family="' + FONT + '" font-size="10" fill="' + INK + '" opacity=".45">empty</text>';
+    return svg('0 0 80 96', s);
+  }
+
+  // ---------- clinic 1280x200 ----------
+  function clinic() {
+    var s = '', i, R = rng(42);
+    s += '<rect width="1280" height="200" fill="' + P.cream + '"/>';
+    // wallpaper dots
+    for (i = 0; i < 70; i++) s += '<circle cx="' + f((i % 35) * 37 + (Math.floor(i / 35) ? 18 : 0)) + '" cy="' + (Math.floor(i / 35) ? 40 : 18) + '" r="2.2" fill="#F3DFC0"/>';
+    // tiles
+    s += '<rect y="118" width="1280" height="82" fill="#BFE6DE"/>';
+    for (var x = 0; x <= 1280; x += 32) s += '<line x1="' + x + '" y1="118" x2="' + x + '" y2="200" stroke="#9ED3C8" stroke-width="2"/>';
+    for (var y = 118; y <= 200; y += 27) s += '<line x1="0" y1="' + y + '" x2="1280" y2="' + y + '" stroke="#9ED3C8" stroke-width="2"/>';
+    s += '<rect y="112" width="1280" height="9" fill="' + P.mint + '" stroke="' + INK + '" stroke-width="3"/>';
+    // window
+    s += '<g><rect x="70" y="18" width="210" height="88" rx="12" fill="#BFE3F7" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<circle cx="246" cy="40" r="12" fill="' + P.sun + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<path d="M110 36 q8 -8 16 0 q8 -6 14 2 H104 q0 -4 6 -2Z" fill="#fff" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<path d="M74 88 Q130 70 175 86 Q225 72 276 86 V102 H74Z" fill="' + P.grass + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    // houses
+    s += '<rect x="92" y="64" width="28" height="26" fill="' + P.rose + '" stroke="' + INK + '" stroke-width="2.5"/><path d="M88 66 L106 50 L124 66Z" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><rect x="102" y="76" width="8" height="14" fill="' + INK + '"/>';
+    s += '<rect x="196" y="58" width="34" height="32" fill="' + P.lav + '" stroke="' + INK + '" stroke-width="2.5"/><path d="M192 60 L213 44 L234 60Z" fill="' + P.sky + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><rect x="203" y="66" width="9" height="9" fill="#FFF4E0" stroke="' + INK + '" stroke-width="2"/>';
+    // coffee cup tower
+    s += '<path d="M140 50 H172 V80 Q172 90 162 90 H150 Q140 90 140 80Z" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/><path d="M172 58 q10 0 10 9 q0 9 -10 9" fill="none" stroke="' + INK + '" stroke-width="2.5"/><rect x="140" y="56" width="32" height="8" fill="' + P.coffee + '"/><path d="M150 44 q-3 -5 0 -9 M162 44 q-3 -5 0 -9" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>';
+    s += '<line x1="175" y1="18" x2="175" y2="106" stroke="' + INK + '" stroke-width="4"/><line x1="70" y1="62" x2="280" y2="62" stroke="' + INK + '" stroke-width="0"/>';
+    s += '<rect x="64" y="104" width="222" height="8" rx="3" fill="#fff" stroke="' + INK + '" stroke-width="3"/></g>';
+    // sign
+    s += '<g transform="translate(470 14)"><rect x="4" y="5" width="340" height="66" rx="20" fill="' + INK + '"/><rect x="0" y="0" width="340" height="66" rx="20" fill="#fff" stroke="' + INK + '" stroke-width="4"/>';
+    s += '<g transform="translate(38 33)"><circle r="22" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="3"/><path d="M-5 -13 H5 V-5 H13 V5 H5 V13 H-5 V5 H-13 V-5 H-5Z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/></g>';
+    s += '<text x="196" y="45" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="34" fill="' + INK + '">Mixture Clinic</text></g>';
+    // heart line
+    s += '<path d="M480 98 H560 l8 -14 l10 26 l9 -22 l6 10 H640" fill="none" stroke="' + P.tomato + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M660 98 H760" stroke="' + P.tomato + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" />';
+    // shelves with jars
+    function shelf(x0, y0, w, items) {
+      var o = '';
+      var jx = x0 + 14;
+      items.forEach(function (it) {
+        var h = it[1], wd = it[2] || 26;
+        o += '<rect x="' + jx + '" y="' + (y0 - h) + '" width="' + wd + '" height="' + h + '" rx="5" fill="#F4FBFE" stroke="' + INK + '" stroke-width="2.6"/>';
+        o += '<rect x="' + (jx + 2.5) + '" y="' + (y0 - h * 0.62) + '" width="' + (wd - 5) + '" height="' + (h * 0.62 - 2.5) + '" rx="3" fill="' + it[0] + '"/>';
+        o += '<rect x="' + (jx - 2) + '" y="' + (y0 - h - 6) + '" width="' + (wd + 4) + '" height="7" rx="2.5" fill="' + it[3] + '" stroke="' + INK + '" stroke-width="2.4"/>';
+        o += '<rect x="' + (jx + 4) + '" y="' + (y0 - h * 0.5) + '" width="' + (wd - 8) + '" height="8" rx="2" fill="#fff" stroke="' + INK + '" stroke-width="1.4"/>';
+        jx += wd + 12;
+      });
+      o += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="8" rx="3" fill="#C98F5E" stroke="' + INK + '" stroke-width="3"/>';
+      o += '<path d="M' + (x0 + 16) + ' ' + (y0 + 8) + ' v8 h8 M' + (x0 + w - 16) + ' ' + (y0 + 8) + ' v8 h-8" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+      return o;
+    }
+    s += shelf(860, 50, 190, [['#E8C68F', 30, 24, P.tomato], ['#85858D', 24, 22, P.sun], ['#8DBFF0', 34, 26, P.mint], ['#fff', 26, 22, P.lav]]);
+    s += shelf(860, 104, 190, [['#9FD3F3', 34, 28, P.sky], ['#F7D560', 26, 22, P.rose], ['#6E4329', 30, 24, P.sun], ['#E9CB98', 22, 22, P.grass]]);
+    s += shelf(1090, 70, 150, [['#DC3F4C', 26, 20, P.sun], ['#3B6FD6', 32, 22, P.tomato], ['#F2C12E', 24, 20, P.mint]]);
+    // flask on top of right shelf
+    s += '<path d="M1158 104 h0" />';
+    // plant
+    s += '<g transform="translate(370 60)"><path d="M0 52 H34 L30 78 H4Z" fill="' + P.tomato + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path d="M17 52 Q4 30 -6 26 Q8 24 17 40 Q20 18 32 10 Q30 30 21 46 Q32 30 44 30 Q34 40 20 52Z" fill="' + P.grass + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/></g>';
+    // eye chart with particles
+    s += '<g transform="translate(18 20)"><rect width="38" height="84" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle cx="19" cy="18" r="7" fill="' + P.sky + '"/><circle cx="12" cy="38" r="4.5" fill="' + P.tomato + '"/><circle cx="26" cy="38" r="4.5" fill="' + P.sun + '"/><g fill="' + INK + '"><circle cx="9" cy="56" r="2.5"/><circle cx="19" cy="56" r="2.5"/><circle cx="29" cy="56" r="2.5"/><circle cx="8" cy="70" r="1.6"/><circle cx="15" cy="70" r="1.6"/><circle cx="23" cy="70" r="1.6"/><circle cx="30" cy="70" r="1.6"/></g></g>';
+    return svg('0 0 1280 200', s, ' preserveAspectRatio="xMidYMid slice"').replace('preserveAspectRatio="xMidYMid meet" preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid slice"');
+  }
+
+  // ---------- Drippy 160x180 ----------
+  function drippy(pose) {
+    pose = pose || 'wave';
+    var s = '';
+    var arm = function (d) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#FFF4E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    s += '<ellipse cx="80" cy="174" rx="40" ry="4" fill="' + INK + '" opacity=".14"/>';
+    // arms behind body
+    var L, Rr;
+    if (pose === 'cheer') { L = 'M40 92 Q22 74 18 48'; Rr = 'M120 92 Q138 74 142 48'; }
+    else if (pose === 'think') { L = 'M42 100 Q24 112 30 128'; Rr = 'M116 104 Q124 96 104 92'; }
+    else { L = 'M42 100 Q24 112 28 130'; Rr = 'M116 98 Q146 88 148 60'; }
+    s += arm(L);
+    if (pose !== 'think') s += arm(Rr);
+    // drip
+    s += '<path d="M80 146 C84 154 88 158 88 163 A8 8 0 0 1 72 163 C72 158 76 154 80 146Z" fill="' + P.coffee + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+    // cone body
+    s += '<path d="M24 46 H136 L104 138 Q102 144 96 144 H64 Q58 144 56 138 Z" fill="#FFF4E0" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+    s += '<path d="M50 52 L66 138 M80 52 V140 M110 52 L94 138" stroke="#E8D3AE" stroke-width="2.4" stroke-linecap="round"/>';
+    s += '<rect x="18" y="38" width="124" height="14" rx="7" fill="#FFF4E0" stroke="' + INK + '" stroke-width="4"/>';
+    // head mirror band + mirror
+    s += '<path d="M24 34 Q80 6 136 34" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/><path d="M24 34 Q80 6 136 34" fill="none" stroke="' + P.lav + '" stroke-width="3.6" stroke-linecap="round"/>';
+    s += '<circle cx="80" cy="16" r="14" fill="#E3ECF2" stroke="' + INK + '" stroke-width="3.5"/><circle cx="80" cy="16" r="4" fill="' + INK + '"/><path d="M71 10 q4 -5 10 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+    // face
+    var ey = 78;
+    if (pose === 'cheer') {
+      s += '<path d="M58 ' + (ey + 2) + ' Q64 ' + (ey - 7) + ' 70 ' + (ey + 2) + ' M90 ' + (ey + 2) + ' Q96 ' + (ey - 7) + ' 102 ' + (ey + 2) + '" fill="none" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>';
+      s += '<path d="M68 92 H92 Q91 108 80 108 Q69 108 68 92Z" fill="#9C2F2A" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path d="M74 104 Q80 99 86 104 Q80 108 74 104Z" fill="' + P.rose + '"/>';
+    } else if (pose === 'think') {
+      s += '<circle cx="64" cy="' + ey + '" r="5" fill="' + INK + '"/><circle cx="96" cy="' + ey + '" r="5" fill="' + INK + '"/><circle cx="66" cy="' + (ey - 2) + '" r="1.7" fill="#fff"/><circle cx="98" cy="' + (ey - 2) + '" r="1.7" fill="#fff"/>';
+      s += '<path d="M58 66 L70 64 M90 63 L102 67" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<path d="M72 98 Q80 94 88 98" fill="none" stroke="' + INK + '" stroke-width="3.2" stroke-linecap="round"/>';
+    } else {
+      s += '<circle cx="64" cy="' + ey + '" r="5" fill="' + INK + '"/><circle cx="96" cy="' + ey + '" r="5" fill="' + INK + '"/><circle cx="66" cy="' + (ey - 2) + '" r="1.7" fill="#fff"/><circle cx="98" cy="' + (ey - 2) + '" r="1.7" fill="#fff"/>';
+      s += '<path d="M70 92 Q80 102 90 92" fill="none" stroke="' + INK + '" stroke-width="3.4" stroke-linecap="round"/>';
+    }
+    s += '<ellipse cx="54" cy="90" rx="6" ry="4" fill="' + P.rose + '"/><ellipse cx="106" cy="90" rx="6" ry="4" fill="' + P.rose + '"/>';
+    // stethoscope
+    s += '<path d="M34 54 Q42 106 74 124" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M34 54 Q42 106 74 124" fill="none" stroke="' + P.sky + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M126 54 Q118 106 86 124" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/><path d="M126 54 Q118 106 86 124" fill="none" stroke="' + P.sky + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<circle cx="80" cy="127" r="8" fill="#DDE3E8" stroke="' + INK + '" stroke-width="3"/><circle cx="80" cy="127" r="3" fill="#fff"/>';
+    // front arm for think
+    if (pose === 'think') {
+      s += arm('M118 96 Q130 112 100 104');
+      s += '<g fill="#fff" stroke="' + INK + '" stroke-width="2.5"><circle cx="134" cy="62" r="4"/><circle cx="144" cy="48" r="6"/></g>';
+      s += '<text x="140" y="34" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="26" fill="' + P.lav + '" stroke="' + INK + '" stroke-width="1.6">?</text>';
+    }
+    // mittens
+    function hand(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#FFF4E0" stroke="' + INK + '" stroke-width="3"/>'; }
+    if (pose === 'cheer') { s += hand(18, 46) + hand(142, 46) + sparkle(22, 20, 8, P.sun, 2) + sparkle(138, 20, 7, P.sun, 2) + sparkle(8, 80, 5, P.rose, 1.6) + sparkle(152, 82, 5, P.mint, 1.6); }
+    else if (pose === 'think') s += hand(28, 130) + hand(100, 104);
+    else { s += hand(28, 131) + hand(148, 58); s += '<path d="M140 40 q-4 -6 0 -12 M134 46 q-8 -10 0 -22" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>'; }
+    return svg('0 0 160 180', s);
+  }
+
+  // ---------- stars ----------
+  function stars(n) {
+    n = Math.max(0, Math.min(3, +n || 0));
+    var s = '';
+    for (var i = 0; i < 3; i++) {
+      var on = i < n, cx = 22 + i * 38, cy = i === 1 ? 19 : 23, R = i === 1 ? 17 : 14;
+      s += star5(cx, cy + 1.5, R, on ? INK : 'none', 0).replace('stroke-width="0"', 'stroke-width="0" opacity="' + (on ? 1 : 0) + '"');
+      s += star5(cx, cy, R, on ? P.sun : '#fff', 3);
+      if (on) s += '<path d="M' + (cx - R * 0.3) + ' ' + (cy - R * 0.15) + ' l' + R * 0.15 + ' ' + (-R * 0.3) + '" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    return svg('0 0 120 42', s);
+  }
+
+  window.MD_ART = { patient: patient, material: material, tool: tool, jar: jar, container: container, clinic: clinic, drippy: drippy, stars: stars, materials: M };
+})();
+
+</script>
+<script id="md-cases">
+/* Mixture Doctor: cases + science text. Defines window.MD_WARDS, window.MD_TOOLS_INFO, window.MD_CASES.
+   Par = fewest tool uses on the best route under the SPEC rules.
+   Par assumptions: filter / decant / skim / magnet-on-wet-mixture give WET solids that need one Dry (or Evaporate) step;
+   magnet on a DRY mixture gives dry iron; distil leaves the non-boiling solids dry in the flask. */
+(function (w) {
+
+w.MD_WARDS = [
+  { id: 1, name: "Ward 1: First aid", zh: "第一病房：急救",
+    tools: ["magnet", "sieve", "water", "filter", "evaporate"],
+    intro: "Welcome, Doctor! These patients have simple mixtures. Use a magnet, a sieve, water, a filter and evaporation to make them pure again.",
+    unlockAt: 0 },
+  { id: 2, name: "Ward 2: Tricky mixtures", zh: "第二病房：棘手的混合物",
+    tools: ["magnet", "sieve", "water", "filter", "evaporate", "decant", "skim", "dry"],
+    intro: "New tools: decant, skim and dry. Some solids float. Some powders are very fine. Think about the order of your steps.",
+    unlockAt: 4 },
+  { id: 3, name: "Ward 3: Liquid lab", zh: "第三病房：液体实验室",
+    tools: ["magnet", "sieve", "water", "filter", "evaporate", "decant", "skim", "dry", "distil", "funnel", "chroma"],
+    intro: "Now we work with liquids. Distil to save pure water. Use a separating funnel for liquids that do not mix. Use chromatography to split coloured dyes.",
+    unlockAt: 8 },
+  { id: 4, name: "Ward 4: Emergency room", zh: "第四病房：急诊室",
+    tools: ["magnet", "sieve", "water", "filter", "evaporate", "decant", "skim", "dry", "distil", "funnel", "chroma"],
+    intro: "Big emergencies! These mixtures have many parts. Plan your route first. Every tool is ready.",
+    unlockAt: 13 }
+];
+
+w.MD_TOOLS_INFO = {
+  magnet: {
+    name: "Magnet", zh: "磁铁",
+    what: "Pulls out things made of iron.",
+    how: "Move the magnet through the mixture. Iron filings stick to it. Everything else stays behind.",
+    science: "Magnetism. Iron is magnetic. Sand, salt and most other materials are not magnetic.",
+    good_for: "Iron filings mixed with sand, salt, rice or any non-magnetic solid.",
+    not_for: "Materials that are not magnetic, like copper, aluminium, salt or sand.",
+    safety: "Put the magnet in a plastic bag first. Then the iron filings come off easily."
+  },
+  sieve: {
+    name: "Sieve", zh: "筛子",
+    what: "Separates solids by size.",
+    how: "Shake the mixture in the sieve. Big pieces stay on top. Small pieces and liquids fall through the holes.",
+    science: "Particle size. Pieces bigger than the holes cannot pass through.",
+    good_for: "Pebbles or rice mixed with sand or salt.",
+    not_for: "Solids of the same size, or anything dissolved in water.",
+    safety: "Shake gently over a tray so nothing spills."
+  },
+  water: {
+    name: "Add water and stir", zh: "加水搅拌",
+    what: "Dissolves soluble solids, like salt and sugar.",
+    how: "Add water and stir. Soluble solids dissolve and make a solution. Insoluble solids stay as bits.",
+    science: "Solubility. Salt is soluble: it dissolves in water. Sand is insoluble: it does not dissolve. Water is the solvent. Salt is the solute.",
+    good_for: "Getting a soluble solid away from an insoluble one (for example salt from sand).",
+    not_for: "Mixtures where nothing is soluble. Rice gets soggy too!",
+    safety: "Stir with a glass rod, not a thermometer."
+  },
+  filter: {
+    name: "Filter", zh: "过滤",
+    what: "Separates insoluble solids from a liquid.",
+    how: "Pour the mixture into filter paper in a funnel. The solid stays on the paper: this is the residue. The liquid goes through: this is the filtrate.",
+    science: "Particle size. The paper has tiny holes. Solid bits are too big to pass. Dissolved particles and water are small enough to pass.",
+    good_for: "Sand, chalk or coffee grounds in water.",
+    not_for: "Dissolved substances like salt or sugar. They pass straight through the paper.",
+    safety: "Fold the paper well and do not let the liquid go over the top of the paper."
+  },
+  decant: {
+    name: "Decant", zh: "倾析",
+    what: "Pours the liquid off a solid that has sunk.",
+    how: "Let the mixture stand. Heavy solids settle at the bottom. Then pour the liquid off slowly into a new beaker.",
+    science: "Density. Sand and pebbles are denser than water, so they sink.",
+    good_for: "Quickly removing water from sand or pebbles.",
+    not_for: "Very fine powders like chalk. They stay floating in the water and make it cloudy. Floating solids pour off too.",
+    safety: "Pour slowly and carefully. Wipe up any spills."
+  },
+  skim: {
+    name: "Skim", zh: "撇取",
+    what: "Scoops floating solids off the top.",
+    how: "Use a spoon or a small net. Lift the floating bits off the surface.",
+    science: "Density. Sawdust is less dense than water, so it floats.",
+    good_for: "Sawdust or leaves floating on water.",
+    not_for: "Solids that sink or anything dissolved.",
+    safety: "Use a spoon, not your fingers."
+  },
+  evaporate: {
+    name: "Evaporate", zh: "蒸发",
+    what: "Heats a solution so the water goes away and the solid is left.",
+    how: "Heat the solution in an evaporating dish. The water evaporates into the air. Crystals of the solute are left in the dish.",
+    science: "Boiling point. Water evaporates when heated. Salt, sugar and copper sulfate do not, so they stay behind. The water is lost.",
+    good_for: "Getting salt or sugar back from a solution. It also dries wet solids.",
+    not_for: "When you want to keep the water too. Use distillation instead.",
+    safety: "Wear goggles. Heat gently. Stop when crystals start to form, so hot crystals do not spit out."
+  },
+  dry: {
+    name: "Dry", zh: "烘干",
+    what: "Gently removes the last bits of water from a wet solid.",
+    how: "Put the wet residue in a warm place or a low oven. The water slowly evaporates.",
+    science: "Evaporation. Gentle warmth turns the water into water vapour.",
+    good_for: "Wet sand, chalk or sawdust after filtering or skimming.",
+    not_for: "Getting a solid back from a solution. That takes a very long time. Evaporate instead.",
+    safety: "Use gentle heat. Never leave paper or sawdust near a flame."
+  },
+  distil: {
+    name: "Distil", zh: "蒸馏",
+    what: "Gets pure water out of a solution, and keeps it.",
+    how: "Boil the solution in a flask. Steam goes into the condenser. Cold water around the condenser makes the steam condense back into liquid water.",
+    science: "Boiling point. Water boils at 100 °C. Salt, sugar, dyes and oil do not boil at this temperature, so they stay in the flask.",
+    good_for: "Getting pure water from sea water or ink. Keeping both the water and the solid.",
+    not_for: "Quick jobs. Distillation is slow and uses a lot of energy.",
+    safety: "Add anti-bumping granules so it boils smoothly. Never heat a closed system. Wear goggles."
+  },
+  funnel: {
+    name: "Separating funnel", zh: "分液漏斗",
+    what: "Separates two liquids that do not mix.",
+    how: "Pour the liquids in and wait. They make two layers. Open the tap to let the bottom layer out. Close it when the top layer reaches the tap.",
+    science: "Density. Oil and water are immiscible: they do not mix. Oil is less dense, so it floats on top.",
+    good_for: "Oil and water.",
+    not_for: "Liquids that mix, like salt water or ink. Solids sink with the bottom layer.",
+    safety: "Take the stopper off the top before you open the tap."
+  },
+  chroma: {
+    name: "Chromatography", zh: "色谱法",
+    what: "Separates the different coloured dyes in an ink.",
+    how: "Put a spot of ink on a pencil line on paper. Dip the bottom of the paper in water, below the line. The water climbs up and carries each dye a different distance.",
+    science: "Solubility. Some dyes are more soluble and stick less to the paper, so they travel further.",
+    good_for: "Inks and food colourings.",
+    not_for: "Getting large amounts of a substance. It only makes small spots.",
+    safety: "Draw the start line in pencil. Pen ink would run too! Keep the line above the water."
+  }
+};
+
+w.MD_CASES = [
+  /* ---------------- Ward 1: First aid ---------------- */
+  { id: "c1", ward: 1,
+    patient: { name: "Rusty Sandy", zh: "生锈的沙沙", face: "worried", color: "#E8553B", says: "Help! Iron filings got in my sand!" },
+    mix: [{ m: "sand", amt: 60 }, { m: "iron", amt: 40 }],
+    goals: [{ material: "iron", form: "dry" }, { material: "sand", form: "dry" }],
+    par: 1,
+    hint: "One of these is magnetic.",
+    routes: ["Magnet → done! Iron in one jar, sand in the other."],
+    notes: "Iron is magnetic. Sand is not magnetic. A magnet pulls the iron filings out and leaves the sand behind.",
+    tags: ["magnetism", "magnet"] },
+
+  { id: "c2", ward: 1,
+    patient: { name: "Pebble Pete", zh: "石头皮特", face: "grumpy", color: "#A9D68C", says: "There are rocks in my sand. My tummy feels lumpy!" },
+    mix: [{ m: "sand", amt: 55 }, { m: "pebbles", amt: 45 }],
+    goals: [{ material: "pebbles", form: "dry" }, { material: "sand", form: "dry" }],
+    par: 1,
+    hint: "Pebbles are much bigger than sand grains.",
+    routes: ["Sieve with large holes → pebbles stay on, sand falls through."],
+    notes: "A sieve separates solids by size. Pebbles are too big to pass through the holes. Sand grains are small, so they fall through.",
+    tags: ["size", "sieve"] },
+
+  { id: "c3", ward: 1,
+    patient: { name: "Salty Sam", zh: "咸咸山姆", face: "sick", color: "#5AA9E6", says: "I'm full of salt water. I just want my salt back!" },
+    mix: [{ m: "water", amt: 80 }, { m: "salt", amt: 20 }],
+    goals: [{ material: "salt", form: "dry" }],
+    par: 1,
+    hint: "The salt is dissolved. A filter cannot catch it. What can make the water go away?",
+    routes: ["Evaporate → the water goes into the air and salt crystals are left."],
+    notes: "Salt water is a solution. Salt is the solute and water is the solvent. When you evaporate the water, the salt is left as crystals.",
+    twist: "Sam tried a filter first. The salt went straight through!",
+    tags: ["solution", "evaporate", "solubility"] },
+
+  { id: "c4", ward: 1,
+    patient: { name: "Muddy Maddie", zh: "泥泥玛蒂", face: "dizzy", color: "#FFD166", says: "I fell in a puddle. Now I'm all muddy!" },
+    mix: [{ m: "water", amt: 70 }, { m: "sand", amt: 30 }],
+    goals: [{ material: "sand", form: "dry" }, { material: "water", form: "liquid" }],
+    par: 2,
+    hint: "Sand is insoluble. What can catch solid bits but let water through?",
+    routes: ["Filter → Evaporate the wet sand (residue) to dry it. The filtrate is clean water."],
+    notes: "Sand does not dissolve in water. It is insoluble. Filter paper catches the sand (the residue). The clean water goes through (the filtrate).",
+    tags: ["filter", "insoluble", "residue", "filtrate"] },
+
+  { id: "c5", ward: 1,
+    patient: { name: "Beachy Bo", zh: "海滩小波", face: "sneezy", color: "#F7A1B5", says: "Salt and sand. Ah-CHOO! They tickle!" },
+    mix: [{ m: "sand", amt: 55 }, { m: "salt", amt: 45 }],
+    goals: [{ material: "sand", form: "dry" }, { material: "salt", form: "dry" }],
+    par: 4,
+    hint: "Salt dissolves in water. Sand does not. Start by making one of them dissolve.",
+    routes: [
+      "Add water → Filter → Evaporate the filtrate (salt) → Evaporate the residue to dry the sand",
+      "A sieve will not work: salt and sand grains are too similar in size."
+    ],
+    notes: "Salt is soluble, so it dissolves in water. Sand is insoluble, so the filter catches it. Evaporating the filtrate gives back the salt. In a real lab, rinse the sand with clean water to wash off the last bit of salt.",
+    tags: ["solubility", "dissolve", "filter", "evaporate"] },
+
+  { id: "c6", ward: 1,
+    patient: { name: "Professor Triple Trouble", zh: "三重麻烦教授", face: "sick", color: "#9B8AE0", says: "Iron, sand AND salt! This is the big test, Doctor!" },
+    mix: [{ m: "iron", amt: 30 }, { m: "sand", amt: 40 }, { m: "salt", amt: 30 }],
+    goals: [{ material: "iron", form: "dry" }, { material: "sand", form: "dry" }, { material: "salt", form: "dry" }],
+    par: 5,
+    hint: "Take out the iron first, while everything is dry. Then think about salt and sand.",
+    routes: [
+      "Magnet → Add water and stir → Filter → Evaporate the filtrate (salt) → Evaporate the residue (dry sand)",
+      "Add water → Filter → Evaporate the filtrate → Dry the residue (iron + sand) → Magnet. Same number of steps, but the iron gets wet and can start to rust."
+    ],
+    notes: "This is the class assessment mixture. Use the magnet first, because iron is magnetic and it stays dry. Then add water: salt dissolves, sand does not. Filter out the sand, then evaporate the filtrate to get the salt crystals.",
+    twist: "This is the same mixture as your class summative task. Practise the order!",
+    tags: ["assessment", "magnet", "dissolve", "filter", "evaporate", "order"] },
+
+  /* ---------------- Ward 2: Tricky mixtures ---------------- */
+  { id: "c7", ward: 2,
+    patient: { name: "Chef Ricardo", zh: "厨师里卡多", face: "worried", color: "#FFD166", says: "My rice bag has salt and iron in it. No water please, my rice will go soggy!" },
+    mix: [{ m: "rice", amt: 50 }, { m: "salt", amt: 25 }, { m: "iron", amt: 25 }],
+    goals: [{ material: "rice", form: "dry" }, { material: "salt", form: "dry" }, { material: "iron", form: "dry" }],
+    par: 2,
+    hint: "You do not need water at all. Think about magnetism and size.",
+    routes: [
+      "Magnet → Sieve with large holes on the rest (rice stays on, salt falls through)",
+      "Sieve with large holes first → then Magnet on the part that fell through"
+    ],
+    notes: "Iron is magnetic, so the magnet takes it out. Rice grains are big. Salt grains are tiny, so they fall through the sieve. Adding water would dissolve the salt and make extra work.",
+    twist: "Adding water works too, but it takes many more steps. Keep it dry!",
+    tags: ["magnet", "sieve", "size", "planning"] },
+
+  { id: "c8", ward: 2,
+    patient: { name: "Cloudy Chalkie", zh: "多云粉笔", face: "sleepy", color: "#5AA9E6", says: "I'm so cloudy. I can't see my own feet!" },
+    mix: [{ m: "water", amt: 75 }, { m: "chalk", amt: 25 }],
+    goals: [{ material: "chalk", form: "dry" }, { material: "water", form: "liquid" }],
+    par: 2,
+    hint: "Chalk powder is very fine. Will it settle fast enough to pour the water off?",
+    routes: [
+      "Filter → Dry the residue (chalk). The filtrate is clear water.",
+      "Decant is faster, but fine chalk pours off with the water and it stays cloudy. Then you must filter anyway."
+    ],
+    notes: "Chalk is insoluble, but its particles are very fine. They stay floating in the water for a long time, so decanting leaves the water cloudy. Filter paper catches even fine chalk.",
+    tags: ["filter", "decant", "insoluble", "fine powder"] },
+
+  { id: "c9", ward: 2,
+    patient: { name: "Barista Bean", zh: "咖啡师小豆", face: "sick", color: "#E8553B", says: "Sweet coffee spilled in me. Grounds and sugar everywhere!" },
+    mix: [{ m: "water", amt: 60 }, { m: "sugar", amt: 15 }, { m: "grounds", amt: 25 }],
+    goals: [{ material: "grounds", form: "dry" }, { material: "sugar", form: "dry" }],
+    par: 3,
+    hint: "The sugar is already dissolved. The coffee grounds are not.",
+    routes: [
+      "Filter → Evaporate the filtrate (sugar) → Dry the residue (coffee grounds)",
+      "Decant first is quicker, but some grounds pour off with the sweet water."
+    ],
+    notes: "This is how a coffee filter works! The grounds are insoluble, so the paper catches them. Sugar is soluble, so it passes through in the filtrate. Evaporate the water to get the sugar back.",
+    twist: "Heat the sugar gently. Too hot and it turns into brown caramel!",
+    tags: ["coffee", "filter", "evaporate", "soluble", "insoluble"] },
+
+  { id: "c10", ward: 2,
+    patient: { name: "Bucket Betty", zh: "水桶贝蒂", face: "grumpy", color: "#4FB3A3", says: "Someone filled me with sea-side sludge. Pebbles, sand and water!" },
+    mix: [{ m: "water", amt: 40 }, { m: "sand", amt: 35 }, { m: "pebbles", amt: 25 }],
+    goals: [{ material: "pebbles", form: "dry" }, { material: "sand", form: "dry" }],
+    par: 2,
+    hint: "The water is not a goal. Get rid of it first, then sort by size.",
+    routes: [
+      "Evaporate (the water boils away and the sand and pebbles end up dry) → Sieve with large holes",
+      "Decant (pour off the water) → Dry the wet sand and pebbles → Sieve with large holes",
+      "Filter → Dry the residue → Sieve with large holes",
+      "Sieving first works too, but then you must dry the pebbles and the sand separately (4 steps)."
+    ],
+    notes: "Sand and pebbles are denser than water, so they sink. You can pour the water off: this is decanting. Drying once before sieving saves a step.",
+    tags: ["decant", "density", "sieve", "dry", "order"] },
+
+  { id: "c11", ward: 2,
+    patient: { name: "Woody Wanda", zh: "木屑旺达", face: "sneezy", color: "#A9D68C", says: "Sawdust is floating in me. Ah-choo! And sand is stuck at the bottom!" },
+    mix: [{ m: "water", amt: 55 }, { m: "sand", amt: 25 }, { m: "sawdust", amt: 20 }],
+    goals: [{ material: "sawdust", form: "dry" }, { material: "sand", form: "dry" }, { material: "water", form: "liquid" }],
+    par: 4,
+    hint: "Look at the surface. Some of it floats.",
+    routes: [
+      "Skim (sawdust) → Dry the sawdust → Filter the rest → Dry the sand",
+      "Filtering first catches sand AND sawdust together. Then you have to add water and skim again."
+    ],
+    notes: "Sawdust is less dense than water, so it floats. Sand is denser than water, so it sinks. Skim off the floating sawdust. Then filter to catch the sand and keep the clean water.",
+    tags: ["skim", "density", "filter", "dry"] },
+
+  /* ---------------- Ward 3: Liquid lab ---------------- */
+  { id: "c12", ward: 3,
+    patient: { name: "Slick Rick", zh: "油滑瑞克", face: "dizzy", color: "#FFD166", says: "Oil and water. We just won't mix!" },
+    mix: [{ m: "water", amt: 60 }, { m: "oil", amt: 40 }],
+    goals: [{ material: "oil", form: "liquid" }, { material: "water", form: "liquid" }],
+    par: 1,
+    hint: "Oil and water make two layers. Which tool can let out just the bottom layer?",
+    routes: [
+      "Separating funnel → water from the bottom tap, oil stays on top.",
+      "A filter does not work: oil passes through the paper too."
+    ],
+    notes: "Oil and water are immiscible. They do not mix. Oil is less dense than water, so it floats on top. A separating funnel lets the bottom layer out through a tap.",
+    tags: ["funnel", "immiscible", "density"] },
+
+  { id: "c13", ward: 3,
+    patient: { name: "Captain Seawell", zh: "海水船长", face: "sick", color: "#5AA9E6", says: "I'm sea water. My crew needs drinking water AND salt!" },
+    mix: [{ m: "water", amt: 85 }, { m: "salt", amt: 15 }],
+    goals: [{ material: "salt", form: "dry" }, { material: "water", form: "liquid" }],
+    par: 1,
+    hint: "Evaporating loses the water into the air. How can you catch the water and keep it?",
+    routes: [
+      "Distil → pure water is collected, salt stays in the flask.",
+      "Evaporate gives the salt, but the water is lost. Then you cannot fill the water jar."
+    ],
+    notes: "When you distil, water boils at 100 °C and becomes steam. The condenser cools the steam, so it condenses back into pure liquid water. Salt does not boil, so it stays in the flask.",
+    twist: "Some countries really make drinking water from sea water this way.",
+    tags: ["distil", "condense", "boiling point", "solution"] },
+
+  { id: "c14", ward: 3,
+    patient: { name: "Inky Ivy", zh: "墨水艾薇", face: "worried", color: "#9B8AE0", says: "I'm black ink. But am I really just ONE colour?" },
+    mix: [{ m: "water", amt: 70 }, { m: "dye_blue", amt: 10 }, { m: "dye_red", amt: 10 }, { m: "dye_yellow", amt: 10 }],
+    goals: [{ material: "dye_blue", form: "spot" }, { material: "dye_red", form: "spot" }, { material: "dye_yellow", form: "spot" }],
+    par: 1,
+    hint: "The dyes are all dissolved. Filter, evaporate and distil cannot split them apart.",
+    routes: [
+      "Chromatography → three dye spots.",
+      "Evaporating leaves one mixed coloured crust. The dyes stay mixed."
+    ],
+    notes: "The ink is a mixture of dyes. In chromatography, water moves up the paper and carries the dyes. Each dye travels a different distance, so they separate into spots.",
+    tags: ["chromatography", "dyes", "solubility"] },
+
+  { id: "c15", ward: 3,
+    patient: { name: "Dressing Dolores", zh: "沙拉酱多洛雷斯", face: "grumpy", color: "#4FB3A3", says: "I'm salty salad dressing. Oil, salt and water. Sort me out!" },
+    mix: [{ m: "oil", amt: 30 }, { m: "water", amt: 55 }, { m: "salt", amt: 15 }],
+    goals: [{ material: "oil", form: "liquid" }, { material: "salt", form: "dry" }, { material: "water", form: "liquid" }],
+    par: 2,
+    hint: "Two jobs: first the two liquids that do not mix, then the solution.",
+    routes: [
+      "Separating funnel → Distil the bottom layer (salt water)",
+      "Evaporate instead of distil gives the salt, but the water is lost."
+    ],
+    notes: "Oil floats on salt water because it is less dense and immiscible. The salt is dissolved in the water layer, so it goes out of the bottom tap. Distillation then gives pure water and leaves the salt.",
+    tags: ["funnel", "distil", "immiscible", "planning"] },
+
+  { id: "c16", ward: 3,
+    patient: { name: "Blue Bluebell", zh: "蓝铃铛", face: "sneezy", color: "#5AA9E6", says: "Blue crystals and white chalk got mixed. I want sparkly crystals!" },
+    mix: [{ m: "copper", amt: 40 }, { m: "chalk", amt: 60 }],
+    goals: [{ material: "copper", form: "dry" }, { material: "chalk", form: "dry" }],
+    par: 4,
+    hint: "One of these dissolves and makes the water blue.",
+    routes: [
+      "Add water → Filter → Evaporate the blue filtrate (copper sulfate crystals) → Dry the residue (chalk)",
+      "Distil instead of evaporate to keep the water too (slower, same number of steps)."
+    ],
+    notes: "Copper sulfate is soluble. It dissolves and makes a blue solution. Chalk is insoluble, so the filter catches it. Evaporate the blue solution to grow blue crystals.",
+    twist: "Real chemists heat gently and then let it cool slowly. Slow cooling makes bigger crystals. Copper sulfate is harmful: wear gloves and goggles.",
+    tags: ["crystals", "dissolve", "filter", "evaporate"] },
+
+  /* ---------------- Ward 4: Emergency room ---------------- */
+  { id: "c17", ward: 4,
+    patient: { name: "Rainbow Rex", zh: "彩虹雷克斯", face: "dizzy", color: "#F7A1B5", says: "The art room exploded! Iron, chalk, oil and red and blue ink, all in me!" },
+    mix: [{ m: "water", amt: 40 }, { m: "oil", amt: 20 }, { m: "iron", amt: 15 }, { m: "chalk", amt: 15 }, { m: "dye_red", amt: 5 }, { m: "dye_blue", amt: 5 }],
+    goals: [{ material: "iron", form: "dry" }, { material: "chalk", form: "dry" }, { material: "oil", form: "liquid" },
+            { material: "dye_red", form: "spot" }, { material: "dye_blue", form: "spot" }],
+    par: 5,
+    hint: "Take out all the solids together first. Dry them, and then they are easy to split.",
+    routes: [
+      "Filter → Dry the residue (iron + chalk) → Magnet → Separating funnel on the filtrate → Chromatography on the ink",
+      "Separating funnel first → Filter the bottom layer → Chromatography → Dry the residue → Magnet",
+      "Using the magnet first on the wet mixture works, but then you must dry the iron and the chalk separately (6 steps)."
+    ],
+    notes: "Filtering catches all the insoluble solids at once. Oil is immiscible with water, so the separating funnel splits them. The dyes are dissolved, so only chromatography can separate them.",
+    tags: ["boss", "planning", "filter", "magnet", "funnel", "chromatography"] },
+
+  { id: "c18", ward: 4,
+    patient: { name: "Kitchen Chaos Kenji", zh: "厨房大乱健二", face: "sick", color: "#FFD166", says: "Rice, sugar, sand and sawdust in the washing-up water. What a mess!" },
+    mix: [{ m: "water", amt: 40 }, { m: "rice", amt: 20 }, { m: "sugar", amt: 15 }, { m: "sand", amt: 15 }, { m: "sawdust", amt: 10 }],
+    goals: [{ material: "sawdust", form: "dry" }, { material: "rice", form: "dry" }, { material: "sand", form: "dry" }, { material: "sugar", form: "dry" }],
+    par: 6,
+    hint: "Start with what floats. Then take out all the sinking solids together.",
+    routes: [
+      "Skim (sawdust) → Dry the sawdust → Filter the rest → Evaporate the filtrate (sugar) → Dry the residue (rice + sand) → Sieve with large holes",
+      "Decant first (sawdust pours off with the sugar water) → Filter that liquid → Dry the sawdust → Evaporate → Dry the rice + sand → Sieve",
+      "Sieving the wet mixture first means drying rice and sand separately (7 steps)."
+    ],
+    notes: "Sawdust floats because it is less dense than water. Sugar is soluble, so it goes through the filter. Rice and sand are insoluble, so the filter catches them. Once they are dry, a sieve sorts them by size.",
+    twist: "Pebbles fell in too, but Kenji threw them out. Rice and pebbles are the same size and both sink, so no tool here could split them!",
+    tags: ["boss", "planning", "skim", "filter", "sieve", "evaporate"] },
+
+  { id: "c19", ward: 4,
+    patient: { name: "The Big Spill", zh: "超级大泄漏", face: "dizzy", color: "#E8553B", says: "A truck crashed! Oil, sea water, sand and iron. Save EVERYTHING, Doctor!" },
+    mix: [{ m: "water", amt: 40 }, { m: "oil", amt: 15 }, { m: "salt", amt: 10 }, { m: "sand", amt: 20 }, { m: "iron", amt: 15 }],
+    goals: [{ material: "oil", form: "liquid" }, { material: "water", form: "liquid" }, { material: "salt", form: "dry" },
+            { material: "sand", form: "dry" }, { material: "iron", form: "dry" }],
+    par: 5,
+    hint: "Five things to save. Do not let any water escape into the air!",
+    routes: [
+      "Filter → Dry the residue (sand + iron) → Magnet → Separating funnel on the filtrate → Distil the salt water",
+      "Separating funnel first (solids go with the bottom layer) → Filter the bottom layer → Distil the filtrate → Dry the residue → Magnet",
+      "Evaporate instead of distil loses the water. Magnet first on the wet mix costs an extra drying step."
+    ],
+    notes: "Filter out the insoluble solids, then dry them and use the magnet. Oil and water are immiscible, so the separating funnel splits them. Salt is dissolved, so distillation gives pure water and leaves the salt behind.",
+    twist: "This is the final boss. Plan every step before you start!",
+    tags: ["boss", "planning", "filter", "magnet", "funnel", "distil"] }
+];
+
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function(){
+"use strict";
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r0=v=>{v=+v||0;if(v>0&&v<1)return 1;return Math.round(v)};
+const cap=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1)};
+function joinNames(a){a=a.filter(Boolean);if(a.length<2)return a[0]||'';return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+
+/* ================= materials (engine facts) ================= */
+const MAT={
+ water:{n:'water',zh:'水',state:'liquid',col:'#5AA9E6'},
+ oil:{n:'cooking oil',zh:'食用油',state:'liquid',floats:true,col:'#F2C14E'},
+ sand:{n:'sand',zh:'沙子',state:'solid',size:2,col:'#D9B77E'},
+ pebbles:{n:'pebbles',zh:'小石子',state:'solid',size:3,col:'#9A9A9A'},
+ rice:{n:'rice',zh:'大米',state:'solid',size:3,col:'#F4EFE2'},
+ chalk:{n:'chalk powder',zh:'粉笔灰',state:'solid',size:1,col:'#EEEEEE'},
+ iron:{n:'iron filings',zh:'铁屑',state:'solid',size:2,mag:true,col:'#4A4A4A'},
+ sawdust:{n:'sawdust',zh:'木屑',state:'solid',size:2,floats:true,col:'#D6B07A'},
+ grounds:{n:'coffee grounds',zh:'咖啡渣',state:'solid',size:2,col:'#7A4A2E'},
+ salt:{n:'salt',zh:'盐',state:'solid',size:1,sol:true,col:'#FFFFFF'},
+ sugar:{n:'sugar',zh:'糖',state:'solid',size:1,sol:true,col:'#FFF8EE'},
+ copper:{n:'copper sulfate',zh:'硫酸铜',state:'solid',size:1,sol:true,col:'#3A7BD5'},
+ dye_blue:{n:'blue dye',zh:'蓝色染料',state:'solid',size:1,sol:true,dye:true,col:'#3A6FE0'},
+ dye_red:{n:'red dye',zh:'红色染料',state:'solid',size:1,sol:true,dye:true,col:'#E0313B'},
+ dye_yellow:{n:'yellow dye',zh:'黄色染料',state:'solid',size:1,sol:true,dye:true,col:'#F5C400'}
+};
+const UNKNOWN=new Set();
+function M(id){if(!MAT[id]){UNKNOWN.add(id);MAT[id]={n:String(id).replace(/_/g,' '),zh:'',state:'solid',size:2,col:'#BBBBBB'}}return MAT[id]}
+const nm=id=>M(id).n;
+const isLiq=x=>x.form==='liquid';
+const isWater=x=>x.m==='water'&&x.form==='liquid';
+const isSolid=x=>x.form==='solid';
+
+/* ================= engine (pure) ================= */
+function norm(list){const o=[];list.forEach(x=>{if(!x||!(x.amt>0))return;const k=o.find(y=>y.m===x.m&&y.form===x.form);if(k)k.amt+=x.amt;else o.push({m:x.m,amt:x.amt,form:x.form})});
+ o.forEach(x=>x.amt=r0(x.amt));return o.filter(x=>x.amt>0)}
+const tot=c=>c.reduce((s,x)=>s+x.amt,0);
+const amtOf=(c,m,form)=>c.filter(x=>x.m===m&&(!form||x.form===form)).reduce((s,x)=>s+x.amt,0);
+const waterAmt=c=>amtOf(c,'water','liquid');
+function wetOf(c){const w=waterAmt(c),t=tot(c);return w>0&&c.some(x=>isSolid(x))&&w/t<0.3}
+function out(label,contents){contents=norm(contents);return{label,contents,wet:wetOf(contents)}}
+const names=c=>joinNames([...new Set(c.map(x=>x.form==='dissolved'?'dissolved '+nm(x.m):nm(x.m)))]);
+const plainNames=c=>joinNames([...new Set(c.map(x=>nm(x.m)))]);
+/* take a fraction of each item */
+function part(list,f){return list.map(x=>({m:x.m,form:x.form,amt:x.amt*f}))}
+function rest(list,f){return part(list,1-f)}
+/* cling: take `amt` of liquid (from liquid items) proportionally */
+function takeLiquid(list,amt){let liq=list.filter(isWater);if(!liq.length)liq=list.filter(isLiq);const lt=tot(liq);if(!lt)return{taken:[],left:list};const f=Math.min(1,amt/lt);
+ const taken=[],left=[];list.forEach(x=>{if(liq.includes(x)){taken.push({m:x.m,form:x.form,amt:x.amt*f});left.push({m:x.m,form:x.form,amt:x.amt*(1-f)})}else left.push(x)});return{taken,left}}
+
+const SCI={
+ magnet:'Iron is magnetic. A magnet attracts it. Sand, salt and water are not magnetic.',
+ sieve:'A sieve separates solids by the SIZE of their bits. Bits bigger than the holes stay on top.',
+ water:'Soluble solids dissolve in water and make a solution. Insoluble solids do not dissolve.',
+ filter:'Filter paper has tiny holes. Insoluble solids are too big and stay as the residue. Liquids and dissolved particles pass through as the filtrate.',
+ decant:'Heavy solids sink and settle. Then you can pour the liquid off the top. It is quick but not very clean.',
+ skim:'Some solids, like sawdust, are less dense than water, so they float. You can scoop them off the top.',
+ evaporate:'Heating makes the water evaporate into the air as steam. Dissolved solids are left behind as crystals.',
+ dry:'Gentle warmth slowly evaporates the last bit of water from a damp solid.',
+ distil:'In distillation, water boils, the steam cools in the condenser and condenses back into pure liquid water.',
+ funnel:'Oil and water are immiscible: they do not mix. Oil is less dense, so it floats on top. The tap lets the bottom layer out.',
+ chroma:'In chromatography, water moves up the paper. Each dye travels a different distance, so the colours separate.'
+};
+
+function gentle(C){const g=[];if(C.some(x=>x.m==='sugar'))g.push('sugar would burn');if(C.some(x=>x.m==='copper'))g.push('blue copper sulfate would turn white');return g.length?` Heat gently: if it gets too hot, ${joinNames(g)}.`:' Heat gently.'}
+function noop(contents,message,science){return{outputs:[{label:null,contents:norm(clone(contents)),wet:wetOf(contents)}],message,science:science||'',noop:true}}
+
+function applyTool(container,tool,option){
+ const C=norm(clone(container.contents||container));
+ const w=waterAmt(C),T=tot(C);
+ const liq=C.filter(isLiq), dis=C.filter(x=>x.form==='dissolved'), sol=C.filter(isSolid);
+ const solSoluble=sol.filter(x=>M(x.m).sol), insol=sol.filter(x=>!M(x.m).sol);
+ const sci=SCI[tool]||'';
+ if(!C.length)return noop(C,'This container is empty.');
+ switch(tool){
+ case'magnet':{
+  const fe=sol.filter(x=>M(x.m).mag);
+  if(!fe.length){const d=C.some(x=>M(x.m).mag);return noop(C,d?'The iron is not loose here, so nothing moved.':'Nothing is magnetic here. The magnet did not pull anything out.',sci)}
+  const others=C.filter(x=>!(isSolid(x)&&M(x.m).mag));
+  if(!others.length)return noop(C,'This is all iron already. There is nothing else to remove.',sci);
+  if(w>0){const tl=takeLiquid(others,Math.max(1,0.07*tot(fe)));return{outputs:[out('Magnetic part (on the magnet)',fe.concat(tl.taken)),out('The rest',tl.left)],message:`The magnet pulled out the ${plainNames(fe)}. It came out wet, so it needs drying before it is pure.`,science:sci}}
+  return{outputs:[out('Magnetic part (on the magnet)',fe),out('The rest',others)],message:`The magnet pulled out the ${plainNames(fe)}. ${cap(plainNames(others))} ${others.length>1||/s$/.test(nm(others[0].m))?'are':'is'} not magnetic, so ${others.length>1?'they':'it'} stayed.`,science:sci};
+ }
+ case'sieve':{
+  const keep=option==='large'?3:2;
+  let on=sol.filter(x=>(M(x.m).size||2)>=keep), thru=C.filter(x=>!(isSolid(x)&&(M(x.m).size||2)>=keep));
+  const hole=option==='large'?'large':'small';
+  if(!on.length){let m=`Everything fell through the ${hole} holes. Nothing here is bigger than the holes.`;
+   if(dis.length)m+=` Dissolved ${plainNames(dis)} goes through any sieve.`;else if(option==='large'&&sol.some(x=>(M(x.m).size||2)===2))m+=' Try the small holes.';
+   return noop(C,m,sci)}
+  if(!thru.length){let m=`Nothing fell through. Everything is bigger than the ${hole} holes.`;if(option==='small'&&on.some(x=>M(x.m).size===3)&&on.some(x=>M(x.m).size!==3))m+=' Try the large holes.';return noop(C,m,sci)}
+  let on2=on,thru2=thru,simNote='';
+  const cry=thru.filter(x=>isSolid(x)&&M(x.m).sol&&!M(x.m).dye),grains=on.filter(x=>M(x.m).size===2&&!M(x.m).mag);
+  if(option==='small'&&cry.length&&grains.length){/* salt crystals and sand grains are about the same size */
+   on2=on.map(x=>grains.includes(x)?{m:x.m,form:x.form,amt:x.amt*0.75}:x).concat(cry.map(x=>({m:x.m,form:x.form,amt:x.amt*0.5})));
+   thru2=thru.map(x=>cry.includes(x)?{m:x.m,form:x.form,amt:x.amt*0.5}:x).concat(grains.map(x=>({m:x.m,form:x.form,amt:x.amt*0.25})));
+   simNote=` But ${plainNames(cry)} crystals and ${plainNames(grains)} grains are about the same size, so they stayed mixed up. Try dissolving instead!`}
+  if(w>0){const tl=takeLiquid(thru2,Math.max(1,0.07*tot(on2.filter(isSolid))));on2=on2.concat(tl.taken);thru2=tl.left}
+  let m=`${cap(plainNames(on))} stayed on the sieve. ${cap(names(thru))} fell through the ${hole} holes.${w>0?' The solid on the sieve is wet.':''}`+simNote;
+  if(simNote)return{outputs:[out('On the sieve',on2),out('Fell through',thru2)],message:`The sieve could not sort them well.`+simNote,science:'A sieve only works when the bits are very different in size.'};
+  on=on2;thru=thru2;
+  if(thru.some(x=>isSolid(x))&&thru.some(x=>isSolid(x)&&M(x.m).size===1)&&thru.filter(isSolid).length>1)m+=' Fine powders are too small for any sieve.';
+  return{outputs:[out('On the sieve',on),out('Fell through',thru)],message:m,science:sci};
+ }
+ case'water':{
+  const dyeSolid=solSoluble.filter(x=>M(x.m).dye);
+  if(w>0&&!solSoluble.length)return noop(C,'There is already water here, and nothing more can dissolve. Stirring did not change anything.','Insoluble solids never dissolve, however long you stir.');
+  const add=w>0?0:Math.max(30,Math.min(60,Math.round(T*0.6/10)*10||40));
+  const res=C.map(x=>solSoluble.includes(x)?{m:x.m,amt:x.amt,form:'dissolved'}:x);
+  if(add)res.push({m:'water',amt:add,form:'liquid'});
+  const insolNow=res.filter(x=>isSolid(x));
+  let m='';
+  if(add)m+=`You added ${add} units of water and stirred. `;else m+='You stirred. ';
+  if(solSoluble.length)m+=`The ${plainNames(solSoluble)} dissolved. ${dyeSolid.length&&dyeSolid.length===solSoluble.length?'The colours went into the water again.':'Now it is a solution.'} `;
+  if(insolNow.length)m+=`${cap(plainNames(insolNow))} ${insolNow.length>1||/s$/.test(nm(insolNow[0].m))?'are':'is'} insoluble, so ${insolNow.length>1?'they':'it'} did not dissolve.`;
+  if(C.some(x=>x.m==='oil'))m+=' Oil does not mix with water. It floats on top.';
+  if(!solSoluble.length&&!insolNow.length&&!C.some(x=>x.m==='oil'))m+='Nothing new dissolved.';
+  const lbl=insolNow.length?'Mixture in water':(res.some(x=>x.form==='dissolved')?'Solution':'Liquid');
+  return{outputs:[out(lbl,res)],message:m.trim(),science:sci,added:add?{water:add}:null};
+ }
+ case'filter':{
+  if(!liq.length){
+   if(solSoluble.length){const others=sol.filter(x=>!M(x.m).sol);return noop(C,`The ${plainNames(solSoluble)} is still a solid, so it stayed in the filter${others.length?' with the '+plainNames(others):''}. Dissolve it first!`,'Filtering only separates an insoluble solid from a liquid. A soluble solid must be dissolved first so it can pass through.')}
+   return noop(C,'There is no liquid here, so nothing passed through the paper. Everything just sat in the filter.',sci)}
+  if(!sol.length){let m;
+   if(dis.some(x=>M(x.m).dye))m='The dyes are dissolved, so they passed straight through the paper. Try chromatography.';
+   else if(dis.length)m=`${cap(plainNames(dis))} is dissolved. Its particles are far too small to be caught by the filter paper. Try evaporation or distillation.`;
+   else if(liq.some(x=>x.m==='oil')&&w>0)m='Oil and water both passed through the filter paper. Try a separating funnel.';
+   else m='Everything passed through. There is no solid to catch.';
+   return noop(C,m,sci)}
+  if(tot(liq)<=0.15*T)return noop(C,'This solid is only damp. Hardly anything drips through. Dry it or evaporate it instead.',sci);
+  const st=tot(sol),{taken,left}=takeLiquid(C.filter(x=>!isSolid(x)),Math.max(1,0.07*st));
+  const residue=sol.concat(taken),filtrate=left;
+  let m=`The ${plainNames(sol)} stayed on the filter paper (the residue). The ${names(filtrate.filter(x=>x.amt>=0.5))} went through (the filtrate).`;
+  if(solSoluble.length)m+=` Some ${plainNames(solSoluble)} was still a solid, so it stayed with the residue.`;
+  else m+=' The residue is still wet.';
+  return{outputs:[out('Residue (on the filter)',residue),out('Filtrate',filtrate)],message:m,science:sci};
+ }
+ case'decant':{
+  if(!liq.length)return noop(C,'There is no liquid to pour off. Decanting needs a liquid on top of a solid.',sci);
+  const sink=sol.filter(x=>!M(x.m).floats),flo=sol.filter(x=>M(x.m).floats);
+  if(sol.length&&tot(liq)<=0.15*T)return noop(C,'This solid is only damp. There is no liquid layer to pour off. Dry it instead.',sci);
+  if(!sink.length){if(liq.some(x=>x.m==='oil')&&w>0)return noop(C,'Pouring oil off water is very messy. Use the separating funnel.',sci);
+   return noop(C,'Nothing settled at the bottom, so there is nothing to pour off from.',sci)}
+  const settled=[],poured=[];
+  sink.forEach(x=>{const f=M(x.m).size===1?0.6:1;settled.push({m:x.m,form:x.form,amt:x.amt*f});if(f<1)poured.push({m:x.m,form:x.form,amt:x.amt*(1-f)})});
+  C.filter(x=>!isSolid(x)).forEach(x=>{if(x.m==='oil'){poured.push(x);return}settled.push({m:x.m,form:x.form,amt:x.amt*0.15});poured.push({m:x.m,form:x.form,amt:x.amt*0.85})});
+  flo.forEach(x=>poured.push(x));
+  let m=`The ${plainNames(sink)} settled at the bottom. You poured off the ${names(C.filter(x=>!isSolid(x)))}${flo.length?' with the floating '+plainNames(flo):''}. A little liquid stayed with the solid.`;
+  if(sink.some(x=>M(x.m).size===1))m+=` Fine ${plainNames(sink.filter(x=>M(x.m).size===1))} is slow to settle, so some was poured off too.`;
+  return{outputs:[out('Settled at the bottom',settled),out('Poured off',poured)],message:m,science:sci};
+ }
+ case'skim':{
+  const flo=sol.filter(x=>M(x.m).floats);
+  if(!flo.length)return noop(C,'Nothing is floating on top, so there is nothing to skim off.',sci);
+  if(!liq.length)return noop(C,`The ${plainNames(flo)} only floats on a liquid. Add water first.`,sci);
+  if(tot(liq)<=0.15*T)return noop(C,'There is only a little water here, so nothing is floating. Dry it instead.',sci);
+  const others=C.filter(x=>!flo.includes(x));
+  const {taken,left}=takeLiquid(others,Math.max(1,0.08*tot(flo)));
+  return{outputs:[out('Skimmed off the top',flo.concat(taken)),out('The rest',left)],message:`You scooped the floating ${plainNames(flo)} off the surface. It is a little wet.`,science:sci};
+ }
+ case'evaporate':{
+  if(w<=0){if(dis.length){const r=C.map(x=>x.form==='dissolved'?{m:x.m,amt:x.amt,form:'solid'}:x);return{outputs:[out('Crystals in the dish',r)],message:'The last liquid dried up and crystals formed.',science:sci}}
+   return noop(C,C.some(x=>x.m==='oil')?'There is no water to boil away. Oil does not boil at these temperatures.':'There is no water to boil away. It is already dry.',sci)}
+  const r=C.filter(x=>!isWater(x)).map(x=>x.form==='dissolved'?{m:x.m,amt:x.amt,form:'solid'}:x);
+  const lost={water:w};
+  if(!r.length)return{outputs:[],message:'All the water boiled away into the air. Nothing is left in the dish!',science:sci,lost};
+  const cry=dis.filter(x=>!M(x.m).dye),dy=dis.filter(x=>M(x.m).dye);
+  let m='The water boiled away into the air. ';
+  if(cry.length)m+=`The ${plainNames(cry)} was left behind as crystals. `;
+  if(dy.length)m+=`The dyes were left as a mixed coloured crust. Evaporation cannot sort dyes. `;
+  if(!dis.length&&insol.length)m+=`Now the ${plainNames(insol)} is dry. `;
+  if(dis.length&&insol.length)m+=`But the ${plainNames(insol)} is mixed in with the crystals. Filter before you evaporate next time. `;
+  if(dis.length&&(dis.length+ (sol.length?1:0))>1&&cry.length>1)m+='The crystals are all mixed together. ';
+  m+=gentle(C);
+  return{outputs:[out(dis.length?'Crystals in the dish':'Dry solid',r)],message:m.trim(),science:sci,lost};
+ }
+ case'dry':{
+  if(w<=0)return noop(C,'This is already dry. There is no water to remove.',sci);
+  if(w/T>0.3)return noop(C,'There is too much water here. Gentle drying would take days. Filter it, evaporate it or distil it.',sci);
+  const r=C.filter(x=>!isWater(x)).map(x=>x.form==='dissolved'?{m:x.m,amt:x.amt,form:'solid'}:x);
+  return{outputs:[out('Dry solid',r)],message:`The last bit of water evaporated. The ${plainNames(r)} is dry now.`+gentle(C),science:sci,lost:{water:w}};
+ }
+ case'distil':{
+  if(w<=0)return noop(C,'There is no water to boil and collect.',sci);
+  const others=C.filter(x=>!isWater(x));
+  if(!others.length)return noop(C,'This is already pure water. Distilling it again changes nothing.',sci);
+  const left=others.map(x=>x.form==='dissolved'?{m:x.m,amt:x.amt,form:'solid'}:x);
+  let m=`The water boiled at 100°C. In the condenser it cooled and condensed back into pure water. The ${plainNames(others)} stayed in the flask.`;
+  if(insol.length)m+=' (Filtering out the solids first would make the leftovers cleaner.)';
+  return{outputs:[out('Distillate (pure water)',[{m:'water',amt:w,form:'liquid'}]),out('Left in the flask',left)],message:m,science:sci};
+ }
+ case'funnel':{
+  const oil=liq.filter(x=>x.m==='oil');
+  if(!oil.length)return noop(C,'There is only one liquid layer. A separating funnel needs two liquids that do not mix, like oil and water.',sci);
+  if(w<=0&&!dis.length)return noop(C,'There is only oil here, so there are no layers to separate.',sci);
+  const top=C.filter(x=>x.m==='oil'||(isSolid(x)&&M(x.m).floats));
+  const bot=C.filter(x=>!top.includes(x));
+  return{outputs:[out('Bottom layer (water)',bot),out('Top layer (oil)',top)],message:`The oil floated on top because it is less dense. You let the bottom layer (${names(bot)}) out through the tap.`,science:sci};
+ }
+ case'chroma':{
+  const dd=dis.filter(x=>M(x.m).dye),ds=sol.filter(x=>M(x.m).dye);
+  if(!dd.length){if(ds.length)return noop(C,'The dyes are dry. Add water to dissolve them first.',sci);return noop(C,'There are no dyes here. Chromatography separates coloured dyes.',sci)}
+  if(sol.length)return noop(C,`There are solids (${plainNames(sol)}) in this ink. They would block the paper. Take the solids out first.`,sci);
+  const outs=dd.map(x=>out(cap(nm(x.m))+' spot',[{m:x.m,amt:x.amt,form:'spot'}]));
+  const r=C.filter(x=>!dd.includes(x));
+  if(r.length)outs.push(out(r.every(isWater)?'Water left over':'Rest of the solution',r));
+  return{outputs:outs,message:dd.length>1?`The water carried each dye up the paper a different distance. Now you have ${dd.length} separate spots: ${plainNames(dd)}.`:`There was only one dye: ${nm(dd[0].m)}. It made one spot.`,science:sci};
+ }
+ }
+ return noop(C,'That tool is not ready yet.');
+}
+
+/* goal check */
+function goalForm(g){const f=String(g.form||'').toLowerCase();if(/spot/.test(f))return'spot';if(/liq/.test(f))return'liquid';if(/dissol|solution/.test(f))return'dissolved';
+ if(f)return'dry';return M(g.material).state==='liquid'?'liquid':(M(g.material).dye?'spot':'dry')}
+function goalText(g){const f=goalForm(g),n=nm(g.material);if(f==='dry')return'dry '+n;if(f==='spot')return n+' spot';if(f==='dissolved')return n+' solution';return'pure '+n}
+function checkJar(contents,g){
+ const m=g.material,f=goalForm(g),T=tot(contents);
+ if(!T)return{ok:false,msg:'This container is empty.'};
+ const have=contents.filter(x=>x.m===m),hv=tot(have);
+ if(!hv)return{ok:false,msg:`There is no ${nm(m)} in here. This jar is for ${goalText(g)}.`};
+ const want=f==='dry'?'solid':f;
+ const right=have.filter(x=>x.form===want||(f==='dissolved'&&x.form==='dissolved')),ra=tot(right);
+ let pur=f==='dissolved'?(ra+waterAmt(contents))/T:ra/T;
+ const pct=Math.round(pur*100);
+ if(f==='dry'){
+  if(!ra&&have.some(x=>x.form==='dissolved'))return{ok:false,msg:`The ${nm(m)} is dissolved in water. Get it back as a solid first (evaporate it, or distil it).`};
+  if(!ra&&have.some(x=>x.form==='spot'))return{ok:false,msg:'This is a dye spot on paper.'};
+  if(waterAmt(contents)>0&&(ra+waterAmt(contents))/T>=0.95)return{ok:false,msg:`Still wet: dry it first. Water is mixed in, so it is only ${pct}% ${nm(m)}.`};
+ }
+ if(f==='liquid'&&m==='water'&&contents.some(x=>x.form==='dissolved')){if(pur<0.95||true){const d=contents.filter(x=>x.form==='dissolved');if(pur<0.995||d.length)return{ok:false,msg:`This is not pure water. ${cap(plainNames(d))} is dissolved in it: it is a solution. Distil it to get pure water.`}}}
+ if(f==='spot'&&!ra)return{ok:false,msg:`The ${nm(m)} is mixed with other things. Use chromatography to make a separate spot.`};
+ if(pur>=0.95)return{ok:true,msg:`Pure ${nm(m)}: ${pct}%. The jar accepts it!`,pct};
+ const others=contents.filter(x=>x.m!==m&&!(f==='dissolved'&&isWater(x))).sort((a,b)=>b.amt-a.amt);
+ const wet=waterAmt(contents)>0&&f==='dry';
+ let what=joinNames([...new Set(others.map(x=>isWater(x)?'water':nm(x.m)))]);
+ return{ok:false,msg:`There is ${what} mixed in. It is only ${pct}% ${nm(m)}, and the jar needs 95%.${wet?' (Water counts as an impurity until it is dry.)':''}`,pct};
+}
+
+window.MD_ENGINE={applyTool,checkJar,goalForm,MAT};
+
+/* ================= stub data (only when real files are missing) ================= */
+const STUB_ART={
+ patient(o){o=o||{};const c=o.color||'#4FB3A3',md=o.mood||'sick',mix=o.mix||[];let y=180,lay='';const t=mix.reduce((s,x)=>s+(x.amt||0),0)||1;
+  mix.forEach(x=>{const h=70*(x.amt||0)/t;y-=h;lay+=`<rect x="34" y="${y}" width="92" height="${h}" fill="${M(x.m).col}" opacity=".85"/>`});
+  const mouth=md==='cured'?'M66 120 Q80 134 94 120':md==='better'?'M68 124 L92 124':'M66 128 Q80 118 94 128';
+  return`<svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg"><path d="M62 20h36v40l34 110a14 14 0 0 1-13 18H41a14 14 0 0 1-13-18L62 60z" fill="#fff" stroke="#2B1D14" stroke-width="4"/><clipPath id="sc${md}"><path d="M62 20h36v40l34 110a14 14 0 0 1-13 18H41a14 14 0 0 1-13-18L62 60z"/></clipPath><g clip-path="url(#sc${md})">${lay}</g><rect x="56" y="10" width="48" height="14" rx="5" fill="${c}" stroke="#2B1D14" stroke-width="4"/><circle cx="68" cy="100" r="6" fill="#2B1D14"/><circle cx="92" cy="100" r="6" fill="#2B1D14"/><path d="${mouth}" stroke="#2B1D14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`},
+ material(id){return`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="18" fill="${M(id).col}" stroke="#2B1D14" stroke-width="3"/></svg>`},
+ tool(id){const L={magnet:'U',sieve:'#',water:'+',filter:'V',decant:'/',skim:'~',evaporate:'^',dry:'*',distil:'D',funnel:'Y',chroma:'|'};return`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="52" height="52" rx="14" fill="#FFD166" stroke="#2B1D14" stroke-width="3"/><text x="32" y="42" font-size="26" text-anchor="middle" font-family="sans-serif" fill="#2B1D14">${L[id]||'?'}</text></svg>`},
+ jar(o){o=o||{};const f=o.filled;return`<svg viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="50" height="70" rx="10" fill="${f?M(o.material).col:'#fff'}" stroke="#2B1D14" stroke-width="3" ${f?'':'stroke-dasharray="6 5"'}/><rect x="14" y="4" width="42" height="12" rx="4" fill="#E8553B" stroke="#2B1D14" stroke-width="3"/></svg>`},
+ container(o){o=o||{};const c=o.contents||[],t=tot(c)||1;let y=88,l='';c.forEach(x=>{const h=66*x.amt/t;y-=h;l+=`<rect x="14" y="${y}" width="52" height="${h}" fill="${M(x.m).col}" opacity=".9"/>`});return`<svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">${l}<path d="M12 14v70a6 6 0 0 0 6 6h44a6 6 0 0 0 6-6V14" fill="none" stroke="#2B1D14" stroke-width="3"/></svg>`},
+ clinic(){return`<svg viewBox="0 0 1280 200" xmlns="http://www.w3.org/2000/svg"><rect width="1280" height="200" fill="#FFE6B0"/><rect y="150" width="1280" height="50" fill="#4FB3A3"/><rect x="520" y="40" width="240" height="110" rx="16" fill="#fff" stroke="#2B1D14" stroke-width="4"/><path d="M630 70h20v20h20v20h-20v20h-20v-20h-20v-20h20z" fill="#E8553B"/></svg>`},
+ drippy(p){return`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 10C40 40 26 58 26 76a34 34 0 0 0 68 0c0-18-14-36-34-66z" fill="#5AA9E6" stroke="#2B1D14" stroke-width="4"/><circle cx="50" cy="78" r="5" fill="#2B1D14"/><circle cx="70" cy="78" r="5" fill="#2B1D14"/><path d="M50 92q10 ${p==='think'?0:8} 20 0" stroke="#2B1D14" stroke-width="4" fill="none"/></svg>`},
+ stars(n){let s='';for(let i=0;i<3;i++)s+=`<path transform="translate(${i*40+4} 4)" d="M16 2l4.5 9.5 10.5 1.3-7.7 7.2 2 10.3L16 25l-9.3 5.3 2-10.3L1 12.8l10.5-1.3z" fill="${i<n?'#FFD166':'#EEE'}" stroke="#2B1D14" stroke-width="2.5"/>`;return`<svg viewBox="0 0 124 40" xmlns="http://www.w3.org/2000/svg">${s}</svg>`}
+};
+const STUB_TOOLS={
+ magnet:{name:'Magnet',zh:'磁铁',what:'Pulls out things made of iron.',how:'Hold the magnet over the mixture. Iron jumps onto it.',science:SCI.magnet},
+ sieve:{name:'Sieve',zh:'筛子',what:'Separates solids by the size of their bits.',how:'Pour the mixture through. Big bits stay on top.',science:SCI.sieve},
+ water:{name:'Add water and stir',zh:'加水搅拌',what:'Dissolves soluble solids.',how:'Add water and stir until the soluble solids disappear.',science:SCI.water},
+ filter:{name:'Filter',zh:'过滤',what:'Separates an insoluble solid from a liquid.',how:'Pour through filter paper in a funnel.',science:SCI.filter},
+ decant:{name:'Decant',zh:'倾析',what:'Pour a liquid off a settled solid.',how:'Let the solid settle, then pour the liquid off slowly.',science:SCI.decant},
+ skim:{name:'Skim',zh:'撇去',what:'Scoops floating solids off the top.',how:'Use a spoon to collect floating bits.',science:SCI.skim},
+ evaporate:{name:'Evaporate',zh:'蒸发',what:'Boils the water away and leaves crystals.',how:'Heat the solution in an evaporating dish.',science:SCI.evaporate},
+ dry:{name:'Dry',zh:'烘干',what:'Dries a damp solid gently.',how:'Leave it in a warm place.',science:SCI.dry},
+ distil:{name:'Distil',zh:'蒸馏',what:'Collects pure water from a solution.',how:'Boil the solution. Cool the steam in a condenser.',science:SCI.distil},
+ funnel:{name:'Separating funnel',zh:'分液漏斗',what:'Separates two liquids that do not mix.',how:'Let the layers form, then open the tap.',science:SCI.funnel},
+ chroma:{name:'Chromatography',zh:'色谱法',what:'Separates the dyes in an ink.',how:'Put a dot on a pencil line. Dip the paper in water.',science:SCI.chroma}
+};
+const STUB_WARDS=[{id:1,name:'Ward 1: First aid',tools:['magnet','sieve','water','filter','evaporate'],intro:'Simple mixtures. Start here!'},{id:2,name:'Ward 2: Big lab',tools:['magnet','sieve','water','filter','decant','skim','evaporate','dry','distil','funnel','chroma'],intro:'More tools, trickier patients.'}];
+const STUB_CASES=[
+ {id:'s1',ward:1,patient:{name:'Rusty Sandy',face:'worried',color:'#E8553B',says:'Help! Iron got in my sand!'},mix:[{m:'sand',amt:60},{m:'iron',amt:40}],goals:[{material:'iron',form:'dry'},{material:'sand',form:'dry'}],par:1,hint:'Iron is magnetic.',routes:['Magnet. Done!'],notes:'A magnet attracts iron. Sand is not magnetic, so it stays behind.'},
+ {id:'s2',ward:1,patient:{name:'Salty Sam',face:'sick',color:'#5AA9E6',says:'Beach day... now I am full of salty sand!'},mix:[{m:'sand',amt:50},{m:'salt',amt:30}],goals:[{material:'salt',form:'dry'},{material:'sand',form:'dry'}],par:4,hint:'Salt is soluble. Sand is not.',hint2:'Add water, filter, then evaporate the filtrate and the wet sand.',routes:['Add water and stir → Filter → Evaporate the filtrate (salt) → Evaporate the wet residue (sand)'],notes:'Salt dissolves in water but sand does not. The filter catches the sand. Evaporating the filtrate leaves salt crystals.'},
+ {id:'s3',ward:2,patient:{name:'Ferro Grit',face:'dizzy',color:'#9B8AE0',says:'Iron, sand AND salt? My head is spinning!'},mix:[{m:'iron',amt:20},{m:'sand',amt:45},{m:'salt',amt:35}],goals:[{material:'iron',form:'dry'},{material:'sand',form:'dry'},{material:'salt',form:'dry'}],par:5,hint:'Take the iron out first, while it is all dry.',routes:['Magnet → Add water and stir → Filter → Evaporate filtrate → Dry the sand'],notes:'Magnet first: iron is magnetic. Then dissolve the salt, filter the sand and evaporate the water to get salt crystals.'}
+];
+const STUBBED={art:!window.MD_ART,cases:!window.MD_CASES};
+const AR=Object.assign({},STUB_ART,window.MD_ART||{});
+const CASES=(Array.isArray(window.MD_CASES)&&window.MD_CASES.length?window.MD_CASES:STUB_CASES).filter(c=>c&&c.id&&Array.isArray(c.mix)&&Array.isArray(c.goals));
+const WARDS=(Array.isArray(window.MD_WARDS)&&window.MD_WARDS.length?window.MD_WARDS:STUB_WARDS).slice();
+const TINFO=Object.assign({},STUB_TOOLS);
+if(window.MD_TOOLS_INFO&&typeof MD_TOOLS_INFO==='object')Object.keys(MD_TOOLS_INFO).forEach(k=>TINFO[k]=Object.assign({},STUB_TOOLS[k]||{},MD_TOOLS_INFO[k]));
+const TOOL_ORDER=['magnet','sieve','water','filter','decant','skim','evaporate','dry','distil','funnel','chroma'];
+CASES.forEach(c=>{c.ward=+c.ward||1;c.par=Math.max(1,+c.par||c.goals.length);c.patient=c.patient||{name:'Patient'};c.mix.forEach(x=>M(x.m));c.goals.forEach(g=>M(g.material))});
+WARDS.forEach((w,i)=>{w.id=w.id!=null?w.id:i+1;w.tools=Array.isArray(w.tools)?w.tools:TOOL_ORDER});
+WARDS.sort((a,b)=>(+a.id||0)-(+b.id||0));
+const wardOf=c=>WARDS.find(w=>w.id==c.ward)||WARDS[0];
+const casesIn=w=>CASES.filter(c=>c.ward==w.id);
+function art(fn,arg,fb){try{const f=AR[fn];if(typeof f==='function'){const s=f(arg);if(typeof s==='string'&&s.includes('<svg'))return s}}catch(e){console.warn('art',fn,e)}try{return STUB_ART[fn](arg)}catch(e){return fb||''}}
+const tname=t=>(TINFO[t]&&TINFO[t].name)||cap(t);
+
+/* ================= icons (ui chrome) ================= */
+const I={
+ back:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ undo:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -2)"/></svg>',
+ restart:'<svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ bulb:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#FFD166" stroke="currentColor" stroke-width="2.4"/><path d="M9 21h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ speak:'<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#2B1D14"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ bin:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+ lock:'<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="#FFD166" stroke="#2B1D14" stroke-width="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2B1D14" stroke-width="2.4"/></svg>',
+ book:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+ kit:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="#E8553B" stroke="currentColor" stroke-width="2.4"/><path d="M9 7V4h6v3M12 10v7M8.5 13.5h7" fill="none" stroke="#fff" stroke-width="2.4"/></svg>',
+ map:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12z" fill="#fff" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 21v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+ tick:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#A9D68C" stroke="#2B1D14" stroke-width="2.4"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#2B1D14" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ cross:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F7A1B5" stroke="#2B1D14" stroke-width="2.4"/><path d="M8 8l8 8M16 8l-8 8" stroke="#2B1D14" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ foot:c=>`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="5.5" ry="7" fill="${c}" stroke="#2B1D14" stroke-width="2"/><circle cx="7" cy="5" r="2" fill="${c}" stroke="#2B1D14" stroke-width="1.6"/><circle cx="11" cy="3.5" r="2" fill="${c}" stroke="#2B1D14" stroke-width="1.6"/><circle cx="15.5" cy="4.5" r="2" fill="${c}" stroke="#2B1D14" stroke-width="1.6"/></svg>`
+};
+
+/* ================= save ================= */
+const KEY='mixtureDoctor1';
+const DEF=()=>({v:1,stars:{},cured:0,best:{},unlocked:1,seen:{},lang:'en',clinic:'',started:false});
+let S=DEF();
+function load(){try{const j=localStorage.getItem(KEY);if(!j)return;const o=JSON.parse(j);if(!o||typeof o!=='object')return;S=Object.assign(DEF(),o);
+ if(!S.stars||typeof S.stars!=='object')S.stars={};if(!S.best||typeof S.best!=='object')S.best={};if(!S.seen||typeof S.seen!=='object')S.seen={};
+ Object.keys(S.stars).forEach(k=>{S.stars[k]=Math.max(0,Math.min(3,Math.floor(+S.stars[k]||0)))});S.clinic=String(S.clinic||'').slice(0,28);if(S.lang!=='zh')S.lang='en'}catch(e){}}
+function save(){
+ S.cured=Object.keys(S.stars).filter(k=>S.stars[k]>0).length;S.unlocked=unlockedCount();
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ try{const st=Object.values(S.stars).reduce((a,b)=>a+b,0);localStorage.setItem('zoffee-summary-mixture-doctor',JSON.stringify({t:Date.now(),line:`${S.clinic||'Mixture Clinic'} · ${S.cured} patient${S.cured===1?'':'s'} cured · ${st} stars`}))}catch(e){}
+}
+const curedIn=w=>casesIn(w).filter(c=>(S.stars[c.id]||0)>0).length;
+const curedTotal=()=>CASES.filter(c=>(S.stars[c.id]||0)>0).length;
+const needFor=w=>Math.min(3,casesIn(w).length);
+function wardUnlocked(i){if(i<=0)return true;const w=WARDS[i];if(w&&w.unlockAt!=null&&isFinite(+w.unlockAt))return curedTotal()>=+w.unlockAt;return wardUnlocked(i-1)&&curedIn(WARDS[i-1])>=needFor(WARDS[i-1])}
+function unlockedCount(){let n=0;WARDS.forEach((w,i)=>{if(wardUnlocked(i))n=i+1});return n}
+
+/* ================= ui bits ================= */
+let tt=null;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
+function live(t){$('#live').textContent=t}
+function speak(t){try{const s=window.speechSynthesis;if(!s){toast('Read aloud is not available here.');return}s.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ').replace(/→/g,', then '));u.lang='en-GB';u.rate=.85;s.speak(u)}catch(e){}}
+function zhOn(){return S.lang==='zh'}
+function toolLabel(t){const n=tname(t),z=TINFO[t]&&TINFO[t].zh;return`<span class="tn">${esc(n)}</span>${zhOn()&&z?`<span class="tz zh">${esc(z)}</span>`:''}`}
+function matLabel(m){return esc(nm(m))+(zhOn()&&M(m).zh?` <span class="zh">${esc(M(m).zh)}</span>`:'')}
+function confetti(){if(RM())return;let box=$('#confbox');if(!box){box=document.createElement('div');box.id='confbox';box.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60';document.body.appendChild(box)}const cs=['#FFD166','#E8553B','#4FB3A3','#9B8AE0','#5AA9E6','#F7A1B5','#A9D68C'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.setProperty('--dx',rnd(-120,120)+'px');d.style.setProperty('--rt',rnd(-720,720)+'deg');d.style.animationDelay=rnd(0,.7)+'s';box.appendChild(d);setTimeout(()=>d.remove(),3600)}}
+function modal(html,cls){$('#ovl').innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="card modal ${cls||''}">${html}</div></div>`;const f=$('#ovl [autofocus]')||$('#ovl button');if(f)f.focus()}
+function closeModal(){$('#ovl').innerHTML=''}
+function fit(){const z=Math.min(1,innerWidth/1180,innerHeight/680);document.documentElement.style.setProperty('--z',Math.max(.55,z).toFixed(3))}
+addEventListener('resize',fit);
+
+/* ================= screens ================= */
+let screen='title',G=null;
+const app=$('#app');
+function show(s){screen=s;if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};({title:vTitle,map:vMap,tools:vTools,words:vWords,case:vCase})[s]();}
+function topBar(title,extra){return`<header class="card bar"><div class="brand">${art('drippy','wave')}<h2>${esc(title)}</h2></div><div class="grow"></div>${extra||''}<button class="btn sm" data-act="lang" aria-pressed="${zhOn()}">中文 ${zhOn()?'on':'off'}</button></header>`}
+
+function vTitle(){
+ const has=S.started||Object.keys(S.stars).length>0;
+ app.innerHTML=`<div class="scr"><div class="title">
+  <div class="card tleft">
+   <div class="pill" style="align-self:flex-start;background:var(--sun)">Zoffee Town · Grade 6 science</div>
+   <h1>Mixture <span>Doctor</span></h1>
+   <p>Sick patients are full of messy <b>mixtures</b>. Pick the right separation tools, in the right order, and fill each jar with a <b>pure</b> substance.</p>
+   ${has?`<p class="muted">Welcome back to <b>${esc(S.clinic||'the Mixture Clinic')}</b>. Patients cured: <b>${S.cured}</b>.</p>`:''}
+   <label class="field">Name your clinic (optional)<input id="clinic" maxlength="28" placeholder="The Mixture Clinic" value="${esc(S.clinic)}"></label>
+   <div class="row">${has?`<button class="btn big mint" data-act="continue" autofocus>Continue</button><button class="btn big" data-act="newclinic">New clinic</button>`:`<button class="btn big mint" data-act="start" autofocus>Open the clinic</button>`}</div>
+   <div class="row"><button class="btn sm" data-act="tools">${I.kit} Toolkit cards</button><button class="btn sm" data-act="words">${I.book} Word list 中文</button></div>
+  </div>
+  <div class="card tright"><div class="dr">${art('drippy','wave')}</div><div class="bubble">Hi, I am Drippy! Wrong tools are OK. I will show you what happened and why.</div><div class="tclinic">${art('clinic')}</div></div>
+ </div></div>`;
+}
+function readClinic(){const i=$('#clinic');if(i)S.clinic=i.value.trim().slice(0,28)}
+
+function vMap(){
+ const tc=CASES.length,st=Object.values(S.stars).reduce((a,b)=>a+b,0);
+ let floors='';
+ for(let i=WARDS.length-1;i>=0;i--){const w=WARDS[i],un=wardUnlocked(i),cs=casesIn(w);
+  const prev=WARDS[i-1],ua=w.unlockAt!=null&&isFinite(+w.unlockAt),need=ua?Math.max(0,+w.unlockAt-curedTotal()):(prev?needFor(prev)-curedIn(prev):0);
+  floors+=`<section data-w="${i}" class="floor ${un?'':'locked'}" aria-label="${esc(w.name)}"><div class="fhead"><span class="fnum">${i+1}</span><h3>${esc(w.name||'Ward '+(i+1))}</h3><span class="pill">${curedIn(w)}/${cs.length} cured</span><span class="ftools" title="Tools in this ward">${w.tools.map(t=>`<span title="${esc(tname(t))}">${art('tool',t)}</span>`).join('')}</span></div>
+   ${un?(w.intro?`<div class="muted" style="font-size:15px">${esc(w.intro)}</div>`:''):`<div class="lockmsg">${I.lock} Cure ${need} more patient${need===1?'':'s'}${ua?'':' in '+esc(prev.name||'the ward below')} to unlock.</div>`}
+   <div class="beds">${cs.map(c=>{const s=S.stars[c.id]||0;return`<button class="bed ${s?'done':''}" data-act="case" data-id="${esc(c.id)}" ${un?'':'disabled'} aria-label="${esc(c.patient.name)}, ${s} stars"><span class="pt">${art('patient',{face:c.patient.face,color:c.patient.color,mood:s?'cured':'sick',mix:c.mix})}</span><span class="nm">${esc(c.patient.name)}</span><span class="st">${art('stars',s)}</span></button>`}).join('')||'<span class="muted">No patients yet.</span>'}</div></section>`}
+ const nx=nextCase();
+ app.innerHTML=`<div class="scr">${topBar(S.clinic||'The Mixture Clinic',`<button class="btn sm" data-act="tools">${I.kit} Toolkit</button><button class="btn sm" data-act="words">${I.book} Words</button><button class="btn sm" data-act="home">${I.back} Title</button>`)}
+ <div class="map"><div class="card bld"><div class="roof">${esc(S.clinic||'The Mixture Clinic')}</div>${floors}</div>
+ <aside class="card side"><div class="dr">${art('drippy',S.cured?'cheer':'think')}</div><div class="bubble">${S.cured?'Great work, Doctor! Pick a patient bed.':'Pick a patient bed to start. Each patient needs you to separate their mixture.'}</div>
+ <div class="stat"><span>Cured</span><span>${S.cured} / ${tc}</span></div><div class="stat"><span>Stars</span><span>${st} / ${tc*3}</span></div>
+ ${nx?`<button class="btn mint" data-act="case" data-id="${esc(nx.id)}">Next patient</button>`:''}
+ <div class="muted" style="font-size:14px">1 star: cured. 2 stars: in par steps or fewer. 3 stars: and nothing wasted.</div></aside></div></div>`;
+ const fl=$$('.floor:not(.locked)'),bl=$('.bld');if(fl.length&&bl){const el=fl[0];bl.scrollTop=Math.max(0,el.offsetTop-bl.offsetTop-50)}
+}
+function nextCase(after){const un=CASES.filter(c=>wardUnlocked(WARDS.indexOf(wardOf(c))));
+ if(after){const i=un.indexOf(after);const a=un.slice(i+1).concat(un.slice(0,i+1)).find(c=>!(S.stars[c.id]>0));return a||un[i+1]||null}
+ return un.find(c=>!(S.stars[c.id]>0))||un.find(c=>(S.stars[c.id]||0)<3)||null}
+
+function vTools(){
+ const order=TOOL_ORDER.concat(Object.keys(TINFO).filter(k=>!TOOL_ORDER.includes(k)));
+ app.innerHTML=`<div class="scr">${topBar('Toolkit cards',`<button class="btn sm" data-act="back">${I.back} Back</button>`)}<div class="card info">${order.filter(k=>TINFO[k]).map(k=>{const t=TINFO[k];return`<article class="icard"><div class="ih">${art('tool',k)}<div><h3>${esc(t.name)}</h3>${zhOn()&&t.zh?`<div class="zh">${esc(t.zh)}</div>`:''}</div><button class="spk" style="margin-left:auto" data-act="say" data-t="${esc(t.name+'. '+(t.what||'')+' '+(t.how||''))}" aria-label="Read aloud">${I.speak}</button></div>
+ ${t.what?`<div class="lbl">What it does</div><p>${esc(t.what)}</p>`:''}${t.how?`<div class="lbl">How</div><p>${esc(t.how)}</p>`:''}${t.science?`<div class="lbl">The science</div><p>${esc(t.science)}</p>`:''}</article>`}).join('')}</div></div>`;
+}
+const WORDS=[['mixture','混合物','Two or more substances mixed together, but not joined.'],['pure','纯净的','Only one substance, with nothing else mixed in.'],['separate','分离','To split a mixture into its parts.'],['dissolve','溶解','When a solid breaks into tiny particles and spreads through a liquid.'],['soluble','可溶的','Can dissolve. Salt is soluble in water.'],['insoluble','不溶的','Cannot dissolve. Sand is insoluble in water.'],['solute','溶质','The substance that dissolves (for example salt).'],['solvent','溶剂','The liquid that does the dissolving (for example water).'],['solution','溶液','A solute dissolved in a solvent, like salty water.'],['magnetic','有磁性的','Pulled by a magnet. Iron is magnetic.'],['sieve','筛子','A tool with holes that separates bits by size.'],['filter','过滤','Separate an insoluble solid from a liquid with filter paper.'],['residue','滤渣','The solid left on the filter paper.'],['filtrate','滤液','The liquid that goes through the filter paper.'],['decant','倾析','Let solids settle, then pour the liquid off the top.'],['evaporate','蒸发','When a liquid turns into a gas. Heating speeds it up.'],['crystals','晶体','Solid shapes left behind when water evaporates.'],['distil','蒸馏','Boil a liquid, then cool the steam to collect it pure.'],['condense','冷凝','When a gas cools and turns back into a liquid.'],['immiscible','不相溶的','Two liquids that do not mix, like oil and water.'],['density','密度','How heavy something is for its size. Less dense things float.'],['chromatography','色谱法','A way to separate the dyes in an ink using paper and water.'],['impurity','杂质','An unwanted substance mixed in.']];
+function vWords(){
+ app.innerHTML=`<div class="scr">${topBar('Word list',`<button class="btn sm" data-act="back">${I.back} Back</button>`)}<div class="card words">${WORDS.map((w,i)=>`<div class="wd"><div class="w"><h3>${esc(w[0])} <span class="zh">${esc(w[1])}</span></h3><p>${esc(w[2])}</p></div><button class="spk" data-act="say" data-t="${esc(w[0]+'. '+w[2])}" aria-label="Listen: ${esc(w[0])}">${I.speak}</button></div>`).join('')}
+ <div class="wd" style="grid-column:1/-1;flex-direction:column"><h3>Materials <span class="zh">材料</span></h3><div class="row" style="gap:8px">${Object.keys(MAT).filter(k=>!UNKNOWN.has(k)).map(k=>`<span class="pill"><span style="width:24px;height:24px;display:inline-block">${art('material',k)}</span>${esc(nm(k))} <span class="zh">${esc(MAT[k].zh)}</span></span>`).join('')}</div></div></div></div>`;
+ $$('.pill svg').forEach(s=>{s.style.width='24px';s.style.height='24px'});
+}
+
+/* ================= case play ================= */
+let uid=0;
+function startCase(c){
+ const conts=[{id:++uid,label:'The patient\'s mixture',contents:initMix(c.mix)}];
+ const ever={};conts[0].contents.forEach(x=>ever[x.m]=(ever[x.m]||0)+x.amt);
+ G={c,ward:wardOf(c),hist:[],hint:0,sel:conts[0].id,busy:false,fresh:new Set(),
+  cur:{conts,jars:c.goals.map(g=>({g,fill:null})),steps:0,waste:[],lost:{},ever},
+  msg:{t:esc(c.patient.says||'Please help me, Doctor!'),s:'Click the mixture, then pick a tool from the toolkit.',k:''}};
+ S.started=true;save();show('case');
+}
+function initMix(mix){const hasW=mix.some(x=>x.m==='water');return norm(mix.map(x=>{const p=M(x.m);let f=x.form;
+ if(f==='dry'||f==='crystals')f='solid';
+ if(!f)f=p.state==='liquid'?'liquid':(p.sol&&(hasW||p.dye)?'dissolved':'solid');
+ return{m:x.m,amt:+x.amt||0,form:f}}))}
+function mood(){const j=G.cur.jars,f=j.filter(x=>x.fill).length;return f===j.length?'cured':(f>0||G.cur.steps>0?'better':'sick')}
+function isWin(){return G.cur.jars.every(j=>j.fill)}
+function wasted(){return G.cur.waste.length>0}
+function goalMats(){return new Set(G.c.goals.map(g=>g.material))}
+function wasteCheck(m,amt,how){if(!goalMats().has(m))return;const ev=G.cur.ever[m]||amt;if(amt>=Math.max(2,0.1*ev)){G.cur.waste.push(`${how} ${amt} units of ${nm(m)}`);return true}}
+
+function contForm(c){const k=c.contents;if(!k.length)return'empty';if(k.every(x=>x.form==='spot'))return'spot';if(wetOf(k))return /residue|settled|skimmed|sieve/i.test(c.label||'')?'residue':'wet';
+ if(k.every(x=>x.form==='solid'))return k.some(x=>M(x.m).sol)?'crystals':'dry';if(k.every(x=>x.form==='liquid'))return'liquid';if(k.some(x=>x.form==='dissolved')&&!k.some(isSolid))return'solution';return'mixture'}
+const FORMTXT={solid:['dry','dry'],dissolved:['dissolved','dis'],liquid:['liquid','liq'],spot:['dye spot','spot']};
+function contCard(c){const t=tot(c.contents),wet=wetOf(c.contents),sel=G.sel===c.id;
+ const items=c.contents.slice().sort((a,b)=>b.amt-a.amt);
+ const top=items[0];const pur=t?Math.round(top.amt/t*100):0;
+ return`<div class="cont ${sel?'sel':''} ${G.fresh.has(c.id)?'new':''}" role="button" tabindex="0" draggable="true" data-act="sel" data-id="${c.id}" aria-pressed="${sel}" aria-label="${esc(c.label)}: ${esc(items.map(x=>x.amt+' '+nm(x.m)+' '+x.form).join(', '))}">
+ <div class="lab">${esc(c.label)}</div>
+ <div class="art">${art('container',{contents:c.contents,form:contForm(c),wet,label:c.label})}</div>
+ <ul>${items.map(x=>{const ft=wet&&x.form==='solid'?['wet','wet']:FORMTXT[x.form]||[x.form,''];return`<li><span class="mi">${art('material',x.m)}</span><span>${matLabel(x.m)} <span class="form ${ft[1]}">${ft[0]}</span></span><b>${Math.round(x.amt/t*100)}%</b></li>`}).join('')}</ul>
+ <div class="tags"><span class="purity" title="Total amount">${t} units</span>${items.length===1?'<span class="purity" style="background:#EAF6E1">pure</span>':`<span class="purity">${pur}% ${esc(nm(top.m))}</span>`}</div>
+ ${sel?`<button class="bin" data-act="bin" data-id="${c.id}" aria-label="Throw away ${esc(c.label)}" title="Throw away">${I.bin}</button>`:''}
+ </div>`}
+function feet(){const p=G.c.par,s=G.cur.steps,n=Math.max(p,s);let h='';for(let i=0;i<n;i++){const c=i<s?(i<p?'#4FB3A3':'#E8553B'):'#fff';h+=I.foot(c)}return`<span class="feet" title="Steps ${s}, par ${p}" aria-label="Steps ${s} of par ${p}">${h}</span><span class="pill">${s}/${p} steps</span>`}
+
+function vCase(){
+ const c=G.c,cur=G.cur,tools=(Array.isArray(c.tools)&&c.tools.length?c.tools:G.ward.tools);
+ const allT=TOOL_ORDER.filter(t=>tools.includes(t)).concat(tools.filter(t=>!TOOL_ORDER.includes(t)));
+ const mixNames=c.mix.map(x=>`<span class="pill" style="font-size:14px">${matLabel(x.m)}</span>`).join('');
+ app.innerHTML=`<div class="scr">
+ <header class="card bar"><button class="btn sm" data-act="map">${I.map} Wards</button><h2 style="font-size:20px">${esc(G.ward.name||'')}</h2><div class="grow"></div>${feet()}
+ <button class="btn sm sun" data-act="hint">${I.bulb} Hint</button><button class="btn sm" data-act="undo" ${G.hist.length?'':'disabled'}>${I.undo} Undo</button><button class="btn sm" data-act="restart">${I.restart} Restart</button><button class="btn sm" data-act="lang" aria-pressed="${zhOn()}">中文 ${zhOn()?'on':'off'}</button></header>
+ <div class="cgrid">
+  <div class="top">
+   <div class="card pcard"><div class="pfig" id="pfig">${art('patient',{face:c.patient.face,color:c.patient.color,mood:mood(),mix:c.mix})}</div>
+    <div class="pinfo"><h2>${esc(c.patient.name)}${zhOn()&&c.zh?` <span class="zh">${esc(c.zh)}</span>`:''}</h2><div class="say">${esc(mood()==='cured'?'I feel great! Thank you, Doctor!':mood()==='better'?(c.twist||'I feel a bit better already...'):c.patient.says||'')}</div><div class="mixline"><span class="muted">Mixture:</span>${mixNames}</div></div></div>
+   <div class="card rx"><h3>Prescription: fill each jar</h3><div class="jars n${Math.min(6,cur.jars.length)}">${cur.jars.map((j,i)=>`<button class="jar ${j.fill?'ok':''} ${G.sel&&!j.fill?'target':''}" data-act="jar" data-i="${i}" aria-label="Jar ${i+1}: ${esc(goalText(j.g))}${j.fill?', filled':''}">${art('jar',{material:j.g.material,filled:!!j.fill,purity:j.fill?j.fill.pct:0,form:goalForm(j.g)})}<span class="jl">${esc(goalText(j.g))}${zhOn()&&M(j.g.material).zh?`<br><span class="zh">${esc(M(j.g.material).zh)}</span>`:''}</span></button>`).join('')}</div></div>
+  </div>
+  <section class="card bench" id="bench"><div class="bhead"><h3>Workbench</h3><span class="muted" style="font-size:14px">Click a container, then a tool. Or drag it onto a jar.</span></div>
+   <div class="conts" id="conts">${cur.conts.map(contCard).join('')||'<div class="muted" style="padding:20px">The workbench is empty. Press Undo or Restart.</div>'}</div>
+   <div class="log ${G.msg.k}" id="log"><div class="dr">${art('drippy',G.msg.k==='bad'?'think':G.msg.k==='good'?'cheer':'wave')}</div><div class="msg" aria-live="polite"><div>${G.msg.t}</div>${G.msg.s?`<div class="sci">${G.msg.s}</div>`:''}</div><button class="spk" data-act="saymsg" aria-label="Read the message aloud">${I.speak}</button></div>
+  </section>
+  <aside class="card kit"><div class="bhead"><h3>Toolkit</h3><button class="btn sm" data-act="tools" title="Tool cards" style="min-height:40px">${I.book} Info</button></div>
+   <div class="tools">${allT.map(t=>`<button class="tool ${G.sel?'ready':''}" data-act="tool" data-t="${esc(t)}" title="${esc((TINFO[t]&&TINFO[t].what)||'')}">${art('tool',t)}${toolLabel(t)}</button>`).join('')}</div>
+   <div class="kfoot"><div class="tip">${G.sel?'<b>Selected:</b> '+esc((cur.conts.find(x=>x.id===G.sel)||{}).label||''):'Select a container first.'}</div><div class="tip muted">Bin on a selected card throws it away. Undo is free.</div></div>
+  </aside>
+ </div></div>`;
+ G.fresh.clear();
+}
+function setMsg(t,s,k){G.msg={t,s:s||'',k:k||''};live(String(t).replace(/<[^>]+>/g,''))}
+function snapshot(){G.hist.push(clone(G.cur))}
+function selCont(){return G.cur.conts.find(x=>x.id===G.sel)}
+
+function useTool(t,opt){
+ if(G.busy)return;
+ let c=selCont();
+ if(!c&&G.cur.conts.length===1){c=G.cur.conts[0];G.sel=c.id}
+ if(!c){setMsg('First click a container on the workbench. Then pick a tool.','', 'bad');vCase();$$('.cont').forEach(e=>e.classList.add('new'));return}
+ if(t==='sieve'&&!opt){sievePop();return}
+ const r=applyTool(c,t,opt);
+ const tn=tname(t)+(t==='sieve'?` (${opt} holes)`:'');
+ if(r.noop){setMsg(`<b>${esc(tn)}:</b> ${esc(r.message)}`,esc(r.science),'bad');animate(t,c.contents,true,()=>{vCase();const b=$('#pfig');})
+  ;return}
+ snapshot();
+ const idx=G.cur.conts.indexOf(c);
+ const outs=r.outputs.map(o=>({id:++uid,label:o.label||c.label,contents:o.contents}));
+ G.cur.conts.splice(idx,1,...outs);
+ outs.forEach(o=>G.fresh.add(o.id));
+ G.cur.steps++;
+ if(r.added)Object.keys(r.added).forEach(m=>G.cur.ever[m]=(G.cur.ever[m]||0)+r.added[m]);
+ let extra='';
+ if(r.lost)Object.keys(r.lost).forEach(m=>{G.cur.lost[m]=(G.cur.lost[m]||0)+r.lost[m];if(wasteCheck(m,r.lost[m],'Lost into the air:'))extra=` <b>Oh no: the ${esc(nm(m))} was also a goal. It is lost now! Distil to keep it.</b>`});
+ G.sel=outs.length===1?outs[0].id:null;
+ setMsg(`<b>${esc(tn)}:</b> ${esc(r.message)}${extra}`,esc(r.science),extra?'bad':'good');
+ animate(t,c.contents,false,()=>{vCase();const p=$('#pfig');if(p&&!RM()){p.classList.add('bounce')}});
+}
+function sievePop(){
+ const b=$('[data-act="tool"][data-t="sieve"]');const r=b.getBoundingClientRect(),ar=app.getBoundingClientRect(),z=+getComputedStyle(document.documentElement).getPropertyValue('--z')||1;
+ const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');p.innerHTML=`<h4>Which sieve?</h4><button class="btn sm" data-act="sieveopt" data-o="large">Large holes</button><button class="btn sm" data-act="sieveopt" data-o="small">Small holes</button><button class="btn sm" data-act="closepop">Cancel</button>`;
+ app.appendChild(p);const left=Math.max(8,(r.left-ar.left)/z-260),top=Math.min((r.top-ar.top)/z,app.clientHeight-200);p.style.left=left+'px';p.style.top=top+'px';p.querySelector('button').focus();
+}
+function closePop(){$$('.pop').forEach(p=>p.remove())}
+
+function fillJar(i){
+ const j=G.cur.jars[i];if(!j||G.busy)return;
+ if(j.fill){setMsg(`This jar is already full of ${esc(goalText(j.g))}.`,'','');vCase();return}
+ const c=selCont();
+ if(!c){setMsg(`This jar needs <b>${esc(goalText(j.g))}</b>, at least 95% pure. Select a container, then click the jar.`,'','');vCase();return}
+ const r=checkJar(c.contents,j.g);
+ if(!r.ok){setMsg(`<b>The jar says no.</b> ${esc(r.msg)}`,'','bad');vCase();const el=$(`.jar[data-i="${i}"]`);if(el){el.classList.remove('target');void el.offsetWidth;el.classList.add('no')}return}
+ snapshot();
+ j.fill={pct:r.pct||100,contents:c.contents};G.cur.conts=G.cur.conts.filter(x=>x!==c);G.sel=null;
+ if(isWin()){setMsg(`<b>${esc(r.msg)}</b> All jars are full. The patient is cured!`,'','good');vCase();finish()}
+ else{setMsg(`<b>${esc(r.msg)}</b> ${G.cur.jars.filter(x=>!x.fill).length} jar${G.cur.jars.filter(x=>!x.fill).length>1?'s':''} to go.`,'','good');vCase();const p=$('#pfig');if(p&&!RM())p.classList.add('bounce');}
+}
+function binIt(id){
+ const c=G.cur.conts.find(x=>x.id===id);if(!c)return;snapshot();
+ let w=false;c.contents.forEach(x=>{if(wasteCheck(x.m,x.amt,'Thrown away:'))w=true});
+ G.cur.conts=G.cur.conts.filter(x=>x!==c);G.sel=null;
+ setMsg(`You threw away "${esc(c.label)}".${w?' <b>It had some of a goal substance in it, so that counts as waste.</b> Undo if you want it back.':''}`,'',w?'bad':'');vCase();
+}
+function undo(){if(!G.hist.length)return;G.cur=G.hist.pop();G.sel=null;setMsg('Undone. Try another way!','Undo does not cost you any steps.','');vCase()}
+function restart(){startCase(G.c)}
+function hint(){G.hint++;const c=G.c;let h;
+ if(G.hint===1)h=c.hint||'Think: which substance is magnetic, which dissolves, which floats?';
+ else{h=c.hint2||(Array.isArray(c.routes)&&c.routes[0]?'One good route: '+c.routes[0]:c.hint);G.hint=2}
+ setMsg(`<b>Hint:</b> ${esc(h)}`,G.hint===1?'Press Hint again for a stronger hint.':'','');vCase()}
+
+function finish(){
+ const c=G.c,s=G.cur.steps,par=c.par,w=wasted();
+ const stars=1+(s<=par?1:0)+(s<=par&&!w?1:0);
+ const old=S.stars[c.id]||0;S.stars[c.id]=Math.max(old,stars);
+ if(!(S.best[c.id]<=s))S.best[c.id]=s;
+ const beforeUn=unlockedCount();save();const newUn=unlockedCount()>beforeUn;
+ confetti();
+ const nx=nextCase(c);
+ const routes=Array.isArray(c.routes)?c.routes:(c.routes?[c.routes]:[]);
+ setTimeout(()=>{modal(`<div class="res"><div class="rp"><div class="pf">${art('patient',{face:c.patient.face,color:c.patient.color,mood:'cured',mix:c.mix})}</div><div class="stars">${art('stars',stars)}</div></div>
+ <div style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:32px">${esc(c.patient.name)} is cured!</h2>
+ <div class="chk"><div>${I.tick} Cured: every jar is full and pure.</div><div>${s<=par?I.tick:I.cross} Steps: ${s} (par ${par}).${s>par?' Try a shorter route for 2 stars.':''}</div><div>${s<=par&&!w?I.tick:I.cross} ${w?'Waste: '+esc(G.cur.waste.join('; '))+'.':'Nothing wasted.'+(s>par?' (Needs par steps too.)':'')}</div></div>
+ ${newUn?`<div class="pill" style="background:var(--grass);font-size:17px;align-self:flex-start">A new ward is open!</div>`:''}
+ <div class="notes"><h3>Doctor's notes</h3>${routes.length?`<div><b>Good route${routes.length>1?'s':''}:</b><ol>${routes.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>`:''}${c.notes?`<div>${esc(c.notes)}</div>`:''}</div>
+ <div class="row">${nx?`<button class="btn mint" data-act="case" data-id="${esc(nx.id)}" autofocus>Next patient</button>`:''}<button class="btn" data-act="again">Play again</button><button class="btn" data-act="map">${I.map} Ward map</button><button class="spk" data-act="say" data-t="${esc((c.notes||'')+' '+routes.join('. '))}" aria-label="Read notes aloud">${I.speak}</button></div></div></div>`)},RM()?50:700);
+}
+
+/* ================= animation ================= */
+let animTimer=null,animDone=null;
+function animate(tool,contents,noop,done){
+ if(RM()){done();return}
+ const bench=$('#bench');if(!bench){done();return}
+ G.busy=true;
+ const fx=document.createElement('div');fx.className='fx';fx.title='Click to skip';
+ const cols=contents.map(x=>M(x.m).col);const colOf=m=>M(m).col;
+ const ps=[];const P=(o)=>ps.push(o);const R=rnd;
+ const have=m=>contents.some(x=>x.m===m);
+ const solidCols=contents.filter(isSolid).map(x=>colOf(x.m));const liqCol=have('water')?'#5AA9E6':(have('oil')?'#F2C14E':'#5AA9E6');
+ const N=noop?8:22;
+ switch(tool){
+  case'magnet':contents.forEach(x=>{const mag=isSolid(x)&&M(x.m).mag;for(let i=0;i<(mag?14:5);i++)P({x0:R(-130,130),y0:R(60,95),x1:mag?R(-14,14):R(-130,130),y1:mag?-40:R(60,95),c:colOf(x.m),sq:1,s:R(5,8),dl:R(0,.5)})});break;
+  case'sieve':for(let i=0;i<N;i++){const c=pick(solidCols.length?solidCols:cols);P({x0:R(-50,50),y0:-100,x1:R(-60,60),y1:R(-5,105),c,dl:R(0,.6),s:R(5,9)})}break;
+  case'water':for(let i=0;i<N;i++)P({x0:R(-20,20),y0:-110,x1:R(-40,40),y1:R(30,70),c:'#5AA9E6',dl:R(0,.6),s:R(6,10)});break;
+  case'filter':for(let i=0;i<(noop?4:14);i++)P({x0:0,y0:20,x1:R(-4,4),y1:110,c:liqCol,dl:i*.06,s:7});for(let i=0;i<8;i++)P({x0:R(-30,30),y0:-90,x1:R(-25,25),y1:-10,c:pick(solidCols.length?solidCols:cols),sq:1,dl:R(0,.3),s:6});break;
+  case'decant':for(let i=0;i<N;i++)P({x0:-30,y0:-30,x1:R(90,140),y1:R(60,100),c:liqCol,dl:i*.035,s:7});break;
+  case'skim':for(let i=0;i<(noop?3:12);i++)P({x0:R(-60,60),y0:-10,x1:-140,y1:-90,c:colOf('sawdust'),sq:1,dl:R(0,.5),s:8});break;
+  case'evaporate':case'dry':for(let i=0;i<(noop?5:16);i++)P({x0:R(-40,40),y0:-20,x1:R(-70,70),y1:-125,puff:1,s:R(14,24),dl:R(0,.6),d:1});if(!noop)for(let i=0;i<8;i++)P({x0:R(-30,30),y0:30,x1:R(-30,30),y1:R(20,35),c:'#fff',sq:1,s:6,dl:.5+R(0,.3),r:'45deg'});break;
+  case'distil':for(let i=0;i<(noop?4:14);i++)P({x0:-60,y0:-50,x1:110,y1:60,c:'#5AA9E6',dl:i*.05,s:7});for(let i=0;i<6;i++)P({x0:R(-80,-40),y0:0,x1:R(-80,-40),y1:-70,puff:1,s:14,dl:R(0,.4)});break;
+  case'funnel':for(let i=0;i<(noop?4:12);i++){P({x0:R(-20,20),y0:0,x1:R(-25,25),y1:-80,c:'#F2C14E',dl:R(0,.4),s:8});P({x0:R(-20,20),y0:0,x1:R(-4,4),y1:110,c:'#5AA9E6',dl:R(0,.5),s:7})}break;
+  case'chroma':['dye_blue','dye_red','dye_yellow'].filter(have).forEach((m,k)=>{for(let i=0;i<6;i++)P({x0:R(-8,8),y0:85,x1:R(-8,8)+(k-1)*8,y1:-90+k*45,c:colOf(m),dl:R(0,.3),s:9})});if(!ps.length)for(let i=0;i<5;i++)P({x0:0,y0:85,x1:R(-10,10),y1:20,c:'#5AA9E6',s:7,dl:i*.08});break;
+ }
+ fx.innerHTML=`<div class="stage"><div class="big">${art('tool',tool)}</div>${ps.map(p=>`<span class="p${p.sq?' sq':''}${p.puff?' puff':''}" style="--x0:${p.x0|0}px;--y0:${p.y0|0}px;--x1:${p.x1|0}px;--y1:${p.y1|0}px;--c:${p.c||'#fff'};--s:${(p.s||7)|0}px;--dl:${(p.dl||0).toFixed(2)}s;--d:${p.d||.8}s;--r:${p.r||'0deg'}"></span>`).join('')}<div class="cap">${esc(tname(tool))}${noop?': nothing changed':''}</div><div class="skip">click to skip</div></div>`;
+ bench.appendChild(fx);
+ const end=()=>{if(!G.busy)return;G.busy=false;clearTimeout(animTimer);fx.remove();done()};
+ animDone=end;fx.addEventListener('click',end);
+ animTimer=setTimeout(end,noop?800:1250);
+}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if(!b.closest('.pop')&&$('.pop')&&b.dataset.act!=='tool')closePop();
+ const a=b.dataset.act;
+ switch(a){
+  case'start':case'continue':readClinic();S.started=true;save();show('map');break;
+  case'newclinic':modal(`<h2>Start a new clinic?</h2><p>This clears all your stars and cured patients on this computer.</p><div class="row"><button class="btn tom" data-act="reset">Yes, start again</button><button class="btn" data-act="close" autofocus>No, keep my clinic</button></div>`);break;
+  case'reset':{const n=$('#clinic')?$('#clinic').value:'';const lg=S.lang;S=DEF();S.lang=lg;S.clinic=String(n).trim().slice(0,28);S.started=true;save();closeModal();show('map');break}
+  case'close':closeModal();break;
+  case'home':show('title');break;
+  case'map':closeModal();G=null;show('map');break;
+  case'tools':prev=screen;show('tools');break;
+  case'words':prev=screen;show('words');break;
+  case'back':show(prev==='case'&&G?'case':(prev==='title'?'title':'map'));break;
+  case'lang':S.lang=zhOn()?'en':'zh';save();show(screen);break;
+  case'case':{const c=CASES.find(x=>x.id===b.dataset.id);closeModal();if(c)startCase(c);break}
+  case'again':closeModal();restart();break;
+  case'say':speak(b.dataset.t||'');break;
+  case'saymsg':if(G)speak(G.msg.t+' '+G.msg.s);break;
+  case'sel':if(e.target.closest('.bin'))return;G.sel=G.sel===+b.dataset.id?null:+b.dataset.id;vCase();focusSel();break;
+  case'bin':e.stopPropagation();binIt(+b.dataset.id);break;
+  case'tool':if($('.pop')){closePop();if(b.dataset.t==='sieve')return}useTool(b.dataset.t);break;
+  case'sieveopt':closePop();useTool('sieve',b.dataset.o);break;
+  case'closepop':closePop();break;
+  case'jar':fillJar(+b.dataset.i);break;
+  case'undo':if(!G.busy)undo();break;
+  case'restart':if(!G.busy)restart();break;
+  case'hint':hint();break;
+ }
+});
+let prev='map';
+function focusSel(){const el=G&&G.sel&&$(`.cont[data-id="${G.sel}"]`);if(el)el.focus()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('.pop')){closePop();return}if($('#ovl .ov')&&screen!=='case'){closeModal();return}if(G&&G.busy&&animDone){animDone();return}if(G&&screen==='case'&&G.sel){G.sel=null;vCase()}return}
+ const el=document.activeElement;
+ if((e.key==='Enter'||e.key===' ')&&el&&el.classList&&el.classList.contains('cont')){e.preventDefault();G.sel=G.sel===+el.dataset.id?null:+el.dataset.id;vCase();focusSel();return}
+ if(G&&G.busy&&(e.key==='Enter'||e.key===' ')&&animDone){e.preventDefault();animDone()}
+ if(screen==='case'&&!$('#ovl .ov')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(!G.busy)undo()}
+});
+/* drag and drop */
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.cont');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.id);e.dataTransfer.effectAllowed='move';G.sel=+c.dataset.id;$$('.jar:not(.ok)').forEach(j=>j.classList.add('target'))});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.jar:not(.ok),.tool'))e.preventDefault()});
+document.addEventListener('drop',e=>{const t=e.target.closest&&e.target.closest('.jar,.tool');if(!t||!G)return;e.preventDefault();const id=+e.dataTransfer.getData('text/plain');if(id)G.sel=id;if(t.classList.contains('jar'))fillJar(+t.dataset.i);else useTool(t.dataset.t)});
+document.addEventListener('dragend',()=>{if(screen==='case'&&G&&!G.busy&&!$('#ovl .ov'))vCase()});
+
+/* ================= boot ================= */
+load();fit();
+if(UNKNOWN.size)console.info('Mixture Doctor: unknown material ids treated as insoluble solids:',[...UNKNOWN].join(', '));
+if(STUBBED.art||STUBBED.cases)console.info('Mixture Doctor: using stub',STUBBED);
+show('title');
+window.MD_DEBUG={get G(){return G},get S(){return S},CASES,WARDS,applyTool,checkJar,startCase:id=>startCase(CASES.find(c=>c.id===id)),show};
+})();
+</script>
+</body>
+</html>
