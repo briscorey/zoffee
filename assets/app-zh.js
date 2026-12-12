@@ -137,12 +137,12 @@
   /* ---------- word bank boxes + drawer ---------- */
   function defHTML(k) {
     var w = W[k]; if (!w) return "";
-    return '<div class="def"><strong>' + w[0] + '</strong> · <span class="zh">' + w[1] + '</span><br><span>' + w[2] + "</span></div>";
+    return '<div class="def"><strong>' + w[0] + '</strong> · <span class="zh" lang="zh-CN">' + w[1] + '</span><br><span>' + w[2] + "</span></div>";
   }
   document.querySelectorAll("[data-wordbank]").forEach(function (el) {
     var keys = el.getAttribute("data-wordbank").split(",").map(function (s) { return s.trim(); });
     var h = "<b>词汇表 · Word bank</b>";
-    keys.forEach(function (k) { if (W[k]) h += '<div><button type="button" data-w="' + k + '">' + W[k][0] + '</button><span class="zh">' + W[k][1] + "</span></div>"; });
+    keys.forEach(function (k) { if (W[k]) h += '<div><button type="button" data-w="' + k + '">' + W[k][0] + '</button><span class="zh" lang="zh-CN">' + W[k][1] + "</span></div>"; });
     el.classList.add("wordbank"); el.innerHTML = h;
   });
   var pageWords = document.body.getAttribute("data-words");
@@ -151,13 +151,20 @@
     fab.className = "wb-fab no-print"; fab.type = "button"; fab.textContent = "📖 词汇表 Word bank";
     var dr = document.createElement("aside");
     dr.className = "drawer"; dr.setAttribute("aria-label", "词汇表");
-    var dh = '<button class="x" type="button">✕</button><h3>词汇表 · Word bank</h3><p style="font-size:.9rem">点击页面上任何一个词，看看它是什么意思。</p>';
+    dr.id = "wbDrawer"; fab.setAttribute("aria-controls", "wbDrawer"); fab.setAttribute("aria-expanded", "false");
+    var dh = '<button class="x" type="button" aria-label="Close">✕</button><h3>词汇表 · Word bank</h3><p style="font-size:.9rem">点击页面上任何一个词，看看它是什么意思。</p>';
     pageWords.split(",").forEach(function (k) { dh += defHTML(k.trim()); });
     dh += '<p><a href="glossary.html">查看所有词汇 →</a></p>';
     dr.innerHTML = dh;
     document.body.appendChild(fab); document.body.appendChild(dr);
-    fab.addEventListener("click", function () { dr.classList.add("open"); });
-    dr.querySelector(".x").addEventListener("click", function () { dr.classList.remove("open"); });
+    var drX = dr.querySelector(".x");
+    function drOpen(o) {
+      dr.classList.toggle("open", o); fab.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) setTimeout(function () { drX.focus(); }, 50); else fab.focus();
+    }
+    fab.addEventListener("click", function () { drOpen(!dr.classList.contains("open")); });
+    drX.addEventListener("click", function () { drOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dr.classList.contains("open")) drOpen(false); });
   }
   /* tooltips for any [data-w] */
   var tip = null;
@@ -166,8 +173,8 @@
     if (tip) { tip.remove(); tip = null; }
     if (!t) return;
     var w = W[t.getAttribute("data-w")]; if (!w) return;
-    tip = document.createElement("div"); tip.className = "tip";
-    tip.innerHTML = "<strong>" + w[0] + '</strong> · <span class="zh" style="opacity:1">' + w[1] + "</span><br>" + w[2];
+    tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = "<strong>" + w[0] + '</strong> · <span class="zh" lang="zh-CN" style="opacity:1">' + w[1] + "</span><br>" + w[2];
     document.body.appendChild(tip);
     var r = t.getBoundingClientRect();
     var x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 280);
@@ -175,8 +182,10 @@
     e.stopPropagation();
   });
   document.querySelectorAll("span[data-w],b[data-w],strong[data-w]").forEach(function (s) {
-    s.style.cursor = "help"; s.style.borderBottom = "2px dotted currentColor"; s.setAttribute("tabindex", "0");
+    s.style.cursor = "help"; s.style.borderBottom = "2px dotted currentColor"; s.setAttribute("tabindex", "0"); s.setAttribute("role", "button");
+    s.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); s.click(); } });
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tip) { tip.remove(); tip = null; } });
 
   /* ---------- reveal answers ---------- */
   document.querySelectorAll("[data-reveal]").forEach(function (b) {
@@ -218,6 +227,9 @@
     });
   });
 
+  /* feedback lines are read out by screen readers */
+  document.querySelectorAll(".feedback").forEach(function (f) { if (!f.hasAttribute("aria-live")) f.setAttribute("aria-live", "polite"); });
+
   /* ---------- ordering games: ul.order-list[data-order] ---------- */
   window.zOrder = function (ul, btn, fb) {
     function draw() {
@@ -258,7 +270,7 @@
   window.zSeg = function (seg, cb) {
     seg.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      seg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       cb(b.getAttribute("data-v"));
     });
   };
@@ -296,7 +308,7 @@
   /* tabs: .tabs > .tab-btns > button[data-t] + .tab-panel[data-t] */
   document.querySelectorAll(".tabs").forEach(function (tb) {
     var btns = tb.querySelectorAll(":scope > .tab-btns button"), pans = tb.querySelectorAll(":scope > .tab-panel");
-    function go(t) { btns.forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); }); pans.forEach(function (p) { p.classList.toggle("on", p.dataset.t === t); }); }
+    function go(t) { btns.forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-pressed", b.dataset.t === t ? "true" : "false"); }); pans.forEach(function (p) { p.classList.toggle("on", p.dataset.t === t); }); }
     btns.forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.t); }); });
     if (btns[0]) go(btns[0].dataset.t);
   });
@@ -316,7 +328,7 @@
     Q.forEach(function (q, i) {
       h += '<div class="q" data-i="' + i + '"><b>' + (i + 1) + ". " + q.q + '</b><div class="opts">' +
         q.o.map(function (o, k) { return '<button class="opt" type="button" data-k="' + k + '">' + o + "</button>"; }).join("") +
-        '</div><div class="ex"></div></div>';
+        '</div><div class="ex" aria-live="polite"></div></div>';
     });
     box.insertAdjacentHTML("beforeend", h);
     var score = 0, done = 0;
@@ -346,9 +358,9 @@
 
   /* a11y names for form controls (also covers ones made by page scripts) */
   function nameControls() {
-    document.querySelectorAll("select:not([aria-label]),textarea:not([aria-label]),input[type=text]:not([aria-label])").forEach(function (el) {
+    document.querySelectorAll("select:not([aria-label]),textarea:not([aria-label]),input[type=text]:not([aria-label]),input[type=number]:not([aria-label]),input:not([type]):not([aria-label])").forEach(function (el) {
       if (el.id && document.querySelector('label[for="' + el.id + '"]')) return;
-      if (el.closest("label")) return;
+      if (el.closest("label") || el.getAttribute("aria-labelledby") || el.title) return;
       var st = el.closest(".starter"), sp = st && st.querySelector("span");
       el.setAttribute("aria-label", sp ? sp.textContent.trim() : (el.tagName === "SELECT" ? "选择一个答案" : "你的答案"));
     });
@@ -438,7 +450,7 @@
 /* ===== v4 · Zoffee passport: stamps, points and levels (shared by the passport page, the menu badge and the leaderboard) ===== */
 (function () {
   function S(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  var LEVELS = [[0, "青豆", "🌱"], [80, "小小烘焙师", "🔥"], [180, "冲煮师", "☕"], [300, "咖啡师", "⭐"], [450, "咖啡科学家", "🔬"], [620, "Zoffee 大师", "🏆"]];
+  var LEVELS = [[0, "生咖啡豆", "🌱"], [80, "小小烘焙师", "🔥"], [180, "冲煮师", "☕"], [300, "咖啡师", "⭐"], [450, "咖啡科学家", "🔬"], [620, "Zoffee 大师", "🏆"]];
   function isoWeek(d) { d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); var day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day); var y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)); return d.getUTCFullYear() + "-W" + String(Math.ceil(((d - y0) / 864e5 + 1) / 7)).padStart(2, "0"); }
   function compute() {
     var out = [], P = window.ZPATH || [], G = window.ZGAMES || [];
@@ -473,8 +485,8 @@
   window.zIsoWeek = isoWeek;
   /* points badge on the Passport link in the menu */
   try {
-    var p = compute(), a = document.querySelector('.nav .tl[href="passport.html"]');
-    if (a && p.points > 0) { var b = document.createElement("span"); b.className = "pts"; b.textContent = p.points; b.setAttribute("aria-label", p.points + " points"); a.appendChild(b); }
+    var p = compute(), a = document.querySelector('.top .bp-post') || document.querySelector('.nav .tl[href="passport.html"]');
+    if (a && p.points > 0) { var b = document.createElement("span"); b.className = "pts"; b.textContent = p.points; b.title = p.points + " points"; a.appendChild(b); }
   } catch (e) {}
 })();
 

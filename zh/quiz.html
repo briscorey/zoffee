@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="zh" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<script>document.documentElement.classList.add("js");if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
 <link rel="alternate" hreflang="en" href="https://zoffee.org/quiz.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/quiz.html">
 <link rel="alternate" hreflang="x-default" href="https://zoffee.org/quiz.html">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://zoffee.org/zh/quiz.html">
 <meta name="author" content="Mr. Zocchi">
-<meta name="theme-color" content="#C8246F">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zoffee · The Science of the Cup">
 <meta property="og:title" content="给孩子的分离混合物测验 | Zoffee">
@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="../assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=a573e2a7">
+<link rel="stylesheet" href="../assets/style.css?v=1c77395b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "Quiz & Exit Ticket", "item": "https://zoffee.org/quiz.html"}]}, {"@type": "Quiz", "@id": "https://zoffee.org/quiz.html#resource", "name": "Separating Mixtures Quiz for Kids", "description": "Test your knowledge of mixtures, dissolving and filtration: five quiz rounds, three levels and a printable Junior Barista Scientist certificate.", "url": "https://zoffee.org/quiz.html", "image": "https://zoffee.org/assets/og/quiz.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Quiz", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Separating mixtures", "Filtration", "Extraction"]}]}</script>
 
 </head>
@@ -199,7 +199,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="round"><i>1</i>离场小卡</span><h2 style="margin-top:10px">问题 1 · 给<span class="hl">示意图</span>贴标签</h2><p class="intro">从这些词里选：<b>solvent · filtrate · residue · filter paper</b></p></div><div data-wordbank="solvent,filtrate,residue,filter paper"></div></div>
+    <div class="sec-head"><div><span class="round"><i>1</i>离场小卡</span><h2 style="margin-top:10px">问题 1 · 给<span class="hl">示意图</span>贴标签</h2><p class="intro">从这些词里选：<b>溶剂 solvent · 滤液 filtrate · 滤渣 residue · 滤纸 filter paper</b></p></div><div data-wordbank="solvent,filtrate,residue,filter paper"></div></div>
     <div class="card top-band">
       <div class="ticket" id="ticket">
         <div class="bx" style="background:#7A4A2E;color:#FFFFFF">咖啡粉</div>+
@@ -228,7 +228,7 @@
 
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><div><span class="round"><i>2</i>填空</span><h2 style="margin-top:10px">滤泡咖啡是怎样<span class="hl">工作</span>的</h2><p class="intro">为每个空格选择正确的科学词汇（英文）。每个词只用<b>一次</b>。</p></div><div data-wordbank="mixture,solvent,solute,extraction,insoluble"></div></div>
+    <div class="sec-head"><div><span class="round"><i>2</i>填空</span><h2 style="margin-top:10px">滤泡咖啡是怎样<span class="hl">做成</span>的</h2><p class="intro">为每个空格选择正确的科学词汇（英文）。每个词只用<b>一次</b>。</p></div><div data-wordbank="mixture,solvent,solute,extraction,insoluble"></div></div>
     <div class="card cloze top-band">
       <div class="bankrow" id="clozeBank"></div>
       <p id="clozeText">
@@ -282,6 +282,7 @@
       <div>
         <div class="qprog" id="qprog"></div>
         <div class="qcard" id="qcard" aria-live="polite"></div>
+        <span id="qOfT" hidden>第 [n] 题，共 [m] 题</span>
       </div>
     </div>
   </div>
@@ -302,13 +303,15 @@
       <ol>
         <li><b>混合物</b>的各部分可以被分开。咖啡粉有<b>可溶</b>和<b>不溶</b>的部分。<a href="science.html" style="color:var(--yellow)">第 3 章</a></li>
         <li><b>溶剂</b>（热水）+ <b>溶质</b>（风味、咖啡因）= <b>溶液</b>。这一步是<b>萃取</b>。</li>
-        <li><b>过滤</b>：<b>滤渣</b>留在纸上，<b>滤液</b>穿过去。</li>
-        <li>过滤器<b>不能</b>去掉<b>溶解的</b>物质。<b>蒸发</b>可以。</li>
+        <li><b>过滤</b>：<b>滤渣</b>留在滤纸上，<b>滤液</b>穿过滤纸。<a href="filter.html" style="color:var(--yellow)">第 6 章</a></li>
+        <li>过滤<b>不能</b>去除<b>溶解</b>的物质，<b>蒸发</b>可以。<a href="evaporation.html" style="color:var(--yellow)">第 9 章</a></li>
         <li><b>扩散</b>：气味粒子从多的地方散开到少的地方。越热越快。<a href="hook.html" style="color:var(--yellow)">第 1 章</a></li>
         <li><b>沉降</b> + <b>倾析</b>（土耳其咖啡）不用过滤器也行。<a href="history.html" style="color:var(--yellow)">第 2 章</a></li>
         <li><b>烘焙</b>是<b>化学变化</b>：产生了新物质，而且不能恢复原样。<a href="bean.html" style="color:var(--yellow)">附加章节</a></li>
         <li>每一种咖啡都藏着一种分离方法：纸、滤网、压力、沉降或蒸发。<a href="types.html" style="color:var(--yellow)">第 4 章</a></li>
         <li><b>公平测试</b>只改变<b>一样</b>东西。<a href="lab.html" style="color:var(--yellow)">实验室</a></li>
+        <li><b>色谱法</b>可以分离墨水中的不同染料。<a href="chromatography.html" style="color:var(--yellow)">第 8 章</a></li>
+        <li><b>蒸馏</b>：先让水蒸发，再让它冷凝，得到纯净的水。<a href="distill.html" style="color:var(--yellow)">第 10 章</a></li>
       </ol>
     </div>
   </div>
@@ -345,7 +348,7 @@
 <circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/>
 <path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/>
 <path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
-    <span>Mr Zocchi 的六年级科学 · 分离混合物</span>
+    <span>Zocchi 老师的六年级科学 · 分离混合物</span>
     <span class="foot-quick"><a href="glossary.html">词汇</a><a href="teacher.html">老师专区</a><a href="credits.html">图片来源</a></span>
   </div>
   <nav class="wrap foot-links" aria-label="所有章节">
@@ -353,8 +356,8 @@
   </nav>
 </footer>
 <nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>小镇</a><a href="learn.html"><b>☕</b>学习</a><a href="labs.html"><b>🧪</b>实验</a><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a></nav>
-<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "Mixture Doctor", "🩺", "#E8553B"], ["water-island", "Stranded: Water Island", "🏝️", "#3F8CC8"], ["fair-test-lab", "Fair Test Lab", "🔬", "#E8553B"], ["crystal-garden", "Crystal Garden", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="../assets/app-zh.js?v=a573e2a7"></script>
+<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "混合物医生", "🩺", "#E8553B"], ["water-island", "荒岛求水", "🏝️", "#3F8CC8"], ["fair-test-lab", "公平测试实验室", "🔬", "#E8553B"], ["crystal-garden", "水晶花园", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
+<script src="../assets/app-zh.js?v=1c77395b"></script>
 
 <script>
 (function(){
@@ -409,7 +412,7 @@
 
   /* ---------- 4. spot the separation ---------- */
   var T=["过滤","沉降与倾析","蒸发","萃取 + 过滤"];
-  var SP=[["tea-bag","用茶包泡茶",0,"茶包就是一个过滤器：茶叶是滤渣，茶水是滤液。（热水还把风味萃取了出来！）"],
+  var SP=[["tea-bag","用茶包泡茶",3,"热水把风味从茶叶里萃取出来。茶包就是一个过滤器：茶叶是滤渣，茶水是滤液。"],
     ["turkish","土耳其咖啡",1,"没有过滤器！咖啡渣沉到底部，你小口喝（倾析）上面的液体。"],
     ["instant","速溶咖啡粉",2,"工厂用蒸发（或冷冻干燥）去掉水分，把溶解的咖啡以粉末的形式留下来。"],
     ["drying-beds","在阳光下晾晒的咖啡豆",2,"太阳让咖啡豆里的水分蒸发。"],
@@ -461,7 +464,7 @@
   function show(){prog.querySelectorAll("i").forEach(function(p,k){p.className=k<i?(res[k]?"ok":"no"):k===i?"cur":"";});
     if(i>=Q.length)return end();
     var q=Q[i],ord=shuffle(q[1].map(function(_,k){return k}));
-    card.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600"><span>'+LNAME[lvl]+'</span><span>第 '+(i+1)+' of '+Q.length+'</span></div><h3>'+q[0]+'</h3><div class="abcd">'+ord.map(function(k,n){return '<button class="opt" type="button" data-k="'+k+'"><b>'+LET[n]+'</b><span>'+q[1][k]+'</span></button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">下一题 →</button></div>';
+    card.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600"><span>'+LNAME[lvl]+'</span><span>'+(document.getElementById("qOfT")?document.getElementById("qOfT").textContent:"第 [n] 题，共 [m] 题").replace("[n]",i+1).replace("[m]",Q.length)+'</span></div><h3>'+q[0]+'</h3><div class="abcd">'+ord.map(function(k,n){return '<button class="opt" type="button" data-k="'+k+'"><b>'+LET[n]+'</b><span>'+q[1][k]+'</span></button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">下一题 →</button></div>';
     card.querySelectorAll(".abcd button").forEach(function(o){o.onclick=function(){if(card.dataset.ans)return;card.dataset.ans=1;var ok=+o.dataset.k===q[2];res[i]=ok;
       if(ok){score++;streak++;var r=o.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,streak>=3?40:20);}else streak=0;setCup();
       card.querySelectorAll(".abcd button").forEach(function(x){if(+x.dataset.k===q[2])x.classList.add("right");else if(x!==o)x.classList.add("dim");});if(!ok)o.classList.add("wrong");

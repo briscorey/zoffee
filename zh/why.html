@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="zh" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<script>document.documentElement.classList.add("js");if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
 <link rel="alternate" hreflang="en" href="https://zoffee.org/why.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/why.html">
 <link rel="alternate" hreflang="x-default" href="https://zoffee.org/why.html">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://zoffee.org/zh/why.html">
 <meta name="author" content="Mr. Zocchi">
-<meta name="theme-color" content="#B6E04C">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zoffee · The Science of the Cup">
 <meta property="og:title" content="为什么过滤有效：分离混合物详解 | Zoffee">
@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="../assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=a573e2a7">
+<link rel="stylesheet" href="../assets/style.css?v=1c77395b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "5 · Why Filtration Wins", "item": "https://zoffee.org/why.html"}]}, {"@type": "LearningResource", "@id": "https://zoffee.org/why.html#resource", "name": "Why Filtration Works: Separating Mixtures Explained", "description": "Why is filtration a great way to make coffee? Compare separation techniques, see filtration in water treatment and kidneys, and pick the right method.", "url": "https://zoffee.org/why.html", "image": "https://zoffee.org/assets/og/why.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Interactive lesson", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Choosing separation techniques", "Water treatment", "Limits of filtration", "Engineering design"]}]}</script>
 
 </head>
@@ -246,13 +246,13 @@
         <text x="990" y="196" text-anchor="end" font-size="16">干净的水 → 你家的水龙头 🚰</text><text x="10" y="196" font-size="16">河水 🌊</text>
       </svg>
       <div class="wt-steps" id="wtSteps">
-        <button data-s="0"><span>🧹</span>格栅拦截</button><button data-s="1"><span>🧲</span>絮凝</button><button data-s="2"><span>⏳</span>沉淀</button><button data-s="3"><span>⏬</span>过滤</button><button data-s="4"><span>🧪</span>消毒</button>
+        <button data-s="0"><span>🧹</span>格栅拦截</button><button data-s="1"><span>🧲</span>混凝</button><button data-s="2"><span>⏳</span>沉淀</button><button data-s="3"><span>⏬</span>过滤</button><button data-s="4"><span>🧪</span>消毒</button>
       </div>
       <div class="card tint" id="wtInfo" aria-live="polite"><b>👆 选择一个阶段</b>，看看去掉了什么。</div>
       <div class="controls"><button class="btn sm" id="wtNext">下一阶段 ▶</button><span class="feedback" id="wtMsg" style="margin:0"></span></div>
     </div>
     <div class="grid g2" style="margin-top:22px">
-      <div class="callout think"><span class="ttl">想一想</span><p>哪些阶段是 <b>分离</b>，哪一个是 <b>化学</b> 步骤？ <button class="btn sm light" data-reveal="wtAns">显示答案</button></p><div class="answer" id="wtAns">格栅拦截（一种筛分）、沉淀和过滤都是<b>分离</b>。絮凝和消毒要用<b>化学物质</b>帮忙：絮凝让细小的颗粒粘在一起，方便去除；消毒则是杀死细菌。</div></div>
+      <div class="callout think"><span class="ttl">想一想</span><p>哪些阶段是 <b>分离</b>，哪一个是 <b>化学</b> 步骤？ <button class="btn sm light" data-reveal="wtAns">显示答案</button></p><div class="answer" id="wtAns">格栅拦截（一种筛分）、沉淀和过滤都是<b>分离</b>。混凝和消毒要用<b>化学物质</b>帮忙：混凝让细小的颗粒粘在一起，方便去除；消毒则是杀死细菌。</div></div>
       <div class="callout real"><span class="ttl">和你的身体的联系</span><p>你的<b>肾脏 kidneys</b>也像一个过滤器！它们过滤你的血液：水、盐和废物（尿素）穿过去形成尿液，而血细胞和大的蛋白质留在血液里。</p></div>
     </div>
   </div>
@@ -290,7 +290,7 @@
       <thead><tr><th>方法</th><th>它能分开什么</th><th>利用的性质</th><th>生活中的例子</th></tr></thead>
       <tbody>
         <tr><td><span class="dot" style="background:#FFD166"></span>筛分 Sieving</td><td data-h="Separates">大小不同的固体</td><td data-h="Property">颗粒大小</td><td data-h="Example">面粉筛、把沙滩上的沙子和小石子分开</td></tr>
-        <tr><td><span class="dot" style="background:#A9D68C"></span>过滤 Filtration</td><td data-h="Separates">不溶的固体和液体</td><td data-h="Property">溶解性 + 颗粒大小</td><td data-h="Example">滤泡咖啡 ☕、茶包</td></tr>
+        <tr><td><span class="dot" style="background:#A9D68C"></span>过滤 Filtration</td><td data-h="Separates">不溶的固体和液体</td><td data-h="Property">溶解度 + 颗粒大小</td><td data-h="Example">滤泡咖啡 ☕、茶包</td></tr>
         <tr><td><span class="dot" style="background:#4FB3A3"></span>沉降与倾析 Settling & decanting</td><td data-h="Separates">重的不溶固体和液体</td><td data-h="Property">密度（重的颗粒下沉）</td><td data-h="Example">土耳其咖啡、静置的泥水</td></tr>
         <tr><td><span class="dot" style="background:#E8553B"></span>蒸发</td><td data-h="Separates">溶解的固体和液体（留下固体）</td><td data-h="Property">沸点（水变成气体）</td><td data-h="Example">海盐、速溶咖啡</td></tr>
         <tr><td><span class="dot" style="background:#5AA9E6"></span>蒸馏 Distillation</td><td data-h="Separates">从溶液中得到液体（留下液体）</td><td data-h="Property">沸点</td><td data-h="Example">从海水中得到饮用水</td></tr>
@@ -379,7 +379,7 @@
 <circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/>
 <path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/>
 <path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
-    <span>Mr Zocchi 的六年级科学 · 分离混合物</span>
+    <span>Zocchi 老师的六年级科学 · 分离混合物</span>
     <span class="foot-quick"><a href="glossary.html">词汇</a><a href="teacher.html">老师专区</a><a href="credits.html">图片来源</a></span>
   </div>
   <nav class="wrap foot-links" aria-label="所有章节">
@@ -387,8 +387,8 @@
   </nav>
 </footer>
 <nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>小镇</a><a href="learn.html"><b>☕</b>学习</a><a href="labs.html"><b>🧪</b>实验</a><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a></nav>
-<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "Mixture Doctor", "🩺", "#E8553B"], ["water-island", "Stranded: Water Island", "🏝️", "#3F8CC8"], ["fair-test-lab", "Fair Test Lab", "🔬", "#E8553B"], ["crystal-garden", "Crystal Garden", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="../assets/app-zh.js?v=a573e2a7"></script>
+<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "混合物医生", "🩺", "#E8553B"], ["water-island", "荒岛求水", "🏝️", "#3F8CC8"], ["fair-test-lab", "公平测试实验室", "🔬", "#E8553B"], ["crystal-garden", "水晶花园", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
+<script src="../assets/app-zh.js?v=1c77395b"></script>
 
 <script>
 (function(){
@@ -454,7 +454,7 @@
     ["ink","🖊️","黑色墨水里的颜色","chrom",[],"这些颜色都溶在一起。色谱法能在纸上把它们分开。（拓展！）"]];
   var TECH={sieve:["筛分 Sieving","#FFD166"],filter:["过滤 Filtration","#A9D68C"],settle:["沉降与倾析 Settling + decanting","#4FB3A3"],evap:["蒸发 Evaporation","#E8553B"],distil:["蒸馏 Distillation","#5AA9E6"],magnet:["磁选 Magnetic separation","#C9C9C9"],chrom:["色谱法 Chromatography","#F7A1B5"]};
   var NODES={start:["有没有一部分是<b>有磁性的</b>（铁或钢）？🧲","magnet","solid"],
-    solid:["有没有固体<b>没有溶解</b>（你能看到颗粒）在<b>液体</b>里？","heavy","sizes"],
+    solid:["<b>液体</b>里有没有<b>没溶解的</b>固体（你能看到颗粒）？","heavy","sizes"],
     heavy:["你只需要<b>粗略</b>分离，让重的颗粒沉下去就行吗？","settle","filter"],
     sizes:["有没有<b>大小不同的固体</b>混在一起？","sieve","diss"],
     diss:["有没有东西<b>溶解</b>在液体里？","colours","sieve"],
@@ -478,7 +478,7 @@
     ["沙层","🏖️",[2,2,3,2],"很适合净化水（像自来水厂那样），但用来做咖啡就太乱了！"]];
   var mats=document.getElementById("mats");
   MAT.forEach(function(m){var b=document.createElement("button");b.className="mat";b.textContent=m[1]+" "+m[0];b.onclick=function(){mats.querySelectorAll(".mat").forEach(function(x){x.classList.toggle("on",x===b)});
-    var lab=["🧼 干净","⚡ 快节奏","💰 便宜","♻️ 可重复使用"],h="";lab.forEach(function(l,i){h+="<span>"+l+'</span><span class="s">'+"★".repeat(m[2][i])+"<i>"+"★".repeat(3-m[2][i])+"</i></span>";});
+    var lab=["🧼 干净","⚡ 快速","💰 便宜","♻️ 可重复使用"],h="";lab.forEach(function(l,i){h+="<span>"+l+'</span><span class="s">'+"★".repeat(m[2][i])+"<i>"+"★".repeat(3-m[2][i])+"</i></span>";});
     document.getElementById("stars").innerHTML=h;document.getElementById("matNote").textContent=m[3];};mats.appendChild(b);});
   /* ===== v2: rubric ===== */
   var rub=document.getElementById("rubric");

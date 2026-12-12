@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<script>document.documentElement.classList.add("js");if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
 <link rel="alternate" hreflang="en" href="https://zoffee.org/quiz.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/quiz.html">
 <link rel="alternate" hreflang="x-default" href="https://zoffee.org/quiz.html">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://zoffee.org/quiz.html">
 <meta name="author" content="Mr. Zocchi">
-<meta name="theme-color" content="#C8246F">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zoffee · The Science of the Cup">
 <meta property="og:title" content="Separating Mixtures Quiz for Kids | Zoffee">
@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=a573e2a7">
+<link rel="stylesheet" href="assets/style.css?v=1c77395b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "Quiz & Exit Ticket", "item": "https://zoffee.org/quiz.html"}]}, {"@type": "Quiz", "@id": "https://zoffee.org/quiz.html#resource", "name": "Separating Mixtures Quiz for Kids", "description": "Test your knowledge of mixtures, dissolving and filtration: five quiz rounds, three levels and a printable Junior Barista Scientist certificate.", "url": "https://zoffee.org/quiz.html", "image": "https://zoffee.org/assets/og/quiz.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Quiz", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Separating mixtures", "Filtration", "Extraction"]}]}</script>
 
 </head>
@@ -287,6 +287,7 @@
       <div>
         <div class="qprog" id="qprog"></div>
         <div class="qcard" id="qcard" aria-live="polite"></div>
+        <span id="qOfT" hidden>Question [n] of [m]</span>
       </div>
     </div>
   </div>
@@ -307,13 +308,15 @@
       <ol>
         <li>A <b>mixture</b> has parts that can be separated. Ground coffee has <b>soluble</b> and <b>insoluble</b> parts. <a href="science.html" style="color:var(--yellow)">Ch. 3</a></li>
         <li><b>Solvent</b> (hot water) + <b>solutes</b> (flavour, caffeine) = a <b>solution</b>. This step is <b>extraction</b>.</li>
-        <li><b>Filtration</b>: the <b>residue</b> stays in the paper and the <b>filtrate</b> passes through.</li>
-        <li>Filters <b>can't</b> remove <b>dissolved</b> substances. <b>Evaporation</b> can.</li>
+        <li><b>Filtration</b>: the <b>residue</b> stays in the paper and the <b>filtrate</b> passes through. <a href="filter.html" style="color:var(--yellow)">Ch. 6</a></li>
+        <li>Filters <b>can't</b> remove <b>dissolved</b> substances. <b>Evaporation</b> can. <a href="evaporation.html" style="color:var(--yellow)">Ch. 9</a></li>
         <li><b>Diffusion</b>: smell particles spread from many to few. Hotter = faster. <a href="hook.html" style="color:var(--yellow)">Ch. 1</a></li>
         <li><b>Settling</b> + <b>decanting</b> (Turkish coffee) work with no filter. <a href="history.html" style="color:var(--yellow)">Ch. 2</a></li>
         <li><b>Roasting</b> is a <b>chemical change</b>: new substances form, and it can't be undone. <a href="bean.html" style="color:var(--yellow)">Bonus</a></li>
         <li>Every coffee hides a separation: paper, mesh, pressure, settling or evaporation. <a href="types.html" style="color:var(--yellow)">Ch. 4</a></li>
         <li>A <b>fair test</b> changes only <b>one</b> thing. <a href="lab.html" style="color:var(--yellow)">Lab</a></li>
+        <li><b>Chromatography</b> separates the different dyes in an ink. <a href="chromatography.html" style="color:var(--yellow)">Ch. 8</a></li>
+        <li><b>Distillation</b>: evaporate the water, then condense it to get pure water back. <a href="distill.html" style="color:var(--yellow)">Ch. 10</a></li>
       </ol>
     </div>
   </div>
@@ -359,7 +362,7 @@
 </footer>
 <nav class="tabbar" aria-label="Quick links"><a href="index.html"><b>🏠</b>Town</a><a href="learn.html"><b>☕</b>Learn</a><a href="labs.html"><b>🧪</b>Lab</a><a href="games.html"><b>🎮</b>Play</a><a href="passport.html"><b>🎫</b>Passport</a></nav>
 <script>window.ZPATH=[["hook", "1", "The Hook", "#FFD166", "👃"], ["history", "2", "From Goat to Cup", "#4FB3A3", "🐐"], ["bean", "★", "Bean to Cup", "#FFD166", "🍒"], ["science", "3", "The Science", "#5AA9E6", "🔬"], ["types", "4", "Separation Detectives", "#F7A1B5", "🕵️"], ["why", "5", "Why Filtration Wins", "#A9D68C", "🏆"], ["filter", "6", "Filter Lab", "#E8553B", "🫖"], ["lab", "7", "Barista Lab", "#E8553B", "🧪"], ["chromatography", "8", "Chromatography", "#9B8AE0", "🌈"], ["evaporation", "9", "Evaporation & Crystals", "#FFD166", "💎"], ["distill", "10", "Distillation & Decaf", "#5AA9E6", "💧"], ["quiz", "✓", "Quiz & Exit Ticket", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS Café Tycoon", "🏪", "#33B5AE"], ["coffee-farm", "Coffee Farm", "🌱", "#8BD346"], ["bean-factory", "Bean Factory", "🏭", "#1F5EFF"], ["tea-lab", "Tea Lab", "🍵", "#14B8A6"], ["bubble-tea-stand", "Bubble Tea Stand", "🧋", "#C8246F"], ["choco-detective", "Choco Detective", "🕵️", "#8A4B22"], ["mixture-doctor", "Mixture Doctor", "🩺", "#E8553B"], ["water-island", "Stranded: Water Island", "🏝️", "#3F8CC8"], ["fair-test-lab", "Fair Test Lab", "🔬", "#E8553B"], ["crystal-garden", "Crystal Garden", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="assets/app.js?v=a573e2a7"></script>
+<script src="assets/app.js?v=1c77395b"></script>
 
 <script>
 (function(){
@@ -414,7 +417,7 @@
 
   /* ---------- 4. spot the separation ---------- */
   var T=["Filtration","Settling & decanting","Evaporation","Extraction + filtration"];
-  var SP=[["tea-bag","Making tea with a tea bag",0,"The bag is a filter: tea leaves are the residue, tea is the filtrate. (Hot water also extracts the flavour!)"],
+  var SP=[["tea-bag","Making tea with a tea bag",3,"Hot water extracts the flavour from the leaves. The bag is a filter: the tea leaves are the residue and the tea is the filtrate."],
     ["turkish","Turkish coffee",1,"No filter! The grounds settle to the bottom and you sip (decant) the liquid off the top."],
     ["instant","Instant coffee powder",2,"The factory removes the water by evaporation (or freeze-drying), leaving the dissolved coffee as a powder."],
     ["drying-beds","Coffee beans drying in the sun",2,"The sun makes the water in the beans evaporate."],
@@ -466,7 +469,7 @@
   function show(){prog.querySelectorAll("i").forEach(function(p,k){p.className=k<i?(res[k]?"ok":"no"):k===i?"cur":"";});
     if(i>=Q.length)return end();
     var q=Q[i],ord=shuffle(q[1].map(function(_,k){return k}));
-    card.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600"><span>'+LNAME[lvl]+'</span><span>Question '+(i+1)+' of '+Q.length+'</span></div><h3>'+q[0]+'</h3><div class="abcd">'+ord.map(function(k,n){return '<button class="opt" type="button" data-k="'+k+'"><b>'+LET[n]+'</b><span>'+q[1][k]+'</span></button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">Next →</button></div>';
+    card.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600"><span>'+LNAME[lvl]+'</span><span>'+(document.getElementById("qOfT")?document.getElementById("qOfT").textContent:"Question [n] of [m]").replace("[n]",i+1).replace("[m]",Q.length)+'</span></div><h3>'+q[0]+'</h3><div class="abcd">'+ord.map(function(k,n){return '<button class="opt" type="button" data-k="'+k+'"><b>'+LET[n]+'</b><span>'+q[1][k]+'</span></button>'}).join("")+'</div><div class="explain"></div><div class="controls"><button class="btn" id="qn" style="display:none">Next →</button></div>';
     card.querySelectorAll(".abcd button").forEach(function(o){o.onclick=function(){if(card.dataset.ans)return;card.dataset.ans=1;var ok=+o.dataset.k===q[2];res[i]=ok;
       if(ok){score++;streak++;var r=o.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top,streak>=3?40:20);}else streak=0;setCup();
       card.querySelectorAll(".abcd button").forEach(function(x){if(+x.dataset.k===q[2])x.classList.add("right");else if(x!==o)x.classList.add("dim");});if(!ok)o.classList.add("wrong");

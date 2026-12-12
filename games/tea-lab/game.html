@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -161,7 +164,7 @@ const WORDS=[
  ['concentration','💪','How much solute is in the liquid. Strong or weak.','浓度','농도','concentración'],
  ['infuse','⏳','Leave leaves in water so the flavour comes out.','浸泡','우려내다','infusionar'],
  ['strainer','🧺','A small sieve. It keeps leaves out of the cup.','滤网','거름망','colador'],
- ['residue','🍂','The solid bits left in the strainer or filter.','残渣','잔여물','residuo'],
+ ['residue','🍂','The solid bits left in the strainer or filter.','滤渣','잔여물','residuo'],
  ['filtrate','🫗','The liquid that goes through.','滤液','여과액','filtrado'],
  ['tannins','😣','Bitter chemicals in tea leaves. Very hot water pulls them out.','单宁','탄닌','taninos'],
  ['variable','🎚️','A thing you can change in an experiment.','变量','변수','variable'],
@@ -377,6 +380,9 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50
 .modal input{border-width:3px!important;font-size:18px!important;padding:10px 14px!important;border-radius:14px!important}
 .modal .btn{font-size:20px!important;padding:12px 22px!important;border-radius:16px!important}
 #toast{box-shadow:0 5px 0 rgba(0,0,0,.25);border-radius:999px!important}
+/* option buttons never clip their label: they wrap to a new row instead */
+.seg button{min-width:max-content}
+#toast:not(.show){transform:translateX(-50%) translateY(calc(100% + 30px))}
 
 /* MacBook Air: use the width, keep everything inside one screen */
 @media (min-width:1300px) and (max-height:900px){

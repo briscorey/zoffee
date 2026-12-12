@@ -1,7 +1,8 @@
 // Zoffee class board: a Cloudflare Worker with a D1 database bound as DB.
 // Stores nicknames and points only. Teachers create a class with a PIN (stored hashed).
 const ORIGINS = ["https://zoffee.org", "https://www.zoffee.org", "http://localhost:8765", "http://localhost:8766"];
-const MAX_POINTS = 2000, MAX_WEEKLY = 2000;
+const MAX_POINTS = 2000, MAX_WEEKLY = 2000, MAX_GAME = 1000000;
+const GAMES = ["barista-rush", "nis-cafe-tycoon", "coffee-farm", "bean-factory", "tea-lab", "bubble-tea-stand", "choco-detective", "mixture-doctor", "water-island", "fair-test-lab", "crystal-garden"];
 
 function cors(req) {
   const o = req.headers.get("Origin") || "";
@@ -21,6 +22,23 @@ const bad = (req, msg, status = 400) => json(req, { error: msg }, status);
 function cleanNick(s) {
   s = String(s || "").replace(/[<>"'`&\\\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim();
   return [...s].slice(0, 16).join("");
+}
+function cleanName(s) {
+  s = String(s || "").replace(/[<>"'`&\\\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim();
+  return [...s].slice(0, 30).join("");
+}
+// best-effort brute-force guard for teacher PINs (per Worker isolate; resets when the isolate restarts)
+const FAILS = new Map();
+function pinLocked(code) {
+  const f = FAILS.get(code);
+  if (!f) return false;
+  if (Date.now() - f.t > 15 * 60 * 1000) { FAILS.delete(code); return false; }
+  return f.n >= 20;
+}
+function pinFail(code) {
+  const f = FAILS.get(code);
+  if (!f || Date.now() - f.t > 15 * 60 * 1000) FAILS.set(code, { n: 1, t: Date.now() }); else f.n++;
+  if (FAILS.size > 5000) FAILS.clear();
 }
 function cleanCode(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); }
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
@@ -50,8 +68,12 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     let body = {};
     if (req.method === "POST") {
-      if ((req.headers.get("Content-Length") || 0) > 4000) return bad(req, "Too big", 413);
-      try { body = await req.json(); } catch { return bad(req, "Bad JSON"); }
+      if (+(req.headers.get("Content-Length") || 0) > 4000) return bad(req, "Too big", 413);
+      let raw = "";
+      try { raw = await req.text(); } catch { return bad(req, "Bad JSON"); }
+      if (raw.length > 4000) return bad(req, "Too big", 413);
+      try { body = JSON.parse(raw) || {}; } catch { return bad(req, "Bad JSON"); }
+      if (typeof body !== "object") return bad(req, "Bad JSON");
     }
     const now = Date.now();
     try {
@@ -59,7 +81,7 @@ export default {
 
       // Teacher: create a class
       if (path === "/class" && req.method === "POST") {
-        const name = cleanNick(body.name).slice(0, 30) || "My class";
+        const name = cleanName(body.name) || "My class";
         const pin = String(body.pin || "");
         if (pin.length < 6 || pin.length > 40) return bad(req, "The PIN must be 6 to 40 characters.");
         let code = newCode();
@@ -101,32 +123,89 @@ export default {
         return json(req, { ok: true });
       }
 
-      // Everyone: the board
+      // Student: my own numbers only (names of others are never sent to students)
       const mBoard = path.match(/^\/board\/([A-Za-z0-9]+)$/);
       if (mBoard && req.method === "GET") {
         const code = cleanCode(mBoard[1]), cls = await getClass(env, code);
         if (!cls) return bad(req, "No class with that code.", 404);
+        const nick = cleanNick(url.searchParams.get("nick"));
         const week = weekOK(url.searchParams.get("week")) ? url.searchParams.get("week") : null;
-        const players = await env.DB.prepare("SELECT nick, points, level, stamps, updated FROM players WHERE class = ? ORDER BY points DESC, updated ASC LIMIT 60").bind(code).all();
-        const weekly = week ? await env.DB.prepare("SELECT nick, score, time_ms FROM weekly WHERE class = ? AND week = ? ORDER BY score DESC, time_ms ASC LIMIT 60").bind(code, week).all() : { results: [] };
-        return json(req, { code, name: cls.name, players: players.results, weekly: weekly.results, week });
+        const out = { code, name: cls.name, me: null, wk: null, games: {} };
+        if (nick) {
+          const p = await env.DB.prepare("SELECT points, level, stamps FROM players WHERE class = ? AND nick = ?").bind(code, nick).first();
+          const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM players WHERE class = ?").bind(code).first();
+          if (p) {
+            const r = await env.DB.prepare("SELECT COUNT(*) AS r FROM players WHERE class = ? AND points > ?").bind(code, p.points).first();
+            out.me = { points: p.points, level: p.level, stamps: p.stamps, rank: r.r + 1, of: n.n };
+          }
+          if (week) {
+            const w = await env.DB.prepare("SELECT score FROM weekly WHERE class = ? AND week = ? AND nick = ?").bind(code, week, nick).first();
+            if (w) out.wk = { score: w.score };
+          }
+          const gs = await env.DB.prepare("SELECT game, score FROM game_scores WHERE class = ? AND name = ?").bind(code, nick).all();
+          gs.results.forEach((r) => { out.games[r.game] = r.score; });
+        }
+        return json(req, out);
+      }
+
+      // Student: best score in a game (kept private; only the teacher sees rankings)
+      if (path === "/gscore" && req.method === "POST") {
+        const code = cleanCode(body.class), name = cleanNick(body.name), game = String(body.game || "");
+        if (!code || !name || !GAMES.includes(game)) return bad(req, "Class, name and game needed.");
+        if (!(await getClass(env, code))) return bad(req, "No class with that code.", 404);
+        const score = int(body.score, 0, MAX_GAME), detail = String(body.detail || "").slice(0, 120);
+        await env.DB.prepare(
+          "INSERT INTO game_scores (class, name, game, score, detail, updated) VALUES (?, ?, ?, ?, ?, ?) " +
+          "ON CONFLICT (class, name, game) DO UPDATE SET score = excluded.score, detail = excluded.detail, updated = excluded.updated WHERE excluded.score >= game_scores.score"
+        ).bind(code, name, game, score, detail, now).run();
+        const b = await env.DB.prepare("SELECT score FROM game_scores WHERE class = ? AND name = ? AND game = ?").bind(code, name, game).first();
+        return json(req, { ok: true, best: b ? b.score : score });
+      }
+
+      // Student: anonymous feedback about a game
+      if (path === "/feedback" && req.method === "POST") {
+        const game = String(body.game || "");
+        const text = String(body.text || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, "").trim().slice(0, 800);
+        if (!GAMES.includes(game) && game !== "site") return bad(req, "Unknown game.");
+        if (text.length < 3) return bad(req, "Please write a bit more.");
+        const code = cleanCode(body.class);
+        await env.DB.prepare("INSERT INTO feedback (game, text, class, created) VALUES (?, ?, ?, ?)").bind(game, text, code || null, now).run();
+        return json(req, { ok: true });
       }
 
       // Teacher: manage the class (PIN needed)
       if (path === "/admin" && req.method === "POST") {
         const code = cleanCode(body.class), cls = await getClass(env, code);
-        if (!(await checkPin(env, cls, body.pin))) return bad(req, "Wrong class code or PIN.", 403);
+        if (pinLocked(code)) return bad(req, "Too many wrong PINs. Wait 15 minutes and try again.", 429);
+        if (!(await checkPin(env, cls, body.pin))) { pinFail(code); return bad(req, "Wrong class code or PIN.", 403); }
+        FAILS.delete(code);
         const nick = cleanNick(body.nick);
         if (body.action === "check") return json(req, { ok: true, name: cls.name });
+        if (body.action === "board") {
+          const week = weekOK(body.week) ? body.week : null;
+          const players = await env.DB.prepare("SELECT nick, points, level, stamps, updated FROM players WHERE class = ? ORDER BY points DESC, updated ASC").bind(code).all();
+          const weekly = week ? await env.DB.prepare("SELECT nick, score, time_ms FROM weekly WHERE class = ? AND week = ? ORDER BY score DESC, time_ms ASC").bind(code, week).all() : { results: [] };
+          const games = await env.DB.prepare("SELECT name, game, score, detail, updated FROM game_scores WHERE class = ? ORDER BY game, score DESC").bind(code).all();
+          return json(req, { ok: true, name: cls.name, players: players.results, weekly: weekly.results, games: games.results, week });
+        }
+        if (body.action === "feedback") {
+          const fb = await env.DB.prepare("SELECT id, game, text, class, created FROM feedback WHERE class = ? OR class IS NULL ORDER BY created DESC LIMIT 300").bind(code).all();
+          return json(req, { ok: true, feedback: fb.results });
+        }
+        if (body.action === "delfb") {
+          await env.DB.prepare("DELETE FROM feedback WHERE id = ? AND (class = ? OR class IS NULL)").bind(int(body.id, 0, 1e12), code).run();
+          return json(req, { ok: true });
+        }
         if (body.action === "remove" && nick) {
           await env.DB.batch([
             env.DB.prepare("DELETE FROM players WHERE class = ? AND nick = ?").bind(code, nick),
             env.DB.prepare("DELETE FROM weekly WHERE class = ? AND nick = ?").bind(code, nick),
+            env.DB.prepare("DELETE FROM game_scores WHERE class = ? AND name = ?").bind(code, nick),
           ]);
           return json(req, { ok: true });
         }
         if (body.action === "rename") {
-          const name = cleanNick(body.name).slice(0, 30);
+          const name = cleanName(body.name);
           if (!name) return bad(req, "Name needed.");
           await env.DB.prepare("UPDATE classes SET name = ? WHERE code = ?").bind(name, code).run();
           return json(req, { ok: true, name });
@@ -135,6 +214,7 @@ export default {
           await env.DB.batch([
             env.DB.prepare("DELETE FROM players WHERE class = ?").bind(code),
             env.DB.prepare("DELETE FROM weekly WHERE class = ?").bind(code),
+            env.DB.prepare("DELETE FROM game_scores WHERE class = ?").bind(code),
           ]);
           return json(req, { ok: true });
         }

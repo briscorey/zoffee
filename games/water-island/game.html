@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh)}
-.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:#fff}.btn.tom{background:var(--tom);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.lav{background:var(--lav);color:#fff}.btn.rose{background:var(--rose)}
+.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:var(--ink)}.btn.tom{background:var(--tom);color:var(--ink)}.btn.sky{background:var(--sky);color:var(--ink)}.btn.lav{background:var(--lav);color:var(--ink)}.btn.rose{background:var(--rose)}
 .btn.big{min-height:58px;font-size:22px;padding:8px 26px;border-radius:18px}
 .btn.sm{min-height:44px;font-size:15px;padding:4px 12px}
 .ico{width:22px;height:22px;flex:none}
@@ -149,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .act .cost i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
 .act.off{opacity:.42;filter:grayscale(.8);box-shadow:none;background:#F2EEE8}
 .act.off:hover{transform:none}
-.act.end{background:var(--lav);color:#fff}
+.act.end{background:var(--lav);color:var(--ink)}
 .act.end.ready{background:var(--tom);animation:pulse 1.2s infinite}
 .act.trap{background:#FFF6EA}
 .msg{grid-column:1;grid-row:3;display:flex;gap:10px;align-items:center;padding:6px 10px;min-height:72px;max-height:100px}
@@ -276,6 +279,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .conf{position:fixed;top:-20px;width:12px;height:16px;border:2px solid var(--ink);border-radius:3px;z-index:60;pointer-events:none;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rt));}}
+
+/* keep hover steady: invisible strip under lifting buttons */
+:where(.btn,.act){position:relative}
+:where(.btn)::after,:where(.act)::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 </style>
 <script src="/assets/zsave.js" data-game="water-island"></script>
 </head>
@@ -1947,6 +1954,7 @@ function makeCore(D){
  function can(r,act,arg){
   const no=why=>({ok:false,why});
   if(r.over)return no('This run is over.');
+  if(act==='end')return{ok:true};
   const need=slotsOf(act);
   if(need>slotsLeft(r))return no(slotsLeft(r)?`That takes ${need} time slots. Only ${slotsLeft(r)} left today.`:'No time left today. Night is coming.');
   switch(act){
@@ -1962,7 +1970,7 @@ function makeCore(D){
    case'fetch_stream':return isl(r.island).stream?{ok:true}:no('There is no stream on this island.');
    case'fish':case'rest':return{ok:true};
    case'signal':{if(r.signal)return no('Your signal fire is already burning. Rescue is coming sooner!');if(D.devices.signal_fire&&!hasDev(r,'signal_fire'))return no('Build a signal fire first (Build tab). Then light it with wood.');if(r.wood<sigWood())return no(`A signal fire needs ${sigWood()} wood. You have ${r.wood}.`);if(wet(r))return no('The rain would put a big signal fire out. Try on a dry day.');if(r.rescueDay-1<=r.day)return no('The ship is already almost here!');return{ok:true}}
-   case'drink':{const t=arg||'clean';if(t==='sea')return{ok:true};if((r.water[t]||0)<=0)return no('You have none of that water.');return{ok:true}}
+   case'drink':{const t=arg||'clean';if(t==='sea')return{ok:true};if((r.water[t]||0)<=0)return no('You have none of that water.');if(t==='clean'&&r.drunk>=isl(r.island).need)return no('You already drank enough water for today. Save the rest for tomorrow!');return{ok:true}}
    case'drink_sea':return{ok:true};
    case'fix':{const d=r.devices[arg];if(!d||!d.down)return no('Nothing to fix.');return{ok:true}}
    case'tie':{const d=r.devices[arg];if(!d)return no('No device.');if(d.tied)return no('Already tied down.');if((r.items.rope||0)<1)return no('You need a rope. Explore to find one.');return{ok:true}}
@@ -1981,7 +1989,7 @@ function makeCore(D){
   const c=can(r,a,arg);if(!c.ok)return{ok:false,msg:c.why,kind:'bad'};
   const res={ok:true,act:a,msg:'',sci:'',kind:'',pages:[],fx:null,gain:null};
   const P=res.pages;const fr=fsRun();
-  r.slot+=slotsOf(a);
+  if(a!=='end')r.slot+=slotsOf(a);
   if(a!=='end'&&a!=='drink'&&a!=='drink_sea')trig(r,'action:'+a,P);
   switch(a){
    case'explore':{const n=rngNext(r)<0.6?2:1;const got=[];for(let i=0;i<n;i++){const it=lootPick(r);r.items[it]=(r.items[it]||0)+1;got.push(it)}
@@ -1990,7 +1998,8 @@ function makeCore(D){
    case'build':{const use=pick(r,arg);Object.keys(use).forEach(k=>r.items[k]-=use[k]);r.devices.push({id:arg,tied:false,down:false});trig(r,'build:'+arg,P);
     const d=D.devices[arg];res.msg=`You built a <b>${devName(arg).toLowerCase()}</b>!`+(d.how?' '+d.how:'');res.sci=d.science||'';res.kind='good';res.fx={type:'build',dev:arg};
     const w=today(r),f=r.fc[r.day];const sun=d.out&&((+d.out.sunny||0)>(+d.out.cloudy||0));
-    if(sun&&(w==='cloudy'||w==='rainy'||w==='stormy'||f==='cloudy'||f==='rainy'||f==='stormy')){trig(r,'mistake:cloudy_still',P);res.sci=msg('cloudy_still')}
+    if(sun&&(w!=='sunny'||(f&&f!=='sunny'))){trig(r,'mistake:cloudy_still',P);const wn=x=>({sunny:'sunny',cloudy:'cloudy',rainy:'rainy',stormy:'stormy'}[x]||x);
+     res.sci=(w!=='sunny'?`It is ${wn(w)} today, so this still will make ${(+d.out[w]||0)?'less':'no'} water tonight. `:`The forecast says ${wn(f)} tomorrow, so it may make less water then. `)+'Stills need sunshine.'}
     break}
    case'fire_still':{r.wood-=fr.wood;r.water.clean+=fr.clean;r.made+=fr.clean;if(fr.salt){r.water.salt+=fr.salt;trig(r,'salt:first',P);trig(r,'night:salt',P)}res.msg=`The seawater boiled. Steam went through the tube and condensed. <b>+${fr.clean} clean cups!</b>`;res.sci=D.devices.fire_still.science||'';res.kind='good';res.fx={type:'fire',dev:'fire_still',gain:fr.clean};break}
    case'boil':{r.wood-=boilWood();if(r.water.filtered>0){const n=Math.min(r.water.filtered,boilCap());r.water.filtered-=n;r.water.clean+=n;r.made+=n;res.msg=`You boiled your filtered water. Germs are killed. <b>+${n} clean cups!</b>`;res.kind='good';res.fx={type:'boil',gain:n}}
@@ -2175,7 +2184,7 @@ const dZh=id=>(D.devices[id]&&D.devices[id].zh)||'';
 function confetti(){if(RM())return;let box=$('#confbox');if(!box){box=document.createElement('div');box.id='confbox';box.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60';document.body.appendChild(box)}const cs=['#FFD166','#E8553B','#4FB3A3','#9B8AE0','#5AA9E6','#F7A1B5','#A9D68C'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=rnd(0,100)+'vw';d.style.background=pick(cs);d.style.setProperty('--dx',rnd(-120,120)+'px');d.style.setProperty('--rt',rnd(-720,720)+'deg');d.style.animationDelay=rnd(0,.7)+'s';box.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 function modal(html,cls){$('#ovl').innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="card modal ${cls||''}">${html}</div></div>`;const f=$('#ovl [autofocus]')||$('#ovl button');if(f)f.focus()}
 function closeModal(){$('#ovl').innerHTML=''}
-function closePop(){$$('.pop').forEach(p=>p.remove())}
+function closePop(){const had=$$('.pop');const inPop=had.some(p=>p.contains(document.activeElement));had.forEach(p=>p.remove());if(inPop&&popOpener&&document.contains(popOpener))popOpener.focus()}
 function fit(){const z=Math.min(1,innerWidth/1220,innerHeight/700);document.documentElement.style.setProperty('--z',Math.max(.55,z).toFixed(3))}
 addEventListener('resize',fit);
 function tipFor(id){const T=D.tips;if(D.tipsById&&typeof D.tipsById[id]==='string')return D.tipsById[id];if(T&&typeof T[id]==='string')return T[id];if(id!=='any')return'';if(isObj(T)){if(T[id])return String(T[id]);const v=Object.values(T).filter(x=>typeof x==='string');return v.length?pick(v):''}
@@ -2184,7 +2193,8 @@ function tipFor(id){const T=D.tips;if(D.tipsById&&typeof D.tipsById[id]==='strin
 /* ================= screens ================= */
 let screen='title',R=null,M={t:'',s:'',k:'',pose:'wave'},tab='build',busy=false,prevScreen='map',freshPages=new Set();
 const app=$('#app');
-function show(s){screen=s;closePop();if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};({title:vTitle,map:vMap,game:vGame,journal:vJournal})[s]()}
+function show(s){screen=s;closePop();if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};({title:vTitle,map:vMap,game:vGame,journal:vJournal})[s]();
+ const ae=document.activeElement;if(!$('#ovl .ov')&&(!ae||ae===document.body||!document.contains(ae))){const f=$('#app [autofocus]')||$('#app .btn.mint')||$('#app button');if(f)f.focus({preventScroll:true})}}
 const langBtn=()=>`<button class="btn sm" data-act="lang" aria-pressed="${zhOn()}">中文 ${zhOn()?'on':'off'}</button>`;
 
 function vTitle(){
@@ -2227,7 +2237,8 @@ function vJournal(){
 }
 function lockHint(j){const t=String(Array.isArray(j.trigger)?j.trigger[0]:j.trigger||'');const [k,v]=t.split(':');
  if(k==='build')return`Locked. Hint: build a ${dName(v).toLowerCase()}.`;if(k==='action')return`Locked. Hint: try "${aName(v)}".`;if(k==='weather')return`Locked. Hint: live through a ${v} day.`;
- if(k==='mistake')return'Locked. Hint: some mistakes teach you things...';if(k==='night')return'Locked. Hint: survive a night.';return'Locked. Keep playing to discover it.'}
+ if(k==='mistake')return'Locked. Hint: some mistakes teach you things...';
+ if(k==='night')return'Locked. Hint: '+({first:'survive your first night.',still:'let a solar still make water in the night.',sunny_still:'use a solar still on a sunny day.',salt:'look for salt left behind in a still.'}[v]||'survive a night.');return'Locked. Keep playing to discover it.'}
 
 /* ---------- game ---------- */
 function startRun(id){const I2=C.isl(id);R=C.newRun(id);S.run=R;S.started=true;save();M={t:`<b>${esc(I2.name)}</b>. ${esc(I2.intro||'')} ${esc(C.msg('start'))}`,s:(tipFor('first_morning')?tipFor('first_morning')+' ':'')+'Today: '+WINFO[C.today(R)].n+'. Tomorrow (forecast): '+WINFO[R.fc[1]].n+'.',k:'',pose:'wave'};
@@ -2281,8 +2292,14 @@ function campTab(){if(!R.devices.length)return'<div class="muted">Nothing built 
 function panelBody(){return tab==='build'?buildTab():tab==='items'?itemsTab():campTab()}
 function setMsg(t,s,k,pose){M={t,s:s||'',k:k||'',pose:pose||(k==='bad'?'thirsty':k==='good'?'cheer':'think')};live(strip(t)+' '+strip(s))}
 function msgHtml(){return`<div class="card msg ${M.k}" id="msg"><div class="dr">${art('drippy',M.pose||'wave')}</div><div class="tx" aria-live="polite"><div>${M.t}</div>${M.s?`<div class="sci">${M.s}</div>`:''}</div><button class="spk" data-act="saymsg" aria-label="Read the message aloud">${I.speak}</button></div>`}
+const fKey=el=>el&&el.dataset&&el.dataset.act?['act','a','id','t','i'].map(k=>el.dataset[k]||'').join('|'):'';
 function vGame(){
  if(!R){show('map');return}
+ const ae=document.activeElement,fk=fKey(ae),hadFocus=!!(ae&&ae!==document.body&&(app.contains(ae)||!document.contains(ae)));
+ vGameHtml();
+ if(hadFocus||fk||!ae||ae===document.body){const el=$$('#app [data-act]').find(x=>fKey(x)===fk)||$('#app .act');if(el)el.focus({preventScroll:true})}
+}
+function vGameHtml(){
  const nb=R.devices.filter(d=>d.id!=='shelter').length;
  app.innerHTML=`<div class="scr">${topBarGame()}<div class="game">
  <section class="card scene" aria-label="Your camp"><div class="sv" id="sv">${sceneSvg()}</div><div class="phase"><span class="pill" style="background:var(--sun)">${R.slot>=4?'Night is coming':esc(SLOTS[R.slot].n)}${zh(R.slot>=4?'夜晚':SLOTS[R.slot].zh)}</span></div>
@@ -2326,7 +2343,7 @@ function playFx(res,done){
 function doAct(a,arg){
  if(busy||!R||R.over)return;closePop();
  if(a==='drink'&&arg==null){drinkPop();return}
- if(a==='filter'&&arg==null&&C.can(R,'filter').ok&&R.water.muddy>0){filterPop();return}
+ if(a==='filter'&&arg==null&&C.can(R,'filter').ok){filterPop();return}
  const hb=R.hearts;const res=C.act(R,a,arg);
  if(!res.ok){setMsg(res.msg,'', 'bad','think');refresh();const el=$('#msg');if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}return}
  addPages(res.pages);S.run=R;save();
@@ -2339,13 +2356,14 @@ function doAct(a,arg){
  playFx(res,()=>{busy=false;if(R.over==='lost'){endRun();return}if(R.slot>=4){setTimeout(goNight,RM()?0:250)}else refresh()});
 }
 let lastW=null;function flashWater(){if(!R)return;const cur=JSON.stringify(R.water);if(lastW){const o=JSON.parse(lastW);Object.keys(R.water).forEach(k=>{if(o[k]!==R.water[k]){const el=$(`.wrow[data-w="${k}"]`);if(el)el.classList.add('flash')}})}lastW=cur}
-function popAt(btn,html){closePop();const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');p.innerHTML=html;document.body.appendChild(p);
+let popOpener=null;
+function popAt(btn,html){closePop();popOpener=btn;const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');p.innerHTML=html;document.body.appendChild(p);
  const z=+getComputedStyle(document.documentElement).getPropertyValue('--z')||1;const r=btn.getBoundingClientRect();const ph=p.offsetHeight*z;
  p.style.zoom=z;p.style.left=Math.max(8,Math.min(innerWidth-310*z,r.left))/z+'px';p.style.top=Math.max(8,r.top-ph-8)/z+'px';const f=p.querySelector('button');if(f)f.focus()}
 function drinkPop(){const b=$('[data-a="drink"]');const I2=C.isl(R.island);const opts=[['clean','Clean water','Safe. Counts for today.'],['filtered','Filtered water','Looks clear...'],['muddy','Muddy water','Straight from the stream'],['sea','Seawater','There is lots of it!']]
  .filter(([t])=>t==='sea'||t==='clean'||(R.water[t]||0)>0||(I2.stream&&t!=='muddy'));
  popAt(b,`<h4>Drink what?${zh('喝什么？')}</h4>${opts.map(([t,n,d])=>{const has=t==='sea'||(R.water[t]||0)>0;return`<button class="btn sm" data-act="drinkopt" data-t="${t}" ${has?'':'disabled'}><span class="wa">${art('water',t,1)}</span><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1">${esc(n)}${zhb(WATINFO[t].zh)}<span style="font:400 12px var(--bf)">${esc(d)} ${t!=='sea'?'('+(R.water[t]||0)+')':''}</span></span></button>`}).join('')}<button class="btn sm" data-act="closepop">Cancel</button>`)}
-function filterPop(){const b=$('[data-a="filter"]');popAt(b,`<h4>Pour what through the filter?</h4><button class="btn sm" data-act="filteropt" data-t="muddy"><span class="wa">${art('water','muddy',1)}</span>Muddy stream water (${R.water.muddy})</button><button class="btn sm" data-act="filteropt" data-t="sea"><span class="wa">${art('water','sea',1)}</span>Seawater</button><button class="btn sm" data-act="closepop">Cancel</button>`)}
+function filterPop(){const b=$('[data-a="filter"]');popAt(b,`<h4>Pour what through the filter?</h4><button class="btn sm" data-act="filteropt" data-t="muddy" ${R.water.muddy>0?'':'disabled'}><span class="wa">${art('water','muddy',1)}</span>Muddy stream water (${R.water.muddy})</button><button class="btn sm" data-act="filteropt" data-t="sea"><span class="wa">${art('water','sea',1)}</span>Seawater</button><button class="btn sm" data-act="closepop">Cancel</button>`)}
 
 /* ---------- night ---------- */
 let nightSkip=null,nightSum=null;
@@ -2401,7 +2419,7 @@ function finishRun(){const st=C.stars(R);lastStars=st;lastRun=R;const id=R.islan
 function showRescue(){const r=lastRun||R;const I2=C.isl(r.island);const st=lastStars;const pages=Object.keys(r.found);const nx=D.islands[islIdx(r.island)+1];
  confetti();
  modal(`<h2>Rescued!${zh('获救了！')}</h2><div class="res"><div class="rp"><div class="ship">${art('ship')}</div><div class="stars">${art('stars',st)}</div><div class="hearts">${heartsHtml(r.hearts)}</div></div>
- <div style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:18px">${esc(C.msg('rescued'))} You survived <b>${r.nights}</b> nights on <b>${esc(I2.name)}</b> and made <b>${r.made}</b> cups of clean water.</p>
+ <div style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:18px">${esc(C.msg('rescued'))} You survived <b>${r.nights}</b> night${r.nights===1?'':'s'} on <b>${esc(I2.name)}</b> and made <b>${r.made}</b> cups of clean water.</p>
  <div class="hint">1 star: rescued. 2 stars: with 2 or more hearts. 3 stars: and ${I2.journalForStar3} journal pages found on this run (you found ${pages.length}).</div>
  <h3>Journal pages found</h3><div class="jlist">${pages.map(id=>{const j=D.journal.find(x=>x.id===id);return j?`<span class="pill">${esc(j.title)}</span>`:''}).join('')||'<span class="muted">None this time.</span>'}</div>
  <div class="row">${nx&&unlocked(islIdx(nx.id))?`<button class="btn mint" data-act="newrun" data-id="${esc(nx.id)}" autofocus>Next island: ${esc(nx.name)}</button>`:''}<button class="btn" data-act="newrun" data-id="${esc(I2.id)}">Play again</button><button class="btn" data-act="tomap">${I.map} Island map</button><button class="btn" data-act="journal">${I.book} Journal</button></div></div></div>`)}
@@ -2441,7 +2459,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('.pop')){closePop();return}if(nightSkip){nightSkip();return}if(fxEnd){fxEnd();return}if($('#ovl .ov')&&!$('#ovl .night')&&screen!=='title'){/* keep end modals */}}
- if((e.key==='Enter'||e.key===' ')&&fxEnd&&!$('.pop')){fxEnd()}
+ if((e.key==='Enter'||e.key===' ')&&fxEnd&&!$('.pop')){e.preventDefault();fxEnd()}
 });
 
 /* ================= boot ================= */

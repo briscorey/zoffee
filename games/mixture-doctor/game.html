@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +40,7 @@ button{cursor:pointer}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh)}
-.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:#fff}.btn.tom{background:var(--tom);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.lav{background:var(--lav);color:#fff}.btn.rose{background:var(--rose)}
+.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:var(--ink)}.btn.tom{background:var(--tom);color:var(--ink)}.btn.sky{background:var(--sky);color:var(--ink)}.btn.lav{background:var(--lav);color:var(--ink)}.btn.rose{background:var(--rose)}
 .btn.big{min-height:58px;font-size:22px;padding:8px 26px;border-radius:18px}
 .btn.sm{min-height:44px;font-size:15px;padding:4px 12px}
 .ico{width:22px;height:22px;flex:none}
@@ -167,6 +170,7 @@ button{cursor:pointer}
 .tool:hover:not([disabled]){transform:translateY(-2px);background:#FFF8E0}
 .tool.ready{background:#FFF8E0}
 .tool[disabled]{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+@media (max-height:800px){.tools.many{gap:6px;padding:6px}.tools.many .tool{min-height:0;padding:3px 3px 5px}.tools.many .tool svg{width:36px;height:36px}.tools.many .tool .tn{font-size:14px}}
 .kfoot{border-top:var(--ln);padding:8px;display:flex;flex-direction:column;gap:6px}
 .kfoot .tip{font-size:14px;line-height:1.25}
 .feet{display:flex;gap:3px;align-items:center}
@@ -220,6 +224,10 @@ button{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font:600 17px var(--hf);z-index:70;transition:transform .25s;max-width:80vw;text-align:center}
 .toast:not(.show){visibility:hidden;opacity:0;transform:translate(-50%,0)}.toast.show{transform:translate(-50%,0)}
 .sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* keep hover steady: invisible strip under lifting buttons */
+:where(.btn,.jar,.tool){position:relative}
+:where(.btn)::after,:where(.jar)::after,:where(.tool)::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 </style>
 <script src="/assets/zsave.js" data-game="mixture-doctor"></script>
 </head>
@@ -1189,7 +1197,7 @@ w.MD_CASES = [
     hint: "The sugar is already dissolved. The coffee grounds are not.",
     routes: [
       "Filter → Evaporate the filtrate (sugar) → Dry the residue (coffee grounds)",
-      "Decant first is quicker, but some grounds pour off with the sweet water."
+      "Decanting first is quicker, but some sweet water stays with the grounds. When they dry, the grounds are sugary and not pure."
     ],
     notes: "This is how a coffee filter works! The grounds are insoluble, so the paper catches them. Sugar is soluble, so it passes through in the filtrate. Evaporate the water to get the sugar back.",
     twist: "Heat the sugar gently. Too hot and it turns into brown caramel!",
@@ -1315,7 +1323,7 @@ w.MD_CASES = [
     hint: "Start with what floats. Then take out all the sinking solids together.",
     routes: [
       "Skim (sawdust) → Dry the sawdust → Filter the rest → Evaporate the filtrate (sugar) → Dry the residue (rice + sand) → Sieve with large holes",
-      "Decant first (sawdust pours off with the sugar water) → Filter that liquid → Dry the sawdust → Evaporate → Dry the rice + sand → Sieve",
+      "Decanting first is not a good idea: some sugar water stays with the rice and sand, so the sand ends up with sugar in it.",
       "Sieving the wet mixture first means drying rice and sand separately (7 steps)."
     ],
     notes: "Sawdust floats because it is less dense than water. Sugar is soluble, so it goes through the filter. Rice and sand are insoluble, so the filter catches them. Once they are dry, a sieve sorts them by size.",
@@ -1390,6 +1398,8 @@ function wetOf(c){const w=waterAmt(c),t=tot(c);return w>0&&c.some(x=>isSolid(x))
 function out(label,contents){contents=norm(contents);return{label,contents,wet:wetOf(contents)}}
 const names=c=>joinNames([...new Set(c.map(x=>x.form==='dissolved'?'dissolved '+nm(x.m):nm(x.m)))]);
 const plainNames=c=>joinNames([...new Set(c.map(x=>nm(x.m)))]);
+const isAre=c=>{const u=[...new Set(c.map(x=>x.m))];return u.length>1||/s$/.test(nm(u[0]||''))?'are':'is'};
+const wasWere=c=>isAre(c)==='are'?'were':'was';
 /* take a fraction of each item */
 function part(list,f){return list.map(x=>({m:x.m,form:x.form,amt:x.amt*f}))}
 function rest(list,f){return part(list,1-f)}
@@ -1453,8 +1463,9 @@ function applyTool(container,tool,option){
  }
  case'water':{
   const dyeSolid=solSoluble.filter(x=>M(x.m).dye);
-  if(w>0&&!solSoluble.length)return noop(C,'There is already water here, and nothing more can dissolve. Stirring did not change anything.','Insoluble solids never dissolve, however long you stir.');
-  const add=w>0?0:Math.max(30,Math.min(60,Math.round(T*0.6/10)*10||40));
+  const damp=w>0&&w/T<0.3&&sol.length>0;
+  if(w>0&&!damp&&!solSoluble.length)return noop(C,'There is already water here, and nothing more can dissolve. Stirring did not change anything.','Insoluble solids never dissolve, however long you stir.');
+  const add=w>0&&!damp?0:Math.max(30,Math.min(60,Math.round(T*0.6/10)*10||40));
   const res=C.map(x=>solSoluble.includes(x)?{m:x.m,amt:x.amt,form:'dissolved'}:x);
   if(add)res.push({m:'water',amt:add,form:'liquid'});
   const insolNow=res.filter(x=>isSolid(x));
@@ -1516,19 +1527,20 @@ function applyTool(container,tool,option){
   if(!r.length)return{outputs:[],message:'All the water boiled away into the air. Nothing is left in the dish!',science:sci,lost};
   const cry=dis.filter(x=>!M(x.m).dye),dy=dis.filter(x=>M(x.m).dye);
   let m='The water boiled away into the air. ';
-  if(cry.length)m+=`The ${plainNames(cry)} was left behind as crystals. `;
+  if(cry.length)m+=`The ${plainNames(cry)} ${wasWere(cry)} left behind as crystals. `;
   if(dy.length)m+=`The dyes were left as a mixed coloured crust. Evaporation cannot sort dyes. `;
-  if(!dis.length&&insol.length)m+=`Now the ${plainNames(insol)} is dry. `;
-  if(dis.length&&insol.length)m+=`But the ${plainNames(insol)} is mixed in with the crystals. Filter before you evaporate next time. `;
+  if(!dis.length&&insol.length)m+=`Now the ${plainNames(insol)} ${isAre(insol)} dry. `;
+  if(r.some(x=>x.m==='oil'))m+='The oil stayed in the dish: it does not boil at these temperatures. ';
+  if(dis.length&&insol.length)m+=`But the ${plainNames(insol)} ${isAre(insol)} mixed in with the crystals. Filter before you evaporate next time. `;
   if(dis.length&&(dis.length+ (sol.length?1:0))>1&&cry.length>1)m+='The crystals are all mixed together. ';
-  m+=gentle(C);
-  return{outputs:[out(dis.length?'Crystals in the dish':'Dry solid',r)],message:m.trim(),science:sci,lost};
+  m=m.trim()+gentle(C);
+  return{outputs:[out(dis.length?'Crystals in the dish':(r.every(isLiq)?'Left in the dish':'Dry solid'),r)],message:m.trim(),science:sci,lost};
  }
  case'dry':{
   if(w<=0)return noop(C,'This is already dry. There is no water to remove.',sci);
   if(w/T>0.3)return noop(C,'There is too much water here. Gentle drying would take days. Filter it, evaporate it or distil it.',sci);
   const r=C.filter(x=>!isWater(x)).map(x=>x.form==='dissolved'?{m:x.m,amt:x.amt,form:'solid'}:x);
-  return{outputs:[out('Dry solid',r)],message:`The last bit of water evaporated. The ${plainNames(r)} is dry now.`+gentle(C),science:sci,lost:{water:w}};
+  return{outputs:[out('Dry solid',r)],message:`The last bit of water evaporated. The ${plainNames(r)} ${isAre(r)} dry now.`+gentle(C),science:sci,lost:{water:w}};
  }
  case'distil':{
   if(w<=0)return noop(C,'There is no water to boil and collect.',sci);
@@ -1551,6 +1563,7 @@ function applyTool(container,tool,option){
   const dd=dis.filter(x=>M(x.m).dye),ds=sol.filter(x=>M(x.m).dye);
   if(!dd.length){if(ds.length)return noop(C,'The dyes are dry. Add water to dissolve them first.',sci);return noop(C,'There are no dyes here. Chromatography separates coloured dyes.',sci)}
   if(sol.length)return noop(C,`There are solids (${plainNames(sol)}) in this ink. They would block the paper. Take the solids out first.`,sci);
+  if(liq.some(x=>x.m==='oil'))return noop(C,'There is oil in this ink. Oil would make a greasy smear on the paper. Use the separating funnel first.',sci);
   const outs=dd.map(x=>out(cap(nm(x.m))+' spot',[{m:x.m,amt:x.amt,form:'spot'}]));
   const r=C.filter(x=>!dd.includes(x));
   if(r.length)outs.push(out(r.every(isWater)?'Water left over':'Rest of the solution',r));
@@ -1688,7 +1701,9 @@ addEventListener('resize',fit);
 /* ================= screens ================= */
 let screen='title',G=null;
 const app=$('#app');
-function show(s){screen=s;if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};({title:vTitle,map:vMap,tools:vTools,words:vWords,case:vCase})[s]();}
+function show(s){screen=s;if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};({title:vTitle,map:vMap,tools:vTools,words:vWords,case:vCase})[s]();
+ if(booted&&!$('#ovl .ov')){const af=s==='case'?(G&&G.sel&&$(`.cont[data-id="${G.sel}"]`))||$('.cont'):app.querySelector('[autofocus]')||app.querySelector('main button,.scr button');if(af&&document.activeElement!==af)af.focus({preventScroll:true})}}
+let booted=false;
 function topBar(title,extra){return`<header class="card bar"><div class="brand">${art('drippy','wave')}<h2>${esc(title)}</h2></div><div class="grow"></div>${extra||''}<button class="btn sm" data-act="lang" aria-pressed="${zhOn()}">中文 ${zhOn()?'on':'off'}</button></header>`}
 
 function vTitle(){
@@ -1721,7 +1736,7 @@ function vMap(){
  <div class="map"><div class="card bld"><div class="roof">${esc(S.clinic||'The Mixture Clinic')}</div>${floors}</div>
  <aside class="card side"><div class="dr">${art('drippy',S.cured?'cheer':'think')}</div><div class="bubble">${S.cured?'Great work, Doctor! Pick a patient bed.':'Pick a patient bed to start. Each patient needs you to separate their mixture.'}</div>
  <div class="stat"><span>Cured</span><span>${S.cured} / ${tc}</span></div><div class="stat"><span>Stars</span><span>${st} / ${tc*3}</span></div>
- ${nx?`<button class="btn mint" data-act="case" data-id="${esc(nx.id)}">Next patient</button>`:''}
+ ${nx?`<button class="btn mint" data-act="case" data-id="${esc(nx.id)}" autofocus>Next patient</button>`:''}
  <div class="muted" style="font-size:14px">1 star: cured. 2 stars: in par steps or fewer. 3 stars: and nothing wasted.</div></aside></div></div>`;
  const fl=$$('.floor:not(.locked)'),bl=$('.bld');if(fl.length&&bl){const el=fl[0];bl.scrollTop=Math.max(0,el.offsetTop-bl.offsetTop-50)}
 }
@@ -1777,6 +1792,7 @@ function contCard(c){const t=tot(c.contents),wet=wetOf(c.contents),sel=G.sel===c
 function feet(){const p=G.c.par,s=G.cur.steps,n=Math.max(p,s);let h='';for(let i=0;i<n;i++){const c=i<s?(i<p?'#4FB3A3':'#E8553B'):'#fff';h+=I.foot(c)}return`<span class="feet" title="Steps ${s}, par ${p}" aria-label="Steps ${s} of par ${p}">${h}</span><span class="pill">${s}/${p} steps</span>`}
 
 function vCase(){
+ const ae=document.activeElement,fk=ae&&ae!==document.body&&app.contains(ae)&&ae.dataset&&ae.dataset.act?['act','t','i','id','o'].filter(k=>ae.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(ae.dataset[k])}"]`).join(''):null;
  const c=G.c,cur=G.cur,tools=(Array.isArray(c.tools)&&c.tools.length?c.tools:G.ward.tools);
  const allT=TOOL_ORDER.filter(t=>tools.includes(t)).concat(tools.filter(t=>!TOOL_ORDER.includes(t)));
  const mixNames=c.mix.map(x=>`<span class="pill" style="font-size:14px">${matLabel(x.m)}</span>`).join('');
@@ -1786,7 +1802,7 @@ function vCase(){
  <div class="cgrid">
   <div class="top">
    <div class="card pcard"><div class="pfig" id="pfig">${art('patient',{face:c.patient.face,color:c.patient.color,mood:mood(),mix:c.mix})}</div>
-    <div class="pinfo"><h2>${esc(c.patient.name)}${zhOn()&&c.zh?` <span class="zh">${esc(c.zh)}</span>`:''}</h2><div class="say">${esc(mood()==='cured'?'I feel great! Thank you, Doctor!':mood()==='better'?(c.twist||'I feel a bit better already...'):c.patient.says||'')}</div><div class="mixline"><span class="muted">Mixture:</span>${mixNames}</div></div></div>
+    <div class="pinfo"><h2>${esc(c.patient.name)}${zhOn()&&(c.zh||c.patient.zh)?` <span class="zh">${esc(c.zh||c.patient.zh)}</span>`:''}</h2><div class="say">${esc(mood()==='cured'?'I feel great! Thank you, Doctor!':mood()==='better'?(c.twist||'I feel a bit better already...'):c.patient.says||'')}</div><div class="mixline"><span class="muted">Mixture:</span>${mixNames}</div></div></div>
    <div class="card rx"><h3>Prescription: fill each jar</h3><div class="jars n${Math.min(6,cur.jars.length)}">${cur.jars.map((j,i)=>`<button class="jar ${j.fill?'ok':''} ${G.sel&&!j.fill?'target':''}" data-act="jar" data-i="${i}" aria-label="Jar ${i+1}: ${esc(goalText(j.g))}${j.fill?', filled':''}">${art('jar',{material:j.g.material,filled:!!j.fill,purity:j.fill?j.fill.pct:0,form:goalForm(j.g)})}<span class="jl">${esc(goalText(j.g))}${zhOn()&&M(j.g.material).zh?`<br><span class="zh">${esc(M(j.g.material).zh)}</span>`:''}</span></button>`).join('')}</div></div>
   </div>
   <section class="card bench" id="bench"><div class="bhead"><h3>Workbench</h3><span class="muted" style="font-size:14px">Click a container, then a tool. Or drag it onto a jar.</span></div>
@@ -1794,11 +1810,12 @@ function vCase(){
    <div class="log ${G.msg.k}" id="log"><div class="dr">${art('drippy',G.msg.k==='bad'?'think':G.msg.k==='good'?'cheer':'wave')}</div><div class="msg" aria-live="polite"><div>${G.msg.t}</div>${G.msg.s?`<div class="sci">${G.msg.s}</div>`:''}</div><button class="spk" data-act="saymsg" aria-label="Read the message aloud">${I.speak}</button></div>
   </section>
   <aside class="card kit"><div class="bhead"><h3>Toolkit</h3><button class="btn sm" data-act="tools" title="Tool cards" style="min-height:40px">${I.book} Info</button></div>
-   <div class="tools">${allT.map(t=>`<button class="tool ${G.sel?'ready':''}" data-act="tool" data-t="${esc(t)}" title="${esc((TINFO[t]&&TINFO[t].what)||'')}">${art('tool',t)}${toolLabel(t)}</button>`).join('')}</div>
+   <div class="tools${allT.length>8?' many':''}">${allT.map(t=>`<button class="tool ${G.sel?'ready':''}" data-act="tool" data-t="${esc(t)}" title="${esc((TINFO[t]&&TINFO[t].what)||'')}">${art('tool',t)}${toolLabel(t)}</button>`).join('')}</div>
    <div class="kfoot"><div class="tip">${G.sel?'<b>Selected:</b> '+esc((cur.conts.find(x=>x.id===G.sel)||{}).label||''):'Select a container first.'}</div><div class="tip muted">Bin on a selected card throws it away. Undo is free.</div></div>
   </aside>
  </div></div>`;
  G.fresh.clear();
+ if(fk){const el=app.querySelector(fk);if(el&&!el.disabled)el.focus({preventScroll:true});else if(G.sel)focusSel();else{const k=app.querySelector('.cont');if(k)k.focus({preventScroll:true})}}
 }
 function setMsg(t,s,k){G.msg={t,s:s||'',k:k||''};live(String(t).replace(/<[^>]+>/g,''))}
 function snapshot(){G.hist.push(clone(G.cur))}
@@ -1832,7 +1849,7 @@ function sievePop(){
  const p=document.createElement('div');p.className='pop';p.setAttribute('role','dialog');p.innerHTML=`<h4>Which sieve?</h4><button class="btn sm" data-act="sieveopt" data-o="large">Large holes</button><button class="btn sm" data-act="sieveopt" data-o="small">Small holes</button><button class="btn sm" data-act="closepop">Cancel</button>`;
  app.appendChild(p);const left=Math.max(8,(r.left-ar.left)/z-260),top=Math.min((r.top-ar.top)/z,app.clientHeight-200);p.style.left=left+'px';p.style.top=top+'px';p.querySelector('button').focus();
 }
-function closePop(){$$('.pop').forEach(p=>p.remove())}
+function closePop(){const inPop=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.pop');$$('.pop').forEach(p=>p.remove());if(inPop){const sb=$('[data-act="tool"][data-t="sieve"]');if(sb)sb.focus({preventScroll:true})}}
 
 function fillJar(i){
  const j=G.cur.jars[i];if(!j||G.busy)return;
@@ -1868,7 +1885,7 @@ function finish(){
  confetti();
  const nx=nextCase(c);
  const routes=Array.isArray(c.routes)?c.routes:(c.routes?[c.routes]:[]);
- setTimeout(()=>{modal(`<div class="res"><div class="rp"><div class="pf">${art('patient',{face:c.patient.face,color:c.patient.color,mood:'cured',mix:c.mix})}</div><div class="stars">${art('stars',stars)}</div></div>
+ setTimeout(()=>{if(screen!=='case'||!G||G.c!==c)return;modal(`<div class="res"><div class="rp"><div class="pf">${art('patient',{face:c.patient.face,color:c.patient.color,mood:'cured',mix:c.mix})}</div><div class="stars">${art('stars',stars)}</div></div>
  <div style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:32px">${esc(c.patient.name)} is cured!</h2>
  <div class="chk"><div>${I.tick} Cured: every jar is full and pure.</div><div>${s<=par?I.tick:I.cross} Steps: ${s} (par ${par}).${s>par?' Try a shorter route for 2 stars.':''}</div><div>${s<=par&&!w?I.tick:I.cross} ${w?'Waste: '+esc(G.cur.waste.join('; '))+'.':'Nothing wasted.'+(s>par?' (Needs par steps too.)':'')}</div></div>
  ${newUn?`<div class="pill" style="background:var(--grass);font-size:17px;align-self:flex-start">A new ward is open!</div>`:''}
@@ -1922,7 +1939,7 @@ document.addEventListener('click',e=>{
   case'tools':prev=screen;show('tools');break;
   case'words':prev=screen;show('words');break;
   case'back':show(prev==='case'&&G?'case':(prev==='title'?'title':'map'));break;
-  case'lang':S.lang=zhOn()?'en':'zh';save();show(screen);break;
+  case'lang':S.lang=zhOn()?'en':'zh';save();show(screen);{const l=$('[data-act="lang"]');if(l)l.focus({preventScroll:true})}break;
   case'case':{const c=CASES.find(x=>x.id===b.dataset.id);closeModal();if(c)startCase(c);break}
   case'again':closeModal();restart();break;
   case'say':speak(b.dataset.t||'');break;
@@ -1957,7 +1974,7 @@ document.addEventListener('dragend',()=>{if(screen==='case'&&G&&!G.busy&&!$('#ov
 load();fit();
 if(UNKNOWN.size)console.info('Mixture Doctor: unknown material ids treated as insoluble solids:',[...UNKNOWN].join(', '));
 if(STUBBED.art||STUBBED.cases)console.info('Mixture Doctor: using stub',STUBBED);
-show('title');
+show('title');booted=true;
 window.MD_DEBUG={get G(){return G},get S(){return S},CASES,WARDS,applyTool,checkJar,startCase:id=>startCase(CASES.find(c=>c.id===id)),show};
 })();
 </script>

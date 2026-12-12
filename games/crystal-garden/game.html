@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +40,7 @@ button{cursor:pointer}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh)}
-.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:#fff}.btn.tom{background:var(--tom);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.lav{background:var(--lav);color:#fff}.btn.rose{background:var(--rose)}.btn.grass{background:var(--grass)}
+.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:var(--ink)}.btn.tom{background:var(--tom);color:var(--ink)}.btn.sky{background:var(--sky);color:var(--ink)}.btn.lav{background:var(--lav);color:var(--ink)}.btn.rose{background:var(--rose)}.btn.grass{background:var(--grass)}
 .btn.big{min-height:58px;font-size:22px;padding:8px 26px;border-radius:18px}
 .btn.sm{min-height:44px;font-size:15px;padding:4px 12px}
 .btn.on{background:#E3F4EE;box-shadow:0 0 0 3px var(--mint),var(--sh)}
@@ -203,7 +206,7 @@ button{cursor:pointer}
 .bcard.sent{opacity:.6}
 .empty{padding:30px;text-align:center;font-size:18px}
 .sizes{display:flex;flex-direction:column;gap:3px}
-.sizes div{display:grid;grid-template-columns:86px 1fr 46px;gap:6px;align-items:center;font-size:14px}
+.sizes div{display:grid;grid-template-columns:112px 1fr 46px;gap:6px;align-items:center;font-size:14px}
 .sizes i{display:block;height:14px;border-radius:7px;background:var(--lav);border:2px solid var(--ink)}
 .micro{position:relative;width:260px;height:260px;border-radius:50%;overflow:hidden;border:5px solid var(--ink);background:#fff;flex:none}
 .micro svg{width:100%;height:100%}
@@ -222,6 +225,10 @@ button{cursor:pointer}
 .chk svg{width:22px;height:22px;flex:none}
 .vbig{width:150px;height:188px;flex:none}.vbig svg{width:100%;height:100%}
 .ostars{width:170px;height:56px}.ostars svg{width:100%;height:100%}
+
+/* keep hover steady: invisible strip under lifting buttons */
+:where(.btn,.slot,.ocard,.bcard){position:relative}
+:where(.btn)::after,:where(.slot)::after,:where(.ocard)::after,:where(.bcard)::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 </style>
 <script src="/assets/zsave.js" data-game="crystal-garden"></script>
 </head>
@@ -1420,8 +1427,8 @@ window.CG_DATA = {
       textZh: "我的新展台需要一个巨人：一颗至少3厘米的晶体。什么种类都可以！",
       need: { solute: null, count: 1, minSize: 3.0, maxSize: null, clarity: null },
       reward: { unlock: null },
-      hint: "Big jar + seed crystal + cool shelf + cover. Copper sulfate or alum grow big seeds well.",
-      hintZh: "大罐子 + 晶种 + 阴凉架 + 纸盖。硫酸铜或明矾的晶种长得很大。",
+      hint: "Big jar + seed crystal + cool shelf + cover. Copper sulfate or sugar grow big seeds well.",
+      hintZh: "大罐子 + 晶种 + 阴凉架 + 纸盖。硫酸铜或糖的晶种长得很大。",
       science: "A big jar holds more dissolved solute, so there is more to add to one crystal. A seed crystal means the solute builds on it instead of starting new crystals.",
       scienceZh: "大罐子里溶解的溶质更多，能加到一颗晶体上的也更多。有了晶种，溶质会长在它上面，而不是形成新晶体。"
     },
@@ -1453,8 +1460,8 @@ window.CG_DATA = {
       textZh: "一颗完美的明矾宝石：至少2厘米，而且晶莹剔透。",
       need: { solute: "alum", count: 1, minSize: 2.0, maxSize: null, clarity: 0.85 },
       reward: { unlock: null },
-      hint: "Filter a warm alum solution, hang a seed, cover the jar and use the cool shelf. Do not rush it.",
-      hintZh: "过滤温热的明矾溶液，挂上晶种，盖住罐子，放在阴凉架上。不要着急。",
+      hint: "Use the big jar. Dissolve alum at 20 °C until it is saturated, then filter. Hang a seed, cover the jar and use the cool shelf. Hot alum makes lots of small crystals when it cools, so keep it cool and slow.",
+      hintZh: "用大罐子。在20 °C把明矾溶解到饱和，然后过滤。挂上晶种，盖住罐子，放在阴凉架上。热的明矾溶液变冷时会长出很多小晶体，所以要保持凉爽、慢慢来。",
       science: "In a slow, clean crystal, particles join the lattice one by one in neat rows. Rushing or dust makes gaps and cracks, so the crystal looks cloudy.",
       scienceZh: "在慢慢生长的干净晶体里，粒子一个一个整齐地排进晶格。太快或有灰尘会造成空隙和裂纹，晶体就变浑浊。"
     },
@@ -1757,11 +1764,13 @@ const MSG_DEF={
  notSatYet:'Not saturated yet ({pct}% full). Water must evaporate before crystals can start.',
  seedDissolving:'The seed is dissolving: the solution is not saturated. It needs more {solute}.',
  readyNow:'Ready to harvest! You can also leave it longer: crystals keep growing until the water is gone.',
+ readyFridge:'Ready to harvest! In the fridge the water does not evaporate, so the crystals will not grow much more.',
+ coolingNone:'No crystals in the fridge: the cold water could still hold all the {solute}. Dissolve lots in HOT water first, then cool it.',
  waitCool:'Cooling down: cold water holds less {solute}, so crystals are coming.',
  cloudyFast:'A bit cloudy: fast growth traps tiny drops of solution inside the crystals. A slower spot gives clearer crystals.',
  crustMore:'A white crust grew around the top: the water left so fast that {solute} came out at the surface.'
 };
-const MSG_DEF_ZH={cloudyFast:'有点浑浊：长得太快，晶体里困住了小滴溶液。放在慢一点的地方，晶体更透明。',cracked:'有些晶体裂开了。灰尘和突然的变化会让粒子图案断开。过滤、盖好、慢慢来。',seedWarm:'晶种一开始变小了：罐子比实验台更暖，水能溶解更多{solute}。',notSatYet:'还没饱和（{pct}%满）。要先蒸发一些水，晶体才能开始。',seedDissolving:'晶种正在溶解：溶液不饱和。需要更多{solute}。',readyNow:'可以收获了！也可以再等等：水没干之前晶体会继续长。',waitCool:'正在变冷：冷水溶解的{solute}更少，晶体快出来了。',crustMore:'顶上长了一圈白色硬壳：水走得太快，{solute}在表面析出。'};
+const MSG_DEF_ZH={cloudyFast:'有点浑浊：长得太快，晶体里困住了小滴溶液。放在慢一点的地方，晶体更透明。',cracked:'有些晶体裂开了。灰尘和突然的变化会让粒子图案断开。过滤、盖好、慢慢来。',seedWarm:'晶种一开始变小了：罐子比实验台更暖，水能溶解更多{solute}。',notSatYet:'还没饱和（{pct}%满）。要先蒸发一些水，晶体才能开始。',seedDissolving:'晶种正在溶解：溶液不饱和。需要更多{solute}。',readyNow:'可以收获了！也可以再等等：水没干之前晶体会继续长。',readyFridge:'可以收获了！冰箱里的水不会蒸发，所以晶体不会再长大多少。',coolingNone:'冰箱里没有晶体：冷水还能装下所有的{solute}。先在热水里溶解很多，再让它变冷。',waitCool:'正在变冷：冷水溶解的{solute}更少，晶体快出来了。',crustMore:'顶上长了一圈白色硬壳：水走得太快，{solute}在表面析出。'};
 
 /* ================= data normalise ================= */
 const STUBBED={art:!window.CG_ART,data:!window.CG_DATA};
@@ -1851,8 +1860,9 @@ function whoUnlocks(id){const it=D.solutes[id]||D.spots[id]||D.jars[id];const oi
 /* ================= text ================= */
 const zhOn=()=>S.lang==='zh';
 function fill(s,v){return String(s||'').replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m)}
-function solName(id,lower){const s=D.solutes[id];if(!s)return id;return lower?s.name.toLowerCase():s.name}
-function vars(o){o=o||{};const s=o.sol?D.solutes[o.sol]:null;return{en:Object.assign({},o,{solute:s?s.name.toLowerCase():'',spot:o.spot&&D.spots[o.spot]?D.spots[o.spot].name.toLowerCase():''}),zh:Object.assign({},o,{solute:s?(s.zh||s.name):'',spot:o.spot&&D.spots[o.spot]?(D.spots[o.spot].zh||D.spots[o.spot].name):''})}}
+const lcName=s=>/^[A-Z][a-z]+ salt$/.test(s.name)&&!/^Salt/.test(s.name)?s.name:s.name.toLowerCase();/* "Epsom salt" keeps its capital */
+function solName(id,lower){const s=D.solutes[id];if(!s)return id;return lower?lcName(s):s.name}
+function vars(o){o=o||{};const s=o.sol?D.solutes[o.sol]:null;return{en:Object.assign({},o,{solute:s?lcName(s):'',spot:o.spot&&D.spots[o.spot]?D.spots[o.spot].name.toLowerCase():''}),zh:Object.assign({},o,{solute:s?(s.zh||s.name):'',spot:o.spot&&D.spots[o.spot]?(D.spots[o.spot].zh||D.spots[o.spot].name):''})}}
 function M(key,o){const v=vars(o);const en=cap1(fill(D.messages[key]||MSG_DEF[key]||key,v.en)).replace(/\b1 (star|crystal|day|spoon)s\b/g,'1 $1');const zs=D.messagesZh[key]||MSG_DEF_ZH[key];return{en,zh:zs?fill(zs,v.zh):''}}
 function T(key){const en=D.tips[key];return en?{en:String(en),zh:String(D.tipsZh[key]||'')}:null}
 function bi(en,zh){return esc(en)+(zhOn()&&zh?` <span class="zh">${esc(zh)}</span>`:'')}
@@ -1905,7 +1915,8 @@ function setMsg(m,k,pose){if(typeof m==='string')m={en:m,zh:''};MS={en:m.en||'',
 function stripHtml(extra){return`<div class="card strip ${MS.k}" id="strip"><div class="dr">${art('drippy',MS.pose)}</div><div class="msg" aria-live="polite">${bi(MS.en,MS.zh)}</div><button class="spk" data-act="saymsg" aria-label="Read the message aloud">${I.speak}</button>${extra||stripBtns()}</div>`}
 function stripBtns(){if(screen==='garden')return`<button class="btn sun" data-act="nextday">${I.sun} Next day${zhOn()?' <span class="zh">下一天</span>':''}</button><button class="btn" data-act="ff">${I.ff} Fast forward${zhOn()?' <span class="zh">快进</span>':''}</button>`;
  if(screen==='bench')return`<button class="btn big mint" data-act="toplace" ${B.spoons>0?'':'aria-disabled="true"'}>Put on a shelf${zhOn()?' <span class="zh">放到架子上</span>':''}</button>`;return''}
-function show(s){screen=s;if(!MS.en&&s!=='title'){const t=S.jars.some(isReady)?T('harvest'):S.jars.length?T('waiting'):T('welcome');MS={en:t?t.en:'Make a solution at the Bench, then put it on a shelf.',zh:t?t.zh:'',k:'',pose:'wave'}}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){};({title:vTitle,garden:vGarden,bench:vBench,collection:vCollection,words:vWords})[s]()}
+function show(s){screen=s;if(!MS.en&&s!=='title'){const t=S.jars.some(isReady)?T('harvest'):S.jars.length?T('waiting'):T('welcome');MS={en:t?t.en:'Make a solution at the Bench, then put it on a shelf.',zh:t?t.zh:'',k:'',pose:'wave'}}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){};({title:vTitle,garden:vGarden,bench:vBench,collection:vCollection,words:vWords})[s]();
+ if(!modalOpen()&&(document.activeElement===document.body||!document.body.contains(document.activeElement))){const f=$('#app [autofocus]')||$('nav [aria-current="page"]');if(f)try{f.focus({preventScroll:true})}catch(e){}}}
 const langBtn=()=>`<button class="btn sm" data-act="lang" aria-pressed="${zhOn()}">中文 ${zhOn()?'on':'off'}</button>`;
 function topBar(){const rdy=S.jars.filter(isReady).length;
  const nb=(id,ic,en,zh)=>`<button class="btn sm ${screen===id?'cur':''}" data-act="go" data-s="${id}" ${screen===id?'aria-current="page"':''}>${ic} ${en}${zhOn()?` <span class="zh">${zh}</span>`:''}${id==='garden'&&rdy&&screen!=='garden'?`<span class="badge">${rdy}</span>`:''}</button>`;
@@ -1952,6 +1963,7 @@ function vGarden(){
  </div>${stripHtml()}</div>`;
  grewIds.clear();
 }
+function onSpot(id){const sp=D.spots[id];return sp?(sp.cooling?'in the ':'on the ')+sp.name.toLowerCase():''}
 function speedWord(sp){const e=sp.evapPerDay;return e>=50?'very fast':e>=20?'medium':e>0?'slow':'no evaporation'}
 
 /* ---------- orders ---------- */
@@ -1971,10 +1983,13 @@ function orderCards(){return openOrders().map(o=>{const s=S.stars[o.id]||0,needS
 /* pool of crystals in the collection */
 function pool(filterSol){const P=[];S.collection.forEach((b,bi2)=>{if(filterSol&&b.sol!==filterSol)return;b.cr.forEach((g,gi)=>{if(g.n>0)P.push({bi:bi2,gi,sol:b.sol,s:g.s,c:g.c,k:!!g.k,n:g.n})})});return P}
 function fits(n,x){return x.s>=(n.minSize||CGE.MIN)&&(n.maxSize==null||x.s<n.maxSize)&&(n.clarity==null||x.c>=n.clarity-1e-9)}
+/* single-crystal picks: best stars first, then the SMALLEST crystal that earns them (keeps big jewels for harder orders) */
+function pickScore(n,x){const clear=!x.k&&x.c>=0.7;const bonus=Array.isArray(n.set)?x.c>=0.85:(n.minSize&&n.minSize>=0.5)?x.s>=n.minSize*1.3:x.c>=0.9;return(clear?1:0)+(bonus?1:0)}
+function pickSort(n){return(a,b)=>(pickScore(n,b)-pickScore(n,a))||(a.s-b.s)||(b.c-a.c)}
 function matchOrder(o){const n=o.need;
- if(Array.isArray(n.set)){const picks=[],miss=[];n.set.forEach(sol=>{const p=pool(sol).filter(x=>fits(n,x)).sort((a,b)=>b.c-a.c||b.s-a.s);if(p.length)picks.push(Object.assign({},p[0],{take:1}));else miss.push(sol)});
+ if(Array.isArray(n.set)){const picks=[],miss=[];n.set.forEach(sol=>{const p=pool(sol).filter(x=>fits(n,x)).sort(pickSort(n));if(p.length)picks.push(Object.assign({},p[0],{take:1}));else miss.push(sol)});
   return{ok:!miss.length,picks,miss,why:miss.length?M('missingSet',{need:miss.map(s=>solName(s,true)).join(', ')}):null,have:picks.length,spare:0}}
- const all=pool(n.solute);const fit=all.filter(x=>fits(n,x)).sort((a,b)=>(b.c-a.c)||(n.maxSize?a.s-b.s:b.s-a.s));
+ const all=pool(n.solute);const fit=all.filter(x=>fits(n,x)).sort(n.count===1?pickSort(n):(a,b)=>(b.c-a.c)||(n.maxSize?a.s-b.s:b.s-a.s));
  const have=fit.reduce((a,x)=>a+x.n,0);const picks=[];let need=n.count;for(const x of fit){if(need<=0)break;const t=Math.min(need,x.n);picks.push(Object.assign({},x,{take:t}));need-=t}
  let why=null;if(have<n.count){
   if(!all.length)why=n.solute?M('wrongSolute',{need:solName(n.solute,true),have:S.collection.length?'something else':'nothing yet'}):M('tooFew',{need:n.count,have:0});
@@ -1997,10 +2012,12 @@ function vOrder(id){const o=D.orders.find(x=>x.id===id);if(!o)return;const s=S.s
  ${s?`<div class="row"><span class="ostars">${art('stars',s)}</span><span class="muted">Best so far. You can deliver again to get more stars.</span></div>`:''}
  ${un.length?`<div class="muted">Reward: ${un.map(u=>{const nm=unlockName(u);return`<b>${bi(nm.en,nm.zh)}</b>`}).join(', ')}${s?' (already yours)':''}</div>`:''}
  ${solLocked?`<div class="note bad">${I.lock&&''}${esc(solName(o.need.solute))} is still locked. Finish other orders first.</div>`:''}
- <div class="note ${r.ok?'good':''}">${r.ok?`<b>You can fill this order!</b> ${r.have} crystal${r.have===1?'':'s'} in your Collection fit. Stars now: ${pv.stars}.`:`<b>${biM(M('notMatch'))}</b> ${biM(r.why)}`}</div>
+ <div class="note ${r.ok?'good':''}">${r.ok?`<b>You can fill this order!</b> ${r.have} crystal${r.have===1?'':'s'} in your Collection fit. Stars now: ${pv.stars}.<br>${sendTxt(r.picks)}`:`<b>${biM(M('notMatch'))}</b> ${biM(r.why)}`}</div>
  <details><summary style="cursor:pointer;font:600 16px var(--hf)">Hint${zhOn()?' <span class="zh">提示</span>':''}</summary><p style="margin:6px 0">${bi(o.hint||'',o.hintZh)}</p></details>
  ${s&&o.science?`<div class="note"><b>The science</b> ${bi(o.science,o.scienceZh)}</div>`:''}
  <div class="row"><button class="btn mint" data-act="deliver" data-id="${esc(o.id)}" ${r.ok?'autofocus':'aria-disabled="true"'}>Deliver from Collection</button><button class="btn" data-act="go" data-s="bench" data-close="1">${I.bench} Go to the Bench</button><button class="btn" data-act="close" ${r.ok?'':'autofocus'}>Close</button><button class="spk" data-act="say" data-t="${esc(o.text+' '+(o.hint||''))}" aria-label="Read aloud">${I.speak}</button></div></div></div>`)}
+function sendTxt(P){const n=P.reduce((a,x)=>a+x.take,0);if(!n)return'';const lo=Math.min(...P.map(x=>x.s)),hi=Math.max(...P.map(x=>x.s));const c=Math.round(100*P.reduce((a,x)=>a+x.c*x.take,0)/n);
+ return`You will send: ${n} crystal${n===1?'':'s'}, ${lo===hi?cm(hi):cm(lo)+' to '+cm(hi)} cm, ${c}% clear.${zhOn()?' <span class="zh">将送出的晶体</span>':''}`}
 function deliver(id){const o=D.orders.find(x=>x.id===id);if(!o)return;const r=matchOrder(o);if(!r.ok){toast('Not ready yet.');return}
  const sc=starsFor(o,r);const old=S.stars[o.id]||0;const before={};[...SOL_IDS,...SPOT_IDS,...JAR_IDS,'seedkit','microscope'].forEach(k=>before[k]=unlocked(k));
  r.picks.forEach(p=>{const b=S.collection[p.bi];const g=b&&b.cr[p.gi];if(g){g.n-=p.take;b.sent=(b.sent||0)+p.take}});
@@ -2041,7 +2058,7 @@ function vBench(){
    <button class="btn sky" data-act="stir">Stir${zhOn()?' <span class="zh">搅拌</span>':''}</button><button class="btn lav" data-act="filter" ${tot>0?'':'aria-disabled="true"'}>Filter${zhOn()?' <span class="zh">过滤</span>':''}</button><button class="btn" data-act="emptyb" ${tot>0?'':'aria-disabled="true"'}>Empty</button></div></div>
  <div class="card bcol" aria-label="Saturation">
   <h3>Saturation meter${zhOn()?' <span class="zh">饱和度</span>':''}</h3>
-  <div class="meter"><div class="mv">${art('meter',Math.min(1.3,f))}</div></div><div class="mt"><b>${Math.round(100*B.dis/Math.max(C,1e-6))}% full</b><br>At ${B.T} °C, ${B.ml()} mL of water can hold <b>${fmtG(C)} g</b> of ${esc(solName(B.sol,true))}.<br>Dissolved: ${fmtG(B.dis)} g${B.und>0.01?`<br>At the bottom: ${fmtG(B.und)} g`:''}</div>
+  <div class="meter"><div class="mv">${art('meter',Math.min(1.3,B.dis/Math.max(C,1e-6)))}</div></div><div class="mt"><b>${Math.round(100*B.dis/Math.max(C,1e-6))}% full</b><br>At ${B.T} °C, ${B.ml()} mL of water can hold <b>${fmtG(C)} g</b> of ${esc(solName(B.sol,true))}.<br>Dissolved: ${fmtG(B.dis)} g${B.und>0.01?`<br>At the bottom: ${fmtG(B.und)} g`:''}</div>
   <div class="state ${st==='und'?'ext':st}">${bi(stTxt[0],stTxt[1])}</div>
   <h3>Solubility graph${zhOn()?' <span class="zh">溶解度曲线</span>':''}</h3>
   <div class="graph">${graphSvg()}</div>
@@ -2078,7 +2095,7 @@ function spoon(n){const so=D.solutes[B.sol];B.und+=n*so.spoon;B.spoons+=n;if(B.f
  if(tot<=C)m={en:`Added ${n} spoon${n>1?'s':''} (${n*so.spoon} g). Now stir to dissolve it.`,zh:`加了${n}勺（${n*so.spoon}克）。现在搅拌让它溶解。`};
  else m={en:`Added ${n} spoon${n>1?'s':''}. That is more than ${B.ml()} mL can hold at ${B.T} °C (${fmtG(C)} g). Stir and see!`,zh:`加了${n}勺。这比${B.ml()}毫升水在${B.T} °C能溶解的（${fmtG(C)}克）还多。搅拌看看！`};
  setMsgQuiet(m,'');benchRefresh();const ja=$('#bja');if(ja&&!RM()){ja.classList.add('drop');for(let i=0;i<Math.min(n,5);i++){const d=document.createElement('span');d.className='spoonfx';d.style.background=colOf(B.sol);d.style.left=(46+rnd(-6,6))+'%';d.style.animationDelay=(i*0.08)+'s';ja.parentNode.appendChild(d);setTimeout(()=>d.remove(),900)}}}
-function unspoon(){const so=D.solutes[B.sol];if(B.und<so.spoon-1e-6){setMsg({en:'Only undissolved solid can be scooped out. Dissolved solute is spread through the water.',zh:'只能舀出没溶解的固体。溶解了的溶质已经散布在水里。'},'bad');return}B.und=Math.max(0,B.und-so.spoon);B.spoons=Math.max(0,B.spoons-1);setMsgQuiet({en:`Scooped out 1 spoon (${so.spoon} g) of undissolved ${solName(B.sol,true)}.`,zh:''},'');benchRefresh()}
+function unspoon(){const so=D.solutes[B.sol];if(B.und<so.spoon-1e-6){setMsg({en:'Only undissolved solid can be scooped out. Dissolved solute is spread through the water.',zh:'只能舀出没溶解的固体。溶解了的溶质已经散布在水里。'},'bad');return}B.und=Math.max(0,B.und-so.spoon);B.spoons=Math.max(0,B.spoons-1);setMsgQuiet({en:`Scooped out 1 spoon (${so.spoon} g) of undissolved ${solName(B.sol,true)}.`,zh:`舀出了1勺（${so.spoon}克）没溶解的${D.solutes[B.sol].zh||''}。`},'');benchRefresh()}
 function stir(){const C=benchCap();if(B.dis+B.und<=0){setMsg({en:'There is only water. Add a spoon of solute first.',zh:'只有水。先加一勺溶质。'},'bad');return}
  const can=Math.max(0,C-B.dis),d=Math.min(B.und,can);B.dis+=d;B.und-=d;if(B.und<1e-6)B.und=0;B.stirred=true;
  let m,k='good';
@@ -2106,7 +2123,7 @@ function vPlace(){
  const tip=sp?(sp.cooling?T('fridge'):sp.evapPerDay>=50?null:T('shelves')):T('shelves');
  modal(`<h2>Where will it crystallise?${zhOn()?' <span class="zh">放在哪里结晶？</span>':''}</h2>
  <div class="place" role="radiogroup" aria-label="Spot">${SPOT_IDS.map(id=>{const s=D.spots[id],u=unlocked(id),fs=freeSlot(id);const ok=u&&fs>=0;
-  return`<button class="pcard ${PL.spot===id?'cur':''}" role="radio" aria-checked="${PL.spot===id}" data-act="pspot" data-id="${id}" ${ok?'':'aria-disabled="true"'}>${u?art('spot',id):I.lock}<b>${nmZ(s)}</b><span>${s.temp} °C · ${s.cooling?'cooling':speedWord(s)}</span><span>${u?(fs>=0?esc(s.desc||''):'Full: harvest a jar first'):'Unlocked by '+esc(whoUnlocks(id))}</span></button>`}).join('')}</div>
+  return`<button class="pcard ${PL.spot===id?'cur':''}" role="radio" aria-checked="${PL.spot===id}" data-act="pspot" data-id="${id}" ${ok?'':'aria-disabled="true"'}>${u?art('spot',id):I.lock}<b>${nmZ(s)}</b><span>${s.temp} °C · ${s.cooling?'cooling':speedWord(s)}</span><span>${u?(fs>=0?bi(s.desc||'',s.descZh):'Full: harvest a jar first'):'Unlocked by '+esc(whoUnlocks(id))}</span></button>`}).join('')}</div>
  <h3 style="font-size:18px">Options${zhOn()?' <span class="zh">选项</span>':''}</h3>
  <div class="opts"><button class="opt" role="checkbox" aria-checked="${PL.cover}" data-act="popt" data-o="cover"><span class="bx">${PL.cover?'✓':''}</span><span><b>Cover with paper</b><br>${bi('Keeps dust out. Water leaves more slowly.','挡住灰尘，水蒸发得慢一些。')}</span></button>
  <button class="opt" role="checkbox" aria-checked="${PL.stir}" data-act="popt" data-o="stir"><span class="bx">${PL.stir?'✓':''}</span><span><b>Stir every day</b><br>${bi('Knocks bits off: makes many small crystals.','碰掉小碎片：长出很多小晶体。')}</span></button></div>
@@ -2123,7 +2140,7 @@ function placeJar(){if(!PL||!PL.spot)return;const slot=freeSlot(PL.spot);if(slot
  j.slot=slot;j.day0=S.day;j.spoons=B.spoons;j.T0=B.T;j.sat0=+(B.dis/Math.max(benchCap(),1e-6)).toFixed(3);j.prevN=0;j.readyTold=false;
  S.jars.push(j);S.started=true;save();
  const spn=D.spots[PL.spot].name;PL=null;B.reset();closeModal();
- const m={en:`Your ${solName(j.sol,true)} jar is on the ${spn.toLowerCase()}. ${(T('waiting')||{en:'Press Next day to let time pass.'}).en}`,zh:`你的${D.solutes[j.sol].zh||''}罐子放好了。${(T('waiting')||{zh:''}).zh}`};
+ const m={en:`Your ${solName(j.sol,true)} jar is ${onSpot(j.spot)}. ${(T('waiting')||{en:'Press Next day to let time pass.'}).en}`,zh:`你的${D.solutes[j.sol].zh||''}罐子放好了。${(T('waiting')||{zh:''}).zh}`};
  MS={en:m.en,zh:m.zh,k:'good',pose:'cheer'};show('garden')}
 
 /* ---------- time ---------- */
@@ -2132,13 +2149,14 @@ function advanceDay(){S.day++;const ev=[];
  S.jars.forEach(j=>{const wasReady=isReady(j);const n0=jarStats(j).count;const sl0=j.seedLost;CGE.advance(j,D,24);const st=jarStats(j);grewIds.add(j.id);
   if(!j.seedLost===false&&!sl0)ev.push({p:3,m:M('seedDissolved',{sol:j.sol}),k:'bad',j});
   if(n0===0&&st.count>0)ev.push({p:2,m:M('firstCrystals',{sol:j.sol}),k:'good',j});
-  if(!wasReady&&isReady(j)){ev.push({p:4,m:j.dried?M('dryJar'):M('harvest').en?{en:`Your ${solName(j.sol,true)} jar on the ${D.spots[j.spot].name.toLowerCase()} is ready to harvest!`,zh:'你的罐子可以收获了！'}:null,k:'good',j})}
+  if(!wasReady&&isReady(j)&&!st.count){ev.push({p:4,m:diagnose(j)[0][0],k:'bad',j})}
+  else if(!wasReady&&isReady(j)){ev.push({p:4,m:j.dried?M('dryJar'):M('harvest').en?{en:`Your ${solName(j.sol,true)} jar ${onSpot(j.spot)} is ready to harvest!`,zh:'你的罐子可以收获了！'}:null,k:'good',j})}
   else if(st.count>0)ev.push({p:1,m:M('growing',{sol:j.sol,days:jarDay(j)}),k:'',j})});
  ev.sort((a,b)=>b.p-a.p);return ev}
 function dayMsg(ev){if(!S.jars.length)return{m:{en:`Day ${S.day}. The garden is empty. Go to the Bench to make a solution!`,zh:`第${S.day}天。花园是空的。去实验台做溶液吧！`},k:''};
  const e=ev[0];if(!e)return{m:{en:`Day ${S.day}. The water is slowly evaporating.`,zh:`第${S.day}天。水在慢慢蒸发。`},k:''};
- const who=`${solName(e.j.sol)} jar (${D.spots[e.j.spot].name.toLowerCase()}): `;return{m:{en:`Day ${S.day}. ${who}${e.m.en}`,zh:`第${S.day}天。${e.m.zh||''}`},k:e.k}}
-function nextDay(){if(busy)return;const ev=advanceDay();save();const d=dayMsg(ev);MS={en:d.m.en,zh:d.m.zh,k:d.k,pose:d.k==='bad'?'think':'cheer'};live(MS.en);nightFlash(()=>{vGarden();focusAct('nextday')})}
+ const who=`${solName(e.j.sol)} jar (${D.spots[e.j.spot].name.toLowerCase()}): `;return{m:{en:`Day ${S.day}. ${who}${String(e.m.en).replace(/^Day \d+: /,'')}`,zh:`第${S.day}天。${String(e.m.zh||'').replace(/^第\d+天[：:]\s*/,'')}`},k:e.k}}
+function nextDay(){if(busy)return;const ev=advanceDay();save();const d=dayMsg(ev);MS={en:d.m.en,zh:d.m.zh,k:d.k,pose:d.k==='bad'?'think':'cheer'};live(MS.en);nightFlash(()=>{if(screen!=='garden')return;vGarden();focusAct('nextday')})}
 function nightFlash(done){if(RM()){done();return}const sc=$('#scene');if(!sc){done();return}sc.classList.add('dark');setTimeout(()=>{done()},260)}
 function focusAct(a){const el=$(`[data-act="${a}"]`);if(el)el.focus()}
 function fastForward(){if(busy)return;if(!S.jars.length){setMsg({en:'There are no jars growing. Make a solution at the Bench first.',zh:'没有正在生长的罐子。先去实验台做溶液。'},'bad');return}
@@ -2146,20 +2164,20 @@ function fastForward(){if(busy)return;if(!S.jars.length){setMsg({en:'There are n
  busy=true;let n=0;const all=[];
  const tick=()=>{const ev=advanceDay();all.push(...ev);n++;const stop=S.jars.some(isReady)||n>=10;
   if(stop){busy=false;save();const ready=S.jars.filter(isReady);const d=dayMsg(all.filter(e=>e.p>=2).sort((a,b)=>b.p-a.p));
-   MS={en:(ready.length?`Fast forward ${n} day${n>1?'s':''}. `:'')+d.m.en,zh:d.m.zh,k:d.k||'good',pose:'cheer'};live(MS.en);vGarden();focusAct('ff');return}
-  if(!RM()){vGarden();const sc=$('#scene');if(sc){sc.classList.add('dark');setTimeout(()=>sc.classList.remove('dark'),140)}setTimeout(tick,380)}else tick()};
+   MS={en:(ready.length?`Fast forward ${n} day${n>1?'s':''}. `:'')+d.m.en,zh:d.m.zh,k:d.k||'good',pose:'cheer'};live(MS.en);if(screen==='garden'){vGarden();focusAct('ff')}return}
+  if(!RM()&&screen==='garden'){vGarden();const sc=$('#scene');if(sc){sc.classList.add('dark');setTimeout(()=>sc.classList.remove('dark'),140)}setTimeout(tick,380)}else tick()};
  tick()}
 
 /* ---------- jar detail ---------- */
 function jarStatus(j){const so=j.sol,C=capOf(so,j.T,j.ml),pct=Math.round(100*j.dis/Math.max(C,1e-6)),st=jarStats(j),sp=D.spots[j.spot];
- if(isReady(j))return{m:j.dried?M('dryJar'):M('readyNow',{sol:so}),k:'good'};
+ if(isReady(j)){if(!st.count)return{m:diagnose(j)[0][0],k:'bad'};if(sp.cooling)return{m:M('readyFridge',{sol:so}),k:'good'};return{m:j.dried?M('dryJar'):M('readyNow',{sol:so}),k:'good'}}
  if(j.seed&&!j.seedLost&&j.co.some(c=>c.seed)&&j.dis<C*0.995&&j.h>0)return{m:M('seedDissolving',{sol:so}),k:'bad'};
  if(j.seedLost&&!st.count)return{m:M('seedDissolved',{sol:so}),k:'bad'};
  if(sp.cooling&&j.T>sp.temp+2)return{m:M('waitCool',{sol:so}),k:''};
  if(!st.count&&j.dis<C*0.999){if(sp.cooling)return{m:so==='salt'?M('coolingSalt'):M('coolingWeak'),k:'bad'};return{m:M('notSatYet',{sol:so,pct}),k:''}}
  if(st.count)return{m:M('growing',{sol:so,days:jarDay(j)}),k:''};
  return{m:M('firstCrystals'),k:''}}
-function histSvg(j){const H=j.hist||[];if(H.length<2)return'';const W=330,Ht=110,l=30,r=30,t=10,b=22;const n=H.length-1;const bigMax=Math.max(0.5,...H.map(h=>h.big));
+function histSvg(j){const H=j.hist||[];if(H.length<2)return'';const W=330,Ht=110,l=38,r=30,t=10,b=22;const n=H.length-1;const bigMax=Math.max(0.5,...H.map(h=>h.big));
  const X=i=>l+i/n*(W-l-r);const Yl=v=>t+(1-v)*(Ht-t-b);const Yb=v=>t+(1-v/bigMax)*(Ht-t-b);
  const lp=H.map((h,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yl(h.lvl).toFixed(1)).join(' '),bp=H.map((h,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yb(h.big).toFixed(1)).join(' ');
  return`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Day by day: water level falls from 100% to ${Math.round(100*H[n].lvl)}%, biggest crystal grows to ${cm(H[n].big)} cm."><path d="M${l} ${t}V${Ht-b}H${W-r}" fill="none" stroke="#2B1D14" stroke-width="2"/><path d="${lp}" fill="none" stroke="#5AA9E6" stroke-width="3"/><path d="${bp}" fill="none" stroke="#9B8AE0" stroke-width="3"/>
@@ -2173,11 +2191,11 @@ function vJar(id){const j=S.jars.find(x=>x.id===id);if(!j)return;const st=jarSta
  <div class="stat">Crystals<b>${st.count}${st.specks?` <span style="font-size:13px;font-weight:400">+${st.specks} specks</span>`:''}</b></div><div class="stat">Biggest<b>${st.count?cm(st.big)+' cm':'-'}</b></div>
  <div class="stat">Clarity<b>${st.count?esc(cw[0]):'-'}</b></div><div class="stat">Setup<b style="font-size:14px">${[j.covered?'covered':'open',j.seed?'seed':'',j.stir?'stirred':''].filter(Boolean).join(', ')}</b></div></div>
  <div class="note ${s.k}">${biM(s.m)}</div><div class="hist">${histSvg(j)}</div></div></div>
- <div class="row"><button class="btn sun" data-act="harvest" data-id="${j.id}" ${isReady(j)?'autofocus':''}>${I.gem} Harvest${zhOn()?' <span class="zh">收获</span>':''}</button><button class="btn" data-act="nextday" data-from="jar" data-id="${j.id}" ${isReady(j)?'':'autofocus'}>${I.sun} Next day</button><button class="btn tom" data-act="pour" data-id="${j.id}">Pour away</button><button class="btn" data-act="close">Close</button><button class="spk" data-act="say" data-t="${esc(s.m.en)}" aria-label="Read aloud">${I.speak}</button></div>`)}
+ <div class="row"><button class="btn sun" data-act="harvest" data-id="${j.id}" ${isReady(j)?'autofocus':''}>${I.gem} Harvest${zhOn()?' <span class="zh">收获</span>':''}</button><button class="btn" data-act="nextday" data-from="jar" data-id="${j.id}" ${isReady(j)?'':'autofocus'}>${I.sun} Next day${zhOn()?' <span class="zh">下一天</span>':''}</button><button class="btn tom" data-act="pour" data-id="${j.id}">Pour away</button><button class="btn" data-act="close">Close</button><button class="spk" data-act="say" data-t="${esc(s.m.en)}" aria-label="Read aloud">${I.speak}</button></div>`)}
 
 /* ---------- harvest ---------- */
 function diagnose(j){const st=jarStats(j),sp=D.spots[j.spot],out=[];const so=j.sol;
- if(!st.count){if(j.seedLost)out.push([M('seedDissolved',{sol:so}),'bad']);else if(sp.cooling)out.push([so==='salt'?M('coolingSalt'):M('coolingWeak'),'bad']);else if(!j.everSat)out.push([isReady(j)?M('neverSaturated',{sol:so}):M('unsaturatedNoCrystals',{sol:so}),'bad']);else out.push([M('unsaturatedNoCrystals',{sol:so}),'bad']);return out}
+ if(!st.count){if(j.seedLost)out.push([M('seedDissolved',{sol:so}),'bad']);else if(sp.cooling)out.push([so==='salt'?M('coolingSalt'):M('coolingNone',{sol:so}),'bad']);else if(!j.everSat)out.push([isReady(j)?M('neverSaturated',{sol:so}):M('unsaturatedNoCrystals',{sol:so}),'bad']);else out.push([M('unsaturatedNoCrystals',{sol:so}),'bad']);return out}
  const seedC=j.co.find(c=>c.seed);
  if(j.seed&&seedC&&!j.seedLost)out.push([M('seedGrows',{sol:so}),'good']);
  if(j.seedLost)out.push([M('seedDissolved',{sol:so}),'bad']);
@@ -2197,6 +2215,7 @@ function harvest(id){const j=S.jars.find(x=>x.id===id);if(!j)return;const st=jar
   S.collection.unshift(batch);if(S.collection.length>80){const i=S.collection.map((b,k)=>[b,k]).reverse().find(([b])=>b.cr.every(g=>g.n<=0));S.collection.splice(i?i[1]:80,1)}
   S.grown+=st.count}
  S.started=true;save();
+ if(screen==='garden'){vGarden();focusAct('nextday')}
  const best=batch?batch.cr.reduce((a,g)=>(!a||g.s*g.c>a.s*a.c)?g:a,null):null;
  const hm=batch?M('harvest',{sol:j.sol,n:st.count,size:cm(st.big)}):{en:'Nothing to harvest: there were no crystals in this jar.',zh:'没有可收获的：这个罐子里没有晶体。'};
  const cw=batch?clarWord(batch.clar):null;
@@ -2208,21 +2227,22 @@ function harvest(id){const j=S.jars.find(x=>x.id===id);if(!j)return;const st=jar
  <div class="row"><button class="btn mint" data-act="go" data-s="garden" data-close="1" autofocus>Back to the garden</button>${batch?`<button class="btn" data-act="batch" data-id="${batch.id}">See it in the Collection</button>`:''}<button class="btn" data-act="go" data-s="bench" data-close="1">${I.bench} Bench</button><button class="spk" data-act="say" data-t="${esc(hm.en+' '+dg.map(d=>d[0].en).join(' '))}" aria-label="Read aloud">${I.speak}</button></div>`);
  if(batch){sparkles($('#harv'),colOf(j.sol));confetti(25)}
  MS={en:hm.en+' '+dg[0][0].en,zh:(hm.zh||'')+' '+(dg[0][0].zh||''),k:batch?'good':'bad',pose:batch?'cheer':'think'};live(MS.en);
+ if(screen==='garden'){const s=$('#strip');if(s){s.outerHTML=stripHtml();lastFocus=$('[data-act="nextday"]')}}
 }
-function sizesHtml(b){const bins=[[0,0.3,'tiny < 0.3'],[0.3,0.6,'0.3 to 0.6'],[0.6,1,'0.6 to 1'],[1,2,'1 to 2'],[2,99,'2 cm +']];const cnt=bins.map(x=>b.cr.filter(g=>g.s>=x[0]&&g.s<x[1]).reduce((a,g)=>a+g.n,0));const mx=Math.max(1,...cnt);
- return`<div class="sizes" aria-label="Sizes">${bins.map((x,i)=>`<div><span>${x[2]} cm</span><span><i style="width:${cnt[i]?Math.max(4,100*cnt[i]/mx):0}%"></i></span><b>${cnt[i]}</b></div>`).join('')}</div>`}
+function sizesHtml(b){const bins=[[0,0.3,'under 0.3 cm'],[0.3,0.6,'0.3 to 0.6 cm'],[0.6,1,'0.6 to 1 cm'],[1,2,'1 to 2 cm'],[2,99,'2 cm or more']];const cnt=bins.map(x=>b.cr.filter(g=>g.s>=x[0]&&g.s<x[1]).reduce((a,g)=>a+g.n,0));const mx=Math.max(1,...cnt);
+ return`<div class="sizes" aria-label="Sizes">${bins.map((x,i)=>`<div><span>${x[2]}</span><span><i style="width:${cnt[i]?Math.max(4,100*cnt[i]/mx):0}%"></i></span><b>${cnt[i]}</b></div>`).join('')}</div>`}
 
 /* ---------- collection ---------- */
 function vCollection(){const C=S.collection;
  app.innerHTML=`<div class="scr">${topBar()}<div class="card gall" aria-label="Collection book">${C.length?C.map(b=>{const left=b.cr.reduce((a,g)=>a+Math.max(0,g.n),0);const best=b.cr.filter(g=>g.n>0).sort((a,c)=>c.s-a.s)[0]||b.cr[0];const cw=clarWord(b.clar);
-  return`<button class="bcard ${left?'':'sent'}" data-act="batch" data-id="${b.id}" aria-label="${esc(solName(b.sol))}: ${left} crystals, biggest ${cm(b.big)} centimetres"><span class="cr">${art('crystal',{shape:shapeOf(b.sol),size:best.s,colour:colOf(b.sol),clarity:best.c,cracked:!!best.k,solute:b.sol})}</span><h3>${nmZ(D.solutes[b.sol])}</h3><span class="ln">${left} crystal${left===1?'':'s'} · biggest ${cm(b.big)} cm</span><span class="ln muted">${esc(cw[0])} · ${esc(D.spots[b.spot]?D.spots[b.spot].name:b.spot)}${b.seed?' · seed':''}</span>${b.sent?`<span class="ln" style="color:#2a7b6f">${b.sent} sent to the museum</span>`:''}</button>`}).join(''):`<div class="empty">${bi('Your Collection book is empty. Grow some crystals and harvest them!','你的收藏册是空的。种一些晶体然后收获吧！')}</div>`}</div>
+  return`<button class="bcard ${left?'':'sent'}" data-act="batch" data-id="${b.id}" aria-label="${esc(solName(b.sol))}: ${left} crystals, biggest ${cm(left?best.s:b.big)} centimetres"><span class="cr">${art('crystal',{shape:shapeOf(b.sol),size:best.s,colour:colOf(b.sol),clarity:best.c,cracked:!!best.k,solute:b.sol})}</span><h3>${nmZ(D.solutes[b.sol])}</h3><span class="ln">${left} crystal${left===1?'':'s'} · biggest ${cm(left?best.s:b.big)} cm</span><span class="ln muted">${esc(cw[0])} · ${esc(D.spots[b.spot]?D.spots[b.spot].name:b.spot)}${b.seed?' · seed':''}</span>${b.sent?`<span class="ln" style="color:#2a7b6f">${b.sent} sent to the museum</span>`:''}</button>`}).join(''):`<div class="empty">${bi('Your Collection book is empty. Grow some crystals and harvest them!','你的收藏册是空的。种一些晶体然后收获吧！')}</div>`}</div>
  ${stripHtml('')}</div>`}
-function vBatch(id){const b=S.collection.find(x=>x.id===id);if(!b)return;const so=D.solutes[b.sol];const best=b.cr[0];const left=b.cr.reduce((a,g)=>a+Math.max(0,g.n),0);const mic=unlocked('microscope');
+function vBatch(id){const b=S.collection.find(x=>x.id===id);if(!b)return;const so=D.solutes[b.sol];const best=b.cr.filter(g=>g.n>0).sort((a,c)=>c.s-a.s)[0]||b.cr[0];const left=b.cr.reduce((a,g)=>a+Math.max(0,g.n),0);const mic=unlocked('microscope');
  const parts='';
  modal(`<h2>${nmZ(so)}${so.formula?` <span class="muted" style="font-size:18px">${esc(so.formula)}</span>`:''}</h2>
  <div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:16px">
  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:270px;flex:none">${mic?`<div class="micro" aria-label="Microscope view: particles in a regular pattern called a lattice">${art('microscope',b.sol)}${parts}</div><div class="muted" style="font-size:14px;text-align:center">${bi('Microscope: particles slot into a regular pattern (a lattice).','显微镜：粒子排进规则的图案（晶格）。')}</div>`:`<div class="harv"><div class="cr">${art('crystal',{shape:shapeOf(b.sol),size:best.s,colour:colOf(b.sol),clarity:best.c,cracked:!!best.k,solute:b.sol})}</div></div><div class="note" style="font-size:14px">${I.lock} The microscope is unlocked by ${esc(whoUnlocks('microscope'))}.</div>`}</div>
- <div style="display:flex;flex-direction:column;gap:8px;flex:1"><div class="stats"><div class="stat">Crystals left<b>${left}</b></div><div class="stat">Biggest<b>${cm(b.big)} cm</b></div><div class="stat">Shape<b>${esc(so.shape)}</b></div><div class="stat">Clarity<b>${esc(clarWord(b.clar)[0])}</b></div></div>
+ <div style="display:flex;flex-direction:column;gap:8px;flex:1"><div class="stats"><div class="stat">Crystals left<b>${left}</b></div><div class="stat">Biggest${left?'':' grown'}<b>${cm(left?best.s:b.big)} cm</b></div><div class="stat">Shape<b>${esc(so.shape)}</b></div><div class="stat">Clarity<b>${esc(clarWord(b.clar)[0])}</b></div></div>
  ${sizesHtml(b)}
  <div class="note" style="font-size:15px"><b>How you grew it:</b> ${b.ml} mL, ${b.spoons} spoon${b.spoons===1?'':'s'}, kettle ${b.T0} °C, ${esc(D.spots[b.spot]?D.spots[b.spot].name.toLowerCase():b.spot)}, ${b.days} day${b.days===1?'':'s'}${b.filtered?', filtered':', not filtered'}${b.cover?', covered':''}${b.seed?', seed on a string':''}${b.stir?', stirred daily':''}.</div>
  ${so.fact?`<div class="note good" style="font-size:15px">${bi(so.fact,so.factZh)}</div>`:''}</div></div>
@@ -2243,7 +2263,7 @@ document.addEventListener('click',e=>{
   case'newgame':modal(`<h2>Start a new garden?</h2><p>This clears all your crystals, jars and stars on this computer.</p><div class="row"><button class="btn tom" data-act="reset">Yes, start again</button><button class="btn" data-act="close" autofocus>No, keep my garden</button></div>`);break;
   case'reset':{const lg=S.lang;S=DEF();S.lang=lg;S.started=true;save();closeModal();B.reset();B.sol=firstUnlockedSol();B.jar='small';B.T=20;MS={en:'A fresh garden! Start at the Bench.',zh:'新的花园！从实验台开始。',k:'',pose:'wave'};show('garden');break}
   case'close':closeModal();break;
-  case'go':{const s=b.dataset.s;if(s==='bench'&&screen!=='bench'){const t=T('bench');if(t&&B.spoons===0)MS={en:t.en,zh:t.zh,k:'',pose:'wave'}}if(s==='garden'&&screen==='bench'&&MS.k!=='good')MS={en:S.jars.length?'Welcome back to the garden.':'The garden is waiting. Make a solution at the Bench.',zh:'',k:'',pose:'wave'};show(s);break}
+  case'go':{const s=b.dataset.s;if(s==='bench'&&screen!=='bench'){const t=T('bench');if(t&&B.spoons===0)MS={en:t.en,zh:t.zh,k:'',pose:'wave'}}if(s==='garden'&&screen==='bench'&&MS.k!=='good')MS={en:S.jars.length?'Welcome back to the garden.':'The garden is waiting. Make a solution at the Bench.',zh:S.jars.length?'欢迎回到花园。':'花园在等你。去实验台做溶液吧。',k:'',pose:'wave'};show(s);break}
   case'lang':S.lang=zhOn()?'en':'zh';save();show(screen);break;
   case'say':speak(b.dataset.t||'');break;
   case'saymsg':speak(MS.en);break;
@@ -2258,7 +2278,7 @@ document.addEventListener('click',e=>{
   case'deliver':deliver(b.dataset.id);if(screen==='garden'){const keep=$('#ovl').innerHTML;vGarden();$('#ovl').innerHTML=keep;const f=$('#ovl [autofocus]');if(f)f.focus()}break;
   case'batch':closeModal();if(screen!=='collection')show('collection');vBatch(+b.dataset.id);break;
   case'sol':B.sol=b.dataset.id;{const so=D.solutes[B.sol];B.reset();MS={en:`${so.name}: one spoon is ${so.spoon} g. ${so.fact||''}`,zh:so.factZh||'',k:'',pose:'wave'};if(B.sol==='copper'){const w=M('copperWarning');MS.en+=' '+w.en;MS.zh+=' '+w.zh}}benchRefresh();break;
-  case'jarsize':if(B.jar!==b.dataset.id){const old=B.ml();B.jar=b.dataset.id;const f=B.ml()/old;B.dis*=f;B.und*=f;B.spoons=Math.round(B.spoons*f);const C=benchCap();if(B.dis>C){B.und+=B.dis-C;B.dis=C}MS={en:`${D.jars[B.jar].name}: ${B.ml()} mL of water.${B.spoons?' The amounts were scaled to match.':''} More water can hold more solute.`,zh:'',k:'',pose:'wave'}}benchRefresh();break;
+  case'jarsize':if(B.jar!==b.dataset.id){const old=B.ml();B.jar=b.dataset.id;const f=B.ml()/old;B.dis*=f;B.und*=f;B.spoons=Math.round(B.spoons*f);const C=benchCap();if(B.dis>C){B.und+=B.dis-C;B.dis=C}MS={en:`${D.jars[B.jar].name}: ${B.ml()} mL of water.${B.spoons?' The amounts were scaled to match.':''} More water can hold more solute.`,zh:`${B.ml()}毫升水。水越多，能溶解的溶质越多。`,k:'',pose:'wave'}}benchRefresh();break;
   case'tup':setTemp(B.T+5);break;
   case'tdown':setTemp(B.T-5);break;
   case'spoon':spoon(+b.dataset.n||1);break;

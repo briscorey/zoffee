@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1999,6 +2002,9 @@ html,body{background:#2A170D;color:var(--ink)}
 .dayCard .paused{position:absolute;left:0;right:0;bottom:0;background:var(--tq);color:#fff;font:700 15px 'Fredoka',sans-serif;padding:4px 0 5px;text-align:center;border-top:3px solid var(--ink);text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .codeIn{border:3.5px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink);background:var(--paper)!important;color:var(--ink)!important}
 .codeIn::placeholder{color:rgba(59,35,20,.55)}
+
+/* audit: day-intro title sat on top of the awning (white text on white/yellow stripes) */
+#dayIntro h2{margin-top:50px;font-size:46px;color:var(--yel);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
 </style>
 </body>
 </html>

@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +40,7 @@ button{cursor:pointer}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh)}
-.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:#fff}.btn.tom{background:var(--tom);color:#fff}.btn.sky{background:var(--sky);color:#fff}.btn.lav{background:var(--lav);color:#fff}.btn.rose{background:var(--rose)}
+.btn.sun{background:var(--sun)}.btn.mint{background:var(--mint);color:var(--ink)}.btn.tom{background:var(--tom);color:var(--ink)}.btn.sky{background:var(--sky);color:var(--ink)}.btn.lav{background:var(--lav);color:var(--ink)}.btn.rose{background:var(--rose)}
 .btn.big{min-height:58px;font-size:22px;padding:8px 26px;border-radius:18px}
 .btn.sm{min-height:44px;font-size:15px;padding:4px 12px}
 .ico{width:22px;height:22px;flex:none}
@@ -81,7 +84,7 @@ button{cursor:pointer}
 .bench .st{height:22px;width:72px}.bench .st svg{width:100%;height:100%}
 .bench.done{background:#EAF6E1}
 .tag{font:600 13px var(--hf);border:2px solid var(--ink);border-radius:999px;padding:0 8px;background:var(--sun)}
-.tag.bar{background:var(--sky);color:#fff;min-height:0;padding:0 8px}
+.tag.bar{background:#BFE0F7;color:var(--ink);min-height:0;padding:0 8px}
 .machine{display:flex;gap:12px;align-items:center;background:#F4EFFF;border:var(--ln);border-radius:18px;box-shadow:var(--sh);padding:10px 14px;text-align:left;flex:none}
 .machine .pf{width:96px;height:96px;flex:none}.machine .pf svg{width:100%;height:100%}
 .machine h3{font-size:22px}
@@ -233,8 +236,8 @@ table.rt{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;bac
 .strand .st{width:84px;height:28px}.strand .st svg{width:100%;height:100%}
 .strand p{margin:0;font-size:15px;line-height:1.25}
 .overall{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.overall .bigst{width:220px;height:74px}.overall .bigst svg{width:100%;height:100%}
-.overall .pf{width:150px;height:150px}.overall .pf svg{width:100%;height:100%}
+.overall .bigst{width:180px;height:60px;flex:none}.overall .bigst svg{width:100%;height:100%}
+.overall .pf{width:110px;height:110px;flex:none}.overall .pf svg{width:100%;height:100%}
 /* spot */
 .spot{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}
 .spotl{display:flex;flex-direction:column;gap:8px;padding:10px;overflow:auto;min-height:0}
@@ -291,6 +294,10 @@ table.rt{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;bac
  #print .sig{margin-top:8mm;display:flex;gap:12mm}
  #print .sig div{flex:1;border-top:1pt solid #000;padding-top:1mm;font-size:10pt}
 }
+
+/* keep hover steady: invisible strip under lifting buttons */
+:where(.btn){position:relative}
+:where(.btn)::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 </style>
 <script src="/assets/zsave.js" data-game="fair-test-lab"></script>
 </head>
@@ -1113,7 +1120,8 @@ table.rt{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;bac
     var wk = canon(wrongId);
     if (ivKey && pair && wk !== ivKey) { setVal(A, ivKey, pair[0]); setVal(B, ivKey, pair[1]); }
     if (wk) {
-      var bv = altVal(A, wk);
+      var wv = opts.wrongValues, bv = wv ? wv[1] : altVal(A, wk);
+      if (wv) setVal(A, wk, wv[0]);
       A.show[wk] = 1;
       if (bv !== null) setVal(B, wk, bv);
       B.show[wk] = 1;
@@ -1708,11 +1716,11 @@ window.FT_DATA = {
       why: "Tea is a solution: colour and flavour dissolve out of the leaves into the water.",
       picture: "tea", iv: "steep_time", dv: "tea_colour",
       controls: ["tea_bag", "water_volume", "temp", "cup_size", "stirring"],
-      distractors: ["cup_colour", "music", "day_of_week"],
+      distractors: ["student_name", "music", "day_of_week"],
       ivOptions: [1, 2, 3, 4, 5, 6], ivUnit: "min",
       tool: "colour_chart", unit: "", decimals: 0, graph: "line", fit: "curve", yMax: 10, trend: "increases",
       // colour score: 1 min ~4, 2 ~6, 3 ~8, 5 ~9, 6 ~9
-      model: { type: "saturating", a: 9.5, b: 0.55, noise: 0.05, anomaly: 0.1, anomalySize: 0.35 },
+      model: { type: "saturating", a: 9.5, b: 0.55, noise: 0.03, anomaly: 0.1, anomalySize: 0.35 },
       hypothesisReasons: [
         { text: "the longer the tea leaves are in the water, the more colour dissolves out of them", good: true },
         { text: "the water has more time to soak into the leaves and carry the colour out", good: true },
@@ -1910,14 +1918,14 @@ window.FT_DATA = {
 
   /* ---------------- SPOT THE UNFAIR TEST ---------------- */
   unfairTests: [
-    { id: "u1", picture: "filter", wrong: "water_volume",
+    { id: "u1", scene: { wrongValues: [50, 100] }, picture: "filter", wrong: "water_volume",
       story: "Professor Fuzz tested which filter paper is fastest. He poured 50 mL of muddy water through paper A and 100 mL through paper B.",
       storyZh: "Fuzz教授测试哪种滤纸最快。他把50毫升泥水倒进滤纸A，把100毫升倒进滤纸B。",
       options: ["The amount of water was different", "The filter papers were different", "He used a funnel"],
       optionsZh: ["水的量不同", "滤纸不同", "他用了漏斗"],
       answer: 0, fix: "Use the same volume of muddy water (50 mL) for both papers.",
       why: "More water takes longer to filter, so we cannot tell if the paper made the difference." },
-    { id: "u2", picture: "dissolve", wrong: "sugar_mass",
+    { id: "u2", scene: { wrongValues: [30, 10] }, picture: "dissolve", wrong: "sugar_mass",
       story: "Professor Fuzz wanted to know if hot water dissolves sugar faster. He put 1 spoon of sugar in the hot water and 3 spoons in the cold water.",
       storyZh: "Fuzz教授想知道热水溶解糖是否更快。他在热水里放了1勺糖，在冷水里放了3勺糖。",
       options: ["The water temperatures were different", "The amount of sugar was different", "He used a spoon"],
@@ -1938,68 +1946,68 @@ window.FT_DATA = {
       optionsZh: ["他用了两种糖", "他只搅拌了一杯", "他用了水"],
       answer: 1, fix: "Stir both cups the same way, for example 20 stirs per minute, or do not stir either.",
       why: "Stirring makes sugar dissolve faster, so the test was unfair to the cube." },
-    { id: "u5", picture: "evaporate", wrong: "lamp_distance",
-      story: "Professor Fuzz tested if a wide dish dries faster. He put the wide dish under the heat lamp and the narrow dish in a cold corner.",
-      storyZh: "Fuzz教授测试宽盘子是否干得更快。他把宽盘子放在加热灯下，把窄盘子放在冷的角落里。",
-      options: ["The dishes were different sizes", "He used water", "The dishes were in different places (heat)"],
-      optionsZh: ["盘子大小不同", "他用了水", "盘子放在不同的地方（热量不同）"],
+    { id: "u5", scene: { wrongValues: [6, 2] }, picture: "evaporate", wrong: "lamp_distance",
+      story: "Professor Fuzz tested if a wide dish dries faster. He put the wide dish close to the heat lamp and the narrow dish far away from it.",
+      storyZh: "Fuzz教授测试宽盘子是否干得更快。他把宽盘子放在离加热灯很近的地方，把窄盘子放得很远。",
+      options: ["The dishes were different sizes", "He used water", "The dishes were different distances from the lamp"],
+      optionsZh: ["盘子大小不同", "他用了水", "盘子离灯的距离不同"],
       answer: 2, fix: "Put both dishes the same distance from the heat lamp.",
-      why: "Heat makes water evaporate faster, so the place changed the result, not only the dish size." },
-    { id: "u6", picture: "evaporate", wrong: "water_volume",
+      why: "Heat makes water evaporate faster, so the distance changed the result, not only the dish size." },
+    { id: "u6", scene: { wrongValues: [10, 40] }, picture: "evaporate", wrong: "water_volume",
       story: "Professor Fuzz tested two dishes for making salt. He put 10 mL of salty water in dish A and 40 mL in dish B.",
       storyZh: "Fuzz教授测试两个盘子来制盐。他在盘子A放了10毫升盐水，在盘子B放了40毫升。",
       options: ["The volume of salty water was different", "He wanted salt", "The dishes were different"],
       optionsZh: ["盐水的体积不同", "他想要盐", "盘子不同"],
       answer: 0, fix: "Use 10 mL of the same salty water in each dish.",
       why: "More water takes longer to evaporate, so the comparison is not fair." },
-    { id: "u7", picture: "tea", wrong: "tea_bag",
+    { id: "u7", scene: { wrongValues: ["Black tea", "Green tea"] }, picture: "tea", wrong: "tea_bag",
       story: "Professor Fuzz tested if steeping time makes tea darker. He used black tea for 1 minute and green tea for 5 minutes.",
       storyZh: "Fuzz教授测试泡茶时间是否会让茶更深。他把红茶泡1分钟，把绿茶泡5分钟。",
       options: ["The times were different", "The type of tea was different", "He used cups"],
       optionsZh: ["时间不同", "茶的种类不同", "他用了杯子"],
       answer: 1, fix: "Use the same type of tea bag for every time.",
       why: "Black tea is darker than green tea anyway, so the tea type changes the colour too." },
-    { id: "u8", picture: "tea", wrong: "temp",
-      story: "Professor Fuzz made coffee with two filters. Filter A got boiling water. Filter B got cold water from the tap.",
-      storyZh: "Fuzz教授用两个过滤器冲咖啡。过滤器A用开水，过滤器B用自来水冷水。",
-      options: ["The water temperature was different", "The filters were different", "He made coffee"],
-      optionsZh: ["水温不同", "过滤器不同", "他冲了咖啡"],
-      answer: 0, fix: "Use water at the same temperature (for example 90 °C) for both filters.",
-      why: "Hot water dissolves the coffee flavour much faster than cold water." },
-    { id: "u9", picture: "chroma", wrong: "pen_type",
-      story: "Professor Fuzz tested which solvent moves ink furthest. He used a black felt-tip on the water paper and a permanent marker on the vinegar paper.",
-      storyZh: "Fuzz教授测试哪种溶剂让墨水移动最远。他在水的纸上用黑色水彩笔，在醋的纸上用记号笔。",
+    { id: "u8", scene: { iv: "tea_bag", ivValues: ["Bag A", "Bag B"] }, picture: "tea", wrong: "temp",
+      story: "Professor Fuzz tested which tea bag makes the darkest tea. Tea bag A got hot water (80 °C). Tea bag B got cold water from the tap.",
+      storyZh: "Fuzz教授测试哪种茶包泡出的茶最深。茶包A用热水（80°C），茶包B用自来水冷水。",
+      options: ["The water temperature was different", "The tea bags were different", "He made tea"],
+      optionsZh: ["水温不同", "茶包不同", "他泡了茶"],
+      answer: 0, fix: "Use water at the same temperature (for example 80 °C) for both tea bags.",
+      why: "Hot water dissolves the colour out of tea much faster than cold water." },
+    { id: "u9", scene: { ivValues: ["water", "vinegar"] }, picture: "chroma", wrong: "pen_type",
+      story: "Professor Fuzz tested which solvent moves ink furthest. He used a black felt-tip pen on the water paper and a blue permanent marker on the vinegar paper.",
+      storyZh: "Fuzz教授测试哪种溶剂让墨水移动最远。他在水的纸上用黑色水彩笔，在醋的纸上用蓝色记号笔。",
       options: ["He used two solvents", "He used two different pens", "He used paper"],
       optionsZh: ["他用了两种溶剂", "他用了两种不同的笔", "他用了纸"],
       answer: 1, fix: "Use the same pen on every paper.",
       why: "Different inks dissolve differently. Permanent ink hardly moves in water or vinegar." },
-    { id: "u10", picture: "chroma", wrong: "chroma_time",
+    { id: "u10", scene: { ivValues: ["water", "water"], wrongValues: [2, 20] }, picture: "chroma", wrong: "chroma_time",
       story: "Professor Fuzz left paper A in water for 2 minutes and paper B in water for 20 minutes. He says paper B is better paper.",
       storyZh: "Fuzz教授把纸A放在水里2分钟，纸B放了20分钟。他说纸B是更好的纸。",
       options: ["The papers were left for different times", "He used water", "He drew a pencil line"],
       optionsZh: ["纸放的时间不同", "他用了水", "他画了铅笔线"],
       answer: 0, fix: "Leave both papers in the water for the same time (10 minutes).",
       why: "The ink keeps climbing over time, so a longer time gives a longer distance." },
-    { id: "u11", picture: "magnet", wrong: "magnet_distance",
+    { id: "u11", scene: { wrongValues: [1, 10] }, picture: "magnet", wrong: "magnet_distance",
       story: "Professor Fuzz tested which magnet is strongest. He held magnet A 1 cm above the iron filings and magnet B 10 cm above them.",
       storyZh: "Fuzz教授测试哪块磁铁最强。他把磁铁A放在铁屑上方1厘米，磁铁B放在10厘米。",
       options: ["The magnets were different", "The distance from the iron was different", "He used iron filings"],
       optionsZh: ["磁铁不同", "与铁屑的距离不同", "他用了铁屑"],
       answer: 1, fix: "Hold both magnets the same distance (1 cm) above the iron.",
       why: "Magnets pull much more weakly from far away, so magnet B had no chance." },
-    { id: "u12", picture: "magnet", wrong: "mixture_mass",
+    { id: "u12", scene: { wrong: "mass", ivValues: [1, 1], wrongValues: [10, 50] }, picture: "magnet", wrong: "mixture_mass",
       story: "Professor Fuzz separated iron from sand with two magnets. Magnet A got 10 g of mixture. Magnet B got 50 g of mixture.",
       storyZh: "Fuzz教授用两块磁铁从沙子中分离铁。磁铁A用10克混合物，磁铁B用50克。",
       options: ["The mass of the mixture was different", "He used sand", "He used magnets"],
       optionsZh: ["混合物的质量不同", "他用了沙子", "他用了磁铁"],
       answer: 0, fix: "Use the same mass (10 g) of the same mixture for each magnet.",
       why: "More mixture has more iron, so magnet B picks up more even if it is not stronger." },
-    { id: "u13", picture: "filter", wrong: "shake_time",
-      story: "Professor Fuzz tested which sieve separates rice from flour best. He shook sieve A for 10 seconds and sieve B for 2 minutes.",
-      storyZh: "Fuzz教授测试哪种筛子能最好地把米和面粉分开。他把筛子A摇了10秒，筛子B摇了2分钟。",
+    { id: "u13", scene: { wrongValues: [1, 5] }, picture: "filter", wrong: "shake_time",
+      story: "Professor Fuzz tested which sieve separates rice from flour best. He shook sieve A for 1 minute and sieve B for 5 minutes.",
+      storyZh: "Fuzz教授测试哪种筛子能最好地把米和面粉分开。他把筛子A摇了1分钟，筛子B摇了5分钟。",
       options: ["The sieves were different", "He used rice", "The shaking time was different"],
       optionsZh: ["筛子不同", "他用了米", "摇的时间不同"],
-      answer: 2, fix: "Shake both sieves for the same time (30 seconds) in the same way.",
+      answer: 2, fix: "Shake both sieves for the same time (1 minute) in the same way.",
       why: "Shaking longer lets more flour fall through, so sieve B looks better than it is." },
     { id: "u14", picture: "salt_boil", wrong: "heat_setting",
       story: "Professor Fuzz tested if salt changes how fast water boils. He put the salty water on a hot plate at setting 6 and the pure water at setting 2.",
@@ -2008,7 +2016,7 @@ window.FT_DATA = {
       optionsZh: ["一杯有盐，一杯没有", "加热板档位不同", "他用了温度计"],
       answer: 1, fix: "Use the same hot plate setting for both beakers.",
       why: "A hotter plate makes water boil much sooner. Only the salt should change." },
-    { id: "u15", picture: "dissolve", wrong: "sugar_type",
+    { id: "u15", scene: { ivValues: [60, 20] }, picture: "dissolve", wrong: "sugar_type",
       story: "Professor Fuzz tested if hot water dissolves sugar faster. He used fine white sugar in the hot water and big brown rock sugar in the cold water.",
       storyZh: "Fuzz教授测试热水溶解糖是否更快。他在热水里用细白糖，在冷水里用大块冰糖。",
       options: ["The sugar was different", "The water temperatures were different", "He used cups"],
@@ -2079,7 +2087,7 @@ window.FT_DATA = {
     ],
     data: [
       "You recorded some results. Next time, check every reading and work out the mean: add the repeats, then divide by how many there are.",
-      "You recorded your results in the table and worked out most of the means. Next time, look carefully for the anomaly and leave it out of the mean.",
+      "You recorded your results in the table and worked out most of the means. Next time, check each mean before you press Check, and compare every reading in a row to find any anomaly first time.",
       "Great data work! Your table is complete with units, your means are correct, and you spotted and dealt with the anomaly."
     ],
     graph: [
@@ -2301,18 +2309,20 @@ const roundTo=(v,dp)=>{const p=Math.pow(10,dp);return Math.round(v*p)/p};
 function simulate(inv,vals,reps,seed){
  const r=rng(seed),m=inv.model,noise=Math.abs(+m.noise||0),dp=inv.dec;
  const minY=inv.tool==='colour_chart'?1:0,maxY=inv.tool==='colour_chart'?10:Infinity;
- const data=vals.map(v=>{const y=modelY(m,v);const row=[];for(let k=0;k<reps;k++){let q=y*(1+gauss(r)*noise);q=clamp(q,minY,maxY);row.push(roundTo(q,dp))}return row});
+ /* noise is truncated (about 1.6 sd) so normal repeats never look like an anomaly */
+ const data=vals.map(v=>{const y=modelY(m,v);const row=[];for(let k=0;k<reps;k++){let q=y*(1+clamp(gauss(r),-1.6,1.6)*noise);q=clamp(q,minY,maxY);row.push(roundTo(q,dp))}return row});
  let anom=null;const n=vals.length*reps,p=clamp(+m.anomaly||0,0,1);
- if(reps>=2&&n&&r()<1-Math.pow(1-p,n)){
-  const ri=Math.floor(r()*vals.length),ci=Math.floor(r()*reps),y=modelY(m,vals[ri]);
-  const size=Math.abs(+m.anomalySize||0.35)*(0.85+r()*0.3);let s=r()<0.5?-1:1;
-  let q=y*(1+s*size);if(q>maxY||q<=minY+1e-9){s=-s;q=y*(1+s*size)}
-  q=clamp(q,minY,maxY);q=roundTo(q,dp);
+ /* anomalies only with 3+ repeats (with 2 you cannot tell which reading is odd); chance capped so "No anomaly" stays a real answer */
+ if(reps>=3&&n&&r()<Math.min(0.7,1-Math.pow(1-p,n))){
+  const ri=Math.floor(r()*vals.length),ci=Math.floor(r()*reps);
   const others=data[ri].filter((_,k)=>k!==ci),mo=others.reduce((a,b)=>a+b,0)/others.length;
-  if(Math.abs(q-mo)>=Math.max(Math.pow(10,-dp),Math.abs(y)*size*0.6)){data[ri][ci]=q;anom={r:ri,c:ci}}
+  const size=Math.abs(+m.anomalySize||0.35)*(1+r()*0.3),need=Math.max(Math.abs(mo)*size,3*Math.pow(10,-dp));let s=r()<0.5?-1:1;
+  const mk=sg=>roundTo(clamp(mo+sg*need,minY,maxY),dp);let q=mk(s);
+  if(Math.abs(q-mo)<need*0.95||q<=minY+1e-9){s=-s;q=mk(s)}
+  if(Math.abs(q-mo)>=need*0.95&&q>minY){data[ri][ci]=q;anom={r:ri,c:ci}}
  }
  return{data,anom}}
-function oneReading(inv,v,seed){const r=rng(seed);const y=modelY(inv.model,v);let q=y*(1+gauss(r)*Math.abs(+inv.model.noise||0));if(inv.tool==='colour_chart')q=clamp(q,1,10);return roundTo(Math.max(0,q),inv.dec)}
+function oneReading(inv,v,seed){const r=rng(seed);const y=modelY(inv.model,v);let q=y*(1+clamp(gauss(r),-1.6,1.6)*Math.abs(+inv.model.noise||0));if(inv.tool==='colour_chart')q=clamp(q,1,10);return roundTo(Math.max(0,q),inv.dec)}
 
 /* ================= save ================= */
 const KEY='fairTestLab1';
@@ -2431,7 +2441,7 @@ function setMsg(t,k,s){G.msg={t:t||'',k:k||'',s:s||''};live(t)}
 function startInv(id){const inv=invById(id);if(!inv)return;stopRun();
  const p=S.prog[id];
  if(p&&p.id===id&&p.v&&p.m){G=p;if(G.done){G.step=9}}else{G=newG(inv);setMsg(`Welcome to the <b>${esc(inv.title||'lab')}</b> bench! Read the question, then press <b>Next</b>.`,'',esc(profLine('investigationStart')))}
- S.started=true;show('inv')}
+ S.started=true;show('inv');const h=$('.shead h2');if(h)h.focus()}
 function goStep(k){if(!G)return;k=clamp(k,0,9);if(k>G.max)return;stopRun();G.step=k;stepMsg();persist();vInv();const h=$('.shead h2');if(h)h.focus()}
 function unlock(k){if(G.max<k)G.max=k}
 function stepMsg(){const inv=INV_(),n=G.step;
@@ -2584,7 +2594,7 @@ function checkMethod(){const inv=INV_(),m=G.m;m.tries++;const fb={};let block=fa
  else{fb.safe=['no',esc(QF.safetyBad)+(inv.safety[m.safety].why?' '+esc(inv.safety[m.safety].why):'')];block=true}
  m.fb=fb;
  if(!m.first)m.first={vals:n>=5||(inv.cat&&n>=mv),reps:m.reps===3,tool:m.tool===inv.tool,safe:m.safety!=null&&!!inv.safety[m.safety].good};
- if(!block){m.ok=true;const sig=methodSig();if(G.r.sig&&G.r.sig!==sig){clearFrom(4);toast('Method changed: run the experiment again.')}unlock(4);
+ if(!block){m.ok=true;const sig=methodSig();if(G.r.sig&&G.r.sig!==sig){clearFrom(4);toast('Method changed: run the experiment again.')}unlock(4);for(let k=4;k<9&&stepDone(k);k++)unlock(k+1);
   setMsg(`<b>Method ready!</b> ${m.reps<3?'You can continue, but 3 repeats is best. ':''}Press <b>Next</b> to run the experiment.`,'good')}
  else{m.ok=false;setMsg('Some parts of your method need fixing. Read the red boxes.','bad')}
  persist();vInv()}
@@ -2660,11 +2670,11 @@ function stResults(){const inv=INV_(),p=phase(),reps=G.m.reps,dp=inv.dec;
 function calcHtml(r){const inv=INV_(),vs=rowVals(r),dp=inv.dec,sum=vs.reduce((a,b)=>a+b,0);
  const omitted=G.t.anomAction==='omit'&&G.r.anom&&G.r.anom.r===r;
  return`<b>How to work it out (${esc(xLabel(G.m.vals[r]))}):</b> ${omitted?'leave out the anomaly, then ':''}(${vs.map(v=>fmt(v,dp)).join(' + ')}) ÷ ${vs.length} = ${trimNum(roundTo(sum,4))} ÷ ${vs.length} = <b>${fmt1(sum/vs.length)}</b>${zhOn()?' <span class="zh">平均值 = 总和 ÷ 个数</span>':''}`}
-function sameReading(a,b,dp){return isFinite(a)&&Math.abs(a-b)<Math.pow(10,-dp)/2+1e-9}
-function checkReadings(){const inv=INV_();G.t.readTries++;let wrong=0,empty=0;G.t.bad={};
- G.m.vals.forEach((_,r)=>{for(let c=0;c<G.m.reps;c++){const k=r+','+c,p=parseNum(G.t.typed[k]);if(!isFinite(p)){empty++;G.t.bad[k]=true;continue}const ok=sameReading(p,G.r.data[r][c],inv.dec);G.t.bad[k]=!ok;if(!ok)wrong++}});
+function sameReading(a,b,dp){return isFinite(a)&&Math.abs(a-b)<Math.pow(10,-dp)/10}
+function checkReadings(){const inv=INV_();G.t.readTries++;let wrong=0,empty=0,junk=0;G.t.bad={};
+ G.m.vals.forEach((_,r)=>{for(let c=0;c<G.m.reps;c++){const k=r+','+c,p=parseNum(G.t.typed[k]);if(!isFinite(p)){if(String(G.t.typed[k]||'').trim())junk++;else empty++;G.t.bad[k]=true;continue}const ok=sameReading(p,G.r.data[r][c],inv.dec);G.t.bad[k]=!ok;if(!ok)wrong++}});
  if(!wrong&&!empty){G.t.readOk=true;if(G.t.readFirst==null)G.t.readFirst=G.t.readTries===1;if(G.m.reps<2){G.t.anomDone=true;G.t.anomAction='none'}setMsg(`<b>Table complete!</b> ${G.m.reps<2?'With only 1 trial you cannot check for anomalies. Now work out the means.':'Now look for an anomaly.'}`,'good')}
- else{if(G.t.readFirst==null)G.t.readFirst=false;setMsg(empty?`${empty} box${empty>1?'es are':' is'} still empty. Copy each reading from the lab display.`:`${wrong} reading${wrong>1?'s do':' does'} not match the lab display. Check the red boxes.`,'bad')}
+ else{if(G.t.readFirst==null)G.t.readFirst=false;setMsg(junk?'Type numbers only (for example 12 or 12.5). Check the red boxes.':empty?`${empty} box${empty>1?'es are':' is'} still empty. Copy each reading from the lab display.`:`${wrong} reading${wrong>1?'s do':' does'} not match the lab display. Check the red boxes.`,'bad')}
  persist();vInv()}
 function copyRest(){const inv=INV_();let ok=true;for(let c=0;c<G.m.reps;c++){const p=parseNum(G.t.typed['0,'+c]);if(!sameReading(p,G.r.data[0][c],inv.dec))ok=false}
  if(!ok){setMsg('Type the first row yourself first, exactly as it is on the lab display. Then you can copy the rest.','bad');vInv();return}
@@ -2686,7 +2696,7 @@ function checkMeans(){const inv=INV_();let firstBad=null,miss=0;
  if(firstBad==null){G.t.calc=null;unlock(6);setMsg(`<b>${esc(QF.meanRight)}</b> Every mean is right. Press <b>Next</b> to draw your graph.`,'good');confetti()}
  else{G.t.calc=firstBad;let extra='';const p=parseNum(G.t.means[firstBad]);
   if(G.t.anomAction==='omit'&&G.r.anom&&G.r.anom.r===firstBad){const all=G.r.data[firstBad],em=all.reduce((a,b)=>a+b,0)/all.length;if(isFinite(p)&&Math.abs(p-em)<=0.051)extra=' You included the anomaly! Leave it out.'}
-  setMsg(miss&&!isFinite(p)?'Type a mean in every empty box.':esc(QF.meanWrong)+extra+' Look at the yellow box.','bad')}
+  setMsg(miss&&!isFinite(p)?(String(G.t.means[firstBad]==null?'':G.t.means[firstBad]).trim()?'Type a number for each mean, for example 92.3.':'Type a mean in every empty box.'):esc(QF.meanWrong)+extra+' Look at the yellow box.','bad')}
  persist();vInv()}
 function showMean(r){G.t.means[r]=fmt1(expMean(r));G.t.mOk[r]=true;G.t.shown[r]=true;if(G.t.mFirst[r]==null)G.t.mFirst[r]=false;G.t.calc=r;if(allMeansOk()){unlock(6);setMsg('All the means are done. Press <b>Next</b>.','good')}else setMsg(calcHtml(r),'');G.t.calc=null;persist();vInv()}
 function hintResults(){const p=phase();if(p==='read')setMsg('<b>Hint:</b> Each row of the lab display matches a row of the table. Type the numbers in the same order.','');
@@ -2844,7 +2854,7 @@ function evalDef(){const inv=INV_(),r=rng(G.seed+31),C=relConds();const ES=(D.se
  let rel=Array.isArray(ES.reliability)&&ES.reliability.length?ES.reliability:[{text:'I did 3 repeats and they were close together, so my results are reliable.',when:'repeats3',good:true},{text:'I only did 1 trial, so I cannot be sure my results are reliable.',when:'repeats1',good:true},{text:'I did 2 repeats. 3 repeats would make my results more reliable.',when:'repeats2',good:true},{text:'I found an anomaly and left it out of the mean.',when:'anomalyExcluded',good:true},{text:'I found an anomaly and repeated that trial.',when:'anomalyRepeated',good:true},{text:'There was an anomaly, but I kept it in the mean, so the mean is less accurate.',when:'anomalyKept',good:true},{text:'My results were perfect, so there is nothing to improve.',when:'never',good:false}];
  const isTrue=s=>!!s.good&&(s.when==null||C[s.when]===true);
  const tr=rel.filter(isTrue),fa=rel.filter(s=>!isTrue(s));const relShow=shuffle(tr.concat(shuffle(fa,r).slice(0,Math.max(2,4-tr.length))),r);
- let imps=inv.improvements.slice();if(G.m.reps<3)imps.push({text:'Do 3 repeats for each value and work out a mean',good:true});if(!inv.cat&&G.m.vals.length<5&&inv.opts.length>=5)imps.push({text:`Test more values of the ${low1(vname(inv.iv))} (at least 5)`,good:true});
+ let imps=inv.improvements.slice();if(G.m.reps>=3){const k=imps.filter(s=>!/\b3 (repeats|papers)\b/i.test(s.text));if(k.filter(s=>s.good).length>=2)imps=k}if(G.m.reps<3)imps.push({text:'Do 3 repeats for each value and work out a mean',good:true});if(!inv.cat&&G.m.vals.length<5&&inv.opts.length>=5)imps.push({text:`Test more values of the ${low1(vname(inv.iv))} (at least 5)`,good:true});
  const words=ES.improvementWords||['reliable','accurate','fair'];
  return{rel:relShow.map(s=>({t:s.text,ok:isTrue(s)})),imp:shuffle(imps,r).map(s=>({t:s.text,ok:!!s.good})),words,start:ES.improvementStart||'Next time I would',because:ES.improvementBecause||'because this would make my results more'}}
 function stEval(){const d=evalDef(),e=G.e;const ch=(k,list)=>list.map((s,i)=>`<button class="chip ${e[k]===i&&e.res[k]!=null?(e.res[k]?'ok':'no'):''}" data-act="epick" data-k="${k}" data-v="${i}" aria-pressed="${e[k]===i}" ${e.ok?'disabled':''}>${esc(s.t)}</button>`).join('');
@@ -2863,7 +2873,7 @@ function checkEval(){const d=evalDef(),e=G.e;if(e.rel==null||e.imp==null||!e.wor
 
 /* ----- scoring + step 10 report ----- */
 function scores(){const inv=INV_(),g=G.g,t=G.t,h=G.h.first||{},m=G.m.first||{};
- const vt=G.v.first||G.v.tries||9;let planning=(vt<=1?1:vt===2?0.6:0.3)+(h.reason?0.6:0.2)+(h.vars?0.4:0.1)+(m.vals?0.25:0)+(m.reps?0.25:0)+(m.tool?0.25:0.05)+(m.safe?0.25:0.05);
+ const vt=G.v.first||G.v.tries||9;let planning=(vt<=1?1:vt===2?0.6:0.3)+(h.reason?0.6:0.2)+(h.vars?0.4:0.1)+(m.vals?0.25:0)+(m.reps?0.25:0)+(m.tool?0.25:0.05)+(m.safe?0.25:0.05);if(!(m.vals&&m.reps))planning=Math.min(planning,2.4);
  const rows=G.m.vals.length||1;const mf=G.m.vals.filter((_,r)=>t.mFirst[r]===true).length/rows;
  let anomS=t.anomAction==='none'&&G.m.reps<2?0.5:(t.anomTries===0?1:t.anomTries===1?0.6:0.3)*(t.anomAction==='keep'?0.6:1);
  let data=(t.readFirst?0.6:0.3)+anomS+mf*1.4;
@@ -2878,7 +2888,7 @@ function finishInv(){const inv=INV_(),sc=scores();G.done=true;G.sc=sc;S.stars[in
 function stReport(){const inv=INV_();if(!G.sc)finishInv();const sc=G.sc;
  const rows=STRANDS.map(s=>`<div class="strand"><span class="bd">${art('badge',s[0],sc[s[0]])}</span><h3>${s[1]}${zh(s[2])}</h3><span class="st" aria-label="${sc[s[0]]} of 3 stars">${art('stars',sc[s[0]])}</span><p>${esc(fbText(s[0],sc[s[0]]))}</p></div>`).join('');
  return{title:'Report card',ins:'',
-  side:`<div class="overall"><div class="pf">${art('professor',sc.overall>=3?'impressed':sc.overall===2?'shocked':'oops')}</div><div class="bubble fuzz" style="font-size:15px">${esc(profLine('investigationEnd'))}</div><div class="bigst" aria-label="${sc.overall} stars overall">${art('stars',sc.overall)}</div><div class="hf" style="font-size:20px">${['','Good start!','Great work!','Superstar scientist!'][sc.overall]}</div>
+  side:`<div class="overall"><div class="pf">${art('professor',sc.overall>=3?'impressed':sc.overall===2?'shocked':'oops')}</div><div class="bubble fuzz" style="font-size:15px">${esc(sc.overall>=2?profLine('investigationEnd'):'Not bad for a first go! Try again and you might beat my score. I usually need twenty tries.')}</div><div class="bigst" aria-label="${sc.overall} stars overall">${art('stars',sc.overall)}</div><div class="hf" style="font-size:20px">${['','Good start!','Great work!','Superstar scientist!'][sc.overall]}</div>
   <button class="btn sun" data-act="print">${I.print} Print lab report</button><button class="btn" data-act="restartinv">${I.restart} Try again</button>${nextInv()?`<button class="btn mint" data-act="inv" data-id="${esc(nextInv().id)}">Next bench ${I.next}</button>`:''}</div>`,
   body:`<div class="strands">${rows}</div><label class="row" style="font:600 16px var(--hf)">Your name for the report: <input id="pname" maxlength="40" value="${esc(S.name||'')}" style="border:var(--ln);border-radius:12px;padding:6px 10px;min-height:44px;font:400 17px var(--bf);width:260px"></label>`}}
 function nextInv(){const list=INV.slice().sort((a,b)=>a.difficulty-b.difficulty);const i=list.findIndex(x=>x.id===G.id);return list.slice(i+1).concat(list.slice(0,i)).find(x=>!(S.stars[x.id]>0))||null}
@@ -2908,12 +2918,12 @@ function doPrint(){const inv=INV_();const n=$('#pname');if(n){S.name=n.value.tri
  try{window.print()}catch(e){}}
 
 /* ================= Spot the unfair test ================= */
-const FIX_BAD=['Do the test again exactly the same way, but faster.','Change one more thing as well, so the difference is easier to see.','Only test one of them, so there is nothing to compare.','Ask Professor Fuzz to guess the answer instead.'];
+const FIX_BAD=['Do the same unfair test again, but faster.','Change one more thing as well, so the difference is easier to see.','Only test one of them, so there is nothing to compare.','Ask Professor Fuzz to guess the answer instead.'];
 function startSpot(){const n=Math.min(5,D.unfair.length);SP={order:shuffle(D.unfair.map((_,i)=>i)).slice(0,n),i:0,streak:0,best:0,results:[],phase:'find',tries:0,fixTries:0,picked:null,fixPicked:null,wrong:[],mood:'smug',say:profLine('intro')};newRound();S.started=true;show('spot')}
 function curU(){return D.unfair[SP.order[SP.i]]}
 function newRound(){const u=curU();SP.phase='find';SP.tries=0;SP.fixTries=0;SP.picked=null;SP.fixPicked=null;SP.wrong=[];SP.fixWrong=[];
  const fx=Array.isArray(u.fixOptions)&&u.fixOptions.length?u.fixOptions.map((t,i)=>({t,ok:u.fixAnswer!=null?i===+u.fixAnswer:i===0})):[{t:u.fix||'Keep everything the same except the one thing you are testing.',ok:true}].concat(shuffle(FIX_BAD).slice(0,2).map(t=>({t,ok:false})));
- SP.fix=shuffle(fx);SP.msg={t:'Read the story. What did Professor Fuzz <b>NOT</b> keep the same? Click it in the list (or in the picture).',k:''}}
+ SP.fix=shuffle(fx);SP.msg={t:'Read the story. What did Professor Fuzz <b>NOT</b> keep the same? Look at the picture, then choose from the list.',k:''}}
 function vSpot(){const u=curU(),n=SP.order.length;
  const dots=SP.order.map((_,k)=>`<i class="${SP.results[k]==='ok'?'ok':SP.results[k]==='meh'?'no':k===SP.i&&SP.phase!=='done'?'cur':''}" title="Round ${k+1}"></i>`).join('');
  let right='';
@@ -2923,7 +2933,7 @@ function vSpot(){const u=curU(),n=SP.order.length;
   if(SP.phase!=='find'){right+=`<h3>How do you make it fair?${zh('怎样让测试公平？')}</h3><div class="choices">${SP.fix.map((f,i)=>`<button class="opt ${SP.phase==='next'&&f.ok?'ok':SP.fixWrong.includes(i)?'no':''}" data-act="sfix" data-v="${i}" ${SP.phase==='next'?'disabled':''}><span class="k">${i+1}</span><span>${esc(f.t)}</span></button>`).join('')}</div>`}
   if(SP.phase==='next')right+=`<div class="row"><button class="btn mint" data-act="snext" autofocus>${SP.i+1<n?'Next round '+I.next:'See my score '+I.next}</button></div>`}
  app.innerHTML=`<div class="scr">${topBar('Spot the unfair test'+zh('找出不公平的测试'),`<span class="pill">Round ${Math.min(SP.i+1,n)} / ${n}</span><span class="dots" aria-label="Rounds">${dots}</span><span class="streak" title="Streak">${I.fire} ${SP.streak}</span><button class="btn sm" data-act="words">${I.book} Words</button><button class="btn sm" data-act="map">${I.map} Lab map</button>`,'think')}
- <div class="spot"><section class="card spotl"><div class="spotpic" id="spotpic">${art('unfairScene',u.picture,u.wrong)}</div>
+ <div class="spot"><section class="card spotl"><div class="spotpic" id="spotpic">${art('unfairScene',u.scene?Object.assign({picture:u.picture,wrong:u.wrong},u.scene):u.picture,u.wrong)}</div>
   <div class="story"><div class="pf">${art('professor',SP.mood)}</div><div class="bubble fuzz">${esc(u.story)}${zhOn()&&u.storyZh?`<br><span class="zh">${esc(u.storyZh)}</span>`:''} <button class="spk" style="display:inline-grid;vertical-align:middle;width:40px;height:40px" data-act="say" data-t="${esc(u.story)}" aria-label="Read the story aloud">${I.speak}</button></div></div>
   ${SP.say?`<div class="bubble fuzz" style="font-size:15px;align-self:flex-start"><b>Professor Fuzz:</b> ${esc(SP.say)}</div>`:''}</section>
  <section class="card spotr">${right}</section>
@@ -2934,7 +2944,7 @@ function spotPick(i){const u=curU();if(SP.phase!=='find')return;
   SP.mood='oops';SP.say=SP.streak>=3&&SP.tries===0?profLine('streak'):profLine('spotCorrect');SP.msg={t:`<b>Yes!</b> ${esc(u.why||'')} Now choose how to make it fair.`,k:'good'}}
  else{SP.tries++;SP.streak=0;if(!SP.wrong.includes(i))SP.wrong.push(i);SP.mood='smug';SP.say=profLine('spotWrong');SP.msg={t:`Not that one. ${i<u.options.length&&/same|both/.test(u.options[i])?'':'That part was not the problem. '}Look for the thing that is <b>different</b> between the two tests.`,k:'bad'}}
  live(SP.msg.t);vSpot();const f=$('.opt:not([disabled])');if(f)f.focus()}
-function spotFix(i){const u=curU(),f=SP.fix[i];if(SP.phase!=='fix')return;
+function spotFix(i){const u=curU(),f=SP.fix[i];if(SP.phase!=='fix'||!f)return;
  if(f.ok){SP.phase='next';SP.results[SP.i]=SP.tries===0&&SP.fixTries===0?'ok':'meh';SP.mood='impressed';SP.msg={t:`<b>Fair test fixed!</b> ${esc(u.fix||f.t)} Now only one thing changes.`,k:'good'};if(SP.results[SP.i]==='ok'&&!RM())confetti()}
  else{SP.fixTries++;if(!SP.fixWrong.includes(i))SP.fixWrong.push(i);SP.msg={t:'That would not make it fair. In a fair test, everything is the same except the ONE thing you are testing.',k:'bad'}}
  live(SP.msg.t);vSpot()}

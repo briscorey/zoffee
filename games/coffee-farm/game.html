@@ -13,6 +13,9 @@
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(/assets/fonts/games/nunito-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(/assets/fonts/lexend-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <link rel="preload" href="/assets/fonts/games/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/games/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -223,7 +226,7 @@ const WORDS=[
  ['winnowing','🌬️','Using wind to blow light bits away.','风选','키질','aventado'],
  ['chaff','🍂','The dry, light skin around a bean.','谷壳','왕겨','cascarilla'],
  ['sieve','🕳️','A mesh with holes. Small bits fall through.','筛子','체','tamiz'],
- ['residue','🟤','The bits that stay on the sieve or filter.','残渣','잔여물','residuo'],
+ ['residue','🟤','The bits that stay on the sieve or filter.','滤渣','잔여물','residuo'],
  ['separate','✂️','To take the parts of a mixture apart.','分离','분리하다','separar']
 ];
 const LANGS=[['','English only'],['zh','中文'],['ko','한국어'],['es','Español']];
@@ -597,6 +600,9 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:6px;z-index:50
 .modal input{border-width:3px!important;font-size:18px!important;padding:10px 14px!important;border-radius:14px!important}
 .modal .btn{font-size:20px!important;padding:12px 22px!important;border-radius:16px!important}
 #toast{box-shadow:0 5px 0 rgba(0,0,0,.25);border-radius:999px!important}
+/* option buttons never clip their label: they wrap to a new row instead */
+.seg button{min-width:max-content}
+#toast:not(.show){transform:translateX(-50%) translateY(calc(100% + 30px))}
 
 /* MacBook Air: use the width, keep everything inside one screen */
 @media (min-width:1300px) and (max-height:900px){

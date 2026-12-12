@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="zh" dir="ltr">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
+<script>document.documentElement.classList.add("js");if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https:"+location.href.slice(5))</script>
 <link rel="alternate" hreflang="en" href="https://zoffee.org/labs.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zoffee.org/zh/labs.html">
 <link rel="alternate" hreflang="x-default" href="https://zoffee.org/labs.html">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://zoffee.org/zh/labs.html">
 <meta name="author" content="Mr. Zocchi">
-<meta name="theme-color" content="#E8553B">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zoffee · The Science of the Cup">
 <meta property="og:title" content="实验室：咖啡科学实验和模拟 | Zoffee">
@@ -34,8 +34,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="../assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=a573e2a7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "Lab", "item": "https://zoffee.org/labs.html"}]}]}</script>
+<link rel="stylesheet" href="../assets/style.css?v=1c77395b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "Lab", "item": "https://zoffee.org/labs.html"}]}, {"@type": "LearningResource", "@id": "https://zoffee.org/labs.html#resource", "name": "The Lab: Coffee Science Experiments and Simulations", "description": "Hands-on coffee science labs for Grade 6: test filters in the Filter Lab, run fair tests in the Barista Lab and try chromatography, evaporation and distillation.", "url": "https://zoffee.org/labs.html", "image": "https://zoffee.org/assets/og/labs.jpg", "inLanguage": ["en", "zh"], "isAccessibleForFree": true, "educationalLevel": "Grade 6 (ages 11–12)", "learningResourceType": "Interactive lesson", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalAlignment": {"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Science: separating mixtures"}, "author": {"@type": "Person", "name": "Mr. Zocchi"}, "isPartOf": {"@id": "https://zoffee.org/#website"}, "teaches": ["Fair tests", "Filtration"]}]}</script>
 
 </head>
 <body class="ch-labs" data-page="labs" data-words="">
@@ -76,7 +76,7 @@
 .lb-hero{padding:18px 0 0}
 .lb-hero-card{background:#E8553B;border:3px solid #2B1D14;border-radius:24px;box-shadow:0 4px 0 #2B1D14;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:center;padding:22px 34px 18px;overflow:hidden}
 .lb-hero h1{font-size:clamp(44px,5.2vw,70px);margin-top:12px;color:#FFFFFF}
-.lb-lead{font-size:clamp(20px,1.8vw,24px);font-weight:600;margin-top:8px!important;color:#FFFFFF!important}
+.lb-lead{font-size:clamp(20px,1.8vw,24px);font-weight:600;margin-top:8px!important;color:#2B1D14!important}
 .lb-tag{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:2.5px solid #2B1D14;border-radius:999px;padding:3px 14px 3px 8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
 .lb-tag svg{width:22px;height:22px;fill:none;stroke:#2B1D14;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .lb-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
@@ -96,7 +96,7 @@
 .lb-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lb-step{display:flex;gap:14px;align-items:center;background:#FFF4E0;border:2.5px solid #2B1D14;border-radius:18px;padding:12px 14px;min-width:0;position:relative}
 .lb-step svg.lb-dia{flex:none;width:112px;height:84px}
-.lb-step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E8553B;color:#FFFFFF;font-family:Fredoka,sans-serif;font-size:18px;margin-bottom:4px}
+.lb-step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E8553B;color:#2B1D14;font-family:Fredoka,sans-serif;font-size:18px;margin-bottom:4px}
 .lb-step h3{font-size:21px}
 .lb-step p{font-size:15.5px;line-height:1.4;margin-top:3px!important}
 .lb-eg{margin-top:14px!important;font-size:16.5px;background:#FFF4E0;border:2px dashed #E0B24A;border-radius:14px;padding:10px 14px}
@@ -363,7 +363,7 @@
      <path class="lb-bub" style="animation-delay:2s" d="M90 44c-5-5 5-9 0-15" fill="none" stroke="#5AA9E6" stroke-width="3"/>
     </svg></div>
     <span class="lb-done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>已完成</span>
-    <div class="lb-body"><h3>蒸发和晶体</h3><p class="lb-find"><span>探究：</span>怎样把盐从盐水里取回来？</p>
+    <div class="lb-body"><h3>蒸发与结晶</h3><p class="lb-find"><span>探究：</span>怎样把盐从盐水里取回来？</p>
     <span class="lb-foot"><span class="lb-tech">蒸发</span><span class="lb-go">打开<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
    </a></li>
    <li><a class="lb-card" data-slug="distill" href="distill.html">
@@ -379,7 +379,7 @@
      <path class="lb-blink" d="M36 120c-5-5-3-10 0-13 3 3 5 8 0 13z" fill="#E8553B" stroke="#2B1D14" stroke-width="2"/>
     </svg></div>
     <span class="lb-done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>已完成</span>
-    <div class="lb-body"><h3>蒸馏和低咖啡因咖啡</h3><p class="lb-find"><span>探究：</span>能从咖啡里得到纯净水吗？</p>
+    <div class="lb-body"><h3>蒸馏与脱咖啡因</h3><p class="lb-find"><span>探究：</span>能从咖啡里得到纯净水吗？</p>
     <span class="lb-foot"><span class="lb-tech">蒸馏</span><span class="lb-go">打开<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
    </a></li>
   </ul>
@@ -410,7 +410,7 @@
 <circle cx="19" cy="20" r="2.6" fill="#2B1D14"/><circle cx="29" cy="20" r="2.6" fill="#2B1D14"/>
 <path d="M19 26q5 4 10 0" fill="none" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round"/>
 <path d="M24 40q-4 6 0 9q4-3 0-9z" fill="#7A4A2E"/></svg><span>zoffee</span></a>
-    <span>Mr Zocchi 的六年级科学 · 分离混合物</span>
+    <span>Zocchi 老师的六年级科学 · 分离混合物</span>
     <span class="foot-quick"><a href="glossary.html">词汇</a><a href="teacher.html">老师专区</a><a href="credits.html">图片来源</a></span>
   </div>
   <nav class="wrap foot-links" aria-label="所有章节">
@@ -418,8 +418,8 @@
   </nav>
 </footer>
 <nav class="tabbar" aria-label="快速链接"><a href="index.html"><b>🏠</b>小镇</a><a href="learn.html"><b>☕</b>学习</a><a href="labs.html" class="on" aria-current="page"><b>🧪</b>实验</a><a href="games.html"><b>🎮</b>游戏</a><a href="passport.html"><b>🎫</b>护照</a></nav>
-<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺 Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "Mixture Doctor", "🩺", "#E8553B"], ["water-island", "Stranded: Water Island", "🏝️", "#3F8CC8"], ["fair-test-lab", "Fair Test Lab", "🔬", "#E8553B"], ["crystal-garden", "Crystal Garden", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="../assets/app-zh.js?v=a573e2a7"></script>
+<script>window.ZPATH=[["hook", "1", "引入", "#FFD166", "👃"], ["history", "2", "从山羊到咖啡杯", "#4FB3A3", "🐐"], ["bean", "★", "从咖啡豆到咖啡杯", "#FFD166", "🍒"], ["science", "3", "科学原理", "#5AA9E6", "🔬"], ["types", "4", "分离小侦探", "#F7A1B5", "🕵️"], ["why", "5", "为什么过滤最好", "#A9D68C", "🏆"], ["filter", "6", "过滤实验室", "#E8553B", "🫖"], ["lab", "7", "咖啡师实验室", "#E8553B", "🧪"], ["chromatography", "8", "色谱法", "#9B8AE0", "🌈"], ["evaporation", "9", "蒸发与结晶", "#FFD166", "💎"], ["distill", "10", "蒸馏与脱咖啡因", "#5AA9E6", "💧"], ["quiz", "✓", "测验与离场小卡", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "咖啡师冲刺", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS 咖啡馆大亨", "🏪", "#33B5AE"], ["coffee-farm", "咖啡农场", "🌱", "#8BD346"], ["bean-factory", "咖啡豆工厂", "🏭", "#1F5EFF"], ["tea-lab", "茶实验室", "🍵", "#14B8A6"], ["bubble-tea-stand", "珍珠奶茶店", "🧋", "#C8246F"], ["choco-detective", "巧克力侦探", "🕵️", "#8A4B22"], ["mixture-doctor", "混合物医生", "🩺", "#E8553B"], ["water-island", "荒岛求水", "🏝️", "#3F8CC8"], ["fair-test-lab", "公平测试实验室", "🔬", "#E8553B"], ["crystal-garden", "水晶花园", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
+<script src="../assets/app-zh.js?v=1c77395b"></script>
 
 <script>
 (function () {
