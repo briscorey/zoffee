@@ -196,6 +196,7 @@
     <image:image><image:loc>https://zoffee.org/assets/img/games/mixture-doctor.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/water-island.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zoffee.org/zh/games.html</loc>
@@ -277,5 +278,10 @@
     <loc>https://zoffee.org/games/mixture-doctor/</loc>
     <lastmod>2026-12-12</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/mixture-doctor.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/water-island/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/water-island.jpg</image:loc></image:image>
   </url>
 </urlset>

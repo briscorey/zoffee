@@ -210,6 +210,7 @@ var SC={
  "tea-lab":function(){var s=J("zoffeeTeaLab1");if(!s)return null;var d=Object.keys(s.done||{}).length,b=(s.log||[]).length;return{score:d*100+b*5,detail:d+"/9 missions · "+b+" brews"}},
  "bubble-tea-stand":function(){var s=J("zoffeeBubbleTea1");if(!s)return null;var st=sumv(s.stars),m=Math.round(+s.money||0);return{score:st*100+Math.max(0,m),detail:"⭐ "+st+"/15 · $"+m}},
  "choco-detective":function(){var s=J("zoffeeChocoDetective1");if(!s)return null;var n=+s.solved||0;return{score:n*300,detail:n+" cases solved"}},
+"water-island":function(){var s=J("waterIsland1");if(!s)return null;var st=0,k;for(k in (s.stars||{}))st+=+s.stars[k]||0;var r=+s.rescued||0;return{score:st*150+r*100,detail:r+" rescues, "+st+" stars"}},
 "mixture-doctor":function(){var s=J("mixtureDoctor1");if(!s)return null;var st=0,k;for(k in (s.stars||{}))st+=+s.stars[k]||0;var c=+s.cured||0;return{score:st*100+c*50,detail:c+" patients cured, "+st+" stars"}}
 };
 var meB=document.getElementById("meBtn"),meL=document.getElementById("meL"),sent=+(ls&&ls.getItem("zoffee-gsent-"+SLUG))||0,best=+(ls&&ls.getItem("zoffee-gbest-"+SLUG))||0,tmr=null;

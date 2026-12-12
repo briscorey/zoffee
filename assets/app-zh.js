@@ -458,7 +458,7 @@
       ["methods", "🛠️", "方法大师", "#1F5EFF", "distill.html#match", S("zoffee-methods-done") === "1", 20, "为全部 6 种混合物选对方法"]
     ];
     var allG = G.length && G.every(function (g) { return S("zoffee-visited-game-" + g[0]) === "1"; });
-    labs.push(["explorer", "🏅", "游戏探险家", "#A9D68C", "games.html", allG, 20, "把 8 个游戏都玩一遍"]);
+    labs.push(["explorer", "🏅", "游戏探险家", "#A9D68C", "games.html", allG, 20, "把 9 个游戏都玩一遍"]);
     labs.forEach(function (l) { out.push({ id: "lab-" + l[0], group: "实验与挑战", icon: l[1], label: l[2], color: l[3], href: l[4], got: l[5], pts: l[5] ? l[6] : 0, how: l[7] }); });
     var wk = isoWeek(new Date()), wDone = S("zoffee-weekly-" + wk);
     if (window.ZHAS_CHALLENGE) out.push({ id: "weekly", group: "实验与挑战", icon: "🏆", label: "本周挑战", color: "#F7A1B5", href: "challenge.html", got: !!wDone, pts: wDone ? 25 : 0, how: "完成本周挑战" });
