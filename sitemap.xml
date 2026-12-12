@@ -193,6 +193,8 @@
     <image:image><image:loc>https://zoffee.org/assets/img/games/bubble-tea-stand.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/choco-detective.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/coffee-farm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/crystal-garden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/fair-test-lab.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/mixture-doctor.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/nis-cafe-tycoon.jpg</image:loc></image:image>
     <image:image><image:loc>https://zoffee.org/assets/img/games/tea-lab.jpg</image:loc></image:image>
@@ -283,5 +285,15 @@
     <loc>https://zoffee.org/games/water-island/</loc>
     <lastmod>2026-12-12</lastmod>
     <image:image><image:loc>https://zoffee.org/assets/img/games/water-island.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/fair-test-lab/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/fair-test-lab.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zoffee.org/games/crystal-garden/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://zoffee.org/assets/img/games/crystal-garden.jpg</image:loc></image:image>
   </url>
 </urlset>
