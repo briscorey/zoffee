@@ -311,6 +311,8 @@ footer.foot>.wrap:first-child{display:flex;justify-content:space-between;align-i
 .foot-logo{display:inline-flex;align-items:center;gap:6px;background:var(--ground);color:var(--ink)!important;border:3px solid var(--ground);border-radius:999px;padding:4px 18px 4px 10px;text-decoration:none;font-family:var(--head);font-weight:600;font-size:24px;line-height:1}
 .foot-logo svg{width:30px;height:35px}
 .foot-quick{display:flex;flex-wrap:wrap;gap:10px}
+.foot-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:0 auto!important;padding-top:14px;padding-bottom:4px;font-size:.92rem;color:#E9D9C4}
+.foot-note a{color:var(--sun);font-weight:600}
 .foot-quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2.5px solid #E9D9C4;border-radius:999px;color:var(--ground)!important;text-decoration:none;font-family:var(--head);font-weight:600;font-size:16px}
 .foot-quick a:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)!important}
 .foot-links{display:flex!important;flex-wrap:wrap;gap:4px 18px;width:calc(100% - 56px);max-width:1184px;padding-left:0!important;padding-right:0!important;margin:20px auto 0;padding-top:16px;border-top:2px dotted rgba(255,244,224,.28);font-size:.85rem;line-height:1.5}
