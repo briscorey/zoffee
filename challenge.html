@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=8553db2b">
+<link rel="stylesheet" href="assets/style.css?v=320f82c6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zoffee.org/#website", "name": "Zoffee · The Science of the Cup", "url": "https://zoffee.org/", "inLanguage": "en", "description": "Free interactive Grade 6 science lessons using coffee to teach mixtures, dissolving and filtration, with simulations, quizzes and English–Chinese word banks.", "author": {"@type": "Person", "name": "Mr. Zocchi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zoffee.org/"}, {"@type": "ListItem", "position": 2, "name": "Weekly challenge", "item": "https://zoffee.org/challenge.html"}]}]}</script>
 
 </head>
@@ -108,7 +108,7 @@
 <section class="block">
   <div class="wrap chal" id="chal">
     <div class="cstart" id="cStart">
-      <img src="assets/img/drippy/drippy-point.svg" alt="" width="96" height="96" style="margin:-64px auto 0" fetchpriority="high" decoding="async">
+      <img src="assets/img/mrz/mrz-point.svg" alt="" width="96" height="96" style="margin:-64px auto 0" fetchpriority="high" decoding="async">
       <h2 style="margin:6px 0 4px">Ready, barista scientist?</h2>
       <p style="margin:0" id="bestLine">You have not tried this week's challenge yet.</p>
       <button class="btn" id="cGo" style="font-size:1.25rem;padding:0 34px">▶ Start the challenge</button>
@@ -137,7 +137,7 @@
 </footer>
 <nav class="tabbar" aria-label="Quick links"><a href="index.html"><b>🏠</b>Town</a><a href="learn.html"><b>☕</b>Learn</a><a href="labs.html"><b>🧪</b>Lab</a><a href="games.html"><b>🎮</b>Play</a><a href="passport.html"><b>🎫</b>Passport</a></nav>
 <script>window.ZPATH=[["hook", "1", "The Hook", "#FFD166", "👃"], ["history", "2", "From Goat to Cup", "#4FB3A3", "🐐"], ["bean", "★", "Bean to Cup", "#FFD166", "🍒"], ["science", "3", "The Science", "#5AA9E6", "🔬"], ["types", "4", "Separation Detectives", "#F7A1B5", "🕵️"], ["why", "5", "Why Filtration Wins", "#A9D68C", "🏆"], ["filter", "6", "Filter Lab", "#E8553B", "🫖"], ["lab", "7", "Barista Lab", "#E8553B", "🧪"], ["chromatography", "8", "Chromatography", "#9B8AE0", "🌈"], ["evaporation", "9", "Evaporation & Crystals", "#FFD166", "💎"], ["distill", "10", "Distillation & Decaf", "#5AA9E6", "💧"], ["quiz", "✓", "Quiz & Exit Ticket", "#F7A1B5", "🎓"]];window.ZGAMES=[["barista-rush", "Barista Rush", "⚡", "#F07A2E"], ["nis-cafe-tycoon", "NIS Café Tycoon", "🏪", "#33B5AE"], ["coffee-farm", "Coffee Farm", "🌱", "#8BD346"], ["bean-factory", "Bean Factory", "🏭", "#1F5EFF"], ["tea-lab", "Tea Lab", "🍵", "#14B8A6"], ["bubble-tea-stand", "Bubble Tea Stand", "🧋", "#C8246F"], ["choco-detective", "Choco Detective", "🕵️", "#8A4B22"], ["mixture-doctor", "Mixture Doctor", "🩺", "#E8553B"], ["water-island", "Stranded: Water Island", "🏝️", "#3F8CC8"], ["fair-test-lab", "Fair Test Lab", "🔬", "#E8553B"], ["crystal-garden", "Crystal Garden", "💎", "#9B8AE0"]];window.ZHAS_CHALLENGE=true;</script>
-<script src="assets/app.js?v=8553db2b"></script>
+<script src="assets/app.js?v=320f82c6"></script>
 
 <script>
 (function(){
@@ -219,7 +219,7 @@ function finish(){
   var total=Date.now()-startT,newBest=score>best;
   if(newBest){best=score;zStore("zoffee-weekly-"+wk,String(score));}
   var stars=right>=8?"⭐⭐⭐":right>=6?"⭐⭐":right>=4?"⭐":"";
-  box.innerHTML='<div class="res"><img src="assets/img/drippy/drippy-cheer.svg" alt="" width="120" height="120" style="margin-top:-80px" loading="lazy" decoding="async"><div class="stars" aria-hidden="true">'+(stars||"☕")+'</div><div class="big">'+score+'</div><p style="font-weight:800;margin:6px 0 0">'+'✅ Correct answers: '+right+' / '+NQ+(newBest?" · 🎉 New best this week!":" · Best this week: "+best)+'</p><p style="margin:6px 0 0" id="sendLine"></p><div class="board-cta"><button class="btn" id="again">🔁 Try again</button><a class="btn light" href="board.html">📊 Class board</a><a class="btn light" href="passport.html">🎫 Passport</a></div><div class="revs" id="revs"></div></div>';
+  box.innerHTML='<div class="res"><img src="assets/img/mrz/mrz-cheer.svg" alt="" width="120" height="120" style="margin-top:-80px" loading="lazy" decoding="async"><div class="stars" aria-hidden="true">'+(stars||"☕")+'</div><div class="big">'+score+'</div><p style="font-weight:800;margin:6px 0 0">'+'✅ Correct answers: '+right+' / '+NQ+(newBest?" · 🎉 New best this week!":" · Best this week: "+best)+'</p><p style="margin:6px 0 0" id="sendLine"></p><div class="board-cta"><button class="btn" id="again">🔁 Try again</button><a class="btn light" href="board.html">📊 Class board</a><a class="btn light" href="passport.html">🎫 Passport</a></div><div class="revs" id="revs"></div></div>';
   var rv=document.getElementById("revs");log.forEach(function(l){var d=document.createElement("div");d.className=l[1]?"ok":"no";var good=l[0].o.filter(function(o){return o[1];})[0][0];d.innerHTML=(l[1]?"✅ ":"❌ ")+"<b>"+l[0].q+"</b><br>"+good;rv.appendChild(d);});
   document.getElementById("again").addEventListener("click",start);top();
   var r=box.getBoundingClientRect();zConfetti(r.left+r.width/2,r.top+60,right*10);
