@@ -73,8 +73,8 @@ button{font-family:inherit}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:calc(var(--topH) - 3px);padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--head);font-weight:600;font-size:30px;line-height:1;letter-spacing:-.01em;flex-shrink:0;margin-right:auto}
 .logo:hover{color:var(--ink)}
-.logo svg,.drippy-logo{width:38px;height:44px;flex-shrink:0}
-.logo:hover svg{animation:bob 1.6s ease-in-out infinite}
+.logo svg{flex-shrink:0}.logo .zlogo-mark{width:56px;height:50px}.logo .zlogo-word{width:118px;height:42px}
+.logo:hover .zlogo-mark{animation:bob 1.6s ease-in-out infinite}
 .nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 .top-r{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .bp{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 16px 0 13px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--ink);font-family:var(--head);font-weight:600;font-size:18px;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease;position:relative}
@@ -120,7 +120,7 @@ html.zh .lang-pair b{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaH
 @media (max-width:620px){
   .top .wrap{gap:8px;padding-left:12px;padding-right:12px}
   .logo{font-size:24px;gap:5px}
-  .logo svg,.drippy-logo{width:30px;height:35px}
+  .logo .zlogo-mark{width:46px;height:41px}.logo .zlogo-word{width:96px;height:34px}
   .menu-btn{padding:0 12px;font-size:16px}
   .menu-btn{min-height:44px}
   .top-r{gap:8px}
@@ -129,7 +129,7 @@ html.zh .lang-pair b{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaH
   .lang-pair{min-height:44px;font-size:15px}
   .lang-pair b,.lang-pair .lang-sw{padding:0 9px}
 }
-@media (max-width:380px){.logo span{display:none}}
+@media (max-width:440px){.logo .zlogo-word{display:none}}
 .stripe{display:none}
 
 /* ---- breadcrumb bar ---- */
@@ -309,7 +309,7 @@ footer.foot{background:var(--ink);color:#E9D9C4;padding:30px 0 34px;font-size:.9
 footer.foot a{color:var(--sun)}
 footer.foot>.wrap:first-child{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
 .foot-logo{display:inline-flex;align-items:center;gap:6px;background:var(--ground);color:var(--ink)!important;border:3px solid var(--ground);border-radius:999px;padding:4px 18px 4px 10px;text-decoration:none;font-family:var(--head);font-weight:600;font-size:24px;line-height:1}
-.foot-logo svg{width:30px;height:35px}
+.foot-logo .zlogo-mark{width:46px;height:41px}.foot-logo .zlogo-word{width:96px;height:34px}
 .foot-quick{display:flex;flex-wrap:wrap;gap:10px}
 .foot-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:0 auto!important;padding-top:14px;padding-bottom:4px;font-size:.92rem;color:#E9D9C4}
 .foot-note a{color:var(--sun);font-weight:600}
