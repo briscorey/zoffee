@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Magnetic Crane · Zoffee Night Market</title>
+<meta name="claude:search" content="An interactive Grade 7 science simulation of a magnetic crane on a harbour pier at dusk. Students change the number of wire turns and the current, lift steel signs, switch the magnet off to drop them, and compare two tests side by side with a cutaway of the coil and its field lines. Works in English and Chinese.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23E9875A' stroke='%232B1D14' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-600.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--ground:#FFF4E0;--paper:#FFFDF7;--ink:#2B1D14;--soft:#6B5A48;--blue:#2F6FD6;--blueD:#1F4FA3;--amber:#FFB627;--mint:#4FB3A3;--green:#2E8B57;--tom:#E8553B;--sky:#5AA9E6;--line:#E7D9C2;
+  --head:"Fredoka","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --body:"Lexend","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45}
+:lang(zh) body,html:lang(zh-CN){letter-spacing:.02em}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:10px}
+/* header */
+.top{display:flex;align-items:center;gap:14px;padding:8px 18px;background:var(--paper);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.brand svg{width:46px;height:41px}
+.ttl{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.ttl small{font-size:.72rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl b{font-family:var(--head);font-size:1.25rem;font-weight:600}
+.views{display:flex;gap:6px;margin-left:auto;background:#F2E6D2;border:2.5px solid var(--ink);border-radius:999px;padding:4px}
+.views button{border:0;background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;font-family:var(--head);font-weight:600;font-size:1rem;cursor:pointer}
+.views button[aria-selected="true"]{background:var(--ink);color:#FFF4E0}
+.tools{display:flex;gap:8px}
+.pill{border:2.5px solid var(--ink);background:var(--paper);border-radius:999px;min-height:44px;min-width:44px;padding:6px 14px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:#FFF4E0}
+main{max-width:1440px;margin:0 auto;padding:14px 18px 40px}
+@media (max-width:760px){main{padding-bottom:96px}}
+.view[hidden]{display:none!important}
+/* scene */
+.sceneBox{position:relative;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#29275A;box-shadow:0 5px 0 var(--ink)}
+.sceneBox>svg{display:block;width:100%;height:auto}
+#cutaway{position:absolute;inset:0;width:100%;height:100%}
+#inset{position:absolute;left:12px;bottom:40px;width:24%;border:3px solid var(--ink);border-radius:12px;background:#FFF8EC;overflow:hidden;box-shadow:0 3px 0 var(--ink)}
+#inset svg{display:block;width:100%;height:auto}
+#inset span{position:absolute;left:6px;bottom:5px;font-size:.7rem;font-weight:700;background:#FFF;padding:0 6px;border-radius:6px}
+.sceneTools{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#FFF;border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem}
+.badge.replay{background:#FFE9B0}
+/* launch */
+.launch{display:grid;gap:16px}
+.launch>.card{scroll-margin-top:92px;max-width:1100px;width:100%;margin:0 auto}
+.launchCap{position:absolute;left:16px;right:16px;top:14px;margin:0;background:rgba(255,253,247,.94);border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:600;max-width:640px}
+.launchCap .pill{margin-left:8px}
+#launchBox{max-width:calc((100vh - 130px) * 12 / 7);margin:0 auto;width:100%}
+#bigSwitch{position:absolute;right:3.2%;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--ink);background:var(--blue);color:#fff;border-radius:22px;padding:12px 20px;min-width:120px;font-family:var(--head);font-weight:600;font-size:1.15rem;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+#bigSwitch svg{width:44px;height:44px}
+#bigSwitch:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+#bigSwitch[disabled]{opacity:.45;cursor:default}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;box-shadow:0 4px 0 var(--ink)}
+.card h2,.card h3{font-family:var(--head);font-weight:600;margin:0 0 8px}
+.card h2{font-size:1.35rem}.card h3{font-size:1.12rem}
+.stills{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.stills figure{margin:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#FFF8EC}
+.stills figcaption{font-weight:700;font-size:.85rem;padding:4px 10px;border-top:2px solid var(--ink);background:#FFF}
+.stills svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{border:2.5px solid var(--ink);background:#FFF;border-radius:999px;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:#FFE9B0;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.chip[aria-pressed="true"]::before{content:"● ";color:var(--ink)}
+.note{color:var(--soft);font-size:.88rem;margin:4px 0 0}
+.go{border:3px solid var(--ink);background:var(--amber);border-radius:16px;min-height:52px;padding:10px 22px;font-family:var(--head);font-weight:600;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.go.blue{background:var(--blue);color:#fff}
+.go[disabled],.go[aria-disabled=true]{opacity:.55;cursor:default}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px}
+.mini{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#FFF8EC;position:relative}
+.mini svg{display:block;width:100%;height:auto}
+.mini .tagAB{position:absolute;left:10px;bottom:10px;font-family:var(--head);font-weight:600;font-size:1.05rem;background:var(--ink);color:#FFF4E0;border-radius:10px;padding:2px 10px}
+.mini .set{position:absolute;right:10px;bottom:10px;background:#FFF;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-weight:700;font-size:.9rem}
+/* transport */
+.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:8px 10px}
+.transport button{border:2.5px solid var(--ink);background:#FFF;border-radius:12px;min-width:44px;min-height:44px;cursor:pointer;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.transport input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--blue)}
+.transport output{font-variant-numeric:tabular-nums;font-weight:600;min-width:9.5em}
+.evline{font-size:.9rem;color:var(--soft);width:100%;margin:0 4px}
+/* investigate */
+.inv{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.graphBox{margin-top:12px;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#FFFDF7}
+.graphBox svg{display:block;width:100%;height:auto}
+.panel{display:flex;flex-direction:column;gap:9px}
+.ctl h3{font-size:1rem;margin:0}
+.ctl .help{font-size:.78rem;color:var(--soft);font-weight:400;font-family:var(--body)}
+.grp+.grp{margin-top:10px}
+.grp h3{margin-bottom:5px}
+.panel .card{padding:12px 16px}
+.predRow .chip{min-height:44px;padding:6px 14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:52px;min-height:48px;border:2.5px solid var(--ink);background:#FFF;border-radius:12px;font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px}
+.seg button small{font-size:.68rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:inset 0 -4px 0 var(--blueD)}
+.seg button[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.seg.load button{flex-direction:row;gap:8px;font-size:.86rem;justify-content:flex-start;padding:4px 10px;line-height:1.15;text-align:left}
+.seg.load svg{width:36px;height:18px;flex-shrink:0}
+.wraps{display:flex;gap:2px;margin-top:2px}
+.wraps i{display:block;width:7px;height:12px;border-radius:2px;background:#C8743A;border:1px solid var(--ink)}
+.readout{background:#1F2A37;color:#E9FFF6;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-variant-numeric:tabular-nums}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.readout .big{font-size:1.35rem;font-weight:700;font-family:var(--head)}
+.readout .pv{display:inline-block;font-size:.7rem;font-weight:700;border:1.5px dashed #9FE3C9;color:#9FE3C9;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.gauge{height:14px;border-radius:7px;background:#34414F;border:2px solid #0F1720;margin-top:6px;overflow:hidden}
+.gauge b{display:block;height:100%;background:linear-gradient(90deg,#9FE3C9,#FFD166);width:0;transition:width .25s}
+.act{display:flex;flex-direction:column;gap:6px}
+.act .go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.2rem;min-height:60px}
+.status{min-height:1.4em;font-weight:600;margin:0}
+.tray{grid-column:1 / -1}
+.tray ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.trial{background:#FFF;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.trial.pA{box-shadow:0 0 0 4px #2F6FD6}.trial.pB{box-shadow:0 0 0 4px #C8602F}
+.trial .hd{display:flex;align-items:center;gap:8px;font-weight:700}
+.trial .num{background:var(--ink);color:#FFF4E0;border-radius:8px;padding:0 8px;font-family:var(--head)}
+.trial .res{display:flex;align-items:center;gap:6px;font-size:.92rem}
+.trial .res b{font-size:1.1rem}
+.trial .btns{display:flex;gap:6px}
+.trial .btns button{flex:1;min-height:44px;border:2px solid var(--ink);background:#FFF8EC;border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem}
+.trial .pinTag{margin-left:auto;font-family:var(--head);font-size:.85rem;border-radius:8px;padding:0 8px;color:#fff}
+.helpBox{background:#EAF3FF;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:.92rem}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:.86rem}
+/* debrief */
+.deb{display:grid;gap:16px}
+table.cmp{border-collapse:collapse;width:100%;font-size:.95rem}
+table.cmp th,table.cmp td{border:2px solid var(--ink);padding:6px 10px;text-align:left}
+table.cmp th{background:#F2E6D2}
+td.chg{background:#FFE9B0;font-weight:700}
+td.chg::after{content:" \25B2 " attr(data-w);font-size:.78rem;font-weight:700}
+.verdict{border-left:8px solid var(--ink);background:#FFF;padding:10px 14px;border-radius:8px;font-weight:600}
+.verdict.fair{border-color:var(--green)}.verdict.conf{border-color:var(--tom)}
+.frames{display:grid;gap:6px;margin:8px 0}
+.frames span{display:block;background:#FFF;border:2px dashed var(--soft);border-radius:10px;padding:8px 12px}
+.abtoggle{display:none}
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:820px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(43,29,20,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.modal .card{max-width:560px;width:100%}
+.devBtns{display:grid;gap:12px;margin-top:12px}
+.devBtns button{text-align:left;border:3px solid var(--ink);background:#FFF;border-radius:16px;padding:14px 18px;cursor:pointer;min-height:64px}
+.devBtns b{display:block;font-family:var(--head);font-size:1.15rem}
+.banner{position:fixed;right:18px;bottom:18px;max-width:min(560px,calc(100vw - 36px));z-index:40;background:#FFE9B0;border:2.5px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 0 var(--ink)}
+.banner[hidden]{display:none}
+/* projector */
+body.proj{font-size:22px}
+body.proj .inv{grid-template-columns:minmax(0,1fr) 440px}
+body.proj .readout .big{font-size:2.2rem}
+/* laptop windows are short once the browser's own bars are counted */
+@media (min-width:761px) and (max-height:860px){
+  .top{padding:4px 18px}.top .views button{min-height:44px;padding:4px 16px}
+  main{padding-top:8px}
+  .grp .help,.predRow .help{display:none}.grp+.grp{margin-top:6px}.grp h3{margin-bottom:3px}
+  .panel{gap:7px}.panel .card{padding:8px 14px}
+  .readout{padding:5px 14px}
+  .graphBox{margin-top:8px}
+}
+@media (min-width:1101px){#actBtn{position:sticky;bottom:10px;z-index:5}}
+/* responsive */
+@media (max-width:1100px){.inv{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr}.panel .wide{grid-column:1/-1}}
+@media (max-width:760px){
+  html,body{font-size:17px}
+  .top{flex-wrap:wrap;gap:8px;padding:6px 10px}
+  .ttl small{display:none}
+  .views{order:3;width:100%;margin-left:0;justify-content:space-between}
+  .views button{flex:1;padding:6px 8px}
+  .tools{margin-left:auto}
+  #projBtn{display:none}
+  main{padding:10px 10px 30px}
+  .panel{display:flex}
+  .launchCap{position:static;border-radius:0;border-width:2.5px 0 0;max-width:none}
+  #bigSwitch{min-width:96px;padding:6px 12px;font-size:1rem;right:10px;top:10px;bottom:auto;flex-direction:row}
+  .banner{left:10px;right:10px;bottom:84px;max-width:none}
+  #bigSwitch svg{width:30px;height:30px}
+  .minis.ab{grid-template-columns:1fr}.minis.ab .mini.hideab{display:none}
+  .abtoggle{display:flex}
+  .pz{grid-template-columns:1fr}
+  #invBox .sceneTools{position:relative;left:0;top:0;z-index:2;padding:7px 10px;background:var(--paper);border-top:3px solid var(--ink)}
+  #cutaway{bottom:auto;height:auto;aspect-ratio:780/560}
+  #inset{width:32%;left:auto;right:8px;bottom:70px}
+  #launchBox{max-width:calc((100vh - 190px) * 12 / 7)}
+  #actBtn{position:fixed;left:10px;right:10px;bottom:10px;width:auto;z-index:30;min-height:56px}
+  #vInv{padding-bottom:84px}
+  .panel{order:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* print: only the sheet */
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  html,body{background:#fff!important}
+  #print{display:block;color:#000;font-size:10.5pt;line-height:1.3;font-family:var(--body)}
+  @page{size:A4;margin:10mm}
+  #print h1{font-family:var(--head);font-size:15pt;margin:0 0 1mm}
+  #print .meta{font-size:9pt;margin-bottom:3mm}
+  #print .box{border:1.2pt solid #000;border-radius:3mm;padding:2mm 3mm;margin:0 0 2.2mm;break-inside:avoid}
+  #print .box p{margin:1mm 0}
+  #print .box h2{font-size:11.5pt;margin:0 0 1.5mm}
+  #print .lines{height:15mm;background:repeating-linear-gradient(transparent,transparent 7.6mm,#777 7.6mm,#777 8mm)}
+  #print .two{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  #print .tick{display:inline-block;width:3.5mm;height:3.5mm;border:1pt solid #000;margin-right:1.5mm;vertical-align:-0.5mm}
+  #print .filled{font-weight:700}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://zoffee.org/" aria-label="Zoffee Town home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 214" role="img" aria-label="Zoffee"><path d="M86 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M112 60 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M138 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><ellipse cx="112" cy="186" rx="100" ry="18" fill="#FFD166" stroke="#2B1D14" stroke-width="5"/><ellipse cx="112" cy="182" rx="56" ry="8" fill="none" stroke="#2B1D14" stroke-width="2.5" opacity=".45"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#2B1D14" stroke-width="17" stroke-linecap="round"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#E9875A" stroke-width="8" stroke-linecap="round"/><path d="M30 92 C32 142 52 178 82 184 H142 C172 178 192 142 194 92 Z" fill="#E9875A" stroke="#2B1D14" stroke-width="5.5" stroke-linejoin="round"/><path d="M44 112 C48 146 62 168 80 174" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/><ellipse cx="112" cy="92" rx="82" ry="19" fill="#C96B40" stroke="#2B1D14" stroke-width="5.5"/><ellipse cx="112" cy="94" rx="70" ry="13" fill="#6B3A1E" stroke="#2B1D14" stroke-width="2.5"/><path d="M112.0 84.1 L119.0 90.9 L136.7 91.6 L123.4 96.6 L127.3 103.8 L112.0 100.0 L96.7 103.8 L100.6 96.6 L87.3 91.6 L105.0 90.9Z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(46 128) rotate(-18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(178 128) rotate(18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(112 140) scale(1.32) translate(-112 -140)"><path d="M94 153 L112 163 L130 153 L126 166 H98 Z" fill="#fff" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M112 155 L103 164 M112 155 L121 164" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="93" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><ellipse cx="131" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><path d="M94 132 C94 150 102 157 112 157 C122 157 130 150 130 132 C130 120 94 120 94 132Z" fill="#FFE1C4" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M91 135 C88 112 136 112 133 135 L130 130 L127 134 L124 129 L120 133 L117 128 L113 133 L109 128 L105 133 L102 129 L98 134 L95 130 Z" fill="#3A2418" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M100 120 l-2 8 M108 118 l-1 9 M116 118 l1 9 M124 120 l2 8" stroke="#6B4A36" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="104.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="104.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="105.8" cy="137.6" r="1.3" fill="#fff"/><ellipse cx="119.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="119.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="120.8" cy="137.6" r="1.3" fill="#fff"/><path d="M112 142 q-2 4 1 5" fill="none" stroke="#2B1D14" stroke-width="1.8" stroke-linecap="round"/><circle cx="100" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><circle cx="124" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><path d="M106 149 Q112 156 118 149 Z" fill="#fff" stroke="#2B1D14" stroke-width="2" stroke-linejoin="round"/></g></svg></a>
+  <div class="ttl"><small data-t="kicker"></small><b data-t="title"></b></div>
+  <nav class="views" role="tablist" aria-label="Lesson views">
+    <button role="tab" id="tabLaunch" data-view="launch" data-t="vLaunch"></button>
+    <button role="tab" id="tabInv" data-view="investigate" data-t="vInv"></button>
+    <button role="tab" id="tabDeb" data-view="debrief" data-t="vDeb"></button>
+  </nav>
+  <div class="tools">
+    <button class="pill" id="projBtn" aria-pressed="false" data-t="projector"></button>
+    <button class="pill" id="langBtn" lang="zh"></button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" role="status" hidden><span id="bannerText"></span><span id="bannerBtns"></span></div>
+
+  <!-- LAUNCH -->
+  <section class="view launch" id="vLaunch" aria-labelledby="tabLaunch">
+    <div class="sceneBox" id="launchBox">
+      <!-- the scene svg lives here or in Investigate (moved, never duplicated) -->
+      <div class="launchCap" id="launchCap"><span id="capText" data-t="launchQ"></span> <button class="pill" id="capGo" data-t="capGo" hidden></button></div>
+      <button id="bigSwitch">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 12a15 15 0 1 0 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        <span id="swText" data-t="tapSwitch"></span>
+      </button>
+    </div>
+    <div class="card" id="launchAfter" hidden>
+      <div class="stills">
+        <figure><svg id="stillBefore" viewBox="0 0 420 400" role="img"></svg><figcaption data-t="before"></figcaption></figure>
+        <figure><svg id="stillAfter" viewBox="0 0 420 400" role="img"></svg><figcaption data-t="after"></figcaption></figure>
+      </div>
+      <h2 style="margin-top:14px" data-t="whyQ"></h2>
+      <div class="chips" id="whyChips" role="group"></div>
+      <p class="note" data-t="privateNote"></p>
+      <p style="margin:12px 0 0"><button class="go" id="toSurprise" data-t="nextSurprise"></button></p>
+    </div>
+    <div class="card" id="launchSurprise" hidden>
+      <h2 data-t="surpriseQ"></h2>
+      <div class="minis" id="surMinis">
+        <div class="mini"><svg id="surA" viewBox="0 0 420 400" role="img"></svg><span class="tagAB">A</span><span class="set">20 × +1</span></div>
+        <div class="mini"><svg id="surB" viewBox="0 0 420 400" role="img"></svg><span class="tagAB">B</span><span class="set">20 × −1</span></div>
+      </div>
+      <div class="transport" id="surT"></div>
+      <h3 style="margin-top:14px" data-t="surpriseAsk"></h3>
+      <div class="chips" id="revChips" role="group"></div>
+      <p class="note" data-t="privateNote"></p>
+      <p style="margin:12px 0 0"><button class="go blue" id="toInv" data-t="startInv"></button></p>
+    </div>
+  </section>
+
+  <!-- INVESTIGATE -->
+  <section class="view" id="vInv" aria-labelledby="tabInv" hidden>
+    <div class="inv">
+      <div>
+        <div class="sceneBox" id="invBox">
+          <svg id="cutaway" viewBox="0 0 1200 700" role="img" hidden></svg>
+          <div id="inset" hidden><svg id="insetSvg" viewBox="0 0 420 400"></svg><span data-t="exterior"></span></div>
+          <div class="sceneTools">
+            <button class="pill" id="cutBtn" aria-pressed="false" data-t="cutaway"></button>
+            <span class="badge replay" id="replayBadge" hidden></span>
+          </div>
+        </div>
+        <div class="transport" id="invT" hidden></div>
+        <div class="graphBox"><svg id="graph" viewBox="0 0 800 190" role="img"></svg></div>
+        <p class="vh" id="graphText"></p>
+      </div>
+      <aside class="panel" aria-label="Controls">
+        <div class="card ctl wide">
+          <div class="grp"><h3 id="hLoad" data-t="load"></h3>
+          <div class="seg load" id="segLoad" role="group" aria-labelledby="hLoad"></div></div>
+          <div class="grp"><h3 id="hTurns"><span data-t="turns"></span> <span class="help" data-t="turnsHelp"></span></h3>
+          <div class="seg" id="segTurns" role="group" aria-labelledby="hTurns"></div></div>
+          <div class="grp"><h3 id="hCur"><span data-t="current"></span> <span class="help" data-t="currentHelp"></span></h3>
+          <div class="seg" id="segCur" role="group" aria-labelledby="hCur"></div></div>
+        </div>
+        <div class="readout wide" id="readout" aria-live="off"></div>
+        <div class="ctl wide predRow">
+          <h3><span data-t="predQ"></span> <span class="help" data-t="predOptional"></span></h3>
+          <div class="chips" id="predChips" role="group" style="margin:4px 0 0"></div>
+        </div>
+        <div class="act wide">
+          <button class="go blue" id="actBtn"></button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div class="row2"><button class="pill" id="helpBtn" data-t="help"></button><button class="pill" id="clueBtn" data-t="clue"></button></div>
+          <div class="helpBox" id="helpBox" hidden></div>
+        </div>
+      </aside>
+      <section class="card tray" aria-labelledby="hTray">
+        <div class="row2" style="align-items:center;justify-content:space-between">
+          <h2 id="hTray" data-t="evidence"></h2>
+          <div class="row2"><button class="pill" id="printBlank" data-t="printBlank"></button><button class="pill" id="printMine" data-t="printMine"></button></div>
+        </div>
+        <ol id="trayList"></ol>
+      </section>
+    </div>
+  </section>
+
+  <!-- DEBRIEF -->
+  <section class="view deb" id="vDeb" aria-labelledby="tabDeb" hidden>
+    <div class="card">
+      <h2 data-t="debTitle"></h2>
+      <div id="debBody"></div>
+    </div>
+    <div class="card" id="pzCard">
+      <h2 data-t="pzTitle"></h2>
+      <div id="pzBody"></div>
+    </div>
+    <div class="card">
+      <h2 data-t="trTitle"></h2>
+      <p id="trQ" data-t="trQ" style="font-size:1.08rem"></p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devQ" hidden>
+  <div class="card">
+    <h2 id="devQ" data-t="devQ"></h2>
+    <div class="devBtns">
+      <button id="devMine"><b data-t="devMine"></b><span data-t="devMineSub"></span></button>
+      <button id="devShared"><b data-t="devShared"></b><span data-t="devSharedSub"></span></button>
+    </div>
+  </div>
+</div>
+
+<div id="print" aria-hidden="true"></div>
+
+<script>/* Zoffee Night Market · N1A Magnetic Crane · science model
+   Pure functions only: no DOM, no storage, no network. The scene, graph, readouts,
+   evidence cards, replay and print all read states produced here.
+
+   Simplified, unsaturated model (handbook Edition 4, N1A):
+   - signed field index = turns x current (invented "model units", not newtons or tesla)
+   - the light sign lifts when |index| >= 20, the heavy sign when |index| >= 40 (game rules)
+   - pickup is decided at contact only; no distant levitation; remanence ignored
+   - an unmagnetised steel sign is attracted whatever the polarity
+   - at zero current there is no coil field and no pole
+*/
+(function (root) {
+  "use strict";
+  var MODEL_VERSION = "crane-1.0.0";
+  var TURNS = [10, 20, 30];
+  var CURRENTS = [-2, -1, 0, 1, 2];
+  var LOADS = {
+    light: { threshold: 20, h: 58, w: 176 },   // café sign
+    heavy: { threshold: 40, h: 74, w: 200 }    // night-market steel sign
+  };
+
+  // Illustration geometry (scene pixels, y grows downwards). Times are ILLUSTRATION time, not measurement.
+  var GEOM = {
+    padTop: 604,          // top surface of the padded mat
+    headUp: 318,          // bottom face of the magnet head when raised
+    pick: { light: 468, heavy: 742 }, // trolley x above each load's spot
+    fallAccel: 1500,      // px/s^2, illustrative only
+    settleDepth: 9,       // px the foam squashes on landing
+    settleTime: 0.55
+  };
+  var T = { switchOn: 0.35, liftStart: 0.8, liftEnd: 3.0 };
+
+  function isTurns(n) { return TURNS.indexOf(n) >= 0; }
+  function isCurrent(c) { return CURRENTS.indexOf(c) >= 0; }
+  function isLoad(l) { return Object.prototype.hasOwnProperty.call(LOADS, l); }
+
+  function fieldIndex(turns, current) {
+    if (!isTurns(turns) || !isCurrent(current)) throw new Error("unsupported setting");
+    return turns * current;
+  }
+
+  function holds(turns, current, load) {
+    if (!isLoad(load)) throw new Error("unsupported load");
+    return Math.abs(fieldIndex(turns, current)) >= LOADS[load].threshold;
+  }
+
+  /* ONE mapping from current sign to every direction shown anywhere (right-hand rule).
+     Coil axis is vertical and fixed. The winding is drawn so that, for positive current,
+     the wire on the FRONT of the coil carries conventional current left -> right.
+     Viewed from above that is anticlockwise, so the field inside the coil points UP:
+     top = N, bottom = S. Outside the coil the field returns from N to S, so beside the
+     coil (where the compass sits) it points DOWN. Negative current reverses all of it. */
+  function directions(current) {
+    if (current === 0) return null;
+    var pos = current > 0;
+    return {
+      top: pos ? "N" : "S",
+      bottom: pos ? "S" : "N",
+      frontWire: pos ? "right" : "left",   // conventional current on the front of the coil
+      inside: pos ? "up" : "down",         // field direction inside the core
+      compass: pos ? "down" : "up"         // field direction beside the coil (compass needle's N end)
+    };
+  }
+
+  function smooth(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  function contactY(load) { return GEOM.padTop - LOADS[load].h; }
+
+  /* Make a trial snapshot. The result is computed ONCE here and stored; replay never recomputes. */
+  function makeTrial(id, turns, current, load, extra) {
+    var idx = fieldIndex(turns, current);
+    var held = holds(turns, current, load);
+    var t = {
+      id: id,
+      model: MODEL_VERSION,
+      units: "model units",
+      frame: "pier",
+      turns: turns,
+      current: current,
+      load: load,
+      index: idx,
+      held: held,
+      events: [
+        { t: 0, e: "contact" },
+        { t: T.switchOn, e: current === 0 ? "switchOnNoCurrent" : "switchOn" },
+        { t: T.liftStart, e: "liftStart" },
+        { t: T.liftEnd, e: held ? "liftEndHeld" : "liftEndEmpty" }
+      ],
+      off: null,       // illustration time the student switched off (only meaningful if held)
+      land: null
+    };
+    if (extra) for (var k in extra) t[k] = extra[k];
+    return t;
+  }
+
+  /* Record a switch-off. Returns a NEW trial object (snapshots are not mutated in place). */
+  function withSwitchOff(trial, tOff) {
+    if (trial.off !== null) return trial;
+    var t = JSON.parse(JSON.stringify(trial));
+    t.off = Math.max(T.switchOn, +tOff.toFixed(3));
+    var ev = { t: t.off, e: "switchOff" };
+    t.events.push(ev);
+    if (t.held) {
+      var y0 = headBottomAt(t, t.off); // sign top = head bottom at the moment of release
+      var drop = contactY(t.load) - y0;
+      var tf = drop > 0.5 ? Math.sqrt(2 * drop / GEOM.fallAccel) : 0;
+      t.land = +(t.off + tf).toFixed(3);
+      t.events.push({ t: t.land, e: "land" });
+    }
+    t.events.sort(function (a, b) { return a.t - b.t; });
+    return t;
+  }
+
+  function headBottomAt(trial, time) {
+    var y0 = contactY(trial.load), y1 = GEOM.headUp;
+    var u = (time - T.liftStart) / (T.liftEnd - T.liftStart);
+    if (time <= T.liftStart) return y0;
+    // the head keeps rising after a switch-off (the winch is separate from the magnet)
+    return y0 + (y1 - y0) * smooth(u);
+  }
+
+  /* The single state function: everything on screen at illustration time t comes from here. */
+  function stateAt(trial, time) {
+    var t = Math.max(0, time);
+    var on = t >= T.switchOn && (trial.off === null || t < trial.off);
+    var current = on ? trial.current : 0;
+    var head = headBottomAt(trial, t);
+    var rest = contactY(trial.load);
+    var signTop = rest, attached = false, squash = 0, phase;
+    if (trial.held && t >= T.liftStart && (trial.off === null || t < trial.off)) {
+      attached = true; signTop = head;
+    } else if (trial.held && trial.off !== null && t >= trial.off) {
+      var y0 = headBottomAt(trial, trial.off);
+      if (t < trial.land) {
+        var dt = t - trial.off;
+        signTop = Math.min(rest, y0 + 0.5 * GEOM.fallAccel * dt * dt);
+      } else {
+        var tau = (t - trial.land) / GEOM.settleTime;          // damped settle on the foam
+        squash = tau < 1 ? GEOM.settleDepth * (8 * tau) * Math.exp(1 - 8 * tau) * (1 - tau) : 0;
+        signTop = rest + squash;
+      }
+    }
+    if (t < T.switchOn) phase = "contact";
+    else if (t < T.liftStart) phase = on ? "energised" : "off";
+    else if (t < T.liftEnd) phase = attached ? "lifting" : (trial.held ? "falling" : "liftingEmpty");
+    else phase = attached ? "holding" : (trial.held ? (trial.land !== null && t >= trial.land ? "landed" : "falling") : "empty");
+    var dir = directions(current);
+    return {
+      t: t,
+      current: current,
+      on: on,
+      index: on ? trial.index : 0,
+      dir: dir,
+      headBottom: head,
+      signTop: signTop,
+      attached: attached,
+      squash: squash,
+      phase: phase,
+      liftHeight: rest - signTop          // illustration height of the sign above its resting place
+    };
+  }
+
+  function endTime(trial) {
+    var e = T.liftEnd + 0.4;
+    if (trial.land !== null) e = Math.max(e, trial.land + GEOM.settleTime + 0.3);
+    else if (trial.off !== null) e = Math.max(e, trial.off + 0.6);
+    return e;
+  }
+
+  /* Compare two trials: which inputs changed, and is it a fair test of one factor? */
+  function compare(a, b) {
+    var changed = [];
+    ["turns", "current", "load"].forEach(function (k) { if (a[k] !== b[k]) changed.push(k); });
+    var kind;
+    if (changed.length === 0) kind = "repeat";
+    else if (changed.length === 1) kind = "fair";
+    else kind = "confounded";
+    // reversing polarity only (same size) is a fair test of DIRECTION, not of strength
+    var polarityOnly = changed.length === 1 && changed[0] === "current" && Math.abs(a.current) === Math.abs(b.current) && a.current !== 0;
+    return { changed: changed, kind: kind, factor: kind === "fair" ? changed[0] : null, polarityOnly: polarityOnly,
+             sameOutcome: a.held === b.held };
+  }
+
+  var api = { MODEL_VERSION: MODEL_VERSION, TURNS: TURNS, CURRENTS: CURRENTS, LOADS: LOADS, GEOM: GEOM, T: T,
+              fieldIndex: fieldIndex, holds: holds, directions: directions, makeTrial: makeTrial,
+              withSwitchOff: withSwitchOff, stateAt: stateAt, endTime: endTime, compare: compare,
+              contactY: contactY, headBottomAt: headBottomAt, smooth: smooth };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.CraneModel = api;
+})(this);
+</script>
+<script>/* Zoffee Night Market · Magnetic Crane · every word on screen, English and Simplified Chinese.
+   Chinese is a careful machine-assisted draft: flagged for review by a fluent science educator. */
+(function (root) {
+  root.CRANE_STRINGS = {
+    en: {
+      title: "The Magnetic Crane",
+      kicker: "Night market · Grade 7 · Electricity & magnetism",
+      vLaunch: "Launch", vInv: "Investigate", vDeb: "Debrief",
+      lang: "中文", langLabel: "Switch language to Chinese",
+      projector: "Projector", projectorOn: "Projector view on",
+      // device choice
+      devQ: "Whose device is this?",
+      devMine: "This is my device", devMineSub: "Your tests are saved on this device.",
+      devShared: "Shared device", devSharedSub: "Nothing is saved. Closing or refreshing clears your work.",
+      sharedNote: "Shared device: closing or refreshing this page clears your work.",
+      resumed: "Your saved tests are back.",
+      storeWarn: "This device can't save right now. Your work is kept until you close the page.",
+      corruptWarn: "We couldn't read your old save, so we kept it safe and started a fresh, temporary session.",
+      otherTab: "This case changed in another tab.", reload: "Load the other tab's work", keepMine: "Keep working here",
+      // launch
+      launchQ: "The night market opens soon. The crane is lifting the café sign…",
+      tapSwitch: "Switch off",
+      tapSwitchLabel: "Switch the crane's magnet off",
+      before: "Before", after: "After",
+      whyQ: "Why did the sign fall?",
+      whyA: "The magnet stopped pulling", whyB: "The cable let go", whyC: "The sign got heavier", unsure: "I'm unsure",
+      privateNote: "Your idea is private. There's no score.",
+      nextSurprise: "See a surprise",
+      surpriseQ: "Two recorded lifts. The only change: the supply was connected the other way round.",
+      surpriseAsk: "What did reversing the supply change?",
+      revA: "Which way the compass points", revB: "Whether the sign lifts", revC: "How strong the magnet is",
+      startInv: "Start investigating",
+      capGo: "Say what you think ↓",
+      watch: "Watch", watchAgain: "Watch again",
+      // bench
+      load: "What to lift", light: "Light café sign", heavy: "Heavy market sign",
+      turns: "Turns of wire", turnsHelp: "Wire wraps, in groups of ten",
+      current: "Current from the supply", currentHelp: "Size and direction (model units)",
+      preview: "Preview",
+      indexWord: "Coil strength index",
+      dirWord: "Bottom pole",
+      compassWord: "Compass (coil only, no Earth field)",
+      cUp: "points up", cDown: "points down", cNone: "no coil field",
+      noPole: "none (no current)",
+      predQ: "Before you lift: what do you predict?",
+      predLift: "It lifts", predStay: "It stays", predUnsure: "Unsure",
+      predOptional: "Optional",
+      lift: "Lift", liftLabel: "Switch on and lift",
+      off: "Switch off", offLabel: "Switch the magnet off",
+      lower: "Lower the head", lowerLabel: "Lower the magnet onto the sign",
+      busy: "Moving…",
+      lockedMsg: "Switch off before you change anything.",
+      readyMsg: "Ready. The magnet is touching the sign.",
+      moveMsg: "Moving the crane…",
+      cutaway: "Cutaway", cutawayOn: "Cutaway on", exterior: "Outside view",
+      evidence: "Evidence tray", noTrials: "No tests yet. Your tests will appear here.",
+      replay: "Replay", pin: "Pin", pinned: "Pinned", unpin: "Unpin",
+      liveBench: "Back to the bench", replaying: "Replaying test",
+      lifted: "Lifted", notLifted: "Did not lift", dropped: "Switched off: sign fell onto the pad", offEmpty: "Switched off",
+      predWas: "Your prediction",
+      // replay transport
+      play: "Play", pause: "Pause", toStart: "Back to start", prevEv: "Previous change", nextEv: "Next change", toCause: "Jump to the switch",
+      tIllus: "s (illustration)",
+      ev_contact: "Magnet touches the sign", ev_switchOn: "Switch on: current flows", ev_switchOnNoCurrent: "Switch on: but the current is 0",
+      ev_liftStart: "Winch starts lifting", ev_liftEndHeld: "Sign held at the top", ev_liftEndEmpty: "Head rises empty",
+      ev_switchOff: "Switch off: current stops", ev_land: "Sign lands on the pad",
+      // graph
+      gCurrent: "Current", gCurrentUnit: "model units", gHeight: "Sign height", gHeightUnit: "above the pad",
+      gTime: "Animation time (illustration, not a measurement), s", gEmpty: "Lift something to see its graph.",
+      // cutaway labels
+      cw_noField: "No current, so no coil field", cw_core: "Soft iron core", cw_wire: "Copper wire (10 turns each)",
+      cw_fieldLines: "Magnetic field lines", cw_convCurrent: "Conventional current",
+      cw_repr: "Field lines are a representation, not a measured map.",
+      // debrief
+      debTitle: "Compare two pinned tests",
+      debNone: "Pin two tests from the evidence tray to compare them here.",
+      debOne: "Pin one more test.",
+      setting: "Setting", testA: "Test A", testB: "Test B", result: "Result", changed: "changed", same: "same",
+      vFair: "Fair test: only {f} changed. This pair can show the effect of {f}.",
+      vFairPol: "Only the direction of the current changed (same size). This pair shows what reversing does.",
+      vConf: "{n} settings changed. If the result is different, which change caused it? This pair can't tell you.",
+      vRepeat: "Same settings: this is a repeat. Did you get the same result?",
+      f_turns: "the turns", f_current: "the current", f_load: "the load",
+      keepSame: "What did you keep the same?",
+      frame1: "I changed ___ because ___",
+      frame2: "My result shows ___ but cannot show ___",
+      frame3: "What else could explain it?",
+      claimQ: "Your explanation now",
+      keep: "Keep my idea", change: "Change my idea", testAgain: "Test again",
+      alignBy: "Lined up at the switch",
+      abToggle: "Show test",
+      // puzzle
+      pzTitle: "Puzzle: same lift, different explanation",
+      pzIntro: "Both of these tests lifted the light sign. Which setting made the lift work?",
+      pzAsk: "You may run exactly ONE extra test. Choose it carefully.",
+      pzRun: "Run my one extra test",
+      pzDone: "Here is your test next to each original. Which pair is a fair test?",
+      pzNote: "A lift only tells you the magnet passed the line for that sign. Two lifts don't prove two magnets are equally strong.",
+      pzMore: "You can now test as much as you like on the bench.",
+      given: "given",
+      // transfer
+      trTitle: "On your own",
+      trQ: "Another group doubled BOTH the turns AND the current, and their magnet lifted more. Can they tell how much of the change came from the turns? Explain.",
+      // print
+      printBlank: "Print a blank sheet", printMine: "Print my postcard",
+      // aria / results
+      aTrial: "Test {n}: {turns} turns × {cur} = index {idx}. {load}: {res}. {pole}",
+      aPole: "Bottom pole {p}.", aNoPole: "No current, no field.",
+      help: "Help me start", clue: "Give me a clue",
+      helpText: "Try lifting the light sign. Then change ONE thing (turns or current) and try again.",
+      clueText: "Look at the compass and the N/S labels when you reverse the current. Then look at whether the sign lifts.",
+      close: "Close", forTeachers: "For teachers"
+    },
+    zh: {
+      title: "磁力起重机",
+      kicker: "夜市 · 七年级 · 电与磁",
+      vLaunch: "开场", vInv: "探究", vDeb: "总结",
+      lang: "EN", langLabel: "切换到英文",
+      projector: "投影", projectorOn: "投影模式已开启",
+      devQ: "这是谁的设备？",
+      devMine: "这是我的设备", devMineSub: "你的测试会保存在这台设备上。",
+      devShared: "共用设备", devSharedSub: "不会保存。关闭或刷新页面会清除你的记录。",
+      sharedNote: "共用设备：关闭或刷新页面会清除你的记录。",
+      resumed: "已找回你保存的测试。",
+      storeWarn: "这台设备现在无法保存。关闭页面之前，你的记录都会保留。",
+      corruptWarn: "无法读取旧的存档，我们已把它保留下来，并开始了一个新的临时记录。",
+      otherTab: "这个任务在另一个标签页中被修改了。", reload: "载入另一个标签页的记录", keepMine: "继续在这里做",
+      launchQ: "夜市马上就要开了。起重机正在吊起咖啡馆的招牌……",
+      tapSwitch: "关闭开关",
+      tapSwitchLabel: "关闭起重机的电磁铁",
+      before: "之前", after: "之后",
+      whyQ: "招牌为什么掉下来？",
+      whyA: "磁铁不再吸住它", whyB: "钢缆松开了", whyC: "招牌变重了", unsure: "我不确定",
+      privateNote: "你的想法只有你自己能看到，不计分。",
+      nextSurprise: "看一个意外",
+      surpriseQ: "两次录下来的吊起。唯一的不同：电源接反了。",
+      surpriseAsk: "把电源接反改变了什么？",
+      revA: "指南针指向哪边", revB: "招牌能不能被吊起", revC: "磁铁有多强",
+      startInv: "开始探究",
+      capGo: "说说你的想法 ↓",
+      watch: "观看", watchAgain: "再看一次",
+      load: "要吊什么", light: "较轻的咖啡馆招牌", heavy: "较重的夜市招牌",
+      turns: "线圈匝数", turnsHelp: "缠绕的导线，每组十匝",
+      current: "电源的电流", currentHelp: "大小和方向（模型单位）",
+      preview: "预览",
+      indexWord: "线圈强度指数",
+      dirWord: "下端磁极",
+      compassWord: "指南针（只显示线圈磁场）",
+      cUp: "指向上方", cDown: "指向下方", cNone: "没有线圈磁场",
+      noPole: "无（没有电流）",
+      predQ: "吊起之前：你预测会怎样？",
+      predLift: "能吊起", predStay: "吊不起", predUnsure: "不确定",
+      predOptional: "可选",
+      lift: "吊起", liftLabel: "接通开关并吊起",
+      off: "关闭开关", offLabel: "关闭电磁铁",
+      lower: "放下磁铁", lowerLabel: "把磁铁放到招牌上",
+      busy: "移动中……",
+      lockedMsg: "改变设置之前，请先关闭开关。",
+      readyMsg: "准备好了。磁铁正碰着招牌。",
+      moveMsg: "起重机正在移动……",
+      cutaway: "剖面图", cutawayOn: "剖面图已开启", exterior: "外观",
+      evidence: "证据盘", noTrials: "还没有测试。你的测试会出现在这里。",
+      replay: "回放", pin: "固定", pinned: "已固定", unpin: "取消固定",
+      liveBench: "回到实验台", replaying: "正在回放测试",
+      lifted: "吊起来了", notLifted: "没有吊起", dropped: "关闭开关：招牌掉在软垫上", offEmpty: "已关闭开关",
+      predWas: "你的预测",
+      play: "播放", pause: "暂停", toStart: "回到开头", prevEv: "上一个变化", nextEv: "下一个变化", toCause: "跳到开关",
+      tIllus: "秒（示意）",
+      ev_contact: "磁铁碰到招牌", ev_switchOn: "接通开关：电流流动", ev_switchOnNoCurrent: "接通开关：但电流为 0",
+      ev_liftStart: "绞车开始提升", ev_liftEndHeld: "招牌被吸在顶部", ev_liftEndEmpty: "磁铁空着升起",
+      ev_switchOff: "关闭开关：电流停止", ev_land: "招牌落在软垫上",
+      gCurrent: "电流", gCurrentUnit: "模型单位", gHeight: "招牌高度", gHeightUnit: "离开软垫的高度",
+      gTime: "动画时间（示意，不是测量值），秒", gEmpty: "吊起一样东西，就能看到它的图表。",
+      cw_noField: "没有电流，所以线圈没有磁场", cw_core: "软铁芯", cw_wire: "铜导线（每组 10 匝）",
+      cw_fieldLines: "磁感线", cw_convCurrent: "电流方向（规定方向）",
+      cw_repr: "磁感线是一种表示方法，不是测量出来的地图。",
+      debTitle: "比较两个固定的测试",
+      debNone: "从证据盘中固定两个测试，就能在这里比较。",
+      debOne: "再固定一个测试。",
+      setting: "设置", testA: "测试 A", testB: "测试 B", result: "结果", changed: "改变了", same: "相同",
+      vFair: "公平测试：只有{f}改变了。这一对可以说明{f}的影响。",
+      vFairPol: "只有电流的方向改变了（大小相同）。这一对能说明把电流反过来的作用。",
+      vConf: "改变了 {n} 个设置。如果结果不同，是哪一个改变造成的？这一对无法告诉你。",
+      vRepeat: "设置相同：这是一次重复。结果一样吗？",
+      f_turns: "匝数", f_current: "电流", f_load: "重物",
+      keepSame: "你让哪些保持不变？",
+      frame1: "我改变了 ___，因为 ___",
+      frame2: "我的结果说明了 ___，但不能说明 ___",
+      frame3: "还有什么可能的解释？",
+      claimQ: "你现在的解释",
+      keep: "保留我的想法", change: "改变我的想法", testAgain: "再测一次",
+      alignBy: "以开关时刻对齐",
+      abToggle: "显示测试",
+      pzTitle: "谜题：同样吊起，解释不同",
+      pzIntro: "这两个测试都吊起了较轻的招牌。是哪一个设置让它能吊起？",
+      pzAsk: "你只能再做一个测试。请仔细选择。",
+      pzRun: "做我的那一个额外测试",
+      pzDone: "这是你的测试分别和两个原测试放在一起。哪一对是公平测试？",
+      pzNote: "吊起只说明磁铁达到了吊起这块招牌所需的程度。两次都吊起，并不能证明两个磁铁一样强。",
+      pzMore: "现在你可以在实验台上随意测试。",
+      given: "给定",
+      trTitle: "独立完成",
+      trQ: "另一组同时把匝数和电流都加倍了，他们的磁铁能吊起更重的东西。他们能说出这个变化有多少来自匝数吗？请解释。",
+      printBlank: "打印空白学习单", printMine: "打印我的明信片",
+      aTrial: "测试 {n}：{turns} 匝 × {cur} = 指数 {idx}。{load}：{res}。{pole}",
+      aPole: "下端磁极 {p}。", aNoPole: "没有电流，没有磁场。",
+      help: "帮我开始", clue: "给我一个提示",
+      helpText: "先试着吊起较轻的招牌。然后只改变一样东西（匝数或电流），再试一次。",
+      clueText: "把电流反过来时，看看指南针和 N/S 标记。再看看招牌能不能被吊起。",
+      close: "关闭", forTeachers: "教师指南"
+    }
+  };
+})(this);
+</script>
+<script>/* Zoffee Night Market · Magnetic Crane · illustrated scene, cutaway and graph renderers.
+   Every frame is drawn from CraneModel.stateAt(trial, t); nothing here decides physics. */
+(function (root) {
+  "use strict";
+  var M = root.CraneModel;
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { ink: "#2B1D14", cream: "#F6E8CF", cream2: "#E9D3AE", blue: "#2F6FD6", blueD: "#1F4FA3", steel: "#8C98A6",
+            steelD: "#4B5563", copper: "#C8743A", copperL: "#E59A5C", tom: "#E8553B", sky: "#5AA9E6", amber: "#FFB627",
+            mint: "#4FB3A3", grey: "#B9B2A8" };
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* ---------- the magnet head, drawn with its bottom face at (0,0), pointing up ---------- */
+  function headSVG(id) {
+    // returns markup string; dynamic parts get ids prefixed with id
+    var s = '';
+    s += '<g id="' + id + 'hook"><path d="M-9 -112 v-10 a9 9 0 0 1 18 0 v10" fill="none" stroke="' + C.steelD + '" stroke-width="5"/></g>';
+    // housing cap (cream enamel) with blue handles
+    s += '<path d="M-66 -80 v-22 q0 -12 12 -12 h108 q12 0 12 12 v22 z" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="3.5"/>';
+    s += '<path d="M-66 -98 h-10 q-8 0 -8 8 v4 q0 8 8 8 h10" fill="none" stroke="' + C.blue + '" stroke-width="6" stroke-linecap="round"/>';
+    s += '<path d="M66 -98 h10 q8 0 8 8 v4 q0 8 -8 8 h-10" fill="none" stroke="' + C.blue + '" stroke-width="6" stroke-linecap="round"/>';
+    s += '<circle id="' + id + 'lamp" cx="0" cy="-96" r="7" fill="#D8D2C8" stroke="' + C.ink + '" stroke-width="2.5"/>';
+    s += '<g id="' + id + 'lampglow" opacity="0"><circle cx="0" cy="-96" r="13" fill="' + C.amber + '" opacity=".35"/></g>';
+    // bare soft-iron core between cap and pole face
+    s += '<rect x="-50" y="-80" width="100" height="66" fill="#A7B0BB" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<path d="M-50 -60 h100 M-50 -40 h100" stroke="#8D97A3" stroke-width="1.5"/>';
+    // three winding slots; bands of ten turns are shown/hidden
+    for (var k = 0; k < 3; k++) {
+      var y = -14 - 22 * (k + 1);
+      s += '<g id="' + id + 'band' + k + '">';
+      s += '<rect x="-56" y="' + y + '" width="112" height="22" rx="3" fill="url(#gCopper)" stroke="' + C.ink + '" stroke-width="2.5"/>';
+      var lines = '';
+      for (var j = 0; j < 10; j++) { var x = -50 + j * 11.1; lines += 'M' + x.toFixed(1) + ' ' + (y + 2) + ' l3.5 18 '; }
+      s += '<path d="' + lines + '" stroke="#7A3E14" stroke-width="1.6" opacity=".85"/>';
+      s += '<g transform="translate(-79 ' + (y + 11) + ')"><rect x="-13" y="-9" width="26" height="18" rx="9" fill="#FFF8EC" stroke="' + C.ink + '" stroke-width="2"/>' +
+           '<text x="0" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="' + C.ink + '">10</text></g>';
+      s += '</g>';
+    }
+    // pole face
+    s += '<rect x="-60" y="-14" width="120" height="14" rx="2" fill="' + C.steelD + '" stroke="' + C.ink + '" stroke-width="3"/>';
+    // current-direction annotation on the front of the lowest band (dashed = conventional current)
+    s += '<g id="' + id + 'cur" opacity="0"><path id="' + id + 'curpath" d="M-44 -25 H44" stroke="#FFF2B8" stroke-width="3" stroke-dasharray="7 5" fill="none"/>' +
+         '<path id="' + id + 'curhead" d="M44 -25 l-9 -6 v12 z" fill="#FFF2B8" stroke="' + C.ink + '" stroke-width="1.5"/></g>';
+    // pole labels
+    s += '<g id="' + id + 'poles" opacity="0">' +
+         '<g transform="translate(-116 -10)"><circle r="13" id="' + id + 'pbC" fill="' + C.sky + '" stroke="' + C.ink + '" stroke-width="2.5"/><text id="' + id + 'pb" y="5" text-anchor="middle" font-size="15" font-weight="800" fill="' + C.ink + '">S</text></g>' +
+         '<g transform="translate(-116 -88)"><circle r="13" id="' + id + 'ptC" fill="' + C.tom + '" stroke="' + C.ink + '" stroke-width="2.5"/><text id="' + id + 'pt" y="5" text-anchor="middle" font-size="15" font-weight="800" fill="' + C.ink + '">N</text></g></g>';
+    // compass (field-direction indicator) on a bracket beside the coil
+    s += '<path d="M56 -48 h18" stroke="' + C.steelD + '" stroke-width="5"/>';
+    s += '<g transform="translate(96 -48)"><circle r="22" fill="#FFFDF7" stroke="' + C.ink + '" stroke-width="3"/>' +
+         '<circle r="17" fill="none" stroke="#D9CBB2" stroke-width="1.5"/>' +
+         '<g id="' + id + 'needle"><path d="M0 -16 L6 0 L0 16 L-6 0 Z" fill="#fff" stroke="' + C.ink + '" stroke-width="1.6"/><path d="M0 -16 L6 0 L-6 0 Z" fill="' + C.tom + '" stroke="' + C.ink + '" stroke-width="1.6"/><circle r="2.5" fill="' + C.ink + '"/></g>' +
+         '<g id="' + id + 'nofield"><path d="M-9 0 h18" stroke="#9A8F80" stroke-width="3" stroke-linecap="round"/></g></g>';
+    return s;
+  }
+
+  function signSVG(load) {
+    var L = M.LOADS[load], w = L.w, h = L.h, s = '';
+    if (load === "light") {
+      s += '<rect x="' + (-w / 2) + '" y="0" width="' + w + '" height="' + h + '" rx="8" fill="#DDE3EA" stroke="' + C.ink + '" stroke-width="3.5"/>';
+      s += '<rect x="' + (-w / 2 + 7) + '" y="7" width="' + (w - 14) + '" height="' + (h - 14) + '" rx="5" fill="#3B2A22"/>';
+      s += '<text x="14" y="' + (h / 2 + 6) + '" text-anchor="middle" font-family="Fredoka,Lexend,sans-serif" font-size="17" font-weight="600" fill="#FFD166" letter-spacing=".5">ZOFFEE CAFÉ</text>';
+      s += '<g transform="translate(-68 ' + (h / 2) + ')"><path d="M-9 -7 h16 v7 a8 8 0 0 1 -16 0 z" fill="#FFF4E0"/><path d="M7 -4 a4 4 0 0 1 0 7" stroke="#FFF4E0" stroke-width="2.5" fill="none"/></g>';
+      s += '<circle cx="' + (-w / 2 + 12) + '" cy="12" r="2.5" fill="#6B7280"/><circle cx="' + (w / 2 - 12) + '" cy="12" r="2.5" fill="#6B7280"/>';
+    } else {
+      s += '<rect x="' + (-w / 2) + '" y="0" width="' + w + '" height="' + h + '" rx="6" fill="#7B8794" stroke="' + C.ink + '" stroke-width="3.5"/>';
+      s += '<rect x="' + (-w / 2 + 8) + '" y="8" width="' + (w - 16) + '" height="' + (h - 16) + '" rx="4" fill="#5E6B78" stroke="#3E4955" stroke-width="2"/>';
+      s += '<text x="0" y="' + (h / 2 - 2) + '" text-anchor="middle" font-family="Fredoka,Lexend,sans-serif" font-size="19" font-weight="600" fill="#F6E8CF" letter-spacing="1.5">NIGHT</text>';
+      s += '<text x="0" y="' + (h / 2 + 18) + '" text-anchor="middle" font-family="Fredoka,Lexend,sans-serif" font-size="19" font-weight="600" fill="#F6E8CF" letter-spacing="1.5">MARKET</text>';
+      for (var i = 0; i < 4; i++) { var x = -w / 2 + 14 + i * ((w - 28) / 3); s += '<circle cx="' + x + '" cy="' + (h - 6) + '" r="2.6" fill="#3E4955"/><circle cx="' + x + '" cy="6" r="2.6" fill="#3E4955"/>'; }
+    }
+    return s;
+  }
+
+  function defsSVG() {
+    return '<defs>' +
+      '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#29275A"/><stop offset=".45" stop-color="#5D4A8C"/><stop offset=".78" stop-color="#E88A6A"/><stop offset="1" stop-color="#FFC98A"/></linearGradient>' +
+      '<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B5C86"/><stop offset="1" stop-color="#1E3352"/></linearGradient>' +
+      '<linearGradient id="gDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B27A49"/><stop offset="1" stop-color="#8E5C33"/></linearGradient>' +
+      '<linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0A866"/><stop offset=".5" stop-color="#C8743A"/><stop offset="1" stop-color="#9E5626"/></linearGradient>' +
+      '<linearGradient id="gEnamel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#E9D3AE"/></linearGradient>' +
+      '<pattern id="pPad" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="22" height="22" fill="#FFF1DA"/><rect width="11" height="22" fill="#E8553B"/></pattern>' +
+      '<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/></radialGradient>' +
+      '</defs>';
+  }
+
+  /* ---------- main pier scene ---------- */
+  function buildScene(svg) {
+    var G = M.GEOM;
+    var s = defsSVG();
+    // sky, sun, hills, town
+    s += '<rect width="1200" height="480" fill="url(#gSky)"/>';
+    s += '<circle cx="640" cy="468" r="150" fill="url(#gSun)"/><circle cx="640" cy="470" r="46" fill="#FFE1A6"/>';
+    s += '<g fill="#FFF" opacity=".75"><circle cx="120" cy="60" r="1.6"/><circle cx="260" cy="38" r="1.2"/><circle cx="430" cy="80" r="1.4"/><circle cx="560" cy="30" r="1.2"/><circle cx="820" cy="54" r="1.5"/><circle cx="1150" cy="36" r="1.3"/><circle cx="700" cy="110" r="1"/></g>';
+    s += '<path d="M0 420 C120 380 220 400 330 386 S560 360 700 392 S960 370 1200 398 V480 H0Z" fill="#4A3C78"/>';
+    var town = '';
+    var bx = [0, 60, 105, 170, 230, 300, 520, 580, 650, 700, 1120, 1160];
+    var bh = [70, 96, 58, 110, 80, 64, 90, 60, 104, 72, 84, 60];
+    for (var i = 0; i < bx.length; i++) {
+      var w = 52, h = bh[i], x = bx[i], y = 470 - h;
+      town += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#33285E"/>';
+      for (var wy = y + 10; wy < 460; wy += 18) for (var wx = x + 8; wx < x + w - 8; wx += 14)
+        if ((wx * 7 + wy * 3 + i) % 5 < 2) town += '<rect x="' + wx + '" y="' + wy + '" width="6" height="8" fill="#FFD27A" opacity=".85"/>';
+    }
+    s += town;
+    // water with looping shimmer (stopped during measurement)
+    s += '<rect y="470" width="1200" height="100" fill="url(#gWater)"/>';
+    s += '<g id="ambWater" opacity=".55">';
+    for (var r = 0; r < 4; r++) for (var q = 0; q < 9; q++) s += '<rect x="' + (q * 150 + (r % 2) * 70) + '" y="' + (484 + r * 20) + '" width="' + (34 + (q % 3) * 12) + '" height="3" rx="1.5" fill="#BFD8F2"/>';
+    s += '</g>';
+    s += '<rect x="560" y="476" width="160" height="5" rx="2" fill="#FFD9A0" opacity=".6"/><rect x="590" y="490" width="100" height="4" rx="2" fill="#FFD9A0" opacity=".45"/>';
+    s += '<g id="ambBoat"><path d="M1060 520 h96 l-14 18 h-68 z" fill="#2B2340"/><path d="M1104 520 v-46 l30 40 z" fill="#F6E8CF" opacity=".9"/><circle cx="1150" cy="512" r="3" fill="#FFD27A"/></g>';
+    // café facade on the left with the crooked frame and the worker
+    s += '<g id="cafe">';
+    s += '<rect x="24" y="214" width="272" height="390" fill="#F4E3C8" stroke="' + C.ink + '" stroke-width="4"/>';
+    s += '<path d="M14 214 h292 l-14 -24 h-264 z" fill="#C8602F" stroke="' + C.ink + '" stroke-width="4"/>';
+    var aw = '';
+    for (var a = 0; a < 9; a++) aw += '<path d="M' + (24 + a * 30.2) + ' 340 h30.2 v26 a15 15 0 0 1 -30.2 0 z" fill="' + (a % 2 ? '#FFF1DA' : C.tom) + '" stroke="' + C.ink + '" stroke-width="2.5"/>';
+    s += aw;
+    s += '<rect x="48" y="380" width="120" height="120" rx="6" fill="#FFD27A" stroke="' + C.ink + '" stroke-width="4"/><path d="M108 380 v120 M48 440 h120" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<rect x="196" y="420" width="72" height="184" rx="6" fill="#7A4A2E" stroke="' + C.ink + '" stroke-width="4"/><circle cx="254" cy="516" r="4" fill="#FFD166"/>';
+    // the crooked frame where the café sign belongs
+    s += '<g transform="rotate(-5 160 276)"><rect x="64" y="244" width="190" height="64" rx="4" fill="none" stroke="#4B5563" stroke-width="7"/><rect x="64" y="244" width="190" height="64" rx="4" fill="none" stroke="' + C.ink + '" stroke-width="2"/>' +
+         '<path d="M90 244 v-26 M228 244 v-26" stroke="#4B5563" stroke-width="5"/></g>';
+    // worker on a ladder, steadying the frame
+    s += '<g id="worker" transform="translate(-26 0)"><path d="M300 600 L332 330 M336 600 L360 334" stroke="#9C6B3E" stroke-width="7" stroke-linecap="round"/>';
+    for (var lr = 0; lr < 9; lr++) { var ly = 580 - lr * 30; s += '<path d="M' + (302 + lr * 3.6) + ' ' + ly + ' h' + 32 + '" stroke="#9C6B3E" stroke-width="5" stroke-linecap="round"/>'; }
+    s += '<g transform="translate(330 316)">' +
+         '<path d="M-6 30 l-10 34 M8 30 l8 34" stroke="#2F4A7A" stroke-width="8" stroke-linecap="round"/>' +
+         '<rect x="-14" y="-6" width="30" height="40" rx="10" fill="#FF8A3D" stroke="' + C.ink + '" stroke-width="3"/>' +
+         '<path d="M-12 6 h26 M-12 16 h26" stroke="#FFF1A8" stroke-width="3"/>' +
+         '<path d="M-12 0 L-40 -30" stroke="#FFD9B8" stroke-width="7" stroke-linecap="round"/><path d="M-12 0 L-40 -30" stroke="' + C.ink + '" stroke-width="2" fill="none" opacity=".0"/>' +
+         '<circle cx="1" cy="-20" r="12" fill="#FFD9B8" stroke="' + C.ink + '" stroke-width="3"/>' +
+         '<path d="M-13 -24 a14 13 0 0 1 28 0 z" fill="#FFD166" stroke="' + C.ink + '" stroke-width="3"/><path d="M-16 -24 h32" stroke="' + C.ink + '" stroke-width="3"/>' +
+         '<circle cx="5" cy="-19" r="1.8" fill="' + C.ink + '"/></g></g>';
+    s += '</g>';
+    // string lights
+    s += '<path d="M300 200 Q620 300 960 180" fill="none" stroke="#3A2C22" stroke-width="2"/>';
+    var bulbs = '';
+    for (var b = 1; b < 16; b++) { var u = b / 16, bx2 = (1 - u) * (1 - u) * 300 + 2 * u * (1 - u) * 620 + u * u * 960, by2 = (1 - u) * (1 - u) * 200 + 2 * u * (1 - u) * 300 + u * u * 180;
+      bulbs += '<circle cx="' + bx2.toFixed(0) + '" cy="' + (by2 + 7).toFixed(0) + '" r="5" fill="' + ['#FFD166', '#FF9F6B', '#9FE3C9', '#FFE9A8'][b % 4] + '" stroke="#3A2C22" stroke-width="1.5"/>'; }
+    s += bulbs;
+    // deck
+    s += '<rect y="560" width="1200" height="140" fill="url(#gDeck)"/>';
+    s += '<rect y="556" width="1200" height="12" fill="#6E4527"/>';
+    var planks = ''; for (var pk = 0; pk < 7; pk++) planks += '<path d="M0 ' + (590 + pk * 18) + ' H1200" stroke="#7E5030" stroke-width="2" opacity=".6"/>';
+    s += planks;
+    // pads (two cushions) and the inspection tag post
+    s += '<g id="padL"><rect id="padLr" x="372" y="' + G.padTop + '" width="192" height="44" rx="14" fill="url(#pPad)" stroke="' + C.ink + '" stroke-width="3.5"/></g>';
+    s += '<g id="padH"><rect id="padHr" x="630" y="' + G.padTop + '" width="224" height="44" rx="14" fill="url(#pPad)" stroke="' + C.ink + '" stroke-width="3.5"/></g>';
+    s += '<path d="M597 648 V500" stroke="' + C.steelD + '" stroke-width="6" stroke-linecap="round"/><path d="M597 506 v16" stroke="' + C.ink + '" stroke-width="1.5"/>';
+    s += '<g id="tag" transform="translate(597 522)"><g id="tagFlip"><path d="M-17 0 h34 v40 h-34 z" fill="#FFF8EC" stroke="' + C.ink + '" stroke-width="2.5"/><circle cy="7" r="3" fill="none" stroke="' + C.ink + '" stroke-width="1.5"/>' +
+         '<g id="tagFront"><path d="M-9 20 l6 6 l12 -12" stroke="' + C.mint + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+         '<g id="tagBack" opacity="0"><text y="34" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="' + C.tom + '">?</text></g></g></g>';
+    // signs
+    s += '<g id="signLight">' + signSVG("light") + '</g>';
+    s += '<g id="signHeavy">' + signSVG("heavy") + '</g>';
+    // crane: tower, counter-jib, cab, jib, winch, control box
+    s += '<g id="crane">';
+    s += '<rect x="944" y="640" width="104" height="22" rx="4" fill="' + C.steelD + '" stroke="' + C.ink + '" stroke-width="3.5"/>';
+    s += '<rect x="962" y="96" width="68" height="548" fill="url(#gEnamel)" stroke="' + C.ink + '" stroke-width="4"/>';
+    var tw = ''; for (var ty = 130; ty < 640; ty += 60) tw += '<path d="M962 ' + ty + ' h68" stroke="' + C.ink + '" stroke-width="2.5"/><circle cx="970" cy="' + (ty - 6) + '" r="2.4" fill="#B69B72"/><circle cx="1022" cy="' + (ty - 6) + '" r="2.4" fill="#B69B72"/>';
+    s += tw;
+    s += '<path d="M1040 640 V170" stroke="' + C.blue + '" stroke-width="6" stroke-linecap="round"/>';
+    var rungs = ''; for (var ry2 = 190; ry2 < 640; ry2 += 26) rungs += '<path d="M1030 ' + ry2 + ' h10" stroke="' + C.blue + '" stroke-width="4"/>'; s += rungs;
+    // jib (truss) and counter-jib
+    s += '<path d="M282 92 H1170 M282 118 H1062" stroke="' + C.steelD + '" stroke-width="6" stroke-linecap="round"/>';
+    var tr = ''; for (var jx = 290; jx < 1060; jx += 38) tr += '<path d="M' + jx + ' 118 L' + (jx + 19) + ' 92 L' + (jx + 38) + ' 118" fill="none" stroke="' + C.steel + '" stroke-width="3"/>'; s += tr;
+    s += '<path d="M282 92 H960" stroke="' + C.cream2 + '" stroke-width="3" opacity=".8"/>';
+    s += '<rect x="1110" y="98" width="70" height="56" rx="6" fill="#6B7280" stroke="' + C.ink + '" stroke-width="3.5"/><path d="M1120 112 h50 M1120 126 h50 M1120 140 h50" stroke="#55606D" stroke-width="3"/>';
+    s += '<path d="M996 30 L996 92 M996 30 L300 92 M996 30 L1170 92" stroke="#5B6573" stroke-width="2.5"/>';
+    s += '<rect x="986" y="22" width="20" height="74" fill="' + C.cream2 + '" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<rect x="1034" y="124" width="74" height="62" rx="8" fill="url(#gEnamel)" stroke="' + C.ink + '" stroke-width="3.5"/><rect x="1044" y="134" width="54" height="30" rx="5" fill="#9FD3F5" stroke="' + C.ink + '" stroke-width="3"/>';
+    // pulley at the jib root and the winch drum
+    s += '<circle cx="996" cy="106" r="11" fill="#D1D5DB" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<g transform="translate(996 330)"><circle r="30" fill="#C9CED6" stroke="' + C.ink + '" stroke-width="4"/><g id="drum"><path d="M-26 0 H26 M0 -26 V26 M-18 -18 L18 18 M18 -18 L-18 18" stroke="#6B7280" stroke-width="3.5"/></g><circle r="7" fill="' + C.blue + '" stroke="' + C.ink + '" stroke-width="2.5"/></g>';
+    // cable fixed segments: drum -> pulley -> along the jib
+    s += '<path id="cableFixed" d="" stroke="#2D2D2D" stroke-width="3" fill="none"/>';
+    // control box with the switch lever (blue handle) and polarity display
+    s += '<g transform="translate(880 500)"><rect width="76" height="104" rx="10" fill="url(#gEnamel)" stroke="' + C.ink + '" stroke-width="3.5"/>' +
+         '<rect x="10" y="10" width="56" height="26" rx="5" fill="#1F2A37" stroke="' + C.ink + '" stroke-width="2.5"/>' +
+         '<text id="boxRead" x="38" y="29" text-anchor="middle" font-family="Lexend,monospace" font-size="15" font-weight="600" fill="#9FE3C9">0</text>' +
+         '<path d="M18 92 h40" stroke="' + C.ink + '" stroke-width="3"/><g id="lever" transform="translate(38 92)"><path d="M0 0 L0 -38" stroke="' + C.steelD + '" stroke-width="6" stroke-linecap="round"/><circle cy="-40" r="9" fill="' + C.blue + '" stroke="' + C.ink + '" stroke-width="3"/></g>' +
+         '<circle id="boxLamp" cx="62" cy="54" r="6" fill="#D8D2C8" stroke="' + C.ink + '" stroke-width="2"/></g>';
+    s += '</g>';
+    // trolley + moving cable + head
+    s += '<g id="trolley"><rect x="-28" y="118" width="56" height="20" rx="5" fill="' + C.blue + '" stroke="' + C.ink + '" stroke-width="3"/><circle cx="-16" cy="118" r="6" fill="#D1D5DB" stroke="' + C.ink + '" stroke-width="2.5"/><circle cx="16" cy="118" r="6" fill="#D1D5DB" stroke="' + C.ink + '" stroke-width="2.5"/><circle cx="0" cy="134" r="7" fill="#D1D5DB" stroke="' + C.ink + '" stroke-width="2.5"/></g>';
+    s += '<path id="cableDrop" d="" stroke="#2D2D2D" stroke-width="3" fill="none"/>';
+    s += '<g id="head">' + headSVG("h") + '</g>';
+    svg.innerHTML = s;
+    var q = function (id) { return svg.querySelector("#" + id); };
+    var refs = {};
+    ["ambWater", "ambBoat", "padLr", "padHr", "tagFlip", "tagFront", "tagBack", "signLight", "signHeavy", "drum", "cableFixed", "lever", "boxLamp", "boxRead",
+     "trolley", "cableDrop", "head", "hlamp", "hlampglow", "hband0", "hband1", "hband2", "hcur", "hcurpath", "hcurhead", "hpoles", "hpt", "hpb", "hptC", "hpbC", "hneedle", "hnofield"].forEach(function (k) { refs[k] = q(k); });
+    return refs;
+  }
+
+  /* Paint a head (main or mini) from a model state. */
+  function paintHead(R, p, st, turns) {
+    for (var k = 0; k < 3; k++) R[p + "band" + k].style.display = k < turns / 10 ? "" : "none";
+    var on = st.on && st.current !== 0;
+    R[p + "lamp"].setAttribute("fill", on ? C.amber : "#D8D2C8");
+    R[p + "lampglow"].setAttribute("opacity", on ? 1 : 0);
+    var d = st.dir;
+    R[p + "cur"].setAttribute("opacity", d ? 1 : 0);
+    R[p + "poles"].setAttribute("opacity", d ? 1 : 0);
+    if (d) {
+      var right = d.frontWire === "right";
+      R[p + "curpath"].setAttribute("d", "M-44 -25 H44");
+      R[p + "curhead"].setAttribute("d", right ? "M48 -25 l-11 -7 v14 z" : "M-48 -25 l11 -7 v14 z");
+      R[p + "pt"].textContent = d.top; R[p + "pb"].textContent = d.bottom;
+      R[p + "ptC"].setAttribute("fill", d.top === "N" ? C.tom : C.sky);
+      R[p + "pbC"].setAttribute("fill", d.bottom === "N" ? C.tom : C.sky);
+      R[p + "needle"].setAttribute("transform", d.compass === "down" ? "rotate(180)" : "rotate(0)");
+      R[p + "needle"].style.display = ""; R[p + "nofield"].style.display = "none";
+    } else {
+      R[p + "needle"].style.display = "none"; R[p + "nofield"].style.display = "";
+    }
+  }
+
+  /* Paint the main scene.
+     view = { trial, st (from stateAt), load, trolleyX, headBottom, sway, tag:'ok'|'q'|null, ambientT, ambient:boolean } */
+  function paintScene(R, v) {
+    var G = M.GEOM;
+    var x = v.trolleyX, hb = v.headBottom, sway = v.sway || 0;
+    R.trolley.setAttribute("transform", "translate(" + x.toFixed(2) + " 0)");
+    var hx = x + sway;
+    R.head.setAttribute("transform", "translate(" + hx.toFixed(2) + " " + hb.toFixed(2) + ")");
+    R.cableDrop.setAttribute("d", "M" + x.toFixed(1) + " 141 L" + hx.toFixed(1) + " " + (hb - 122).toFixed(1));
+    R.cableFixed.setAttribute("d", "M996 300 V106 M985 104 H" + (x + 4).toFixed(1) + " M" + x.toFixed(1) + " 134 v7");
+    // winch drum turns by cable length change / radius (r = 30 px): physically coupled
+    var len = (hb - G.headUp) + Math.abs(x - M.GEOM.pick.light);
+    R.drum.setAttribute("transform", "rotate(" + (len / 30 * 57.2958).toFixed(1) + ")");
+    paintHead(R, "h", v.st, v.turns);
+    // signs: the selected load follows the state; the other rests on its pad
+    var lightTop = M.contactY("light"), heavyTop = M.contactY("heavy");
+    var lsq = 0, hsq = 0;
+    if (v.st && v.load === "light") { lightTop = v.st.signTop; lsq = v.st.squash; }
+    if (v.st && v.load === "heavy") { heavyTop = v.st.signTop; hsq = v.st.squash; }
+    var lx = v.st && v.load === "light" && v.st.attached ? hx : M.GEOM.pick.light;
+    var hxx = v.st && v.load === "heavy" && v.st.attached ? hx : M.GEOM.pick.heavy;
+    R.signLight.setAttribute("transform", "translate(" + lx.toFixed(2) + " " + lightTop.toFixed(2) + ")");
+    R.signHeavy.setAttribute("transform", "translate(" + hxx.toFixed(2) + " " + heavyTop.toFixed(2) + ")");
+    R.padLr.setAttribute("y", G.padTop + lsq); R.padLr.setAttribute("height", 44 - lsq);
+    R.padHr.setAttribute("y", G.padTop + hsq); R.padHr.setAttribute("height", 44 - hsq);
+    // control box: lever up = ON
+    var on = v.st && v.st.on;
+    R.lever.setAttribute("transform", "translate(38 92) rotate(" + (on ? -28 : 28) + ")");
+    R.boxLamp.setAttribute("fill", on && v.st.current !== 0 ? C.amber : "#D8D2C8");
+    R.boxRead.textContent = v.st ? (v.st.current > 0 ? "+" : "") + v.st.current : "0";
+    // inspection tag flips with a scaleX turn
+    var flip = v.tagFlip === undefined ? 0 : v.tagFlip; // 0 = front (tick), 1 = back (?)
+    var sx = Math.cos(flip * Math.PI);
+    R.tagFlip.setAttribute("transform", "scale(" + Math.max(0.04, Math.abs(sx)).toFixed(3) + " 1)");
+    R.tagFront.setAttribute("opacity", sx >= 0 ? 1 : 0); R.tagBack.setAttribute("opacity", sx < 0 ? 1 : 0);
+    // ambient harbour (frozen during measurement)
+    var at = v.ambient ? v.ambientT : (v.ambientFrozen || 0);
+    R.ambWater.setAttribute("transform", "translate(" + (Math.sin(at * 0.6) * 12).toFixed(2) + " 0)");
+    R.ambBoat.setAttribute("transform", "translate(0 " + (Math.sin(at * 1.1) * 3).toFixed(2) + ")");
+  }
+
+  /* ---------- mini scene for side-by-side comparisons and stills ---------- */
+  function buildMini(svg, tag) {
+    var p = "m" + tag;
+    var s = defsSVG().replace(/id="g/g, 'id="' + p + 'g').replace(/id="p/g, 'id="' + p + 'p').replace(/url\(#g/g, 'url(#' + p + 'g').replace(/url\(#p/g, 'url(#' + p + 'p');
+    s += '<rect width="420" height="400" fill="#FFF8EC"/>';
+    s += '<rect y="340" width="420" height="60" fill="#E9D3AE"/>';
+    s += '<path d="M0 24 H420" stroke="' + C.steelD + '" stroke-width="8"/>';
+    s += '<rect x="182" y="24" width="56" height="18" rx="5" fill="' + C.blue + '" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<path id="' + p + 'cable" d="" stroke="#2D2D2D" stroke-width="3"/>';
+    s += '<rect id="' + p + 'pad" x="100" y="330" width="220" height="40" rx="12" fill="url(#' + p + 'pPad)" stroke="' + C.ink + '" stroke-width="3"/>';
+    s += '<g id="' + p + 'sign"></g>';
+    s += '<g id="' + p + 'head">' + headSVG(p).replace(/url\(#gCopper\)/g, 'url(#' + p + 'gCopper)') + '</g>';
+    s += '<text id="' + p + 'txt" x="12" y="392" font-family="Lexend,sans-serif" font-size="15" font-weight="600" fill="' + C.ink + '"></text>';
+    svg.innerHTML = s;
+    var R = {};
+    ["cable", "pad", "sign", "head", "txt", "lamp", "lampglow", "band0", "band1", "band2", "cur", "curpath", "curhead", "poles", "pt", "pb", "ptC", "pbC", "needle", "nofield"].forEach(function (k) {
+      R[(["cable", "pad", "sign", "head", "txt"].indexOf(k) >= 0 ? k : p + k)] = svg.querySelector("#" + p + k);
+    });
+    R.p = p; R.load = null;
+    return R;
+  }
+
+  // mini scene maps the main scene's vertical range (headUp..padTop) into its own (90..330)
+  function paintMini(R, trial, st) {
+    var G = M.GEOM, top = 158, pad = 330;   // leaves the trolley and hook visible above the head
+    var map = function (y) { return top + (y - G.headUp) * (pad - top) / (G.padTop - G.headUp); };
+    if (R.load !== trial.load) { R.sign.innerHTML = signSVG(trial.load); R.load = trial.load; }
+    var sc = 0.85;
+    var hb = map(st.headBottom);
+    R.head.setAttribute("transform", "translate(210 " + hb.toFixed(2) + ") scale(" + sc + ")");
+    R.cable.setAttribute("d", "M210 42 V" + (hb - 122 * sc).toFixed(1));
+    var sTop = map(st.signTop) + st.squash * 0.0;
+    R.sign.setAttribute("transform", "translate(210 " + (st.attached ? hb : map(st.signTop)).toFixed(2) + ") scale(" + sc + ")");
+    R.pad.setAttribute("y", 330 + st.squash * 0.7); R.pad.setAttribute("height", 40 - st.squash * 0.7);
+    paintHead(R, R.p, st, trial.turns);
+  }
+
+  /* ---------- cutaway: winding, soft-iron core, closed field loops, conventional current ---------- */
+  function buildCutaway(svg) {
+    svg.innerHTML = '<rect x="-200" y="-100" width="1600" height="900" fill="#FFF8EC"/>' +
+      '<g id="cwGrid" opacity=".5"></g><g id="cwField"></g><g id="cwCore"></g><g id="cwCoil"></g><g id="cwLabels"></g>';
+    return { field: svg.querySelector("#cwField"), core: svg.querySelector("#cwCore"), coil: svg.querySelector("#cwCoil"), labels: svg.querySelector("#cwLabels") };
+  }
+
+  function arrowOnPath(x, y, ang, col) {
+    return '<path d="M0 -9 L15 0 L0 9 z" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')" fill="' + col + '" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  }
+
+  function paintCutaway(R, st, turns, L) {
+    // L: translated labels
+    var cx = 600, top = 170, bot = 500, coreW = 110;
+    var d = st.dir, mag = Math.abs(st.index);
+    // core
+    var core = '<rect x="' + (cx - coreW / 2) + '" y="' + (top - 30) + '" width="' + coreW + '" height="' + (bot - top + 60) + '" rx="8" fill="#B9C1CB" stroke="' + C.ink + '" stroke-width="4"/>';
+    for (var hy = top - 20; hy < bot + 30; hy += 16) core += '<path d="M' + (cx - coreW / 2 + 6) + ' ' + hy + ' l' + (coreW - 12) + ' 10" stroke="#9AA4B0" stroke-width="2"/>';
+    // steel sign under the bottom pole
+    var gap = st.attached ? 0 : Math.min(110, Math.max(14, (st.signTop - st.headBottom) * 0.45));
+    core += '<rect x="' + (cx - 150) + '" y="' + (bot + 30 + gap) + '" width="300" height="40" rx="8" fill="#DDE3EA" stroke="' + C.ink + '" stroke-width="3.5"/>';
+    R.core.innerHTML = core;
+    // winding: bands of ten loops, front halves solid, back halves faint (transparent winding)
+    var n = turns, coil = '', gap = 10, bandH = (bot - top - 2 * gap) / 3, rx = coreW / 2 + 22, ry = 12;
+    for (var b = 0; b < n / 10; b++) {
+      var by0 = bot - (b + 1) * bandH - b * gap;
+      for (var j = 0; j < 10; j++) {
+        var y = by0 + (j + 0.5) * bandH / 10;
+        coil += '<path d="M' + (cx - rx) + ' ' + y.toFixed(1) + ' A' + rx + ' ' + ry + ' 0 0 1 ' + (cx + rx) + ' ' + y.toFixed(1) + '" fill="none" stroke="#B5642C" stroke-width="3.2" opacity=".35"/>';
+        coil += '<path d="M' + (cx - rx) + ' ' + y.toFixed(1) + ' A' + rx + ' ' + ry + ' 0 0 0 ' + (cx + rx) + ' ' + y.toFixed(1) + '" fill="none" stroke="#D27A3C" stroke-width="4.2" opacity=".95"/>';
+      }
+      coil += '<g transform="translate(' + (cx - rx - 46) + ' ' + (by0 + bandH / 2).toFixed(1) + ')"><rect x="-22" y="-13" width="44" height="26" rx="13" fill="#FFF8EC" stroke="' + C.ink + '" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="' + C.ink + '">10</text></g>';
+    }
+    // conventional current: dashed bright line on the FRONT of each band, direction from the same mapping
+    if (d) {
+      var right = d.frontWire === "right";
+      for (var b2 = 0; b2 < n / 10; b2++) {
+        var yb = bot - (b2 + 0.5) * bandH - b2 * gap + ry;
+        coil += '<path d="M' + (cx - rx + 8) + ' ' + yb.toFixed(1) + ' H' + (cx + rx - 8) + '" stroke="#FFF8EC" stroke-width="8" opacity=".85"/>';
+        coil += '<path d="M' + (cx - rx + 8) + ' ' + yb.toFixed(1) + ' H' + (cx + rx - 8) + '" stroke="#1B2A6B" stroke-width="4" stroke-dasharray="9 6"/>';
+        coil += arrowOnPath(right ? cx + rx - 4 : cx - rx + 4, yb, right ? 0 : 180, "#1B2A6B");
+      }
+    }
+    R.coil.innerHTML = coil;
+    // field: closed loops through the core (arrows inside point S -> N; outside N -> S); none at zero current
+    var f = '', lab = '';
+    if (d) {
+      var up = d.inside === "up";
+      var loops = Math.min(3, Math.max(1, Math.round(mag / 20)));  // emphasis only, not a measured map
+      for (var k = 0; k < loops; k++) {
+        var w = 230 + k * 120, h = (bot - top) / 2 + 70 + k * 50, my = (top + bot) / 2;
+        var pathR = 'M' + cx + ' ' + (top - 40) + ' C' + (cx + w) + ' ' + (top - 40 - 40 - k * 30) + ' ' + (cx + w) + ' ' + (bot + 40 + 40 + k * 30) + ' ' + cx + ' ' + (bot + 40);
+        var pathL = 'M' + cx + ' ' + (top - 40) + ' C' + (cx - w) + ' ' + (top - 40 - 40 - k * 30) + ' ' + (cx - w) + ' ' + (bot + 40 + 40 + k * 30) + ' ' + cx + ' ' + (bot + 40);
+        f += '<path d="' + pathR + '" fill="none" stroke="#6C5BD4" stroke-width="3" opacity="' + (0.9 - k * 0.2) + '"/>';
+        f += '<path d="' + pathL + '" fill="none" stroke="#6C5BD4" stroke-width="3" opacity="' + (0.9 - k * 0.2) + '"/>';
+        var ax = cx + w * 0.75, ay = my;
+        // outside arrows point from the N end towards the S end: down if top is N
+        f += arrowOnPath(ax, ay, up ? 90 : -90, "#6C5BD4");
+        f += arrowOnPath(cx - w * 0.75, ay, up ? 90 : -90, "#6C5BD4");
+      }
+      // inside the core: field runs S -> N (up if top is N)
+      var inside = '<path d="M' + cx + ' ' + (top - 40) + ' V' + (bot + 40) + '" stroke="#6C5BD4" stroke-width="4"/>';
+      for (var a = 0; a < 3; a++) inside += arrowOnPath(cx, top + 10 + a * (bot - top - 20) / 2, up ? -90 : 90, "#6C5BD4");
+      R.coil.innerHTML += inside;
+      lab += '<g transform="translate(' + cx + ' ' + (top - 66) + ')"><circle r="22" fill="' + (d.top === "N" ? C.tom : C.sky) + '" stroke="' + C.ink + '" stroke-width="3"/><text y="8" text-anchor="middle" font-size="24" font-weight="800">' + d.top + '</text></g>';
+      lab += '<g transform="translate(' + (cx + 120) + ' ' + (bot + 22) + ')"><circle r="22" fill="' + (d.bottom === "N" ? C.tom : C.sky) + '" stroke="' + C.ink + '" stroke-width="3"/><text y="8" text-anchor="middle" font-size="24" font-weight="800">' + d.bottom + '</text></g>';
+    } else {
+      lab += '<g transform="translate(' + cx + ' ' + (top - 70) + ')"><rect x="-190" y="-24" width="380" height="44" rx="22" fill="#FFF" stroke="' + C.ink + '" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="19" font-weight="600">' + L.noField + '</text></g>';
+    }
+    R.field.innerHTML = f;
+    // key
+    lab += '<g transform="translate(830 24)" font-family="Lexend,sans-serif" font-size="17">' +
+      '<rect width="300" height="' + (d ? 146 : 84) + '" rx="14" fill="#FFF" stroke="' + C.ink + '" stroke-width="2.5"/>' +
+      '<rect x="16" y="18" width="34" height="18" fill="#B9C1CB" stroke="' + C.ink + '" stroke-width="2"/><text x="62" y="33">' + L.core + '</text>' +
+      '<path d="M16 62 h34" stroke="#D27A3C" stroke-width="5"/><text x="62" y="68">' + L.wire + '</text>' +
+      (d ? '<path d="M16 96 h34" stroke="#6C5BD4" stroke-width="3"/><path d="M50 96 l-10 -6 v12 z" fill="#6C5BD4"/><text x="62" y="102">' + L.fieldLines + '</text>' +
+           '<path d="M16 124 h34" stroke="#1B2A6B" stroke-width="4" stroke-dasharray="7 5"/><text x="62" y="130">' + L.convCurrent + '</text>' : '') +
+      '</g>';
+    lab += '<text x="200" y="680" font-family="Lexend,sans-serif" font-size="16" fill="#6B5A48">' + L.repr + '</text>';
+    R.labels.innerHTML = lab;
+  }
+
+  /* ---------- synchronised graph ---------- */
+  function paintGraph(svg, series, tCursor, L, narrow) {
+    // series: [{trial, label, dash}] ; drawn by sampling stateAt so graph == scene
+    var W = narrow ? 460 : Math.max(620, Math.round(svg.clientWidth || 800)), H = !narrow && window.innerHeight <= 860 ? 158 : 190, x0 = 118, x1 = W - 16;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var tMax = 6;
+    series.forEach(function (s) { tMax = Math.max(tMax, M.endTime(s.trial)); });
+    tMax = Math.ceil(tMax);
+    var X = function (t) { return x0 + (x1 - x0) * t / tMax; };
+    var cy0 = H < 190 ? 34 : 46, cH = H < 190 ? 24 : 30;   // current lane centre and half-height
+    var hy0 = H - 32, hH = H < 190 ? 58 : 70;                    // height lane baseline and height
+    var maxLift = M.contactY("light") - M.GEOM.headUp;
+    var o = '<rect width="' + W + '" height="' + H + '" fill="#FFFDF7"/>';
+    o += '<text x="8" y="' + (cy0 - 18) + '" font-size="13" font-weight="600" fill="#2B1D14">' + L.gCurrent + '</text>';
+    o += '<text x="8" y="' + (cy0 + 2) + '" font-size="11" fill="#6B5A48">' + L.gCurrentUnit + '</text>';
+    o += '<text x="8" y="' + (hy0 - 50) + '" font-size="13" font-weight="600" fill="#2B1D14">' + L.gHeight + '</text>';
+    o += '<text x="8" y="' + (hy0 - 34) + '" font-size="11" fill="#6B5A48">' + L.gHeightUnit + '</text>';
+    for (var v = -2; v <= 2; v++) {
+      var y = cy0 - v * cH / 2;
+      o += '<path d="M' + x0 + ' ' + y + ' H' + x1 + '" stroke="' + (v === 0 ? "#B9AE9C" : "#EFE6D6") + '" stroke-width="' + (v === 0 ? 1.5 : 1) + '"/>';
+      o += '<text x="' + (x0 - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#6B5A48">' + (v > 0 ? "+" : "") + v + '</text>';
+    }
+    o += '<path d="M' + x0 + ' ' + hy0 + ' H' + x1 + ' M' + x0 + ' ' + (hy0 - hH) + ' V' + hy0 + '" stroke="#B9AE9C" stroke-width="1.5"/>';
+    for (var t = 0; t <= tMax; t++) {
+      o += '<path d="M' + X(t) + ' ' + hy0 + ' v5" stroke="#B9AE9C"/><text x="' + X(t) + '" y="' + (hy0 + 18) + '" text-anchor="middle" font-size="10" fill="#6B5A48">' + t + '</text>';
+    }
+    o += '<text x="' + x1 + '" y="' + (H - 3) + '" text-anchor="end" font-size="11" fill="#6B5A48">' + L.gTime + '</text>';
+    series.forEach(function (s, i) {
+      var tr = s.trial, pc = '', ph = '', N = Math.ceil(tMax / 0.02);
+      for (var k = 0; k <= N; k++) {
+        var tt = k * 0.02, st = M.stateAt(tr, tt);
+        var cyy = cy0 - st.current * cH / 2, hyy = hy0 - Math.max(0, st.liftHeight) / maxLift * hH;
+        pc += (k ? 'L' : 'M') + X(tt).toFixed(1) + ' ' + cyy.toFixed(1) + ' ';
+        ph += (k ? 'L' : 'M') + X(tt).toFixed(1) + ' ' + hyy.toFixed(1) + ' ';
+      }
+      var col = i === 0 ? "#2F6FD6" : "#C8602F";
+      var da = s.dash ? ' stroke-dasharray="8 5"' : '';
+      o += '<path d="' + pc + '" fill="none" stroke="' + col + '" stroke-width="3"' + da + '/>';
+      o += '<path d="' + ph + '" fill="none" stroke="' + col + '" stroke-width="3"' + da + '/>';
+      if (s.label) {
+        o += '<g transform="translate(' + (x1 - 120) + ' ' + (12 + i * 16) + ')"><path d="M0 0 h26" stroke="' + col + '" stroke-width="3"' + da + '/><text x="32" y="4" font-size="11" fill="#2B1D14">' + s.label + '</text></g>';
+      }
+    });
+    if (tCursor !== null && tCursor !== undefined && series.length) {
+      var cx = X(Math.min(tCursor, tMax));
+      o += '<path d="M' + cx.toFixed(1) + ' 10 V' + hy0 + '" stroke="#2B1D14" stroke-width="2"/>';
+      o += '<circle cx="' + cx.toFixed(1) + '" cy="10" r="4" fill="#2B1D14"/>';
+    }
+    if (!series.length) o += '<text x="' + ((x0 + x1) / 2) + '" y="100" text-anchor="middle" font-size="14" fill="#6B5A48">' + L.gEmpty + '</text>';
+    svg.innerHTML = o;
+  }
+
+  root.CraneScene = { buildScene: buildScene, paintScene: paintScene, buildMini: buildMini, paintMini: paintMini,
+                      buildCutaway: buildCutaway, paintCutaway: paintCutaway, paintGraph: paintGraph, signSVG: signSVG, C: C };
+})(this);
+</script>
+<script>
+(function () {
+"use strict";
+var M = window.CraneModel, SC = window.CraneScene, STR = window.CRANE_STRINGS;
+var KEY = "zt.case.v1.crane", SCHEMA = 1;
+var $ = function (id) { return document.getElementById(id); };
+var params = new URLSearchParams(location.search);
+// links may also use a hash such as #debrief-puzzle or #launch-zh-shared (needed where query strings are stripped)
+(location.hash.slice(1).split("-")).forEach(function (k) {
+  if (k === "launch" || k === "investigate" || k === "debrief") params.set("view", k);
+  else if (k === "zh" || k === "en") params.set("lang", k);
+  else if (k === "puzzle") params.set("puzzle", "1");
+  else if (k === "proj") params.set("proj", "1");
+  else if (k === "shared" || k === "personal") params.set("mode", k);
+  else if (k === "reduce") params.set("motion", "reduce");
+});
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (params.get("motion") === "reduce") reduce = true;
+
+/* ---------------- state ---------------- */
+var S = fresh();
+function fresh() {
+  return { schema: SCHEMA, model: M.MODEL_VERSION, attempt: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+           trials: [], pins: { A: null, B: null }, preds: { why: null, rev: null }, claim: null,
+           puzzle: { extra: null }, bench: { load: "light", turns: 10, current: 1, pred: null } };
+}
+var mode = null;            // "personal" | "shared"
+var lang = params.get("lang") === "zh" ? "zh" : "en";
+var view = ({ investigate: "investigate", debrief: "debrief" })[params.get("view")] || "launch";
+var storeOK = true, storeBlocked = false;
+
+function t(k, vars) {
+  var s = (STR[lang] && STR[lang][k]) || STR.en[k] || k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, function (m, v) { return vars[v] !== undefined ? vars[v] : m; });
+  return s;
+}
+function signed(c) { return c > 0 ? "+" + c : c < 0 ? "−" + Math.abs(c) : "0"; }
+
+/* ---------------- storage (personal mode only; never names, free text or recordings) ---------------- */
+function save() {
+  if (mode !== "personal" || storeBlocked) return;
+  try {
+    var rec = { schema: SCHEMA, model: M.MODEL_VERSION, attempt: S.attempt, trials: S.trials, pins: S.pins,
+                preds: S.preds, claim: S.claim, puzzle: S.puzzle, bench: S.bench, saved: Date.now() };
+    localStorage.setItem(KEY, JSON.stringify(rec));
+    lastWritten = localStorage.getItem(KEY);
+  } catch (e) { storeBlocked = true; banner(t("storeWarn")); }
+}
+var lastWritten = null;
+function load() {
+  var raw;
+  try { raw = localStorage.getItem(KEY); } catch (e) { storeBlocked = true; banner(t("storeWarn")); return; }
+  if (!raw) return;
+  var rec;
+  try { rec = JSON.parse(raw); } catch (e) { rec = null; }
+  if (!rec || typeof rec !== "object" || rec.schema !== SCHEMA || !Array.isArray(rec.trials)) {
+    // corrupt or from a future version: keep it untouched, work in memory
+    try { if (!localStorage.getItem(KEY + ".kept")) localStorage.setItem(KEY + ".kept", raw); } catch (e2) {}
+    storeBlocked = true; banner(t("corruptWarn")); return;
+  }
+  S.attempt = rec.attempt || S.attempt;
+  S.trials = rec.trials.filter(function (x) { return x && x.id && typeof x.turns === "number"; });
+  S.pins = rec.pins || S.pins; S.preds = rec.preds || S.preds; S.claim = rec.claim || null;
+  S.puzzle = rec.puzzle || S.puzzle; S.bench = rec.bench || S.bench;
+  lastWritten = raw;
+  if (S.trials.length) banner(t("resumed"), true);
+}
+window.addEventListener("storage", function (e) {
+  if (mode !== "personal" || e.key !== KEY || e.newValue === lastWritten) return;
+  banner(t("otherTab"), false, [
+    [t("reload"), function () { var keepMode = mode; S = fresh(); load(); mode = keepMode; renderAll(); hideBanner(); }],
+    [t("keepMine"), function () { storeBlocked = true; hideBanner(); banner(t("storeWarn"), true); }]
+  ]);
+});
+var bannerTimer = null;
+function banner(msg, auto, btns) {
+  $("bannerText").textContent = msg; var b = $("bannerBtns"); b.innerHTML = "";
+  (btns || []).forEach(function (x) { var el = document.createElement("button"); el.className = "pill"; el.textContent = x[0]; el.onclick = x[1]; b.appendChild(el); });
+  $("banner").hidden = false;
+  clearTimeout(bannerTimer); if (auto) bannerTimer = setTimeout(hideBanner, 6000);
+}
+function hideBanner() { $("banner").hidden = true; }
+
+/* ---------------- scene setup ---------------- */
+var sceneSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+sceneSvg.setAttribute("viewBox", "0 0 1200 700"); sceneSvg.setAttribute("role", "img"); sceneSvg.id = "scene";
+var R = SC.buildScene(sceneSvg);
+var CW = SC.buildCutaway($("cutaway"));
+var inset = SC.buildMini($("insetSvg"), "i");
+var stillB = SC.buildMini($("stillBefore"), "b"), stillA = SC.buildMini($("stillAfter"), "f");
+var surA = SC.buildMini($("surA"), "sa"), surB = SC.buildMini($("surB"), "sb");
+function placeScene(where) {
+  var box = where === "launch" ? $("launchBox") : $("invBox");
+  if (sceneSvg.parentNode !== box) box.insertBefore(sceneSvg, box.firstChild);
+}
+
+/* ---------------- live bench ---------------- */
+var live = { phase: "ready", trial: null, t: 0, trolleyX: M.GEOM.pick.light, head: M.contactY("light"), sway: 0, anim: null, tag: 0, tagTarget: 0 };
+var replay = null;             // { trial, t, playing }
+var ambientT = 0, frozenAmb = 0;
+var launch = { trial: null, t: 0, phase: "idle", tag: 0, tagTarget: 0 };
+var sur = { t: 0, playing: false, a: null, b: null };
+var cmp = { t: 0, playing: false, show: "A" };
+var cutaway = false, busyToken = 0;
+
+function idleState(load) {
+  return { t: 0, current: 0, on: false, index: 0, dir: null, headBottom: M.contactY(load), signTop: M.contactY(load), attached: false, squash: 0, phase: "ready", liftHeight: 0 };
+}
+function liveState() {
+  if (live.trial && (live.phase === "running" || live.phase === "holding" || live.phase === "empty" || live.phase === "landed")) return M.stateAt(live.trial, live.t);
+  var s = idleState(S.bench.load); s.headBottom = live.head; return s;
+}
+function measuring() { return (view === "investigate" && (live.phase === "running" || replay)) || (view === "launch" && launch.phase === "running") || cmp.playing || sur.playing; }
+
+function startMove(toLoad) {
+  // raise empty head, traverse along the jib, sway only after the horizontal move, lower onto the new sign
+  var from = live.trolleyX, to = M.GEOM.pick[toLoad], h0 = live.head;
+  live.phase = "moving";
+  live.anim = { t: 0, dur: reduce ? 0 : 3.2, step: function (a) {
+    var up = M.GEOM.headUp, k = a.t;
+    if (k < 0.8) { live.head = h0 + (up - h0) * M.smooth(k / 0.8); live.trolleyX = from; live.sway = 0; }
+    else if (k < 2.0) { live.head = up; live.trolleyX = from + (to - from) * M.smooth((k - 0.8) / 1.2); live.sway = 0; }
+    else { var u = k - 2.0; live.trolleyX = to; var dir = to > from ? 1 : -1;
+           live.sway = -dir * 9 * Math.exp(-3.2 * u) * Math.sin(7.5 * u);
+           live.head = up + (M.contactY(toLoad) - up) * M.smooth(u / 1.2); }
+  }, done: function () { live.head = M.contactY(toLoad); live.trolleyX = to; live.sway = 0; live.phase = "ready"; status(t("readyMsg")); renderPanel(); } };
+  status(t("moveMsg")); renderPanel();
+}
+function startLower() {
+  if (live.trial && live.trial.off === null) { live.trial = M.withSwitchOff(live.trial, live.t); storeTrial(live.trial); }
+  var h0 = M.stateAt(live.trial, live.t).headBottom, target = M.contactY(S.bench.load);
+  live.trial = null; live.head = h0; live.phase = "moving"; live.tagTarget = 0;
+  live.anim = { t: 0, dur: reduce ? 0 : 1.4, step: function (a) { live.head = h0 + (target - h0) * M.smooth(a.t / 1.4); },
+                done: function () { live.head = target; live.phase = "ready"; status(t("readyMsg")); renderPanel(); } };
+  renderPanel();
+}
+function doLift() {
+  if (live.phase !== "ready") return;
+  var token = ++busyToken;                  // ignore repeated taps while busy
+  var b = S.bench, n = S.trials.length + 1;
+  var tr = M.makeTrial("T" + n, b.turns, b.current, b.load, { n: n, pred: b.pred, made: "student" });
+  S.bench.pred = null;
+  S.trials.push(tr); save();               // commit BEFORE showing the result
+  live.trial = tr; live.t = reduce ? M.T.liftEnd : 0; live.phase = "running"; live.tagTarget = 0;
+  status("");
+  if (replay) exitReplay();
+  renderPanel(); renderTray(); showScene();
+  if (reduce) finishLiftText();
+}
+function storeTrial(tr) {
+  for (var i = 0; i < S.trials.length; i++) if (S.trials[i].id === tr.id) S.trials[i] = tr;
+  save(); renderTray();
+}
+function doOff() {
+  if (!live.trial || live.trial.off !== null) return;
+  if (live.phase !== "holding" && live.phase !== "running" && live.phase !== "empty") return;
+  live.trial = M.withSwitchOff(live.trial, live.t); storeTrial(live.trial);
+  if (reduce && live.trial.land !== null) live.t = live.trial.land + 1;
+  renderPanel();
+}
+function finishLiftText() {
+  var tr = live.trial;
+  announce(trialSentence(tr));
+}
+function trialSentence(tr) {
+  var res = tr.held ? t("lifted") : t("notLifted");
+  var d = M.directions(tr.current);
+  return t("aTrial", { n: tr.n || tr.id, turns: tr.turns, cur: signed(tr.current), idx: signed(tr.index), load: t(tr.load), res: res,
+                        pole: d ? t("aPole", { p: d.bottom }) : t("aNoPole") });
+}
+function announce(s) { status(s); }
+function status(s) { $("status").textContent = s; }
+
+/* ---------------- replay & transport ---------------- */
+function enterReplay(tr) {
+  replay = { trial: tr, t: 0, playing: !reduce };
+  if (reduce) replay.t = M.endTime(tr);
+  $("invT").hidden = false; $("replayBadge").hidden = false;
+  buildTransport($("invT"), function () { return replay; }, function () { return replay.trial; }, true);
+  setView("investigate");
+  renderPanel(); showScene();
+}
+function exitReplay() { replay = null; $("invT").hidden = true; $("replayBadge").hidden = true; renderPanel(); }
+
+function buildTransport(box, getClock, getTrial, withExit) {
+  box.innerHTML = "";
+  function btn(icon, key, fn) { var b = document.createElement("button"); b.innerHTML = icon; b.setAttribute("aria-label", t(key)); b.title = t(key); b.onclick = fn; box.appendChild(b); return b; }
+  var ic = function (p) { return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">' + p + '</svg>'; };
+  btn(ic('<path d="M4 3v14M17 3 7 10l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2"/>'), "toStart", function () { var c = getClock(); c.t = 0; c.playing = false; sync(); });
+  btn(ic('<path d="M15 3 5 10l10 7z" fill="currentColor"/>') , "prevEv", function () { jump(-1); });
+  var pp = btn("", "play", function () { var c = getClock(); var tr = getTrial(); if (c.t >= M.endTime(tr) - 0.01) c.t = 0; c.playing = !c.playing; sync(); });
+  btn(ic('<path d="M5 3l10 7-10 7z" fill="currentColor"/>'), "nextEv", function () { jump(1); });
+  btn(ic('<path d="M10 2v6M6 5a7 7 0 1 0 8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>') + '<span class="small">' + t("toCause") + '</span>', "toCause", function () {
+    var tr = getTrial(), ev = tr.events.filter(function (e) { return e.e === "switchOff"; })[0] || tr.events.filter(function (e) { return e.e === "switchOn" || e.e === "switchOnNoCurrent"; })[0];
+    var c = getClock(); c.t = ev.t; c.playing = false; sync(); });
+  var rng = document.createElement("input"); rng.type = "range"; rng.min = 0; rng.step = 0.01; rng.setAttribute("aria-label", t("tIllus"));
+  rng.oninput = function () { var c = getClock(); c.t = +rng.value; c.playing = false; sync(); };
+  box.appendChild(rng);
+  var out = document.createElement("output"); box.appendChild(out);
+  if (withExit) { var ex = document.createElement("button"); ex.textContent = t("liveBench"); ex.onclick = exitReplay; box.appendChild(ex); }
+  var evl = document.createElement("p"); evl.className = "evline"; evl.setAttribute("aria-live", "polite"); box.appendChild(evl);
+  function jump(dir) {
+    var c = getClock(), tr = getTrial(), evs = tr.events.map(function (e) { return e.t; });
+    var tgt = null;
+    if (dir > 0) { evs.forEach(function (x) { if (x > c.t + 0.005 && (tgt === null || x < tgt)) tgt = x; }); if (tgt === null) tgt = M.endTime(tr); }
+    else { evs.forEach(function (x) { if (x < c.t - 0.005 && (tgt === null || x > tgt)) tgt = x; }); if (tgt === null) tgt = 0; }
+    c.t = tgt; c.playing = false; sync();
+  }
+  function sync() {
+    var c = getClock(); if (!c) return; var tr = getTrial();
+    rng.max = M.endTime(tr).toFixed(2); rng.value = c.t;
+    out.textContent = "t = " + c.t.toFixed(2) + " " + t("tIllus");
+    pp.innerHTML = c.playing ? ic('<path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/>') : ic('<path d="M5 3l12 7-12 7z" fill="currentColor"/>');
+    pp.setAttribute("aria-label", c.playing ? t("pause") : t("play"));
+    var last = null; tr.events.forEach(function (e) { if (e.t <= c.t + 1e-6) last = e; });
+    var w = last ? t("ev_" + last.e) : ""; if (evl.textContent !== w) evl.textContent = w;
+  }
+  box._sync = sync; sync();
+}
+
+/* ---------------- render: panel, tray, readout ---------------- */
+function keepFocus(draw) {
+  var a = document.activeElement, box = a && a.closest ? a.closest("#segLoad,#segTurns,#segCur,#predChips,#trayList,#pzTurns,#pzCur,#claimChips") : null;
+  var id = box && box.id, i = box ? [].indexOf.call(box.querySelectorAll("button"), a) : -1;
+  draw();
+  if (id && i >= 0 && $(id)) { var b = $(id).querySelectorAll("button")[i]; if (b && document.activeElement !== b) b.focus({ preventScroll: true }); }
+}
+function renderPanel() { keepFocus(drawPanel); }
+function drawPanel() {
+  var b = S.bench, editable = live.phase === "ready" && !replay;
+  // load
+  var seg = $("segLoad"); seg.innerHTML = "";
+  ["light", "heavy"].forEach(function (l) {
+    var bt = document.createElement("button"); bt.setAttribute("aria-pressed", b.load === l); if (!editable && b.load !== l) bt.setAttribute("aria-disabled", "true");
+    bt.innerHTML = '<svg viewBox="0 0 46 20" aria-hidden="true"><rect x="1" y="' + (l === "light" ? 4 : 1) + '" width="44" height="' + (l === "light" ? 14 : 18) + '" rx="3" fill="' + (l === "light" ? "#DDE3EA" : "#7B8794") + '" stroke="#2B1D14" stroke-width="2"/></svg><span>' + t(l) + '</span>';
+    bt.onclick = function () { if (!guard()) return; if (b.load === l) return; b.load = l; save(); startMove(l); renderPanel(); };
+    seg.appendChild(bt);
+  });
+  // turns
+  seg = $("segTurns"); seg.innerHTML = "";
+  M.TURNS.forEach(function (n) {
+    var bt = document.createElement("button"); bt.setAttribute("aria-pressed", b.turns === n); if (!editable && b.turns !== n) bt.setAttribute("aria-disabled", "true");
+    var w = ""; for (var i = 0; i < n / 10; i++) w += "<i></i>";
+    bt.innerHTML = n + '<span class="wraps" aria-hidden="true">' + w + '</span>';
+    bt.setAttribute("aria-label", n + " " + t("turns"));
+    bt.onclick = function () { if (!guard()) return; b.turns = n; save(); renderPanel(); };
+    seg.appendChild(bt);
+  });
+  // current
+  seg = $("segCur"); seg.innerHTML = "";
+  M.CURRENTS.forEach(function (c) {
+    var bt = document.createElement("button"); bt.setAttribute("aria-pressed", b.current === c); if (!editable && b.current !== c) bt.setAttribute("aria-disabled", "true");
+    bt.innerHTML = signed(c) + '<small aria-hidden="true">' + (c > 0 ? "→" : c < 0 ? "←" : "·") + '</small>';
+    bt.setAttribute("aria-label", t("current") + " " + signed(c));
+    bt.onclick = function () { if (!guard()) return; b.current = c; save(); renderPanel(); };
+    seg.appendChild(bt);
+  });
+  // keyboard: arrows inside a segmented group move the choice
+  ["segTurns", "segCur"].forEach(function (id) {
+    $(id).onkeydown = function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var list = id === "segTurns" ? M.TURNS : M.CURRENTS, cur = id === "segTurns" ? b.turns : b.current;
+      var i = list.indexOf(cur) + (e.key === "ArrowRight" ? 1 : -1); if (i < 0 || i >= list.length || !guard()) return;
+      if (id === "segTurns") b.turns = list[i]; else b.current = list[i];
+      save(); renderPanel(); $(id).children[i].focus(); e.preventDefault();
+    };
+  });
+  renderReadout();
+  // prediction chips (hidden outcome until Run)
+  var pc = $("predChips"); pc.innerHTML = "";
+  [["lift", "predLift"], ["stay", "predStay"], ["unsure", "predUnsure"]].forEach(function (p) {
+    var bt = document.createElement("button"); bt.className = "chip"; bt.textContent = t(p[1]);
+    bt.setAttribute("aria-pressed", b.pred === p[0]); bt.disabled = !editable;
+    bt.onclick = function () { b.pred = b.pred === p[0] ? null : p[0]; renderPanel(); };
+    pc.appendChild(bt);
+  });
+  // primary action changes with the crane's state
+  var act = $("actBtn"), ph = live.phase;
+  act.removeAttribute("aria-disabled"); act.classList.add("blue");
+  if (replay) { act.textContent = t("liveBench"); act.onclick = exitReplay; act.removeAttribute("aria-label"); }
+  else if (ph === "ready") { act.innerHTML = "▲ " + t("lift"); act.setAttribute("aria-label", t("liftLabel")); act.onclick = doLift; }
+  else if (ph === "holding" || (ph === "running" && live.trial && live.trial.held && live.trial.off === null && live.t >= M.T.liftStart)) { act.innerHTML = "⏻ " + t("off"); act.setAttribute("aria-label", t("offLabel")); act.onclick = doOff; act.classList.remove("blue"); }
+  else if (ph === "empty" || ph === "landed") { act.innerHTML = "▼ " + t("lower"); act.setAttribute("aria-label", t("lowerLabel")); act.onclick = startLower; }
+  else { act.textContent = t("busy"); act.removeAttribute("aria-label"); act.setAttribute("aria-disabled", "true"); act.onclick = null; }
+  $("replayBadge").textContent = replay ? t("replaying") + " " + (replay.trial.n || "") : "";
+  $("cutBtn").setAttribute("aria-pressed", cutaway); $("cutBtn").textContent = cutaway ? t("cutawayOn") : t("cutaway");
+}
+function renderReadout() {
+  var b = S.bench;
+  // readout: shows the live trial during a run, otherwise a clearly marked PREVIEW of the settings
+  var st = replay ? M.stateAt(replay.trial, replay.t) : liveState();
+  var src = replay ? replay.trial : (live.trial && live.phase !== "ready" && live.phase !== "moving" ? live.trial : null);
+  var turns = src ? src.turns : b.turns, cur = src ? src.current : b.current;
+  var idx = turns * cur, d = M.directions(src ? st.current : cur);
+  var isPrev = !src;
+  $("readout").innerHTML =
+    '<div class="row"><span>' + t("indexWord") + (isPrev ? '<span class="pv">' + t("preview") + '</span>' : '') + '</span><span>' + t("dirWord") + '</span></div>' +
+    '<div class="row"><span class="big">' + turns + ' × ' + signed(cur) + ' = ' + signed(idx) + '</span><span class="big" style="font-size:1.25rem">' + (d ? d.bottom : t("noPole")) + '</span></div>' +
+    '<div class="gauge" aria-hidden="true"><b style="width:' + (Math.abs(idx) / 60 * 100).toFixed(0) + '%"></b></div>' +
+    '<div class="row" style="margin-top:5px;color:#CFE9DF;font-size:.74rem;align-items:center"><span>' + t("compassWord") + '</span><span style="font-weight:700;white-space:nowrap;font-size:1.1rem" aria-label="' + (d ? (d.compass === "up" ? t("cUp") : t("cDown")) : t("cNone")) + '" title="' + (d ? (d.compass === "up" ? t("cUp") : t("cDown")) : t("cNone")) + '">' + (d ? (d.compass === "up" ? "↑" : "↓") : "–") + '</span></div>';
+}
+function showScene() {
+  var r = $("invBox").getBoundingClientRect(), top = document.querySelector(".top").offsetHeight;
+  if (r.top >= top - 4 && r.top < innerHeight * 0.4) return;
+  window.scrollTo({ top: Math.max(0, scrollY + r.top - top - 8), behavior: reduce ? "auto" : "smooth" });
+}
+function guard() {
+  if (live.phase !== "ready" || replay) { status(t("lockedMsg")); return false; }
+  return true;
+}
+
+function renderTray() { keepFocus(drawTray); }
+function drawTray() {
+  var ol = $("trayList"); ol.innerHTML = "";
+  if (!S.trials.length) { var li = document.createElement("li"); li.className = "small"; li.textContent = t("noTrials"); ol.appendChild(li); return; }
+  S.trials.slice().reverse().forEach(function (tr) {
+    var li = document.createElement("li"), pinA = S.pins.A === tr.id, pinB = S.pins.B === tr.id;
+    li.className = "trial" + (pinA ? " pA" : "") + (pinB ? " pB" : "");
+    var d = M.directions(tr.current);
+    var res = tr.held ? '<b aria-hidden="true">↑</b> ' + t("lifted") : '<b aria-hidden="true">—</b> ' + t("notLifted");
+    var extra = tr.off !== null && tr.held ? '<div class="res small">⏻ ' + t("dropped") + '</div>' : '';
+    var pred = tr.pred ? '<div class="small">' + t("predWas") + ': ' + t({ lift: "predLift", stay: "predStay", unsure: "predUnsure" }[tr.pred]) + '</div>' : '';
+    li.innerHTML = '<div class="hd"><span class="num">' + (tr.n || tr.id) + '</span><span>' + tr.turns + ' × ' + signed(tr.current) + ' = ' + signed(tr.index) + '</span>' +
+      (pinA ? '<span class="pinTag" style="background:#2F6FD6">A</span>' : pinB ? '<span class="pinTag" style="background:#C8602F">B</span>' : '') + '</div>' +
+      '<div class="small">' + t(tr.load) + (d ? ' · ' + t("dirWord") + ' ' + d.bottom : ' · ' + t("noPole")) + (tr.puzzle ? ' · 🧩' : '') + '</div>' +
+      '<div class="res">' + res + '</div>' + extra + pred +
+      '<div class="btns"><button data-a="replay">' + t("replay") + '</button><button data-a="pin" aria-pressed="' + (pinA || pinB) + '">' + (pinA || pinB ? t("unpin") : t("pin")) + '</button></div>';
+    li.querySelector('[data-a=replay]').onclick = function () { enterReplay(tr); };
+    li.querySelector('[data-a=pin]').onclick = function () { togglePin(tr.id); };
+    ol.appendChild(li);
+  });
+}
+function togglePin(id) {
+  if (S.pins.A === id) S.pins.A = null; else if (S.pins.B === id) S.pins.B = null;
+  else if (!S.pins.A) S.pins.A = id; else if (!S.pins.B) S.pins.B = id; else { S.pins.A = S.pins.B; S.pins.B = id; }
+  save(); renderTray(); renderDebrief();
+}
+function trialById(id) { for (var i = 0; i < S.trials.length; i++) if (S.trials[i].id === id) return S.trials[i]; return null; }
+
+/* ---------------- debrief ---------------- */
+var cmpMinis = null;
+function renderDebrief() { keepFocus(drawDebrief); }
+function drawDebrief() {
+  var A = trialById(S.pins.A), B = trialById(S.pins.B), body = $("debBody");
+  if (!A || !B) { body.innerHTML = '<p>' + (A || B ? t("debOne") : t("debNone")) + '</p>'; cmpMinis = null; renderPuzzle(); return; }
+  var c = M.compare(A, B);
+  var rows = [["turns", A.turns, B.turns], ["current", signed(A.current), signed(B.current)], ["load", t(A.load), t(B.load)]];
+  var tbl = '<table class="cmp"><thead><tr><th>' + t("setting") + '</th><th>' + t("testA") + ' (' + (A.n || A.id) + ')</th><th>' + t("testB") + ' (' + (B.n || B.id) + ')</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    var ch = c.changed.indexOf(r[0]) >= 0, cls = ch ? ' class="chg" data-w="' + t("changed") + '"' : '';
+    tbl += '<tr><th>' + t(r[0] === "turns" ? "turns" : r[0] === "current" ? "current" : "load") + '</th><td' + cls + '>' + r[1] + '</td><td' + cls + '>' + r[2] + '</td></tr>';
+  });
+  tbl += '<tr><th>' + t("result") + '</th><td>' + (A.held ? "↑ " + t("lifted") : "— " + t("notLifted")) + '</td><td>' + (B.held ? "↑ " + t("lifted") : "— " + t("notLifted")) + '</td></tr></tbody></table>';
+  var v;
+  if (c.kind === "fair") v = '<p class="verdict fair">' + (c.polarityOnly ? t("vFairPol") : t("vFair", { f: t("f_" + c.factor) })) + '</p>';
+  else if (c.kind === "confounded") v = '<p class="verdict conf">' + t("vConf", { n: c.changed.length }) + '</p>';
+  else v = '<p class="verdict">' + t("vRepeat") + '</p>';
+  body.innerHTML =
+    '<div class="abtoggle row2" role="group" style="margin-bottom:8px"><span class="small" style="align-self:center">' + t("abToggle") + '</span><button class="pill" data-ab="A" aria-pressed="' + (cmp.show === "A") + '">A</button><button class="pill" data-ab="B" aria-pressed="' + (cmp.show === "B") + '">B</button></div>' +
+    '<div class="minis ab"><div class="mini' + (cmp.show === "B" ? " hideab" : "") + '"><svg id="cmpA" viewBox="0 0 420 400" role="img"></svg><span class="tagAB" style="background:#2F6FD6">A</span><span class="set">' + A.turns + ' × ' + signed(A.current) + '</span></div>' +
+    '<div class="mini' + (cmp.show === "A" ? " hideab" : "") + '"><svg id="cmpB" viewBox="0 0 420 400" role="img"></svg><span class="tagAB" style="background:#C8602F">B</span><span class="set">' + B.turns + ' × ' + signed(B.current) + '</span></div></div>' +
+    '<p class="small" style="margin:6px 0 0">' + t("alignBy") + '</p>' +
+    '<div class="transport" id="cmpT"></div>' +
+    '<div class="graphBox"><svg id="cmpGraph" viewBox="0 0 800 190" role="img"></svg></div>' +
+    '<div style="margin-top:12px">' + tbl + '</div>' + v +
+    '<h3 style="margin-top:12px">' + t("keepSame") + '</h3>' +
+    '<div class="frames"><span>' + t("frame1") + '</span><span>' + t("frame2") + '</span><span>' + t("frame3") + '</span></div>' +
+    '<h3>' + t("claimQ") + '</h3><div class="chips" id="claimChips"></div>';
+  body.querySelectorAll("[data-ab]").forEach(function (b) { b.onclick = function () { cmp.show = b.getAttribute("data-ab"); renderDebrief(); }; });
+  cmpMinis = { A: SC.buildMini($("cmpA"), "ca"), B: SC.buildMini($("cmpB"), "cb"), trialA: A, trialB: B };
+  // one clock for both; the longer trial sets the scrubber length
+  var longer = M.endTime(A) >= M.endTime(B) ? A : B;
+  buildTransport($("cmpT"), function () { return cmp; }, function () { return longer; }, false);
+  var cc = $("claimChips");
+  [["keep", "keep"], ["change", "change"], ["again", "testAgain"]].forEach(function (p) {
+    var b = document.createElement("button"); b.className = "chip"; b.textContent = t(p[1]); b.setAttribute("aria-pressed", S.claim === p[0]);
+    b.onclick = function () { S.claim = p[0]; save(); if (p[0] === "again") { setView("investigate"); window.scrollTo(0, 0); } else renderDebrief(); };
+    cc.appendChild(b);
+  });
+  renderPuzzle();
+}
+
+/* ---------------- second-round puzzle ---------------- */
+var pzMinis = null;
+function renderPuzzle() { keepFocus(drawPuzzle); }
+function drawPuzzle() {
+  var g1 = M.makeTrial("G1", 20, 1, "light", { made: "given" }), g2 = M.makeTrial("G2", 10, 2, "light", { made: "given" });
+  var body = $("pzBody"), X = S.puzzle.extra ? trialById(S.puzzle.extra) : null;
+  var h = '<p>' + t("pzIntro") + '</p><div class="pz">' +
+    '<div class="mini"><svg id="pzA" viewBox="0 0 420 400" role="img"></svg><span class="tagAB">' + t("given") + ' 1</span><span class="set">20 × +1</span></div>' +
+    '<div class="mini"><svg id="pzB" viewBox="0 0 420 400" role="img"></svg><span class="tagAB">' + t("given") + ' 2</span><span class="set">10 × +2</span></div></div>';
+  if (!X) {
+    h += '<p style="margin-top:12px;font-weight:700">' + t("pzAsk") + '</p>' +
+      '<div class="row2"><div class="seg" id="pzTurns" role="group" aria-label="' + t("turns") + '"></div></div>' +
+      '<div class="row2" style="margin-top:6px"><div class="seg" id="pzCur" role="group" aria-label="' + t("current") + '"></div></div>' +
+      '<p style="margin-top:10px"><button class="go blue" id="pzRun">' + t("pzRun") + '</button></p>';
+  } else {
+    var c1 = M.compare(X, g1), c2 = M.compare(X, g2);
+    var line = function (c, g, lbl) {
+      var txt = c.kind === "fair" ? t("vFair", { f: t("f_" + c.factor) }) : c.kind === "confounded" ? t("vConf", { n: c.changed.length }) : t("vRepeat");
+      return '<p class="verdict ' + (c.kind === "fair" ? "fair" : c.kind === "confounded" ? "conf" : "") + '">' + X.turns + ' × ' + signed(X.current) + ' (' + (X.held ? "↑ " + t("lifted") : "— " + t("notLifted")) + ') ⟷ ' + lbl + ' ' + g.turns + ' × ' + signed(g.current) + ' (↑ ' + t("lifted") + '): ' + txt + '</p>';
+    };
+    h += '<p style="margin-top:12px;font-weight:700">' + t("pzDone") + '</p>' + line(c1, g1, t("given") + " 1") + line(c2, g2, t("given") + " 2") +
+      '<p class="helpBox">' + t("pzNote") + '</p><p class="small">' + t("pzMore") + '</p>';
+  }
+  body.innerHTML = h;
+  pzMinis = { a: SC.buildMini($("pzA"), "pa"), b: SC.buildMini($("pzB"), "pb"), g1: g1, g2: g2 };
+  var end = M.T.liftEnd + 0.2;
+  SC.paintMini(pzMinis.a, g1, M.stateAt(g1, end)); SC.paintMini(pzMinis.b, g2, M.stateAt(g2, end));
+  if (!X) {
+    var pzSel = S.puzzle.sel || { turns: 10, current: 1 };
+    var mk = function (id, list, key, fmt) {
+      var seg = $(id); seg.innerHTML = "";
+      list.forEach(function (v) { var b = document.createElement("button"); b.textContent = fmt(v); b.setAttribute("aria-pressed", pzSel[key] === v);
+        b.onclick = function () { pzSel[key] = v; S.puzzle.sel = pzSel; renderPuzzle(); }; seg.appendChild(b); });
+    };
+    mk("pzTurns", M.TURNS, "turns", function (v) { return v; });
+    mk("pzCur", M.CURRENTS, "current", signed);
+    $("pzRun").onclick = function () {
+      if (S.puzzle.extra) return;                      // exactly one extra test
+      var n = S.trials.length + 1;
+      var tr = M.makeTrial("T" + n, pzSel.turns, pzSel.current, "light", { n: n, made: "student", puzzle: true });
+      S.trials.push(tr); S.puzzle.extra = tr.id; save(); renderTray(); renderPuzzle();
+      announce(trialSentence(tr));
+    };
+  }
+}
+
+/* ---------------- launch ---------------- */
+function startLaunch() {
+  launch.trial = M.makeTrial("L", 20, 1, "light", { made: "demo" });
+  launch.t = reduce ? M.T.liftEnd : 0; launch.phase = "running"; launch.tag = 0; launch.tagTarget = 0;
+  setLaunchText("launchQ", "tapSwitch", false);
+}
+function setLaunchText(cap, sw, go) {
+  $("capText").setAttribute("data-t", cap); $("capText").textContent = t(cap);
+  $("swText").setAttribute("data-t", sw); $("swText").textContent = t(sw);
+  $("bigSwitch").setAttribute("aria-label", sw === "tapSwitch" ? t("tapSwitchLabel") : t(sw)); $("capGo").hidden = !go;
+}
+$("capGo").onclick = function () { $("launchAfter").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); };
+$("bigSwitch").onclick = function () {
+  if (!launch.trial) return;
+  if (launch.trial.off !== null) { if (launch.t >= launch.trial.land) startLaunch(); return; }   // watch again
+  if (launch.t < M.T.liftStart) launch.t = M.T.liftEnd;          // let the lift show before dropping
+  launch.trial = M.withSwitchOff(launch.trial, Math.max(launch.t, M.T.liftStart + 0.05));
+  if (reduce) launch.t = launch.trial.land + 1;
+};
+function launchLanded() {
+  launch.tagTarget = 1; launch.shown = true;
+  setLaunchText("whyQ", "watchAgain", true);
+  $("launchAfter").hidden = false;
+  var tr = launch.trial;
+  SC.paintMini(stillB, tr, M.stateAt(tr, tr.off - 0.01));
+  SC.paintMini(stillA, tr, M.stateAt(tr, tr.land + 2));
+  renderChips("whyChips", [["a", "whyA"], ["b", "whyB"], ["c", "whyC"], ["u", "unsure"]], "why");
+}
+function renderChips(id, opts, key) {
+  var box = $(id); box.innerHTML = "";
+  opts.forEach(function (o) { var b = document.createElement("button"); b.className = "chip"; b.textContent = t(o[1]); b.setAttribute("aria-pressed", S.preds[key] === o[0]);
+    b.onclick = function () { S.preds[key] = o[0]; save(); renderChips(id, opts, key); box.children[opts.indexOf(o)].focus(); }; box.appendChild(b); });
+}
+$("toSurprise").onclick = function () {
+  $("launchSurprise").hidden = false;
+  sur.a = M.makeTrial("SA", 20, 1, "light", { made: "demo" }); sur.b = M.makeTrial("SB", 20, -1, "light", { made: "demo" });
+  sur.t = reduce ? M.T.liftEnd : 0; sur.playing = !reduce;
+  buildTransport($("surT"), function () { return sur; }, function () { return sur.a; }, false);
+  renderChips("revChips", [["a", "revA"], ["b", "revB"], ["c", "revC"], ["u", "unsure"]], "rev");
+  $("launchSurprise").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+};
+$("toInv").onclick = function () { setView("investigate"); window.scrollTo(0, 0); };
+
+/* ---------------- views, language, projector ---------------- */
+function setView(v) {
+  view = v;
+  ["launch", "investigate", "debrief"].forEach(function (x) {
+    var tab = { launch: "tabLaunch", investigate: "tabInv", debrief: "tabDeb" }[x];
+    $(tab).setAttribute("aria-selected", x === v); $(tab).tabIndex = x === v ? 0 : -1;
+    $({ launch: "vLaunch", investigate: "vInv", debrief: "vDeb" }[x]).hidden = x !== v;
+  });
+  placeScene(v === "launch" ? "launch" : "investigate"); fitScene();
+  if (v === "launch" && !launch.trial) startLaunch();
+  if (v === "debrief") renderDebrief();
+  if (v === "investigate") { renderPanel(); renderTray(); }
+  try { history.replaceState(null, "", "#" + v + (lang === "zh" ? "-zh" : "")); } catch (e) {}
+}
+document.querySelectorAll(".views [role=tab]").forEach(function (b, i, all) {
+  b.onclick = function () { setView(b.getAttribute("data-view")); window.scrollTo(0, 0); };
+  b.onkeydown = function (e) { var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : -1; if (j < 0 || j >= all.length) return; all[j].focus(); all[j].click(); };
+});
+function applyLang() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
+  $("langBtn").textContent = t("lang"); $("langBtn").setAttribute("aria-label", t("langLabel")); $("langBtn").setAttribute("lang", lang === "zh" ? "en" : "zh-CN");
+  $("bigSwitch").setAttribute("aria-label", $("swText").getAttribute("data-t") === "tapSwitch" ? t("tapSwitchLabel") : t($("swText").getAttribute("data-t")));
+}
+function renderAll() {
+  // re-render text everywhere WITHOUT touching any model state or clocks
+  var active = document.activeElement, activeId = active && active.id;
+  applyLang(); renderPanel(); renderTray();
+  if (!$("launchAfter").hidden) renderChips("whyChips", [["a", "whyA"], ["b", "whyB"], ["c", "whyC"], ["u", "unsure"]], "why");
+  if (!$("launchSurprise").hidden) { renderChips("revChips", [["a", "revA"], ["b", "revB"], ["c", "revC"], ["u", "unsure"]], "rev"); $("surT")._sync && buildTransport($("surT"), function () { return sur; }, function () { return sur.a; }, false); }
+  if (replay) buildTransport($("invT"), function () { return replay; }, function () { return replay.trial; }, true);
+  if (view === "debrief") renderDebrief(); else renderPuzzle();
+  if (!$("helpBox").hidden) $("helpBox").textContent = t($("helpBox").getAttribute("data-k"));
+  if (activeId && $(activeId)) $(activeId).focus();
+}
+$("langBtn").onclick = function () { lang = lang === "en" ? "zh" : "en"; renderAll(); try { history.replaceState(null, "", "#" + view + (lang === "zh" ? "-zh" : "")); } catch (e) {} };
+$("projBtn").onclick = function () { var on = !document.body.classList.contains("proj"); document.body.classList.toggle("proj", on); $("projBtn").setAttribute("aria-pressed", on); };
+if (params.get("proj") === "1") { document.body.classList.add("proj"); $("projBtn").setAttribute("aria-pressed", "true"); }
+$("cutBtn").onclick = function () { cutaway = !cutaway; $("cutaway").toggleAttribute("hidden", !cutaway); $("inset").toggleAttribute("hidden", !cutaway); renderPanel(); };
+$("helpBtn").onclick = function () { var h = $("helpBox"); h.hidden = false; h.setAttribute("data-k", "helpText"); h.textContent = t("helpText"); };
+$("clueBtn").onclick = function () { var h = $("helpBox"); h.hidden = false; h.setAttribute("data-k", "clueText"); h.textContent = t("clueText"); };
+document.addEventListener("keydown", function (e) {
+  if (view !== "investigate" || e.target.closest("input,textarea")) return;
+  if ((e.key === " " || e.key === "Enter") && e.target === document.body) { $("actBtn").click(); e.preventDefault(); }
+});
+
+/* ---------------- print: blank sheet and postcard (from the model, never a canvas frame) ---------------- */
+function printSheet(filled) {
+  var P = $("print"), A = trialById(S.pins.A), B = trialById(S.pins.B);
+  var ev = function (tr, lbl) {
+    if (!filled || !tr) return '<div class="box"><h2>' + lbl + '</h2><p>' + t("turns") + ': ____ &nbsp; ' + t("current") + ': ____ &nbsp; ' + t("load") + ': ____________</p><p>' + t("result") + ': ______________________</p><div class="lines"></div></div>';
+    return '<div class="box"><h2>' + lbl + '</h2><p class="filled">' + tr.turns + ' × ' + signed(tr.current) + ' = ' + signed(tr.index) + ' · ' + t(tr.load) + '</p><p class="filled">' + t("result") + ': ' + (tr.held ? t("lifted") : t("notLifted")) + (tr.off !== null && tr.held ? ' · ' + t("dropped") : '') + '</p><div class="lines"></div></div>';
+  };
+  var why = { a: "whyA", b: "whyB", c: "whyC", u: "unsure" };
+  var verdict = "";
+  if (filled && A && B) { var c = M.compare(A, B); verdict = c.kind === "fair" ? (c.polarityOnly ? t("vFairPol") : t("vFair", { f: t("f_" + c.factor) })) : c.kind === "confounded" ? t("vConf", { n: c.changed.length }) : t("vRepeat"); }
+  P.innerHTML = '<h1>' + t("title") + '</h1><p class="meta">' + t("kicker") + ' · zoffee.org</p>' +
+    '<div class="box"><h2>1 · ' + t("whyQ") + '</h2>' + (filled && S.preds.why ? '<p class="filled">' + t(why[S.preds.why]) + '</p>' : '') + '<div class="lines"></div></div>' +
+    '<div class="box"><h2>2 · ' + t("frame1") + '</h2><p>' + t("keepSame") + '</p><div class="lines"></div></div>' +
+    '<div class="two">' + ev(A, "3 · " + t("testA")) + ev(B, "4 · " + t("testB")) + '</div>' +
+    (verdict ? '<p class="filled">' + verdict + '</p>' : '') +
+    '<div class="box"><h2>5 · ' + t("claimQ") + '</h2><p><span class="tick"></span>' + t("keep") + ' &nbsp; <span class="tick"></span>' + t("change") + '</p><p>' + t("frame2") + '</p><div class="lines"></div></div>' +
+    '<div class="box"><h2>6 · ' + t("trTitle") + '</h2><p>' + t("trQ") + '</p><div class="lines"></div></div>' +
+    '<div class="box"><h2>7 · ' + t("frame3") + '</h2><div class="lines" style="height:10mm"></div></div>';
+  window.print();
+}
+$("printBlank").onclick = function () { printSheet(false); };
+$("printMine").onclick = function () { printSheet(true); };
+
+/* ---------------- the animation loop (elapsed time; pauses on hidden tabs without jumping) ---------------- */
+var last = null;
+document.addEventListener("visibilitychange", function () { last = null; });
+function frame(ts) {
+  requestAnimationFrame(frame);
+  if (document.hidden) { last = null; return; }
+  var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
+  if (!measuring() && !reduce) ambientT += dt;
+  // launch
+  if (view === "launch" && launch.trial) {
+    var lend = M.endTime(launch.trial);
+    if (launch.trial.off === null) launch.t = Math.min(launch.t + dt, M.T.liftEnd + 0.4);   // lift, then hold at the top
+    else launch.t = Math.min(launch.t + dt, lend);
+    if (launch.trial.land !== null && launch.t >= launch.trial.land && $("capGo").hidden) launchLanded();
+    launch.tag += Math.sign(launch.tagTarget - launch.tag) * Math.min(Math.abs(launch.tagTarget - launch.tag), dt * 2.5 + (reduce ? 1 : 0));
+    var lst = M.stateAt(launch.trial, launch.t);
+    launch.phase = lst.phase === "landed" ? "done" : "running";
+    SC.paintScene(R, { st: lst, load: "light", turns: 20, trolleyX: M.GEOM.pick.light, headBottom: lst.headBottom, sway: 0, tagFlip: launch.tag, ambient: !reduce && launch.phase !== "running", ambientT: ambientT, ambientFrozen: ambientT });
+    sceneSvg.setAttribute("aria-label", launch.trial.off === null ? t("launchQ") : t("dropped"));
+  }
+  if (view === "launch" && sur.a && !$("launchSurprise").hidden) {
+    if (sur.playing) { sur.t += dt; if (sur.t >= M.endTime(sur.a)) { sur.t = M.endTime(sur.a); sur.playing = false; } }
+    SC.paintMini(surA, sur.a, M.stateAt(sur.a, sur.t)); SC.paintMini(surB, sur.b, M.stateAt(sur.b, sur.t));
+    $("surT")._sync && $("surT")._sync();
+  }
+  // investigate: live bench or replay, scene + cutaway + inset + graph all from ONE state
+  if (view === "investigate") {
+    var st, tr, tt;
+    if (replay) {
+      if (replay.playing) { replay.t += dt; if (replay.t >= M.endTime(replay.trial)) { replay.t = M.endTime(replay.trial); replay.playing = false; } }
+      tr = replay.trial; tt = replay.t; st = M.stateAt(tr, tt);
+      SC.paintScene(R, { st: st, load: tr.load, turns: tr.turns, trolleyX: M.GEOM.pick[tr.load], headBottom: st.headBottom, sway: 0, tagFlip: (!tr.held && tt >= M.T.liftEnd) || (tr.land !== null && tt >= tr.land) ? 1 : 0, ambient: false, ambientFrozen: frozenAmb });
+      $("invT")._sync && $("invT")._sync();
+    } else {
+      if (live.anim) { live.anim.t += dt; if (live.anim.t >= live.anim.dur) { var a = live.anim; live.anim = null; a.done(); } else live.anim.step(live.anim); }
+      if (live.trial && live.phase !== "moving" && live.phase !== "ready") {
+        // while the sign hangs (or the head waits empty) nothing changes, so illustration time waits too
+        live.t = live.trial.off === null ? Math.min(live.t + dt, M.T.liftEnd + 0.4) : live.t + dt;
+        var tr2 = live.trial, prev = live.phase;
+        if (live.t >= M.T.liftEnd) {
+          if (tr2.held && tr2.off === null) live.phase = "holding";
+          else if (tr2.held && tr2.land !== null && live.t >= tr2.land + 0.6) live.phase = "landed";
+          else if (!tr2.held) live.phase = "empty";
+        }
+        if (prev !== live.phase) {
+          if (live.phase === "holding" || live.phase === "empty") { finishLiftText(); if (live.phase === "empty") live.tagTarget = 1; }
+          if (live.phase === "landed") { live.tagTarget = 1; status(t("dropped")); }
+          renderPanel();
+        }
+        if (prev === "running" && tr2.held && tr2.off === null && live.t >= M.T.liftStart && live.t - dt < M.T.liftStart) renderPanel();
+      }
+      live.tag += Math.sign(live.tagTarget - live.tag) * Math.min(Math.abs(live.tagTarget - live.tag), dt * 2.5 + (reduce ? 1 : 0));
+      st = liveState(); tr = live.trial && live.phase !== "ready" && live.phase !== "moving" ? live.trial : null; tt = live.t;
+      var turnsShown = tr ? tr.turns : S.bench.turns;
+      var paintSt = st; if (!tr) { paintSt = idleState(S.bench.load); paintSt.headBottom = live.head; }
+      SC.paintScene(R, { st: paintSt, load: S.bench.load, turns: turnsShown, trolleyX: live.trolleyX, headBottom: tr ? st.headBottom : live.head, sway: live.sway, tagFlip: live.tag, ambient: !measuring() && !reduce, ambientT: ambientT, ambientFrozen: ambientT });
+      if (!measuring()) frozenAmb = ambientT;
+    }
+    var shownTrial = replay ? replay.trial : (live.trial && live.phase !== "ready" && live.phase !== "moving" ? live.trial : null);
+    var shownState = replay ? M.stateAt(replay.trial, replay.t) : (shownTrial ? M.stateAt(shownTrial, live.t) : null);
+    if (cutaway) {
+      var cst = shownState || idleState(S.bench.load);
+      SC.paintCutaway(CW, cst, shownTrial ? shownTrial.turns : S.bench.turns, { noField: t("cw_noField"), core: t("cw_core"), wire: t("cw_wire"), fieldLines: t("cw_fieldLines"), convCurrent: t("cw_convCurrent"), repr: t("cw_repr") });
+      var insTrial = shownTrial || M.makeTrial("pv", S.bench.turns, S.bench.current, S.bench.load);
+      SC.paintMini(inset, insTrial, shownState || M.stateAt(insTrial, 0));
+    }
+    // graph every frame from the same trial and time; cheap enough at 30 fps, throttled
+    graphTick += dt;
+    if (graphTick > 1 / 30 || !graphDrawn) {
+      graphTick = 0; graphDrawn = true;
+      var series = shownTrial ? [{ trial: shownTrial, label: "" }] : (S.trials.length ? [{ trial: S.trials[S.trials.length - 1], label: "" }] : []);
+      var cur = shownTrial ? (replay ? replay.t : live.t) : null;
+      SC.paintGraph($("graph"), series, cur, gl(), narrow());
+    }
+    sceneSvg.setAttribute("aria-label", shownTrial ? trialSentence(shownTrial) : t("readyMsg"));
+    // live readout follows the running state
+    readoutTick += dt; if (readoutTick > 0.2 && (live.phase === "running" || replay)) { readoutTick = 0; renderReadoutOnly(); }
+  }
+  // debrief: two minis on one clock, aligned at the switch
+  if (view === "debrief" && cmpMinis) {
+    var lg = M.endTime(cmpMinis.trialA) >= M.endTime(cmpMinis.trialB) ? cmpMinis.trialA : cmpMinis.trialB;
+    if (cmp.playing) { cmp.t += dt; if (cmp.t >= M.endTime(lg)) { cmp.t = M.endTime(lg); cmp.playing = false; } }
+    SC.paintMini(cmpMinis.A, cmpMinis.trialA, M.stateAt(cmpMinis.trialA, cmp.t));
+    SC.paintMini(cmpMinis.B, cmpMinis.trialB, M.stateAt(cmpMinis.trialB, cmp.t));
+    $("cmpT") && $("cmpT")._sync && $("cmpT")._sync();
+    cgTick += dt; if (cgTick > 1 / 20 || !cgDrawn) { cgTick = 0; cgDrawn = true;
+      SC.paintGraph($("cmpGraph"), [{ trial: cmpMinis.trialA, label: "A " + cmpMinis.trialA.turns + "×" + signed(cmpMinis.trialA.current) }, { trial: cmpMinis.trialB, label: "B " + cmpMinis.trialB.turns + "×" + signed(cmpMinis.trialB.current), dash: true }], cmp.t, gl(), narrow()); }
+  }
+}
+var graphTick = 0, graphDrawn = false, readoutTick = 0, cgTick = 0, cgDrawn = false;
+var mqNarrow = window.matchMedia("(max-width:760px)");
+var mqShort = window.matchMedia("(min-width:761px) and (max-height:860px)");
+function narrow() { return mqNarrow.matches; }
+function fitScene() {
+  // phones: crop the scene to the crane's working area so the coil stays readable (same coordinates, no reflow of the model)
+  sceneSvg.setAttribute("viewBox", narrow() ? "300 150 780 560" : (mqShort.matches && view === "investigate" ? "0 84 1200 580" : "0 0 1200 700"));
+  $("cutaway").setAttribute("viewBox", narrow() ? "130 10 1060 680" : "0 10 1200 690");
+  $("cutaway").setAttribute("preserveAspectRatio", narrow() ? "xMidYMid slice" : "xMidYMid meet");
+  graphDrawn = false; cgDrawn = false;
+}
+[mqNarrow, mqShort].forEach(function (m) { m.addEventListener ? m.addEventListener("change", fitScene) : m.addListener(fitScene); });
+function gl() { return { gCurrent: t("gCurrent"), gCurrentUnit: t("gCurrentUnit"), gHeight: t("gHeight"), gHeightUnit: t("gHeightUnit"), gTime: t("gTime"), gEmpty: t("gEmpty") }; }
+function renderReadoutOnly() { renderReadout(); }
+
+/* ---------------- start ---------------- */
+function begin(m) {
+  mode = m; $("devModal").hidden = true;
+  if (m === "personal") load(); else banner(t("sharedNote"), true);
+  setView(view); renderAll();
+  live.head = M.contactY(S.bench.load); live.trolleyX = M.GEOM.pick[S.bench.load];
+  if (params.get("puzzle") === "1") { setView("debrief"); $("pzCard").scrollIntoView(); }
+  requestAnimationFrame(frame);
+}
+window.addEventListener("hashchange", function () {
+  var ks = location.hash.slice(1).split("-");
+  if (ks.indexOf("zh") >= 0 && lang !== "zh") { lang = "zh"; renderAll(); }
+  ks.forEach(function (k) { if (k !== view && (k === "launch" || k === "investigate" || k === "debrief") && mode) { setView(k); window.scrollTo(0, 0); } });
+});
+applyLang();
+fitScene();
+var pm = params.get("mode");
+if (pm === "shared" || pm === "personal") begin(pm);
+else {
+  $("devModal").hidden = false; $("devMine").focus();
+  $("devMine").onclick = function () { begin("personal"); };
+  $("devShared").onclick = function () { begin("shared"); };
+}
+// test hook (read-only): lets automated checks read state without changing it
+window.__crane = { S: function () { return JSON.parse(JSON.stringify(S)); }, live: function () { return { phase: live.phase, t: live.t, trial: live.trial && live.trial.id }; }, M: M, reduce: function () { return reduce; } };
+})();
+</script>
+</body>
+</html>

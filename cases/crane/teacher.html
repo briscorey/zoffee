@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher guide · The Magnetic Crane · Zoffee Night Market</title>
+<meta name="claude:search" content="A teacher guide for the Magnetic Crane electromagnet simulation: lesson objective, direct links, a 60-minute lesson plan, two valid fair-test approaches, common misconceptions, model limits and a printable answer sheet.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-600.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--ground:#FFF4E0;--paper:#FFFDF7;--ink:#2B1D14;--soft:#6B5A48;--blue:#2F6FD6;--amber:#FFB627;--mint:#4FB3A3;--tom:#E8553B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Lexend",system-ui,sans-serif;font-size:17px;line-height:1.5}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--paper);border-bottom:3px solid var(--ink)}
+header svg{width:46px;height:41px}
+header b{font-family:"Fredoka",sans-serif;font-size:1.3rem}
+main{max-width:1040px;margin:0 auto;padding:20px}
+h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:2rem;margin:.2em 0}
+h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.35rem;margin:0 0 .4em}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 22px;margin:0 0 18px;box-shadow:0 4px 0 var(--ink)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.links a{display:block;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 3px 0 var(--ink)}
+.links a small{display:block;font-weight:400;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:2px solid var(--ink);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#F2E6D2}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:700;background:#FFE9B0}
+.warn{border-left:8px solid var(--tom);background:#fff;padding:8px 14px;border-radius:8px}
+.ok{border-left:8px solid #2E8B57;background:#fff;padding:8px 14px;border-radius:8px}
+button.print{border:3px solid var(--ink);background:var(--amber);border-radius:14px;min-height:48px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+ol li,ul li{margin:3px 0}
+#key{display:none}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  header,.noprint{display:none!important}
+  .card{box-shadow:none;border-width:1.5pt;break-inside:avoid;padding:3mm 4mm;margin:0 0 3mm}
+  body.printkey main>*:not(#key){display:none!important}
+  body.printkey #key{display:block}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 214" role="img" aria-label="Zoffee"><path d="M86 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M112 60 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M138 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><ellipse cx="112" cy="186" rx="100" ry="18" fill="#FFD166" stroke="#2B1D14" stroke-width="5"/><ellipse cx="112" cy="182" rx="56" ry="8" fill="none" stroke="#2B1D14" stroke-width="2.5" opacity=".45"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#2B1D14" stroke-width="17" stroke-linecap="round"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#E9875A" stroke-width="8" stroke-linecap="round"/><path d="M30 92 C32 142 52 178 82 184 H142 C172 178 192 142 194 92 Z" fill="#E9875A" stroke="#2B1D14" stroke-width="5.5" stroke-linejoin="round"/><path d="M44 112 C48 146 62 168 80 174" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/><ellipse cx="112" cy="92" rx="82" ry="19" fill="#C96B40" stroke="#2B1D14" stroke-width="5.5"/><ellipse cx="112" cy="94" rx="70" ry="13" fill="#6B3A1E" stroke="#2B1D14" stroke-width="2.5"/><path d="M112.0 84.1 L119.0 90.9 L136.7 91.6 L123.4 96.6 L127.3 103.8 L112.0 100.0 L96.7 103.8 L100.6 96.6 L87.3 91.6 L105.0 90.9Z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(46 128) rotate(-18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(178 128) rotate(18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(112 140) scale(1.32) translate(-112 -140)"><path d="M94 153 L112 163 L130 153 L126 166 H98 Z" fill="#fff" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M112 155 L103 164 M112 155 L121 164" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="93" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><ellipse cx="131" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><path d="M94 132 C94 150 102 157 112 157 C122 157 130 150 130 132 C130 120 94 120 94 132Z" fill="#FFE1C4" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M91 135 C88 112 136 112 133 135 L130 130 L127 134 L124 129 L120 133 L117 128 L113 133 L109 128 L105 133 L102 129 L98 134 L95 130 Z" fill="#3A2418" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M100 120 l-2 8 M108 118 l-1 9 M116 118 l1 9 M124 120 l2 8" stroke="#6B4A36" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="104.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="104.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="105.8" cy="137.6" r="1.3" fill="#fff"/><ellipse cx="119.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="119.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="120.8" cy="137.6" r="1.3" fill="#fff"/><path d="M112 142 q-2 4 1 5" fill="none" stroke="#2B1D14" stroke-width="1.8" stroke-linecap="round"/><circle cx="100" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><circle cx="124" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><path d="M106 149 Q112 156 118 149 Z" fill="#fff" stroke="#2B1D14" stroke-width="2" stroke-linejoin="round"/></g></svg><b>Zoffee · Teacher guide</b></header>
+<main>
+  <p class="noprint" style="margin:0 0 8px"><a href="index.html">← Back to the simulation</a></p>
+  <p class="tag">Grade 7 · Electricity &amp; magnetism · about 60 minutes · English / 中文</p>
+  <h1>The Magnetic Crane: why did the crane drop the sign?</h1>
+
+  <section class="card">
+    <h2>Objective</h2>
+    <p>Students explain that an electromagnet's lifting effect depends on the number of turns and the size of the current, that reversing the current reverses the field's direction (the poles and the compass swap) without stopping it attracting unmagnetised steel, and that switching off the current removes the coil's field. They design a <b>fair comparison</b>: change one factor, keep the others the same, and say what a pair of results can and cannot show.</p>
+    <p class="noprint">Criterion practice: <b>B</b> (inquiring and designing) and <b>D</b> (impacts, in the follow-up Power Council). This is practice and learning, not a ready-made assessment.</p>
+  </section>
+
+  <section class="card noprint">
+    <h2>Direct links</h2>
+    <div class="links">
+      <a href="index.html">Student: start at Launch<small>Students choose “my device” or “shared device”</small></a>
+      <a href="index.html#investigate">Student: go straight to the bench<small>Skips the launch story</small></a>
+      <a href="index.html#debrief-puzzle">Second-round puzzle<small>“Same lift, different explanation”</small></a>
+      <a href="index.html#launch-proj-shared">Projector view<small>Large type, nothing saved</small></a>
+      <a href="index.html#launch-zh">Chinese version<small>学生可以随时切换语言</small></a>
+      <a href="index.html#launch-reduce-shared">Reduced-motion version<small>Results appear as still frames</small></a>
+    </div>
+    <p style="margin-top:12px">Nothing needs an account, a camera or sound. Students can switch language at any time without losing their tests.</p>
+  </section>
+
+  <section class="card">
+    <h2>60-minute lesson</h2>
+    <table>
+      <tr><th style="width:110px">Minutes</th><th>What happens</th><th style="width:34%">On screen</th></tr>
+      <tr><td>0–5</td><td>Silent observation. Project the Launch view; let one student tap <i>Switch off</i>. Private prediction: “Why did the sign fall?” (unsure is fine).</td><td>Launch (projector link)</td></tr>
+      <tr><td>5–10</td><td>Show the surprise: reversed supply, compass flips, sign still lifts. Pairs choose a question: turns or current?</td><td>Launch → “See a surprise”</td></tr>
+      <tr><td>10–18</td><td>Plan on the paper sheet: what you change, what you keep the same, what you will look for.</td><td>Printed blank sheet</td></tr>
+      <tr><td>18–35</td><td>Investigate in pairs. Swap the device operator after every test. Use the cutaway to explain.</td><td>Investigate</td></tr>
+      <tr><td>35–43</td><td>Pin two tests. Sketch or record evidence in notebooks.</td><td>Debrief</td></tr>
+      <tr><td>43–50</td><td>Challenge another pair: “What did you keep the same?” “What else could explain it?”</td><td>Debrief sentence frames</td></tr>
+      <tr><td>50–56</td><td>Independent transfer question (“On your own”), no hints.</td><td>Debrief / sheet box 6</td></tr>
+      <tr><td>56–60</td><td>Name one revision to your explanation and one next question.</td><td>Sheet box 7</td></tr>
+    </table>
+    <p>In a practical lesson, use the simulation for the first eight minutes, then collect real measurements with the department's approved electromagnet activity. Label simulated, supplied and observed data separately.</p>
+  </section>
+
+  <section class="card">
+    <h2>Two valid approaches</h2>
+    <ol>
+      <li><b>Change the turns, keep the current the same.</b> 10 × +1 (does not lift the light sign) against 20 × +1 (lifts). Only the turns changed, so this pair shows the effect of turns.</li>
+      <li><b>Change the current, keep the turns the same.</b> 10 × +1 against 10 × +2 (lifts). Only the current changed, so this pair shows the effect of current.</li>
+    </ol>
+    <p class="ok">Both are correct. A student who changes both and gets a lift has <i>solved the game</i> but has not run a fair comparison of one factor. The Debrief view says so without penalty.</p>
+  </section>
+
+  <section class="card">
+    <h2>Likely misconceptions</h2>
+    <ul>
+      <li><b>“Reversing the current makes the magnet push the sign away.”</b> Reversal swaps N and S, and the compass turns round, but unmagnetised steel is attracted either way. The surprise shows this directly.</li>
+      <li><b>“The sign fell because it got heavier” / “the cable let go.”</b> The head and cable stay up; only the current stopped. Replay and “Jump to the switch” show the cause.</li>
+      <li><b>“More turns means more current.”</b> In this model the supply sets the current; turns and current are separate controls.</li>
+      <li><b>“Both lifted, so both magnets are equally strong.”</b> A lift only shows the magnet passed the line for that sign (see the puzzle).</li>
+      <li><b>“There is still a little magnet left after switching off.”</b> This model ignores leftover magnetism (remanence): at zero current there is no coil field and no pole.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Model limits (tell students)</h2>
+    <ul>
+      <li>The <b>coil strength index</b> is turns × current in invented model units. The light sign lifts at 20 and the heavy sign at 40: these are <b>game rules</b>, not newtons, and no paperclip counts or real currents follow from them.</li>
+      <li>The supply is an ideal regulated current. In a real circuit a fixed voltage does not guarantee equal current when the wire's resistance changes: a good limitation for students to report.</li>
+      <li>The compass shows the coil's field direction only; Earth's field is left out. Field lines are a representation, not a measured map; more lines mean more emphasis, not a measurement.</li>
+      <li>Animation times are illustrations. The fall is drawn with distance growing with time squared, but no fall time is claimed.</li>
+      <li>Leftover magnetism and saturation of the iron core are ignored.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Second-round puzzle: same lift, different explanation</h2>
+    <p>Students see two given lifts: <b>20 × +1</b> and <b>10 × +2</b>. Both lift the light sign, but two settings differ, so the pair cannot show which factor mattered. They may request <b>exactly one</b> extra test. The best request is <b>10 × +1</b>: it does not lift, and it makes a fair pair with each given test (turns only, and current only). Afterwards they can test freely.</p>
+  </section>
+
+  <section class="card noprint">
+    <h2>Printables</h2>
+    <p>The student sheet prints from the student page (<i>Investigate → Print a blank sheet</i>, or <i>Print my postcard</i> after testing), one A4 page in the language the student is using. The answer sheet below is for the teacher only.</p>
+    <button class="print" onclick="document.body.classList.add('printkey');window.print();document.body.classList.remove('printkey')">Print the teacher answer sheet</button>
+  </section>
+
+  <section class="card" id="key">
+    <h2>Teacher answer sheet · The Magnetic Crane</h2>
+    <table>
+      <tr><th>Turns</th><th>Current</th><th>Index</th><th>Light sign</th><th>Heavy sign</th><th>Bottom pole</th></tr>
+      <tr><td>10</td><td>+1</td><td>+10</td><td>does not lift</td><td>does not lift</td><td>S</td></tr>
+      <tr><td>20</td><td>+1</td><td>+20</td><td>lifts</td><td>does not lift</td><td>S</td></tr>
+      <tr><td>20</td><td>−1</td><td>−20</td><td>lifts (field reversed)</td><td>does not lift</td><td>N</td></tr>
+      <tr><td>20</td><td>+2</td><td>+40</td><td>lifts</td><td>lifts</td><td>S</td></tr>
+      <tr><td>30</td><td>0</td><td>0</td><td>does not lift</td><td>does not lift</td><td>none</td></tr>
+    </table>
+    <p><b>Box 1 (why did it fall?)</b> Switching off stopped the current, so the coil had no magnetic field; nothing held the steel sign against the magnet. The cable and head stayed up.</p>
+    <p><b>Box 2 (fair test)</b> Change turns OR current; keep the other and the load the same. Example: 10 × +1 vs 20 × +1.</p>
+    <p><b>Reversal</b> Reversing the current reverses the field (N and S swap, compass turns round); the sign still lifts because unmagnetised steel is attracted by either pole.</p>
+    <p><b>Box 6 (transfer)</b> No. Doubling both turns and current changes two things at once, so the group cannot tell how much of the change came from the turns. They need a test that changes only the turns.</p>
+    <p><b>Example responses</b> Secure: “We changed only the turns, 10 to 20, at +1. It lifted at 20, so more turns made the magnet stronger. It cannot show how much stronger, only that it passed the line for the light sign.” Partial: “20 × +2 lifted the heavy sign so more is better.” (No single factor isolated; ask what was kept the same.)</p>
+  </section>
+
+  <section class="card noprint">
+    <h2>Privacy</h2>
+    <p>The case makes no network requests and sets no cookies. On “my device”, tests are kept only in that browser (one record, no names or free writing). On “shared device”, nothing is saved. Results never go to the class board, scores or analytics.</p>
+  </section>
+</main>
+</body>
+</html>
