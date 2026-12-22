@@ -162,7 +162,12 @@ body.proj .readout .big{font-size:2.2rem}
   .readout{padding:5px 14px}
   .graphBox{margin-top:8px}
 }
-@media (min-width:1101px){#actBtn{position:sticky;bottom:10px;z-index:5}}
+@media (min-width:1101px) and (max-height:860px){
+  /* the crane takes the size that leaves room for its graph; the controls use the rest */
+  body:not(.proj) .inv{grid-template-columns:minmax(0,min(calc(100% - 396px),calc((100vh - 256px)*2.069))) minmax(380px,1fr)}
+}
+@media (min-width:1101px) and (max-height:700px){.act .go{min-height:50px}.predRow h3{font-size:.95rem}}
+@media (min-width:1101px){.readout .row span{white-space:nowrap}}
 /* responsive */
 @media (max-width:1100px){.inv{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr}.panel .wide{grid-column:1/-1}}
 @media (max-width:760px){
