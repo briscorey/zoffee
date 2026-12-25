@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher guide · Night Market Mirrors · Zoffee Night Market</title>
+<meta name="claude:search" content="A teacher guide for the Night Market Mirrors reflection simulation: lesson objective, direct links, a 60-minute lesson plan, valid fair tests, the design challenge answers, common misconceptions, model limits and a printable answer sheet.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-400.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-600.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--ground:#FFF4E0;--paper:#FFFDF7;--ink:#2B1D14;--soft:#6B5A48;--blue:#2F6FD6;--amber:#FFB627;--mint:#4FB3A3;--tom:#E8553B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Lexend",system-ui,sans-serif;font-size:17px;line-height:1.5}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--paper);border-bottom:3px solid var(--ink)}
+header svg{width:46px;height:41px}
+header b{font-family:"Fredoka",sans-serif;font-size:1.3rem}
+main{max-width:1040px;margin:0 auto;padding:20px}
+h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:2rem;margin:.2em 0}
+h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.35rem;margin:0 0 .4em}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 22px;margin:0 0 18px;box-shadow:0 4px 0 var(--ink)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.links a{display:block;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 3px 0 var(--ink)}
+.links a small{display:block;font-weight:400;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:2px solid var(--ink);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#F2E6D2}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:700;background:#FFE9B0}
+.warn{border-left:8px solid var(--tom);background:#fff;padding:8px 14px;border-radius:8px}
+.ok{border-left:8px solid #2E8B57;background:#fff;padding:8px 14px;border-radius:8px}
+button.print{border:3px solid var(--ink);background:var(--amber);border-radius:14px;min-height:48px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+ol li,ul li{margin:3px 0}
+#key{display:none}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  header,.noprint{display:none!important}
+  .card{box-shadow:none;border-width:1.5pt;break-inside:avoid;padding:3mm 4mm;margin:0 0 3mm}
+  body.printkey main>*:not(#key){display:none!important}
+  body.printkey #key{display:block}
+  @page{size:A4;margin:12mm}
+}
+h3{font-family:"Fredoka",sans-serif;font-size:1.08rem;margin:.6em 0 .2em}
+.rays{display:block;width:100%;max-width:420px;height:auto;background:#fff;border:2px solid var(--ink);border-radius:10px}
+.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.keygrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 214" role="img" aria-label="Zoffee"><path d="M86 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M112 60 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path d="M138 66 c-10 -10 10 -16 0 -26 c-8 -8 6 -14 2 -22" fill="none" stroke="#2B1D14" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><ellipse cx="112" cy="186" rx="100" ry="18" fill="#FFD166" stroke="#2B1D14" stroke-width="5"/><ellipse cx="112" cy="182" rx="56" ry="8" fill="none" stroke="#2B1D14" stroke-width="2.5" opacity=".45"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#2B1D14" stroke-width="17" stroke-linecap="round"/><path d="M184 104 C228 92 232 152 174 160" fill="none" stroke="#E9875A" stroke-width="8" stroke-linecap="round"/><path d="M30 92 C32 142 52 178 82 184 H142 C172 178 192 142 194 92 Z" fill="#E9875A" stroke="#2B1D14" stroke-width="5.5" stroke-linejoin="round"/><path d="M44 112 C48 146 62 168 80 174" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/><ellipse cx="112" cy="92" rx="82" ry="19" fill="#C96B40" stroke="#2B1D14" stroke-width="5.5"/><ellipse cx="112" cy="94" rx="70" ry="13" fill="#6B3A1E" stroke="#2B1D14" stroke-width="2.5"/><path d="M112.0 84.1 L119.0 90.9 L136.7 91.6 L123.4 96.6 L127.3 103.8 L112.0 100.0 L96.7 103.8 L100.6 96.6 L87.3 91.6 L105.0 90.9Z" fill="#FFF4E0" stroke="#2B1D14" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(46 128) rotate(-18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(178 128) rotate(18)"><ellipse rx="11" ry="16" fill="#6B3A1E" stroke="#2B1D14" stroke-width="3.5"/><path d="M0 -13 C-6 -5 6 5 0 13" fill="none" stroke="#FFF4E0" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(112 140) scale(1.32) translate(-112 -140)"><path d="M94 153 L112 163 L130 153 L126 166 H98 Z" fill="#fff" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M112 155 L103 164 M112 155 L121 164" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="93" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><ellipse cx="131" cy="140" rx="4" ry="5.5" fill="#FFE1C4" stroke="#2B1D14" stroke-width="2.6"/><path d="M94 132 C94 150 102 157 112 157 C122 157 130 150 130 132 C130 120 94 120 94 132Z" fill="#FFE1C4" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M91 135 C88 112 136 112 133 135 L130 130 L127 134 L124 129 L120 133 L117 128 L113 133 L109 128 L105 133 L102 129 L98 134 L95 130 Z" fill="#3A2418" stroke="#2B1D14" stroke-width="3" stroke-linejoin="round"/><path d="M100 120 l-2 8 M108 118 l-1 9 M116 118 l1 9 M124 120 l2 8" stroke="#6B4A36" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="104.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="104.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="105.8" cy="137.6" r="1.3" fill="#fff"/><ellipse cx="119.5" cy="139" rx="3.8" ry="4.6" fill="#3E63DD" stroke="#2B1D14" stroke-width="1.9"/><circle cx="119.5" cy="139.6" r="1.7" fill="#2B1D14"/><circle cx="120.8" cy="137.6" r="1.3" fill="#fff"/><path d="M112 142 q-2 4 1 5" fill="none" stroke="#2B1D14" stroke-width="1.8" stroke-linecap="round"/><circle cx="100" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><circle cx="124" cy="147" r="2.8" fill="#F7A1B5" opacity=".8"/><path d="M106 149 Q112 156 118 149 Z" fill="#fff" stroke="#2B1D14" stroke-width="2" stroke-linejoin="round"/></g></svg><b>Zoffee · Teacher guide</b></header>
+<main>
+  <p class="noprint" style="margin:0 0 8px"><a href="index.html">← Back to the simulation</a></p>
+  <p class="tag">Grade 8 · Light · about 60 minutes · English / 中文</p>
+  <h1>Night Market Mirrors: why can Ami see the sign when Bo can't?</h1>
+
+  <section class="card"><h2>Objective</h2>
+    <p>Students explain that a person sees an object in a mirror only when light from the object reflects off the mirror <b>into that person's eye</b>. They measure angles <b>from the normal</b> and find that the angle in equals the angle out. They compare pairs of tests and say what each pair can and cannot show.</p>
+    <p class="noprint">Useful practice for <b>B</b> (planning a fair comparison) and <b>C</b> (processing and evaluating results). This is practice and learning, not a ready-made assessment.</p></section>
+
+  <section class="card noprint"><h2>Direct links</h2>
+    <div class="links"><a href="index.html#launch">Launch <small>Start here on the board</small></a><a href="index.html#launch-zh">Launch in Chinese <small>开场（中文）</small></a><a href="index.html#launch-proj">Launch, projector size <small>Bigger words and controls</small></a><a href="index.html#investigate">Market mirror <small>Free exploring and testing</small></a><a href="index.html#beam">Beam bench <small>Protractor and one beam</small></a><a href="index.html#challenge">Design challenge <small>One mirror, two customers</small></a><a href="index.html#debrief">Debrief <small>Compare pinned tests, transfer question</small></a></div>
+    <p>Don't put this guide on the board: it contains the answers.</p></section>
+
+  <section class="card noprint"><h2>One way to run 60 minutes</h2>
+    <table><tr><th style="width:125px">Time</th><th>Students</th><th>You</th></tr>
+    <tr><td>0–8 min<br>Launch</td><td>Watch Bo walk. Choose a private idea about why he can see the sign now. Watch the surprise: nobody walks, but the mirror turns.</td><td>Ask, "What changed? What stayed the same?" Don't confirm an answer yet.</td></tr>
+    <tr><td>8–25 min<br>Market mirror</td><td>Drag Bo, the mirror and the canvas. Test at least one place where he sees the sign and one where he doesn't. Pin the pair.</td><td>Ask, "Where does the light meet the mirror's line? Is there any mirror there?" Turn on one layer at a time.</td></tr>
+    <tr><td>25–40 min<br>Beam bench</td><td>Move the purple arrow to a prediction, then switch on the lamp. Measure with the protractor before turning on "Angles". Test at least three lamp angles.</td><td>Check that both angles are measured from the normal. Ask what 0° should do, then test it.</td></tr>
+    <tr><td>40–50 min<br>Challenge</td><td>Find one mirror turn that lets Ami and Bo both see the sign. Recommend one and justify it.</td><td>Several answers work. Ask for a reason, not only a number.</td></tr>
+    <tr><td>50–60 min<br>Debrief</td><td>Compare two pinned tests, finish the sentence frames, then answer "On your own" on paper.</td><td>Collect the paper sheet if you want evidence. The website sends you nothing.</td></tr></table></section>
+
+  <section class="card noprint"><h2>Two fair tests that both work</h2>
+    <p class="ok"><b>Move the customer.</b> Keep the mirror at 0° and the canvas at mark 0. Compare Bo at mark 5 (sees it) with Bo at mark 9 (doesn't). This shows that <b>where you stand</b> matters.</p>
+    <p class="ok"><b>Turn the mirror.</b> Keep Bo at mark 9 and the canvas at mark 0. Compare 0° (doesn't see it) with −10° (sees it). This shows that <b>the mirror's direction</b> matters.</p>
+    <p class="warn"><b>Changing both</b> can still produce a result, but it can't show which change caused it. The compare view says this too.</p></section>
+
+  <section class="card noprint"><h2>Ideas to listen for</h2>
+    <table><tr><th>Students may think</th><th>Try this</th></tr>
+    <tr><td>The mirror holds a picture that anyone can see.</td><td>Same mirror, same moment: Ami sees the sign and Bo doesn't. Show both paths at once.</td></tr>
+    <tr><td>Sight comes out of the eye.</td><td>Watch the arrows. Light starts at the sign and ends at the eye.</td></tr>
+    <tr><td>Walking closer is what matters, because things look bigger.</td><td>Keep Bo at mark 9 and turn the mirror. He sees the sign without getting closer.</td></tr>
+    <tr><td>Angles are measured from the mirror's surface.</td><td>On the bench, test 0°. The beam comes straight back along the normal.</td></tr>
+    <tr><td>The sign is on the mirror's surface.</td><td>Turn on "Where it seems to be". It appears as far behind the mirror as the sign is in front.</td></tr>
+    <tr><td>Turn the mirror 10° and the beam turns 10°.</td><td>On the bench, keep the lamp still and turn the mirror by 10°. The beam leaving turns by 20°.</td></tr></table></section>
+
+  <section class="card noprint"><h2>What the model leaves out</h2>
+    <ul><li>The sign and each eye are treated as single points, so a sign is either seen or not seen. In real life you could see part of it.</li>
+    <li>It is a flat, bird's-eye model. Height, brightness and fading with distance aren't calculated.</li>
+    <li>The path is <b>drawn</b> slowly so students can follow it. Light crosses a street in a tiny fraction of a second.</li>
+    <li>One path is drawn for each customer. The sign really sends light out in every direction.</li>
+    <li>The mirror is perfectly flat and smooth. Marks are model distances, not metres.</li></ul>
+    <p class="warn"><b>Trying it for real:</b> a small flat mirror with taped edges, a ray box or a small LED torch with a paper slit, and a protractor work well. Don't use lasers, and never reflect sunlight towards anyone.</p></section>
+
+  <section class="card noprint"><h2>Privacy</h2>
+    <p>No accounts, names, scores, sounds or tracking of answers. "My device" saves tests and choices in that browser only. "Shared device" saves nothing. Written explanations stay on paper.</p></section>
+
+  <p class="noprint"><button class="print" id="pk">Print the answer sheet</button></p>
+
+  <section class="card" id="key"><h2>Night Market Mirrors · Answer sheet (teacher only)</h2>
+    <h3>Why could Bo see it after he walked?</h3>
+    <p>He was standing where light from the sign goes after it reflects. The mirror and the sign didn't change. With the mirror at 0° and the canvas at mark 0, Bo sees the sign from <b>mark 4 to mark 7</b>. Beyond 7, the light would have to meet the line of the mirror past its end, where there is no mirror.</p>
+    <h3>Beam bench</h3>
+    <p>Angle in = angle out, both measured from the normal. At 0° the beam returns along its own path. With the lamp still, turning the mirror by 10° turns the beam leaving by 20°, because both angles change by 10°.</p>
+    <div class="keygrid"><div><h3>Design challenge (nobody moves)</h3>
+    <table><tr><th>Mirror</th><th>Ami (3)</th><th>Bo (9)</th></tr><tr><td>0°</td><td>sees</td><td>no</td></tr><tr><td><b>−5°</b></td><td>sees</td><td>sees</td></tr><tr><td><b>−10°</b></td><td>sees</td><td>sees</td></tr><tr><td><b>−15°</b></td><td>sees</td><td>sees</td></tr><tr><td>−20°</td><td>no</td><td>sees</td></tr></table>
+    <p>Any of the three can be recommended with a reason. −10° is a strong choice: both light paths meet the mirror well away from its ends, so a small knock wouldn't spoil the view.</p></div>
+    <div><h3>On your own</h3>
+    <svg class="rays" viewBox="0 0 420 220" role="img" aria-label="Incoming and reflected beams, each 60 degrees from the normal"><path d="M30 180H390" stroke="#2B1D14" stroke-width="8"/><path d="M210 180V20" stroke="#2B1D14" stroke-width="2.5" stroke-dasharray="9 7"/><path d="M36.8 80 L210 180 L383.2 80" fill="none" stroke="#C77700" stroke-width="5" stroke-linejoin="round"/><path d="M-9 -9L11 0L-9 9Z" transform="translate(120 128) rotate(30)" fill="#C77700"/><path d="M-9 -9L11 0L-9 9Z" transform="translate(305 125) rotate(-30)" fill="#C77700"/><path d="M158 150 A60 60 0 0 1 210 120 A60 60 0 0 1 262 150" fill="none" stroke="#2B1D14" stroke-width="2.5"/><g font-family="Lexend,sans-serif" font-size="17" font-weight="600" fill="#2B1D14"><text x="150" y="112">60°</text><text x="232" y="112">60°</text><text x="84" y="170">30°</text><text x="306" y="170">30°</text><text x="218" y="32">normal</text></g></svg>
+    <p>The reflected beam is <b>60° from the normal</b> (90° − 30°). The partner's 30° is a real angle, but it is measured from the mirror's surface. A full answer names both reference lines.</p></div></div>
+  </section>
+</main>
+<script>
+document.getElementById("pk").onclick=function(){document.body.classList.add("printkey");print();document.body.classList.remove("printkey");};
+</script>
+</body>
+</html>
